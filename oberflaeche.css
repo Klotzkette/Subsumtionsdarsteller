@@ -15,7 +15,36 @@
   --surface-shadow: 0 1px 3px rgb(28 45 65 / 6%);
 }
 
+.offline-download { display: none; }
+
 @media screen {
+  html:not([data-offline]) .click-app.at-home > .offline-download {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem 1rem;
+    width: min(100%, 66rem);
+    margin: 1.25rem auto 0;
+    padding-inline: clamp(1rem, 4vw, 3rem);
+    box-sizing: border-box;
+  }
+  .offline-download a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: .5rem 1rem;
+    border: 1px solid var(--control-line);
+    border-radius: 5px;
+    background: linear-gradient(#fff, #e6ecf1);
+    color: var(--pine);
+    font: 600 .98rem/1.3 var(--sans);
+    text-decoration: none;
+  }
+  .offline-download a:hover, .offline-download a:focus-visible {
+    border-color: var(--focus);
+    text-decoration: underline;
+  }
+  .offline-download p { flex: 1 1 22rem; margin: 0; color: var(--ink); font: 400 .95rem/1.45 var(--sans); }
   ::selection { background: #caddf0; color: #172d43; }
 
   .masthead {
@@ -56,6 +85,7 @@
     max-width: none;
     padding: clamp(2rem, 7vw, 6rem) clamp(1rem, 4vw, 3rem);
   }
+  html:not([data-offline]) .at-home #semantic-home { padding-top: clamp(1.25rem, 4vw, 2.8rem); }
   .grundlagen-start {
     padding: clamp(1.2rem, 4.4vw, 3.4rem);
     background: var(--card);

@@ -1,5 +1,10 @@
 # Subsumtionsdarsteller
 
+**[Offline-ZIP für Mac und Windows herunterladen](https://klotzkette.github.io/Subsumtionsdarsteller/download/Subsumtionsdarsteller-Offline.zip)**
+
+1. ZIP entpacken. Auf dem **Mac** die ZIP-Datei im Finder doppelklicken. Auf **Windows** im Explorer mit der rechten Maustaste auf die ZIP-Datei klicken und **Alle extrahieren…** wählen.
+2. Im entpackten Ordner **Subsumtionsdarsteller** die Datei **Start.html** doppelklicken. Die gesamte Anwendung öffnet sich im Browser und funktioniert ohne Internetverbindung.
+
 Auf der Startseite wählen Sie einen Rechtsbereich und die Anspruchsgrundlage, den Grundtatbestand oder die Normfrage. **Prüfung öffnen** führt zum Obersatz und zu den einzelnen Voraussetzungen. Sie beantworten die Fragen per Klick oder Auswahlmenü. Die Anwendung wertet Ihre Angaben anhand des hinterlegten Prüfbaums im Browser aus. [Anwendung öffnen](https://klotzkette.github.io/Subsumtionsdarsteller/)
 
 | Womit möchten Sie beginnen? | Was der Prüfbaum klärt |
@@ -94,7 +99,7 @@ Die Anwendung enthält alle fünf Bücher des BGB mit 2.484 Vorschriften sowie 1
 
 Die statische Anwendung wertet sämtliche Fallangaben nach festen Regeln im Browser aus. Sie benötigt weder einen KI-Dienst noch ein Benutzerkonto. Die Klickprüfung speichert Fälle, optionale Namen, Entscheidungen und Prüfketten im lokalen Browserspeicher. Ein neues Browserprofil hat einen eigenen Fallbestand. Die separate BGB-Detailansicht bietet ausführliche Fallnotizen und verwendet einen eigenen Speicherbereich. [BGB-Detailansicht öffnen](https://klotzkette.github.io/Subsumtionsdarsteller/detail.html)
 
-GitHub Pages liefert die Anwendung von `main` aus dem Projektstamm aus. Lokal lässt sich `index.html` aus dem vollständigen Projektordner öffnen. Die veröffentlichte HTML-Datei enthält die Klickprüfung, BGB-Detailansicht, Relationsansichten, Kostenrechner und Gesetzestexte. Das ZIP entpacken und die enthaltene HTML-Datei im Browser öffnen. [Offline-Version herunterladen](https://klotzkette.github.io/Subsumtionsdarsteller/download/Subsumtionsdarsteller-Offline.zip)
+GitHub Pages liefert die Anwendung von `main` aus dem Projektstamm aus. Lokal lässt sich `index.html` aus dem vollständigen Projektordner öffnen. Das Offline-Paket bündelt die Klickprüfung, BGB-Detailansicht, Relationsansichten, Kostenrechner und Gesetzestexte in `Subsumtionsdarsteller/Start.html`.
 
 Mit `python3 scripts/offline.py Subsumtionsdarsteller.html --zip download/Subsumtionsdarsteller-Offline.zip` lassen sich die Einzeldatei und der öffentliche Download gemeinsam erzeugen. Die Projektchecks laufen mit `node scripts/check.mjs`, `node scripts/check-starthelfer.mjs`, `node scripts/kosten-test.mjs` und `node scripts/kostenerfolg-test.mjs`. Die Relationslogik, den Verfahrensrahmen und die Zuordnung der Gegenrechte prüfen `node scripts/relation-test.mjs`, `node scripts/relationsprofile-test.mjs` und `node scripts/gegenrechte-test.mjs`. Fachtests für die Erweiterung liegen in `scripts/migrationsrecht-test.mjs`, `scripts/asylrecht-test.mjs`, `scripts/pflegerecht-test.mjs` und `scripts/pflegegrad-test.mjs`. Die Gesamtmaske und die rechtswegspezifischen Kostenregeln prüfen `node scripts/semantikstart-test.mjs`, `node scripts/gerichtskosten-fach-test.mjs` und `node scripts/gerichtskosten-ordentlich-test.mjs`.
 

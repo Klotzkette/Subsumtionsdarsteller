@@ -133,7 +133,9 @@ html = bundle("index.html").replace('href="kosten.html"', 'href="#kosten"')
 payload = html.replace("</body>", switcher + detail_switcher + "</body>").encode("utf-8")
 args.output.write_bytes(payload)
 if args.zip:
-    member = ZipInfo("Subsumtionsdarsteller.html")
-    member.external_attr = 0o100644 << 16
+    member = ZipInfo("Subsumtionsdarsteller/Start.html", date_time=(1980, 1, 1, 0, 0, 0))
+    # Keep identical UNIX permissions and the DOS archive bit on every build host.
+    member.create_system = 3
+    member.external_attr = (0o100644 << 16) | 0x20
     with ZipFile(args.zip, "w") as archive:
         archive.writestr(member, payload, compress_type=ZIP_DEFLATED, compresslevel=9)
