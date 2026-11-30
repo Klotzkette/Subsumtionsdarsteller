@@ -68,7 +68,7 @@
           body = el("div"),
           grade = el("details"),
           gradeFields = el("div");
-        grade.className = "rd-costs";
+        grade.className = "rd-care-grade";
         grade.append(
           el("summary", "Pflegegrad aus dem Gutachten berechnen"),
           gradeFields,

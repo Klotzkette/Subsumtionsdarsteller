@@ -81,7 +81,7 @@
   min-width: 0;
   width: 100%;
 }
-.rd-content .rd-costs {
+.rd-content :is(.rd-costs, .rd-care-grade) {
   margin-top: 1rem;
   padding: 0.8rem;
   background: white;
