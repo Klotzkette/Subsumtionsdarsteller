@@ -170,8 +170,9 @@ for (const registry of [context.KLICK_PFADE, context.STREITFRAGEN]) {
 }
 const europeanPublicLaws = ["KI-VO", "AsylVfVO", "AnerkennungsVO", "AMMVO", "ScreeningVO", "ScreeningÄndVO", "EurodacVO", "RückkehrgrenzVO", "KrisenVO", "AufnahmeRL", "NeuansiedlungsVO"];
 const scopes = {
-  civil: ["WEG", "AGG", "WBVG", "PflegeZG", "FPfZG", "BGB", "HGB", "GmbHG", "AktG", "InsO", "ZPO", "StaRUG", "UWG", "GWB", "GVG", "RVG", "GKG", "FamGKG", "GNotKG", "GvKostG", "JVEG", "ArbGG", "KSchG", "FamFG", "PatKostG", "PatG"],
-  criminal: ["StGB", "StPO", "StVollzG", "OWiG"],
+  civil: ["WEG", "AGG", "WBVG", "PflegeZG", "FPfZG", "BGB", "HGB", "GmbHG", "AktG", "InsO", "ZPO", "StaRUG", "UWG", "GWB", "GVG", "RVG", "GKG", "FamGKG", "GNotKG", "GvKostG", "JVEG", "ArbGG", "KSchG", "FamFG", "PatKostG", "PatG",
+    "MarkenG", "DesignG", "MaBV", "AbschlagsV", "HOAI", "BetrKV", "HeizkostenV", "WoFlV", "EGBGB"],
+  criminal: ["StGB", "StPO", "StVollzG", "OWiG", "WiStG"],
   public: ["AufenthG", "AufenthV", "AsylG", "AsylbLG", "FreizügG/EU", "StAG", "AZRG", "BeschV", "IntV", ...europeanPublicLaws, "SGB I", "SGB V", "SGB IX", "SGB X", "SGB XI", "SGB XII", "PflBG", "KWG", "ZAG", "WpIG", "GG", "VwVfG", "VwGO", "FGO", "AO", "SGG", "SGB VI", "BVerfGG", "UVgO"],
   aml: ["GwG"],
 };
@@ -199,6 +200,11 @@ for (const [scope, expectedLaws] of Object.entries(scopes)) {
   }
 }
 assert.equal(engine.citation("GG", "19"), "Art. 19 GG");
+assert.equal(engine.citation("EGBGB", "229 § 51"), "Art. 229 § 51 EGBGB");
+assert.match(engine.lookup("EGBGB", "229 § 51").text, /31\. März 2020/);
+assert.match(engine.lookup("EGBGB", "244").text, /Abschlagszahlungen/);
+assert.match(engine.lookup("HeizkostenV", "9").text, /B = Q \/ Hᵢ/);
+assert.ok(engine.lookup("HOAI", "35").tables.some((table) => table.rows.length > 5));
 assert.equal(engine.citation("GG", "20a"), "Art. 20a GG");
 assert.equal(engine.citation("GG", "Präambel"), "Präambel GG");
 assert.equal(engine.citation("VwGO", "80a"), "§ 80a VwGO");

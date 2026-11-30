@@ -9,17 +9,26 @@
   // Number of history steps this module triggered itself and must not react to.
   let ownSteps = 0;
   // The dialog gets a history entry of its own, so that browser back closes it.
-  // Inside a frame (offline bundle) the frame's state says nothing about the
-  // position in the joint history; there the history stays untouched.
-  const framed = (() => {
+  // The two bundled panels navigate through the outer file. The dialog entry
+  // therefore belongs in that same history, with a distinct owner for each panel.
+  const historyWindow = (() => {
     try {
-      return window.top !== window;
+      if (!window.parent || window.parent === window) return window;
+      return ["offline-detail", "offline-costs"].includes(window.frameElement?.id) ? window.parent : null;
     } catch {
-      return true;
+      return null;
     }
   })();
-  // True while the current history entry is the one added for the dialog.
-  const ownsEntry = () => !framed && Boolean(history.state?.relationsdialog);
+  const owner = historyWindow && historyWindow !== window ? window.frameElement.id : true;
+  const ownsEntry = () => historyWindow?.history?.state?.relationsdialog === owner;
+  // WebKit retains history.state across a same-document location.replace().
+  // Clear the old marker before reusing that entry for the next assessment.
+  function takeEntry() {
+    if (!ownsEntry()) return false;
+    const { relationsdialog, ...rest } = historyWindow.history.state;
+    historyWindow.history.replaceState(rest, "");
+    return true;
+  }
   function finish() {
     if (!active) return;
     const old = active;
@@ -29,9 +38,9 @@
     if (old.trigger?.isConnected) old.trigger.focus({ preventScroll: true });
   }
   function mark() {
-    if (framed || ownsEntry()) return;
+    if (!historyWindow || ownsEntry()) return;
     try {
-      history.pushState({ relationsdialog: true }, "");
+      historyWindow.history.pushState({ ...historyWindow.history.state, relationsdialog: owner }, "");
     } catch {}
   }
   function preparePrint() {
@@ -62,8 +71,7 @@
     dialog.addEventListener("close", () => {
       if (!dialog.open) finish();
     });
-    window.addEventListener("popstate", () => {
-      if (framed) return;
+    historyWindow?.addEventListener("popstate", () => {
       if (ownSteps) {
         ownSteps--;
         if (!ownSteps && dialog.open) mark();
@@ -118,7 +126,7 @@
     close();
     if (wasOpen && ownsEntry()) {
       ownSteps++;
-      history.back();
+      historyWindow.history.back();
     }
   }
   // Keep the relation within reach when the original controls are scrolled away.
@@ -184,6 +192,7 @@
     close,
     dismiss,
     ownsEntry,
+    takeEntry,
     isOpen: () => Boolean(dialog?.open),
   };
 })();

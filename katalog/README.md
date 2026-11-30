@@ -20,6 +20,7 @@ Wähle einen Prüfbereich und ein Gesetz. Die Normlinks öffnen die jeweilige Vo
 
 ### Weitere Gesetze
 
+- [EGBGB · Einführungsgesetz zum Bürgerlichen Gesetzbuche](gesetz-egbgb.md)
 - [WEG · Gesetz über das Wohnungseigentum und das Dauerwohnrecht](gesetz-weg.md)
 - [AGG · Allgemeines Gleichbehandlungsgesetz](gesetz-agg.md)
 - [HGB · Handelsgesetzbuch](gesetz-hgb.md)
@@ -30,6 +31,14 @@ Wähle einen Prüfbereich und ein Gesetz. Die Normlinks öffnen die jeweilige Vo
 - [ZPO · Zivilprozessordnung](gesetz-zpo.md)
 - [UWG · Gesetz gegen den unlauteren Wettbewerb](gesetz-uwg.md)
 - [GWB · Gesetz gegen Wettbewerbsbeschränkungen](gesetz-gwb.md)
+- [MarkenG · Gesetz über den Schutz von Marken und sonstigen Kennzeichen](gesetz-markeng.md)
+- [DesignG · Gesetz über den rechtlichen Schutz von Design](gesetz-designg.md)
+- [MaBV · Verordnung über die Pflichten der Immobilienmakler, Darlehensvermittler, Bauträger, Baubetreuer und Wohnimmobilienverwalter](gesetz-mabv.md)
+- [AbschlagsV · Verordnung über Abschlagszahlungen bei Bauträgerverträgen](gesetz-abschlagsv.md)
+- [HOAI · Verordnung über die Honorare für Architekten- und Ingenieurleistungen](gesetz-hoai.md)
+- [BetrKV · Verordnung über die Aufstellung von Betriebskosten](gesetz-betrkv.md)
+- [HeizkostenV · Verordnung über die verbrauchsabhängige Abrechnung der Heiz- und Warmwasserkosten](gesetz-heizkostenv.md)
+- [WoFlV · Verordnung zur Berechnung der Wohnfläche](gesetz-woflv.md)
 - [RVG · Gesetz über die Vergütung der Rechtsanwältinnen und Rechtsanwälte](gesetz-rvg.md)
 - [GVG · Gerichtsverfassungsgesetz](gesetz-gvg.md)
 - [GKG · Gerichtskostengesetz](gesetz-gkg.md)
@@ -52,6 +61,7 @@ Wähle einen Prüfbereich und ein Gesetz. Die Normlinks öffnen die jeweilige Vo
 - [StPO · Strafprozeßordnung](gesetz-stpo.md)
 - [OWiG · Gesetz über Ordnungswidrigkeiten](gesetz-owig.md)
 - [StVollzG · Gesetz über den Vollzug der Freiheitsstrafe und der freiheitsentziehenden Maßregeln der Besserung und Sicherung](gesetz-stvollzg.md)
+- [WiStG · Gesetz zur weiteren Vereinfachung des Wirtschaftsstrafrechts](gesetz-wistg.md)
 
 ## Öffentliches Recht und Finanzaufsicht
 

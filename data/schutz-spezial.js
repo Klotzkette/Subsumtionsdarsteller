@@ -76,7 +76,7 @@
     "law": "StVO",
     "bereich": "Straßen- und Schienenverkehr",
     "schutz": "Die Pflicht, gefährliche Hindernisse und Verunreinigungen zu beseitigen, schützt auch das Eigentum an Fahrzeugen auf der betroffenen öffentlichen Verkehrsfläche.",
-    "grenze": "Bei einer verschmutzten Straße sind die Verantwortlichkeit für das Hindernis und die Ursächlichkeit der Verschmutzung für den Fahrzeugschaden zu prüfen.",
+    "grenze": "Bei einer verschmutzten Straße sind die Verantwortlichkeit für das Hindernis und die Ursächlichkeit für den Fahrzeugschaden zu prüfen. Das LG Flensburg hat die Rechtskraft dieses Urteils mitgeteilt.",
     "gericht": "LG Flensburg",
     "datum": "2024-05-10",
     "az": "12 O 71/23 (2)",
@@ -90,12 +90,12 @@
     "law": "StVO",
     "bereich": "Straßen- und Schienenverkehr",
     "schutz": "Die vorgeschriebene Beleuchtung eines Anhängers schützt andere Verkehrsteilnehmer davor, das Fahrzeug im Dunkeln zu spät zu erkennen und aufzufahren.",
-    "grenze": "Bei einem teilweise unbeleuchteten landwirtschaftlichen Gespann wären die vorgeschriebenen Rückstrahler erkennbar gewesen. Das Gericht prüfte den Zusammenhang mit dem Unfall anhand eines Gutachtens.",
+    "grenze": "Die fehlenden dreieckigen Rückstrahler waren nach dem Gutachten für den Auffahrunfall mitursächlich. Das Entscheidungsdatum ist ungeklärt. Im Kopf der amtlichen Veröffentlichung steht 26.01.1994, der Tenor nennt das angefochtene LG-Urteil vom 27.04.1994 und Rn. 6 einen späteren Termin vor dem OLG am 08.12.1994.",
     "gericht": "OLG Köln",
-    "datum": "1994-01-26",
+    "datum": "Datum ungeklärt (NRWE nennt 26.01.1994)",
     "az": "18 U 100/94",
     "url": "https://www.justiz.nrw.de/nrwe/olgs/koeln/j1994/18_U_100_94urteil19940126.html",
-    "fundstelle": "Rn. 5–6",
+    "fundstelle": "Rn. 5–6 zum Unfall und Rn. 9 zum Schutzzweck; Datumsangaben in Entscheidungskopf und Tenor widersprechen sich.",
     "status": "anerkannt"
   },
   {
@@ -103,13 +103,27 @@
     "norm": "§ 6 Abs. 1 i. V. m. § 4 Abs. 2 ProdSG a. F.",
     "law": "ProdSG",
     "bereich": "Gesundheit und Produktsicherheit",
-    "schutz": "Verbraucher werden bei der Nutzung eines für private Zwecke vertriebenen Produkts auch gegen Verletzungen bei vorhersehbarer Reinigung geschützt.",
-    "grenze": "Das Urteil betrifft das frühere Produktsicherheitsgesetz. Die Identität des Verantwortlichen und das schuldhafte Inverkehrbringen des unsicheren Produkts sind festzustellen.",
-    "gericht": "LG Bonn",
-    "datum": "2005-02-10",
-    "az": "6 S 242/04",
-    "url": "https://www.justiz.nrw.de/nrwe/lgs/bonn/lg_bonn/j2005/6_S_242_04urteil20050210.html",
-    "fundstelle": "Rn. 25–34",
+    "schutz": "Das LG Bonn stützte den Ersatzanspruch wegen der Verletzung beim Reinigen einer Tapetenkleistermaschine zunächst auf § 6 ProdSG a. F.",
+    "grenze": "Der BGH bestätigte das Schmerzensgeld mit anderer Begründung. Wegen des Vorrangs des damaligen Gerätesicherheitsgesetzes war § 6 ProdSG für die Maschine nicht einschlägig. Tragend war § 3 Abs. 1 Satz 2 GSG a. F.",
+    "gericht": "BGH",
+    "datum": "2006-03-28",
+    "az": "VI ZR 46/05",
+    "url": "https://www.anwalt24.de/urteile/bgh/2006-03-28/vi-zr-46_05",
+    "fundstelle": "Rn. 3 zur Vorinstanz LG Bonn, 10.02.2005 – 6 S 242/04; Rn. 5–9 zur abweichenden Rechtsgrundlage",
+    "status": "verneint"
+  },
+  {
+    "id": "sp-gsg-technisches-arbeitsmittel",
+    "norm": "§ 3 Abs. 1 Satz 2 GSG a. F. (technische Arbeitsmittel)",
+    "law": "GSG",
+    "bereich": "Produktsicherheit",
+    "schutz": "Zum Schutz der Nutzer musste der Importeur die in großer Stückzahl eingeführte Maschine zunächst und dann stichprobenartig auf Einhaltung der anerkannten Regeln der Technik untersuchen. Zur bestimmungsgemäßen Verwendung gehörte ihre Reinigung.",
+    "grenze": "Maßgeblich war das 2001 geltende Gerätesicherheitsgesetz. Im Fall der scharfkantigen Tapetenkleistermaschine bestätigte der BGH die Haftung für den Gesundheitsschaden aus § 823 Abs. 2 BGB.",
+    "gericht": "BGH",
+    "datum": "2006-03-28",
+    "az": "VI ZR 46/05",
+    "url": "https://www.anwalt24.de/urteile/bgh/2006-03-28/vi-zr-46_05",
+    "fundstelle": "Erster Leitsatz und Rn. 5–10, 16–24",
     "status": "anerkannt"
   },
   {
@@ -249,7 +263,7 @@
     "datum": "2024-08-27",
     "az": "3 U 81/23",
     "url": "https://www.justiz.nrw.de/nrwe/olgs/koeln/j2024/3_U_81_23_Urteil_20240827.html",
-    "fundstelle": "Rn. 30 ff., insbesondere 39–57",
+    "fundstelle": "Rn. 29–32, 39–59 zur Schutzrichtung und zur offen gelassenen Verletzungsursache",
     "status": "anerkannt"
   },
   {
@@ -257,28 +271,28 @@
     "norm": "§ 28 Abs. 1 Nr. 2 BDSG a. F. (Forderungsdaten)",
     "law": "BDSG",
     "bereich": "Datenschutz und Auskunfteien",
-    "schutz": "Die damalige Norm schützte Betroffene vor Auskunfteimeldungen, wenn ihre schutzwürdigen Interessen die berechtigten Übermittlungsinteressen überwogen.",
-    "grenze": "Das OLG hielt die Speicherung bei weitgehend unbestrittener Forderung trotz Streits über einen geringen Zinsbetrag für zulässig. Die heutige DSGVO-Rechtslage ist gesondert zu prüfen.",
+    "schutz": "Das OLG zog die historische Regelung als Schutzgesetz für die von einer Kreditmeldung betroffene Person in Betracht.",
+    "grenze": "Die Übermittlung der weitgehend unbestrittenen Forderung war im Fall zulässig. Eine für das Ergebnis tragende Anerkennung individueller Schadensersatzhaftung enthält das Urteil nicht.",
     "gericht": "OLG Frankfurt am Main",
     "datum": "2004-11-15",
     "az": "23 U 155/03",
     "url": "https://www.iww.de/quellenmaterial/id/41955",
     "fundstelle": "Gründe zur Interessenabwägung nach § 28 Abs. 1 Nr. 2 BDSG a. F.",
-    "status": "anerkannt"
+    "status": "offen"
   },
   {
     "id": "sp-bdsg-meldung-titel",
     "norm": "§§ 4 Abs. 1, 28a Abs. 1 Satz 1 Nr. 1 BDSG a. F. (titulierte Forderung)",
     "law": "BDSG",
     "bereich": "Datenschutz und Auskunfteien",
-    "schutz": "Der Betroffene wurde nach dieser Gesetzesfassung vor der Übermittlung von Forderungsdaten ohne die damals geforderten Voraussetzungen geschützt.",
-    "grenze": "Das LG hielt die Übermittlung über die titulierte Forderung nach eigener Prüfung für zulässig. Bei neueren Meldungen ist das heute geltende Datenschutzrecht maßgeblich.",
+    "schutz": "Das LG zog diese Vorschriften als Schutzgesetze für die von einer Meldung an die SCHUFA betroffene Person in Betracht.",
+    "grenze": "Die Meldung der titulierten Forderung war nach dem damals geltenden Recht zulässig. Das LG wies die Klage wegen fehlender rechtswidriger Übermittlung ab. Die Schutzgesetzqualität war damit nicht entscheidungserheblich.",
     "gericht": "LG Aurich",
     "datum": "2017-05-11",
     "az": "1 O 686/16",
     "url": "https://de.openlegaldata.io/case/lg-aurich-2017-05-11-1-o-68616",
-    "fundstelle": "Gründe zur Prüfung der Einmeldung und § 28a Abs. 1 Satz 1 Nr. 1 BDSG a. F.",
-    "status": "anerkannt"
+    "fundstelle": "Rn. 24–29, 34–40 zur Zulässigkeit der Meldung",
+    "status": "offen"
   },
   {
     "id": "sp-bdsg-bewertungsportal",
@@ -319,7 +333,7 @@
     "datum": "2025-03-26",
     "az": "41 O 749/24 KOIN",
     "url": "https://www.gesetze-bayern.de/Content/Document/Y-300-Z-BECKRS-B-2025-N-7269",
-    "fundstelle": "Rn. 23–24 und Entscheidungsgründe zum Ersatzanspruch aus Art. 82 DSGVO",
+    "fundstelle": "Rn. 23–24 zur Unterlassung und Rn. 34–37 zum gesonderten Ersatzanspruch aus Art. 82 DSGVO",
     "status": "eigenstaendig"
   },
   {
@@ -333,7 +347,7 @@
     "datum": "1980-11-18",
     "az": "VI ZR 215/78",
     "url": "https://www.anwalt24.de/urteile/bgh/1980-11-18/vi-zr-215_78",
-    "fundstelle": "Gründe II 1",
+    "fundstelle": "Gründe I 1 und 2, Rn. 6–9",
     "status": "anerkannt"
   },
   {
@@ -361,7 +375,7 @@
     "datum": "2007-06-21",
     "az": "IX ZR 29/06",
     "url": "https://www.anwalt24.de/urteile/bgh/2007-06-21/ix-zr-29_06",
-    "fundstelle": "Tatbestand, Gründe I und II 1–2, insbesondere Rn. 4–12",
+    "fundstelle": "Rn. 4–12, 20–22, zur Vorsatz-Fahrlässigkeits-Kombination und § 302 Nr. 1 InsO",
     "status": "anerkannt"
   },
   {
@@ -375,7 +389,7 @@
     "datum": "1979-06-07",
     "az": "II ZR 132/77",
     "url": "https://www.anwalt24.de/urteile/bgh/1979-06-07/ii-zr-132_77",
-    "fundstelle": "Gründe 4",
+    "fundstelle": "Gründe 4, Rn. 10–12",
     "status": "anerkannt"
   },
   {

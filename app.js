@@ -648,7 +648,7 @@
       },
       openNorm(law, id, from, variant) {
         // The target takes the place of the dialog's own history entry, if there is one.
-        const own = Boolean(window.Relationsdialog.ownsEntry?.());
+        const own = window.Relationsdialog.takeEntry();
         window.Relationsdialog.close();
         const target = normHref(law, id, from, variant);
         if (target.startsWith("#")) {

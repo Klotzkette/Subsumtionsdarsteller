@@ -15,7 +15,10 @@
 
   function currentReference(entry) {
     const context = [entry.norm, entry.grenze, entry.fassung].join(" ");
-    if (entry.historisch || /\ba\s*\.\s*F\.|\bhistorisch|\b(?:alte[nr]?|frühere[nr]?|damalige[nr]?) Fassung|\baußer Kraft|\baufgehoben\b/i.test(context))
+    // "Aufgehoben" can describe the judgment in the case history. Only a
+    // repeal attached to the cited norm or its version dates that reference.
+    if (entry.historisch || /\baufgehoben\b/i.test([entry.norm, entry.fassung].join(" ")) ||
+        /\ba\s*\.\s*F\.|\bhistorisch|\b(?:alte[nr]?|frühere[nr]?|damalige[nr]?) Fassung|\baußer Kraft/i.test(context))
       return undefined;
     const law = entry.law;
     const norms = law === "BGB" ? window.BGB_NORMS : window.GESETZE?.[law]?.norms;

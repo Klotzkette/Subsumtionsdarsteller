@@ -1197,6 +1197,9 @@
       if (outcome) {
         outcome.setAttribute("aria-live", "polite");
         shell.append(outcome);
+        if (options.sharesClickAnswers) shell.append(el("p",
+          "Die Klickprüfung übernimmt Ihre Ausgangsannahmen. Das Ergebnis der Relation berücksichtigt zusätzlich die Angaben zu Erwiderung und Beweis. Bei offenen Streitpunkten kann ihr Ergebnis daher noch ausstehen.",
+          "rel-trail"));
       }
       const screen = el("div", undefined, "rel-screen");
       const nav = el("div", undefined, "rel-switch");

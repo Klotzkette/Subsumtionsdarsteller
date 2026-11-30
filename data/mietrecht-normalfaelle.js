@@ -268,6 +268,7 @@
       fact(
         "Umlagefähige Kosten",
         "Betrifft die Nachforderung nur vereinbarte, laufend entstehende Betriebskosten im Sinne des § 556 Abs. 1 Satz 2 BGB und der Betriebskostenverordnung, also keine Verwaltungs-, Instandhaltungs- oder Instandsetzungskosten?",
+        "BetrKV:2",
       ),
       fact(
         "Formell ordnungsgemäße Abrechnung",
@@ -334,16 +335,17 @@
           "",
           fact(
             "Ausnahme trägt die verlangte Miete nicht",
-            "Liegen die Voraussetzungen der Ausnahme nicht vor, übersteigt die Miete auch den danach zulässigen Betrag oder kann sich der Vermieter für den geltend gemachten Zeitraum nicht auf die Ausnahme berufen, weil er die Auskunft nach § 556g Abs. 1a Satz 1 BGB nicht vor der Vertragserklärung des Mieters in Textform erteilt hat? Ohne Auskunft ist die Berufung ausgeschlossen (Satz 2). Hat er eine unterbliebene Auskunft formgerecht nachgeholt, kann er sich erst zwei Jahre nach der Nachholung auf die Ausnahme berufen (Satz 3); war die Auskunft nur formwidrig erteilt, ab der formgerechten Nachholung (Satz 4).",
+            "Fehlt eine tragfähige Ausnahme, übersteigt die Miete den danach zulässigen Betrag oder scheitert die Berufung im geprüften Zeitraum an der erforderlichen Auskunft? Für Mietverhältnisse bis einschließlich 31. Dezember 2018 gilt § 556g Abs. 1a nicht (Art. 229 § 49 Abs. 2 EGBGB). Bei späteren Verträgen gilt nach unterbliebener und nachgeholter Auskunft die Zweijahresfrist, bei bloßem Formmangel genügt die formgerechte Nachholung.",
             "556e",
           ),
         ),
       ),
       fact(
         "Rüge in Textform",
-        "Hat der Mieter den Verstoß in Textform gerügt und sich dabei, wenn der Vermieter eine Auskunft erteilt hat, auf diese Auskunft bezogen (§ 556g Abs. 2 Satz 1 und 2, Abs. 4 BGB)?",
+        "Hat der Mieter den Verstoß in Textform gerügt? Bei bis Ende 2018 abgeschlossenen Verträgen musste die Rüge die Tatsachen enthalten, auf denen die Beanstandung beruhte. Bei späteren Verträgen muss sie sich auf eine erteilte Auskunft nach Absatz 1a beziehen.",
+        "EGBGB:229 § 49",
       ),
-      choose(
+      { ...choose(
         "Zeitraum der Rückforderung · § 556g Abs. 2 Satz 3 BGB",
         "Wann wurde das Mietverhältnis begründet, und wann ist die Rüge dem Vermieter zugegangen?",
         settled(
@@ -356,13 +358,13 @@
         ),
         settled(
           "Mietverhältnis vor dem 1. April 2020 begründet · Rüge während des Mietverhältnisses",
-          "Der Mieter kann nur die nach Zugang der Rüge fällig gewordene zu viel gezahlte Miete zurückverlangen. Für vor dem 1. April 2020 begründete Mietverhältnisse gilt die frühere Fassung des § 556g Abs. 2 BGB; die 30-Monats-Regel des § 556g Abs. 2 Satz 3 BGB greift nicht.",
+          "Der Mieter kann nur die nach Zugang der Rüge fällig gewordene zu viel gezahlte Miete zurückverlangen. Für vor dem 1. April 2020 begründete Mietverhältnisse gilt die frühere Fassung des § 556g Abs. 2 BGB; maßgeblich ist Art. 229 § 51 EGBGB.",
         ),
         barred(
           "Erst nach Beendigung des Mietverhältnisses",
           "War das Mietverhältnis bei Zugang der Rüge bereits beendet, kann nur nach Zugang der Rüge fällig gewordene Miete zurückverlangt werden (§ 556g Abs. 2 Satz 3 BGB). Solche Miete fällt nach Mietende nicht mehr an.",
         ),
-      ),
+      ), ref: "EGBGB:229 § 51" },
       fact(
         "Überhöhte Miete gezahlt",
         "Hat der Mieter die überhöhte Miete für den geltend gemachten Zeitraum tatsächlich gezahlt?",

@@ -60,6 +60,7 @@ const feeFrame = document.getElementById("offline-costs");
 function displayFeePage() {
   const page = location.hash.match(/^#kosten(?:\/(gericht(?:-[a-z]+)?))?$/);
   const show = Boolean(page);
+  if (!show && !feeFrame.hidden) feeFrame.contentWindow.Relationsdialog?.close();
   document.body.classList.toggle("show-costs", show);
   feeFrame.hidden = !show;
   if (show) {

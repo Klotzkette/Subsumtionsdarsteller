@@ -48,6 +48,13 @@ CARE_LAWS = {
 LAWS.update(MIGRATION_LAWS)
 LAWS.update(CARE_LAWS)
 LAWS.update({"WEG": "woeigg", "AGG": "agg"})
+PROPERTY_LAWS = {
+    "MarkenG": "markeng", "DesignG": "geschmmg_2004", "MaBV": "gewo_34cdv",
+    "AbschlagsV": "abschlagsv", "HOAI": "hoai_2013", "BetrKV": "betrkv",
+    "HeizkostenV": "heizkostenv", "WoFlV": "woflv", "WiStG": "wistrg_1954",
+    "EGBGB": "bgbeg",
+}
+LAWS.update(PROPERTY_LAWS)
 
 # § 255e SGB VI. The four formula images have no alternative text in the XML.
 # Matching by content ensures an amendment cannot silently retain the old formula.
@@ -60,6 +67,8 @@ FORMULAS = {
     # §§ 231, 232 SGB IX use the same official quotient image.
     "c270ee9bee3d0254985c8fbacfd8dd8ccf54847d804e70909963eb499129658a":
         "(nach Nummer 1 errechnete Zahl / nach Nummer 2 errechnete Zahl) × 100",
+    # § 9 Abs. 3 HeizkostenV. Keep both the searchable text and official graphic.
+    "cd8dc29fddb5f16a844e74fe84fae68c63563e64c9c1723ed1ee065ab5a6d0bd": "B = Q / Hᵢ",
 }
 BASE = "https://www.gesetze-im-internet.de/"
 UVGO_SOURCE = "https://www.verwaltungsvorschriften-im-internet.de/bsvwvbund_02022017_IB6261902.htm"
@@ -230,26 +239,36 @@ def extract(law, slug, files):
             "stand": " · ".join(changes + ["XML vom " + build.strftime("%d.%m.%Y")]),
             "sha256Xml": hashlib.sha256(xml).hexdigest(), "norms": [],
         }
+        if law == "EGBGB":
+            result["unit"] = "Art."
         sections = {}
         path = ""
         for entry in root:
             md = entry.find("metadaten")
+            identifier = md.findtext("enbez", "").strip()
             heading = md.find("gliederungseinheit")
-            if heading is not None:
+            article_heading = False
+            if heading is not None and (law != "EGBGB" or not identifier):
                 key = heading.findtext("gliederungskennzahl")
                 labels = [" ".join("".join(e.itertext()).split())
                           for e in (heading.find("gliederungsbez"), heading.find("gliederungstitel"))
                           if e is not None]
                 sections[key] = " · ".join(filter(None, labels))
-                path = " / ".join(sections[key[:i]] for i in range(3, len(key) + 1, 3))
-                continue
-            identifier = md.findtext("enbez", "").strip()
-            if identifier in ("", "Inhaltsübersicht", "Inhaltsverzeichnis") or (identifier == "Eingangsformel" and law != "GG"):
+                path = " / ".join(sections[key[:i]] for i in range(3, len(key) + 1, 3) if key[:i] in sections)
+                # EGBGB standalone articles carry provision text in the heading record.
+                # Sections within an article have their own document and repeat the heading metadata.
+                if law == "EGBGB" and PROVISION.fullmatch(heading.findtext("gliederungsbez", "")):
+                    article_heading = True
+                    identifier = heading.findtext("gliederungsbez")
+                else:
+                    continue
+            if identifier in ("", "Inhaltsübersicht", "Inhaltsverzeichnis", "Schlussformel") or (identifier == "Eingangsformel" and law != "GG"):
                 continue
             number = PROVISION.fullmatch(identifier)
             refs = {e.get("ID"): e.get("FnZ", "") for e in entry.findall(".//Footnote")}
-            title = " ".join(render(md.find("titel"), refs, archive).split())
-            tables = [] if law in COST_LAWS or law in PROCEDURE_LAWS or law in CARE_LAWS or law in MIGRATION_LAWS else None
+            title_node = heading.find("gliederungstitel") if article_heading else md.find("titel")
+            title = " ".join(render(title_node, refs, archive).split())
+            tables = [] if law in COST_LAWS or law in PROCEDURE_LAWS or law in CARE_LAWS or law in MIGRATION_LAWS or law in PROPERTY_LAWS else None
             # The large graphic specimens of official documents are published with the
             # individual annex. Preserve their positions and give a direct source for each.
             originals = []
@@ -274,11 +293,25 @@ def extract(law, slug, files):
                 continue
             if identifier.startswith("(XXXX)") and text in ("", "(Änderungsvorschriften)"):
                 continue
+            if article_heading and not text:
+                continue
+            # These two end provisions are published with a caption only.
+            if law == "HeizkostenV" and (identifier, title) in (
+                    ("§ 13", "(Berlin-Klausel)"), ("§ 14", "(Inkrafttreten)")) and not text:
+                continue
             if not text:
                 raise ValueError(f"Missing full text for {law} {identifier}")
             if number:
                 norm_id = number[2]
                 target = ("art_" if number[1] == "Art" else "__") + norm_id + ".html"
+                if article_heading:
+                    target = xml_name.removesuffix(".xml") + ".html#" + entry.attrib["doknr"]
+                elif law == "EGBGB":
+                    article = PROVISION.fullmatch(heading.findtext("gliederungsbez", ""))
+                    if not article or article[1] != "Art":
+                        raise ValueError(f"Missing parent article for EGBGB {identifier}")
+                    norm_id = f"{article[2]} {identifier}"
+                    target = register.by_document[entry.attrib["doknr"]]
                 subpath = path
             elif identifier in ("Präambel", "Eingangsformel"):
                 norm_id = identifier
@@ -288,7 +321,7 @@ def extract(law, slug, files):
                 norm_id = identifier
                 target = identifier.lower().replace(" ", "_") + ".html"
                 subpath = "Anlagen und Anhänge"
-                if law in MIGRATION_LAWS or law in CARE_LAWS:
+                if law in MIGRATION_LAWS or law in CARE_LAWS or law == "EGBGB":
                     # In BeschV and SGB XII, two entries share the designation "Anlage".
                     # The official HTML register resolves each document id to its own page.
                     target = register.by_document[entry.attrib["doknr"]]

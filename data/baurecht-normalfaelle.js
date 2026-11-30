@@ -1,6 +1,5 @@
 // Normalfälle des privaten Baurechts nach §§ 632a, 650a ff. BGB.
-// Die Makler- und Bauträgerverordnung und die HOAI sind noch nicht eingebunden;
-// ihre Regeln werden deshalb hier nicht wiedergegeben.
+// Die besonderen Abschlagsregeln beim Bauträgervertrag haben eigene Prüfpfade.
 (() => {
   "use strict";
   const book = ((window.KLICK_PFADE ||= {}).BGB ||= {});
@@ -29,7 +28,7 @@
         "Besteht zwischen den Beteiligten ein wirksamer Werkvertrag, insbesondere ein Bauvertrag?",
         "631",
       ),
-      choose(
+      { ...choose(
         "Art des Vertrags",
         "Um welchen Vertrag handelt es sich?",
         settled("Bauvertrag oder sonstiger Werkvertrag ohne Verbraucherschutzregeln"),
@@ -38,20 +37,20 @@
           "",
           fact(
             "Höchstens 90 Prozent der Gesamtvergütung",
-            "Übersteigt der Gesamtbetrag aller Abschlagszahlungen einschließlich der jetzt verlangten 90 Prozent der vereinbarten Gesamtvergütung nicht (§ 650m Abs. 1 BGB)?",
+            "Bleibt die Summe aller Abschläge einschließlich des jetzt verlangten Betrags bei höchstens 90 Prozent der Gesamtvergütung? Zur Gesamtvergütung zählt auch die Vergütung für Nachtragsleistungen nach § 650c (§ 650m Abs. 1 BGB).",
             "650m",
           ),
           fact(
             "Sicherheit für den Verbraucher",
-            "Hat der Unternehmer dem Verbraucher bei der ersten Abschlagszahlung eine Sicherheit von 5 Prozent der vereinbarten Gesamtvergütung geleistet oder wird sie durch Einbehalt erbracht (§ 650m Abs. 2 BGB)?",
+            "Hat der Unternehmer dem Verbraucher bei der ersten Abschlagszahlung eine Sicherheit von 5 Prozent der vereinbarten Gesamtvergütung geleistet oder wird sie durch Einbehalt erbracht? Bei einer Vergütungserhöhung um mehr als zehn Prozent ist bei der nächsten Abschlagszahlung eine weitere Sicherheit von fünf Prozent des zusätzlichen Vergütungsanspruchs zu leisten (§ 650m Abs. 2 BGB).",
             "650m",
           ),
         ),
         barred(
           "Bauträgervertrag (§ 650u BGB)",
-          "Beim Bauträgervertrag kann der Unternehmer Abschlagszahlungen nur verlangen, soweit sie gemäß einer Verordnung auf Grund von Artikel 244 EGBGB vereinbart sind (§ 650v BGB). Maßgeblich sind danach die Vorgaben der Makler- und Bauträgerverordnung; sie sind in dieser Anwendung noch nicht eingebunden und gesondert zu prüfen.",
+          "Der Bauträgerabschlag ist nach § 650v BGB und § 1 AbschlagsV zu prüfen. Je nach Vereinbarung gelten der Ratenplan nach § 3 MaBV oder die besondere Sicherung nach § 7 MaBV.",
         ),
-      ),
+      ), ref: "BGB:650v", refs: ["MaBV:3", "MaBV:7"] },
       fact(
         "Erbrachte und geschuldete Leistung",
         "Hat der Unternehmer die abgerechneten Leistungen tatsächlich erbracht und waren sie nach dem Vertrag geschuldet? Angelieferte oder eigens angefertigte Stoffe und Bauteile zählen nur, wenn dem Besteller Eigentum daran übertragen oder Sicherheit geleistet wird (§ 632a Abs. 1 Satz 6 BGB).",
@@ -84,7 +83,7 @@
     [
       fact(
         "Bauvertrag",
-        "Besteht ein Vertrag über die Herstellung, die Wiederherstellung, die Beseitigung oder den Umbau eines Bauwerks, einer Außenanlage oder eines Teils davon (§ 650a Abs. 1 BGB)?",
+        "Besteht ein Vertrag über die Herstellung, die Wiederherstellung, die Beseitigung oder den Umbau eines Bauwerks, einer Außenanlage oder eines Teils davon oder über eine Instandhaltung, die für Konstruktion, Bestand oder bestimmungsgemäßen Gebrauch des Bauwerks von wesentlicher Bedeutung ist (§ 650a Abs. 1 und 2 BGB)?",
         "650a",
       ),
       choose(
@@ -92,13 +91,14 @@
         "Wer ist der Besteller?",
         settled("Unternehmer oder anderer Besteller ohne gesetzliche Ausnahme"),
         barred(
-          "Juristische Person des öffentlichen Rechts, über deren Vermögen ein Insolvenzverfahren unzulässig ist",
+          "Juristische Person des öffentlichen Rechts oder öffentlich-rechtliches Sondervermögen ohne zulässiges Insolvenzverfahren",
           "Gegen diesen Besteller besteht kein Anspruch auf Bauhandwerkersicherung (§ 650f Abs. 6 Satz 1 Nr. 1 BGB).",
         ),
         barred(
-          "Verbraucher bei einem Verbraucherbauvertrag oder Bauträgervertrag",
+          "Verbraucher bei Verbraucherbau- oder Bauträgervertrag ohne ermächtigten Baubetreuer",
           "Gegen einen Verbraucher besteht bei einem Verbraucherbauvertrag oder Bauträgervertrag kein Anspruch auf Bauhandwerkersicherung (§ 650f Abs. 6 Satz 1 Nr. 2 BGB). Anders ist es nur, wenn ein Baubetreuer das Vorhaben betreut, der über die Finanzierungsmittel des Bestellers verfügen darf (§ 650f Abs. 6 Satz 2 BGB).",
         ),
+        settled("Verbraucher bei Verbraucherbau- oder Bauträgervertrag mit Baubetreuer, der über seine Finanzierungsmittel verfügen darf"),
       ),
       fact(
         "Offene Vergütung",

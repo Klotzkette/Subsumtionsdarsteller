@@ -6,12 +6,12 @@
     "law": "BGB",
     "bereich": "Besitz, Bau und Grundstücke",
     "schutz": "Geschützt ist der unmittelbare Besitzer vor einem eigenmächtigen Eingriff in seine tatsächliche Sachherrschaft.",
-    "grenze": "Bei der Ernte auf einer fremdbesessenen Fläche betraf der Schaden gerade die Folgen der eigenmächtigen Besitzstörung. Einwilligung und gesetzliche Gestattung sind zu prüfen.",
+    "grenze": "Der BGH hob das Berufungsurteil wegen fehlerhafter Gerichtsbesetzung auf. Für die neue Verhandlung bejahte er den Anspruch wegen der eigenmächtigen Weizenernte dem Grunde nach.",
     "gericht": "BGH",
     "datum": "2008-04-25",
     "az": "LwZR 6/07",
     "url": "https://www.anwalt24.de/urteile/bgh/2008-04-25/lwzr-6_07",
-    "fundstelle": "Rn. 14",
+    "fundstelle": "Rn. 8, 11–14",
     "status": "anerkannt"
   },
   {
@@ -25,7 +25,7 @@
     "datum": "2023-03-23",
     "az": "V ZR 97/21",
     "url": "https://www.rechtsprechung-im-internet.de/jportal/?quelle=jlink&docid=KORE304152023&psml=bsjrsprod.psml&doc.part=L",
-    "fundstelle": "Rn. 24",
+    "fundstelle": "Rn. 15–16, 24",
     "status": "anerkannt"
   },
   {
@@ -34,12 +34,12 @@
     "law": "BGB",
     "bereich": "Besitz, Bau und Grundstücke",
     "schutz": "Der Eigentümer des Nachbargrundstücks ist gegen den Verlust der erforderlichen Bodenstütze durch Vertiefung geschützt.",
-    "grenze": "Eine genügende anderweitige Befestigung schließt den Verstoß aus. Ersetzt werden die durch den Stützverlust verursachten Schäden.",
+    "grenze": "Das OLG änderte das Urteil des LG Frankfurt (Oder) vom 23.06.2008 – 12 O 137/05 teilweise ab. Es wies den Vorschussantrag ab, sprach auf Hilfsantrag einen Geldbetrag zu und bejahte den Anspruch auf Ersatz der durch die Arbeiten verursachten Schäden dem Grunde nach. Eine Revision ließ es nicht zu.",
     "gericht": "OLG Brandenburg",
     "datum": "2010-02-25",
     "az": "5 U 148/08",
     "url": "https://gerichtsentscheidungen.brandenburg.de/gerichtsentscheidung/9204",
-    "fundstelle": "Gründe II, zur Haftung wegen der Grundstücksvertiefung",
+    "fundstelle": "Tenor I und IV; Gründe II zur Grundstücksvertiefung und fehlenden Stütze",
     "status": "anerkannt"
   },
   {
@@ -48,12 +48,12 @@
     "law": "BGB",
     "bereich": "Besitz, Bau und Grundstücke",
     "schutz": "Nach dem OLG München schützt die Sicherheit den Verbraucher beim Bauträgervertrag vor einem Verlust seiner Absicherung für die rechtzeitige Herstellung ohne wesentliche Mängel.",
-    "grenze": "Das Gericht bejahte die persönliche Haftung des Geschäftsführers für die verfrühte Anforderung des Sicherheitseinbehalts. Eintritt des Sicherungsfalls, Organverantwortung und Verschulden prüfen.",
+    "grenze": "Die Erwerberin erhielt einen Anspruch auf erneute Gestellung der verlorenen Sicherheit. Der Geschäftsführer hatte an der vorzeitigen Vereinnahmung mitgewirkt und den Betrag trotz Fortbestands des Sicherungszwecks nicht zurückzahlen lassen. Das OLG wies seine Berufung zurück und ließ die Revision nicht zu.",
     "gericht": "OLG München",
     "datum": "2026-08-26",
     "az": "27 U 3495/25 Bau e",
     "url": "https://www.gesetze-bayern.de/Content/Document/Y-300-Z-BECKRS-B-2026-N-20441",
-    "fundstelle": "Rn. 45 ff.",
+    "fundstelle": "Rn. 43–46 zum Schutzgesetz, Rn. 54–60 zur Organhaftung und Rechtsfolge, Rn. 71 zur Revision",
     "status": "anerkannt"
   },
   {
@@ -62,12 +62,12 @@
     "law": "MaBV",
     "bereich": "Besitz, Bau und Grundstücke",
     "schutz": "Der Auftraggeber eines Bauträgers ist vor Vermögensverlusten durch ungesicherte oder überhöhte Vorleistungen geschützt.",
-    "grenze": "Welches Sicherungsmodell galt? Im Ratenmodell sind die Voraussetzungen für die Annahme der einzelnen Zahlungen zu prüfen.",
+    "grenze": "Für eine persönliche Haftung des Geschäftsführers sind sein eigener Verstoß, Verschulden und Schaden zu prüfen. Der BGH verwies die Sache insoweit zur Aufklärung an das Berufungsgericht zurück.",
     "gericht": "BGH",
     "datum": "2008-12-05",
     "az": "V ZR 144/07",
     "url": "https://www.anwalt24.de/urteile/bgh/2008-12-05/v-zr-144_07",
-    "fundstelle": "Leitsatz a, Gründe zu §§ 3, 7 MaBV",
+    "fundstelle": "Leitsatz a, Rn. 9–12, 19–22",
     "status": "anerkannt"
   },
   {
@@ -76,12 +76,12 @@
     "law": "MaBV",
     "bereich": "Besitz, Bau und Grundstücke",
     "schutz": "Die Sicherheit für den Auftraggeber muss bei Vorleistung auch das Ausfallrisiko der Eigentumsverschaffung abdecken.",
-    "grenze": "Die Stellung einer ausreichenden Sicherheit kann den Bauträger von einzelnen Pflichten des Ratenmodells befreien. Reichweite der konkreten Bürgschaft prüfen.",
+    "grenze": "Im Sicherungsmodell ist zu prüfen, ob die konkrete Bürgschaft das Vorleistungsrisiko abdeckte. Der BGH verwies zur Feststellung von Verstoß, Verschulden und Schaden zurück.",
     "gericht": "BGH",
     "datum": "2008-12-05",
     "az": "V ZR 144/07",
     "url": "https://www.anwalt24.de/urteile/bgh/2008-12-05/v-zr-144_07",
-    "fundstelle": "Leitsätze a und b, Gründe zu § 7 MaBV",
+    "fundstelle": "Leitsätze a und b, Rn. 10–15, 19–22",
     "status": "anerkannt"
   },
   {
@@ -95,7 +95,7 @@
     "datum": "2011-09-21",
     "az": "7 AZR 150/10",
     "url": "https://www.bundesarbeitsgericht.de/entscheidung/7-azr-150-10/",
-    "fundstelle": "Rn. 43–45",
+    "fundstelle": "Leitsätze 1 und 2, Rn. 43–45",
     "status": "anerkannt"
   },
   {
@@ -104,12 +104,12 @@
     "law": "TzBfG",
     "bereich": "Arbeitsrecht",
     "schutz": "Geschützt sind Teilzeitbeschäftigte vor einer sachlich ungerechtfertigten Schlechterstellung beim Arbeitsentgelt.",
-    "grenze": "Beim Überstundenzuschlag ist zu prüfen, ob eine einheitliche Vollzeitschwelle die teilzeitbeschäftigte Person benachteiligt und ob es dafür einen sachlichen Grund gibt.",
+    "grenze": "Das BAG bejahte wegen der ungerechtfertigten Vollzeitschwelle eine weitere Gutschrift auf dem Arbeitszeitkonto in Höhe des entgangenen Überstundenzuschlags. Eine deliktische Ersatzpflicht erfordert Verschulden.",
     "gericht": "BAG",
     "datum": "2024-12-05",
     "az": "8 AZR 372/20",
     "url": "https://www.bundesarbeitsgericht.de/entscheidung/8-azr-372-20/",
-    "fundstelle": "Rn. 28 ff.",
+    "fundstelle": "Rn. 28–35 zum Schutzgesetz und Verschulden, Rn. 40–43 zur Zeitgutschrift",
     "status": "anerkannt"
   },
   {
@@ -123,7 +123,7 @@
     "datum": "2023-03-30",
     "az": "8 AZR 120/22",
     "url": "https://www.bundesarbeitsgericht.de/entscheidung/8-azr-120-22/",
-    "fundstelle": "Leitsatz und Rn. 14–24",
+    "fundstelle": "Leitsatz, Rn. 14, 21–26",
     "status": "verneint"
   },
   {
@@ -137,7 +137,7 @@
     "datum": "2022-09-22",
     "az": "8 AZR 4/21",
     "url": "https://www.bundesarbeitsgericht.de/entscheidung/8-azr-4-21/",
-    "fundstelle": "Entscheidungsgründe zum deliktischen Schadensersatz",
+    "fundstelle": "Rn. 27 zum früheren § 2 NachwG; Rn. 28 zur offengelassenen Einordnung von § 8 TVG",
     "status": "verneint"
   },
   {
@@ -174,12 +174,12 @@
     "law": "UWG",
     "bereich": "Berufs- und Wettbewerbsrecht",
     "schutz": "Die Strafvorschrift erfasst den individuellen Vermögensschutz der Kunden, die durch die tatbestandsmäßige Werbung veranlasst wurden, Geld auszugeben.",
-    "grenze": "Unrichtige Angaben, öffentlicher Adressatenkreis und die gesetzlich verlangte Absicht sind jeweils festzustellen. Nicht jeder Wettbewerbsverstoß erfüllt den Straftatbestand.",
+    "grenze": "Der Strafsenat bestätigte den Individualschutz und hielt Ersatzansprüche der Kunden bei der Prüfung des damaligen Verfalls für naheliegend. Über einen bezifferten Ersatzanspruch eines einzelnen Kunden entschied er nicht.",
     "gericht": "BGH",
     "datum": "2008-05-30",
     "az": "1 StR 166/07",
     "url": "https://www.anwalt24.de/urteile/bgh/2008-05-30/1-str-166_07",
-    "fundstelle": "Entscheidungsgründe zu Ansprüchen der Kunden und zum Verfall",
+    "fundstelle": "Rn. 86–88 zur Sperre des Verfalls durch mögliche Ansprüche der Kunden nach damaligem Recht",
     "status": "anerkannt"
   },
   {
@@ -188,12 +188,12 @@
     "law": "StBerG",
     "bereich": "Berufs- und Wettbewerbsrecht",
     "schutz": "Steuerpflichtige sind vor den Vermögensfolgen unsachgemäßer geschäftsmäßiger Hilfe durch unbefugte Berater geschützt.",
-    "grenze": "Erlaubte Tätigkeiten nach §§ 3 ff. StBerG und der Ursachenzusammenhang mit dem konkreten Beratungsfehler sind zu prüfen.",
+    "grenze": "§§ 3 ff. StBerG und der Zusammenhang zwischen konkretem Schaden und fehlender Beratungsbefugnis sind zu prüfen. Der BGH ließ eine Haftung als Möglichkeit bestehen und verwies im Umfang der Aufhebung zurück.",
     "gericht": "BGH",
     "datum": "2005-04-14",
     "az": "IX ZR 109/04",
     "url": "https://www.anwalt24.de/urteile/bgh/2005-04-14/ix-zr-109_04",
-    "fundstelle": "Leitsatz c und Gründe zur unerlaubten Hilfe in Steuersachen",
+    "fundstelle": "Leitsatz c und Rn. 17 der verlinkten Fassung zur deliktischen Haftung",
     "status": "anerkannt"
   },
   {
@@ -207,7 +207,7 @@
     "datum": "2003-04-07",
     "az": "II ZR 193/02",
     "url": "https://www.anwalt24.de/urteile/bgh/2003-04-07/ii-zr-193_02",
-    "fundstelle": "Gründe zum Anspruch aus § 823 Abs. 2 BGB, S. 8–9",
+    "fundstelle": "Entscheidungsgründe zur behaupteten Außenhaftung, S. 8–9 (Rn. 16 der verlinkten Fassung)",
     "status": "verneint"
   },
   {
@@ -235,7 +235,7 @@
     "datum": "2019-07-23",
     "az": "VI ZR 307/18",
     "url": "https://www.rechtsprechung-im-internet.de/jportal/?quelle=jlink&docid=KORE301392019&psml=bsjrsprod.psml&doc.part=L",
-    "fundstelle": "Entscheidungsgründe zu § 4 BORA",
+    "fundstelle": "Rn. 15 zur Berufsordnung als autonomem Satzungsrecht",
     "status": "verneint"
   },
   {
@@ -249,7 +249,7 @@
     "datum": "2013-06-11",
     "az": "II ZR 80/12",
     "url": "https://www.rechtsprechung-im-internet.de/jportal/?quelle=jlink&docid=KORE311462013&psml=bsjrsprod.psml&doc.part=L",
-    "fundstelle": "Leitsatz c, Rn. 33 ff.",
+    "fundstelle": "Leitsatz c und Rn. 33–36",
     "status": "verneint"
   },
   {
@@ -263,7 +263,7 @@
     "datum": "2012-07-19",
     "az": "I ZR 40/11",
     "url": "https://www.rechtsprechung-im-internet.de/jportal/?quelle=jlink&docid=KORE305412013&psml=bsjrsprod.psml&doc.part=L",
-    "fundstelle": "Rn. 18 und 36",
+    "fundstelle": "Leitsatz 1, Rn. 17–21 zum Wettbewerbsverstoß und Umfang der Beratungspflicht; Rn. 36 zur vertraglichen Nebenpflicht",
     "status": "offen"
   },
   {
@@ -277,7 +277,7 @@
     "datum": "2004-06-17",
     "az": "III ZR 335/03",
     "url": "https://www.anwalt24.de/urteile/bgh/2004-06-17/iii-zr-335_03",
-    "fundstelle": "Gründe zum Unterlassungsgebot bei Grundstücksbelastung",
+    "fundstelle": "Gründe zur schuldhaften Missachtung des Unterlassungsgebots, Originalabdruck S. 10–11 (Rn. 16 der verlinkten Fassung)",
     "status": "anerkannt"
   },
   {
@@ -300,12 +300,12 @@
     "law": "VZOG",
     "bereich": "Vermögenszuordnung und Altfälle",
     "schutz": "Das Unterlassungsgebot schützt den Zuordnungsberechtigten gegen eine Vereitelung oder Entwertung seiner Rückübertragungsposition.",
-    "grenze": "Erlaubte Maßnahmen nach Satz 2 lösen diese Haftung nicht aus.",
+    "grenze": "Der BGH bestätigte den Schutz des Rückübertragungsberechtigten. Die Feststellungen zum Vorliegen einer erlaubten Maßnahme reichten nicht aus; das Berufungsgericht musste erneut entscheiden.",
     "gericht": "BGH",
     "datum": "2009-07-03",
     "az": "V ZR 182/08",
     "url": "https://www.anwalt24.de/urteile/bgh/2009-07-03/v-zr-182_08",
-    "fundstelle": "Leitsätze a und b, Rn. 15–16",
+    "fundstelle": "Leitsätze a und b, Rn. 15–16, 21–23",
     "status": "anerkannt"
   },
   {
@@ -314,12 +314,12 @@
     "law": "MedaillenVO",
     "bereich": "Vermögenszuordnung und Altfälle",
     "schutz": "In der seinerzeitigen Fassung war das Vermögen der Aufsteller von Münzautomaten gegen Verluste durch die bestimmungswidrige Verwendung münzähnlicher Marken geschützt.",
-    "grenze": "Die Entscheidung betrifft die damalige deutsche Verordnung. Für andere Zeiträume und Verordnungen ist eine eigene Prüfung erforderlich.",
+    "grenze": "Die historische deutsche Verordnung schützte das Vermögen der Automatenaufsteller. Der BGH bejahte den Anspruch dem Grunde nach, hob das Berufungsurteil auf und verwies die Sache zurück.",
     "gericht": "BGH",
     "datum": "2004-03-16",
     "az": "VI ZR 105/03",
     "url": "https://www.anwalt24.de/urteile/bgh/2004-03-16/vi-zr-105_03",
-    "fundstelle": "Leitsatz und Gründe II.1",
+    "fundstelle": "Leitsatz und Gründe II.1, II.2 zur Medaillenverordnung von 1974",
     "status": "anerkannt"
   }
 );

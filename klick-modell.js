@@ -99,6 +99,9 @@
     "FPfZG",
   ]);
   function domainOf(law) {
+    if (["MarkenG", "DesignG"].includes(law)) return "markendesign";
+    if (["MaBV", "HOAI", "AbschlagsV"].includes(law)) return "baurecht";
+    if (["BetrKV", "HeizkostenV", "WoFlV", "WiStG", "EGBGB"].includes(law)) return "bgb";
     if (law === "KI-VO") return "ki";
     if (geasLaws.has(law)) return "geas";
     if (migrationLaws.has(law)) return "migration";
@@ -133,7 +136,7 @@
       ].includes(law)
     )
       return "public";
-    if (["StGB", "StPO", "OWiG", "StVollzG"].includes(law)) return "criminal";
+    if (["StGB", "StPO", "OWiG", "StVollzG", "WiStG"].includes(law)) return "criminal";
     return "civil";
   }
   const cache = new Map();

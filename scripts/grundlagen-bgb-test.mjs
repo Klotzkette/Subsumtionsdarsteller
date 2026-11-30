@@ -19,11 +19,11 @@ const selections = new Map();
 for (const group of groups) {
   assert.ok(group.label && group.items.length);
   for (const row of group.items) {
-    const key = row.id + "/" + row.path;
+    const key = row.law + ":" + row.id + "/" + row.path;
     assert.ok(!selections.has(key), "Doppelte Normvariante: " + key);
-    assert.equal(row.law, "BGB");
+    assert.equal(app.GrundlagenWahl.domainFor(row.law), "bgb", key);
     assert.ok(
-      row.label && row.basis.includes("BGB") && row.basis.includes("§"),
+      row.label && row.basis.includes(row.law) && row.basis.includes("§"),
     );
     const registry = model.paths(row.law, row.id);
     const matches = registry.filter((schema) =>
@@ -39,7 +39,7 @@ for (const group of groups) {
 
 const all = groups.flatMap((group) => group.items);
 assert.ok(
-  !all.some((row) => ["305", "305c", "307", "309", "434"].includes(row.id)),
+  !all.some((row) => row.law === "BGB" && row.claim !== false && ["305", "305c", "307", "309", "434"].includes(row.id)),
 );
 for (const id of [
   "433",
@@ -62,7 +62,7 @@ for (const id of [
 function selected(label) {
   const row = all.find((entry) => entry.label === label);
   assert.ok(row, label);
-  return selections.get(row.id + "/" + row.path);
+  return selections.get(row.law + ":" + row.id + "/" + row.path);
 }
 const refund = selected(
   "Zahlung aufgrund einer unwirksamen AGB-Klausel zurückfordern",

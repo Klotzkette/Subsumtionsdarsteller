@@ -18,8 +18,7 @@ assert.deepEqual(Array.from(problems), [], "Wegweiser ist nicht geschlossen");
 assert.ok(nodes >= 30 && leaves.length >= 150, "Wegweiser zu klein: " + nodes + "/" + leaves.length);
 for (const [id, node] of Object.entries(data.knoten)) {
   const last = node.antworten.at(-1)[1];
-  // Die letzte Antwort öffnet immer einen breiteren Weg oder ein Prüfziel.
-  assert.ok(typeof last === "string" || last.katalog || last.gesetz || last.ziel || last.seite, id);
+  assert.ok(last.katalog || last.gesetz, id + ": letzter Weg muss eine freie Auswahl anbieten");
 }
 
 // 2. Jeder Katalog und jede Gesetzesauswahl endet bei einer Prüfung.
@@ -54,7 +53,7 @@ function follow(...labels) {
     const answers = first(node.id);
     const index = answers.findIndex(([text]) => text.startsWith(label));
     assert.ok(index >= 0, "Antwort fehlt: " + label + " in " + node.id);
-    tokens.push(String(index));
+    tokens.push(String(answers[index][3] ?? index));
     node = W.walk(tokens).node;
   }
   return { ...W.walk(tokens), tokens };
@@ -142,6 +141,17 @@ assert.match(sale.lines[0].stand, /noch nicht verstrichen/);
 assert.equal(sale.lines[1].ende, "2026-03-15");
 assert.match(sale.lines[1].stand, /bereits verstrichen/);
 assert.match(sale.lines[1].norm, /§ 477 Abs\. 1 Satz 1 BGB/);
+assert.match(sale.lines[2].text, /mindestens zwei Monate nach Rückgabe/);
+assert.match(sale.lines[2].text, /Nur bei Verträgen ab 31\. Juli 2026/);
+assert.match(M.lookup("EGBGB", "229 § 72").text, /vor dem 31\. Juli 2026/);
+const unbelehrt = W.frist("widerruf", "", {}, today);
+assert.equal(unbelehrt.lines.length, 1);
+assert.equal(unbelehrt.lines[0].ende, undefined);
+assert.match(unbelehrt.lines[0].text, /zwölf Monaten und 14 Tagen/);
+const belehrt = W.frist("widerruf", "2026-11-07", {}, today);
+assert.equal(belehrt.lines[0].ende, "2026-11-21");
+assert.match(belehrt.lines[0].vorbehalt, /23\.11\.2026/);
+assert.match(belehrt.lines[1].text, /regelmäßiger Lieferung.*erste Ware/);
 assert.equal(W.frist("kaufmangel", "2025-03-15", {}, today).lines.length, 1);
 // Ohne Datum bleibt die Frist offen; nur datumsunabhängige Hinweise erscheinen.
 assert.equal(W.frist("kaufmangel", "", {}, today).lines.length, 0);
@@ -163,6 +173,8 @@ assert.equal(W.frist("betriebskosten", "2025-12-31", {}, today).lines[0].ende, "
 assert.equal(W.frist("betriebskosten", "2027-02-28", {}, today).lines[0].ende, "2028-02-29");
 assert.equal(W.frist("betriebskosten", "2024-02-29", {}, today).lines[0].ende, "2025-02-28");
 assert.equal(W.frist("betriebskosten", "2025-06-15", {}, today).lines[0].ende, "2026-06-15");
+assert.match(W.frist("betriebskosten", "2025-06-15", {}, today).lines[0].vorbehalt, /taggenaue Berechnung umstritten/);
+assert.match(W.frist("betriebskosten", "2022-12-31", {}, today).lines[0].vorbehalt, /Sonnabend oder Sonntag/);
 assert.equal(W.frist("betriebskosten", "2025-06-30", {}, today).lines[0].ende, "2026-06-30");
 const weg = W.frist("wegBeschluss", "2026-10-15", {}, today);
 assert.deepEqual(Array.from(weg.lines, (line) => line.ende), ["2026-11-15", "2026-12-15"]);
