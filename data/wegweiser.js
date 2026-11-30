@@ -62,7 +62,7 @@
           Z(
             "BGB",
             "357",
-            "Kaufpreis nach Widerruf im Fernabsatz zurückverlangen",
+            "Kaufpreis nach Widerruf zurückverlangen",
             "Sie wollen nach einem Widerruf den Kaufpreis zurückverlangen.",
             { frist: "widerruf" },
           ),
@@ -121,7 +121,7 @@
           ),
         ],
         [
-          "Ersatz für einen Schaden, den der Mangel verursacht hat",
+          "Ersatz für einen Folgeschaden, den der Mangel an anderen Sachen oder an mir verursacht hat",
           Z(
             "BGB",
             "280",
@@ -130,6 +130,17 @@
             { frist: "kaufmangel" },
           ),
         ],
+        [
+          "Geld statt Reparatur, weil der Verkäufer den Mangel trotz Frist nicht beseitigt hat",
+          Z(
+            "BGB",
+            "280",
+            "Schadensersatz statt der Leistung",
+            "Sie wollen wegen des nicht beseitigten Mangels Schadensersatz statt der Leistung verlangen.",
+            { frist: "kaufmangel" },
+          ),
+        ],
+        [none, katalog("bgb")],
       ],
     },
     miete: {
@@ -518,12 +529,16 @@
           }),
         ],
         [
-          "Ich wurde getäuscht oder bedroht",
-          Z("BGB", "123", "Arglistige Täuschung", "Sie wollen Ihre Erklärung wegen arglistiger Täuschung oder Drohung anfechten.", { frist: "anfechtung123" }),
+          "Ich wurde getäuscht",
+          Z("BGB", "123", "Arglistige Täuschung", "Sie wollen Ihre Erklärung wegen arglistiger Täuschung anfechten.", { frist: "anfechtung123" }),
+        ],
+        [
+          "Ich wurde bedroht",
+          Z("BGB", "123", "Widerrechtliche Drohung", "Sie wollen Ihre Erklärung wegen widerrechtlicher Drohung anfechten.", { frist: "anfechtung123" }),
         ],
         [
           "Einen Online-, Telefon- oder Haustürkauf widerrufen",
-          Z("BGB", "357", "Kaufpreis nach Widerruf im Fernabsatz zurückverlangen", "Sie wollen einen Verbrauchervertrag widerrufen und den Kaufpreis zurückverlangen.", { frist: "widerruf" }),
+          Z("BGB", "357", "Kaufpreis nach Widerruf zurückverlangen", "Sie wollen einen Verbrauchervertrag widerrufen und den Kaufpreis zurückverlangen.", { frist: "widerruf" }),
         ],
         ["Wegen eines Mangels vom Kauf zurücktreten oder mindern", "kaufMangelWer"],
         [
@@ -556,8 +571,12 @@
       frage: "Warum soll das Testament angefochten werden?",
       antworten: [
         [
-          "Der Erblasser hat sich geirrt oder wurde bedroht",
-          Z("BGB", "2078", "Anfechtbarkeit wegen Irrtums", "Sie wollen ein Testament wegen Irrtums oder Drohung anfechten.", { frist: "testament" }),
+          "Der Erblasser hat sich geirrt",
+          Z("BGB", "2078", "Anfechtbarkeit wegen Irrtums", "Sie wollen ein Testament wegen eines Irrtums des Erblassers anfechten.", { frist: "testament" }),
+        ],
+        [
+          "Der Erblasser wurde bedroht",
+          Z("BGB", "2078", "§ 2078 Abs. 2", "Sie wollen ein Testament anfechten, weil der Erblasser widerrechtlich durch Drohung zu der Verfügung bestimmt wurde.", { frist: "testament" }),
         ],
         [
           "Ein Pflichtteilsberechtigter wurde übergangen",
@@ -622,19 +641,33 @@
           Z("BGB", "125", "Nichtigkeit wegen gesetzlicher Form", "Sie wollen prüfen, ob das Geschäft wegen eines Formmangels nichtig ist."),
         ],
         [
-          "Ein Beteiligter war geschäftsunfähig",
-          Z("BGB", "104", "Geschäftsunfähigkeit", "Sie wollen prüfen, ob ein Beteiligter geschäftsunfähig war."),
+          "Ein Beteiligter war geschäftsunfähig oder minderjährig",
+          Z("BGB", "104", "Ausschluss freier Willensbestimmung", "Sie wollen prüfen, ob ein Beteiligter wegen einer krankhaften Störung der Geistestätigkeit geschäftsunfähig war.", {
+            auch: [
+              also("Kind unter sieben Jahren", "BGB", "104", "Geschäftsunfähigkeit wegen Alters"),
+              also("Minderjährige ab sieben Jahren: Einwilligung des gesetzlichen Vertreters", "BGB", "107", "Einwilligungserfordernis"),
+              also("Minderjährige ab sieben Jahren: Genehmigung des Vertrags", "BGB", "108", "Wirksamkeit durch Genehmigung"),
+            ],
+          }),
         ],
         [
           "Das Angebot wurde nie wirksam angenommen oder ist nicht zugegangen",
-          Z("BGB", "145", "Bindung an das Angebot", "Sie wollen prüfen, ob ein wirksames Angebot vorlag und angenommen wurde.", {
-            auch: [also("Zugang der Erklärung", "BGB", "130", "Wirksamwerden durch Zugang")],
+          Z("BGB", "145", "Bindung an das Angebot", "Sie wollen prüfen, ob ein bindendes Angebot vorlag; Annahme und Zugang stehen als weitere Rechtsfragen bereit.", {
+            auch: [
+              also("Zugang der Erklärung", "BGB", "130", "Wirksamwerden durch Zugang"),
+              also("Rechtzeitige Annahme", "BGB", "147", "Rechtzeitige Annahme"),
+              also("Verspätete Annahme", "BGB", "150", "Verspätete Annahme"),
+              also("Geänderte Annahme", "BGB", "150", "Geänderte Annahme"),
+            ],
           }),
         ],
         [
           "Die Klausel wurde nie Vertragsbestandteil oder ist unwirksam (AGB)",
-          Z("BGB", "305", "Allgemeine Geschäftsbedingungen", "Sie wollen prüfen, ob AGB wirksam in den Vertrag einbezogen wurden.", {
-            auch: [also("Inhaltskontrolle der Klausel", "BGB", "307", "Gesamtprüfung")],
+          Z("BGB", "305", "Einbeziehung bei Vertragsschluss", "Sie wollen prüfen, ob AGB wirksam in den Vertrag einbezogen wurden.", {
+            auch: [
+              also("Liegt überhaupt eine AGB vor?", "BGB", "305", "Allgemeine Geschäftsbedingungen"),
+              also("Inhaltskontrolle der Klausel", "BGB", "307", "Gesamtprüfung"),
+            ],
           }),
         ],
         [none, katalog("zivilfragen")],
@@ -682,8 +715,10 @@
           Z("KWG", "2", "Bankgeschäfte ausschließlich im Konzern", "Sie wollen klären, ob die Konzernausnahme greift."),
         ],
         [
-          "Die BaFin will die Erlaubnis versagen",
-          Z("KWG", "33", "Versagung wegen fehlender Mittel", "Sie wollen prüfen, ob die Erlaubnis versagt werden darf."),
+          "Die BaFin will die Erlaubnis wegen fehlender Mittel versagen",
+          Z("KWG", "33", "Versagung wegen fehlender Mittel", "Sie wollen prüfen, ob die Erlaubnis wegen unzureichender Mittel versagt werden darf.", {
+            auch: [also("Weitere Versagungsgründe am Wortlaut", "KWG", "33", "§ 33 Abs. 1")],
+          }),
         ],
         [
           "Die BaFin schreitet wegen unerlaubter Geschäfte ein",
@@ -915,8 +950,13 @@
           Z("InsO", "47", "Aussonderung", "Sie wollen einen Gegenstand aus der Insolvenzmasse aussondern."),
         ],
         [
-          "Ich habe ein Pfandrecht oder eine andere Sicherheit (Absonderung)",
-          Z("InsO", "50", "Absonderung aus einem Pfandgegenstand", "Sie wollen abgesonderte Befriedigung verlangen."),
+          "Ich habe ein Pfandrecht an einem Gegenstand der Masse (Absonderung)",
+          Z("InsO", "50", "Absonderung aus einem Pfandgegenstand", "Sie wollen als Pfandgläubiger abgesonderte Befriedigung verlangen.", {
+            auch: [
+              also("Sicherungsübereignung oder Sicherungsabtretung", "InsO", "51", ""),
+              also("Grundschuld oder Hypothek", "InsO", "49", ""),
+            ],
+          }),
         ],
         [
           "Ich will selbst die Eröffnung des Insolvenzverfahrens beantragen",
@@ -1009,8 +1049,14 @@
       frage: "Was wollen Sie in der Sozialsache klären?",
       antworten: [
         [
-          "Rente wegen Erwerbsminderung",
-          Z("SGB VI", "43", "Rente wegen teilweiser Erwerbsminderung", "Sie wollen einen Anspruch auf Rente wegen Erwerbsminderung prüfen."),
+          "Rente wegen voller Erwerbsminderung: Ich kann praktisch nicht mehr arbeiten",
+          Z("SGB VI", "43", "Rente wegen voller Erwerbsminderung", "Sie wollen einen Anspruch auf Rente wegen voller Erwerbsminderung prüfen.", {
+            auch: [also("Rente wegen teilweiser Erwerbsminderung", "SGB VI", "43", "Rente wegen teilweiser Erwerbsminderung")],
+          }),
+        ],
+        [
+          "Rente wegen teilweiser Erwerbsminderung: Ich kann nur noch eingeschränkt arbeiten",
+          Z("SGB VI", "43", "Rente wegen teilweiser Erwerbsminderung", "Sie wollen einen Anspruch auf Rente wegen teilweiser Erwerbsminderung prüfen."),
         ],
         [
           "Welche Klage ist vor dem Sozialgericht die richtige?",
@@ -1173,6 +1219,10 @@
           Z("StGB", "240", "Nötigung", "Sie wollen die Strafbarkeit wegen Nötigung prüfen."),
         ],
         [
+          "Jemand wurde mit einer Straftat bedroht",
+          Z("StGB", "241", "", "Sie wollen die Strafbarkeit wegen Bedrohung prüfen."),
+        ],
+        [
           "Jemand wurde beleidigt",
           Z("StGB", "185", "Beleidigung", "Sie wollen die Strafbarkeit wegen Beleidigung prüfen."),
         ],
@@ -1215,7 +1265,7 @@
         ],
         ["Unterhalt, Zugewinn, Pflichtteil oder Erbe", "familieErbe"],
         ["Ein Testament anfechten", "testament"],
-        [none, katalog("wirtschaft")],
+        [none + ": Gesetz und Vorschrift selbst wählen", gesetz("BGB", "KSchG", "AGG", "WEG", "FamFG", "ArbGG", "HGB", "GmbHG", "AktG")],
       ],
     },
 
@@ -1279,6 +1329,7 @@
         {
           titel: "Ersatzansprüche des Vermieters",
           plus: [6, "monate"],
+          werktag: true,
           text: "Ansprüche des Vermieters wegen Veränderungen oder Verschlechterungen der Mietsache verjähren sechs Monate nach der Rückgabe, rechnerisch mit Ablauf des {ende}.",
           norm: "§ 548 Abs. 1, §§ 187 Abs. 1, 188 Abs. 2 BGB",
           vorbehalt:
@@ -1297,11 +1348,12 @@
       zeilen: [
         {
           titel: "Zustimmungsfrist und Klagefrist",
-          text: "Der Mieter hat bis zum Ablauf des zweiten Kalendermonats nach dem Zugang Zeit zuzustimmen. Danach kann der Vermieter innerhalb von drei weiteren Monaten auf Zustimmung klagen. Die erhöhte Miete wird mit Beginn des dritten Kalendermonats nach dem Zugang geschuldet.",
+          text: "Der Mieter hat bis zum Ablauf des zweiten Kalendermonats nach dem Zugang Zeit zuzustimmen. Danach kann der Vermieter innerhalb von drei weiteren Monaten auf Zustimmung klagen. Soweit der Mieter zustimmt, schuldet er die erhöhte Miete mit Beginn des dritten Kalendermonats nach dem Zugang.",
           norm: "§ 558b Abs. 1 und 2 BGB",
         },
         {
           monatsende: 2,
+          werktag: true,
           titel: "Ende der Zustimmungsfrist",
           text: "Die Zustimmungsfrist endet rechnerisch mit Ablauf des {ende}.",
           norm: "§ 558b Abs. 2 Satz 1 BGB",
@@ -1322,8 +1374,9 @@
         {
           titel: "Abrechnungsfrist des Vermieters",
           plus: [12, "monate"],
+          folgetag: true,
           text: "Die Abrechnung muss dem Mieter spätestens bis zum Ablauf des {ende} zugehen. Danach ist eine Nachforderung ausgeschlossen, es sei denn, der Vermieter hat die Verspätung nicht zu vertreten.",
-          norm: "§ 556 Abs. 3 Satz 2 und 3 BGB",
+          norm: "§ 556 Abs. 3 Satz 2 und 3, §§ 187 Abs. 2, 188 Abs. 2 BGB",
         },
         {
           titel: "Einwendungsfrist des Mieters",
@@ -1349,6 +1402,8 @@
           plus: [6, "wochen"],
           text: "Bei Überschuldung ist der Antrag spätestens sechs Wochen nach ihrem Eintritt zu stellen, rechnerisch bis zum Ablauf des {ende}.",
           norm: "§ 15a Abs. 1 Satz 1 und 2 InsO",
+          vorbehalt:
+            "Der Antrag ist ohne schuldhaftes Zögern zu stellen (§ 15a Abs. 1 Satz 1 InsO); die sechs Wochen sind eine Höchstfrist.",
         },
       ],
     },
@@ -1393,7 +1448,7 @@
           text: "Die Widerrufsfrist beträgt 14 Tage und endet rechnerisch mit Ablauf des {ende}. Zur Fristwahrung genügt die rechtzeitige Absendung des Widerrufs.",
           norm: "§ 355 Abs. 1 Satz 5, Abs. 2, § 356 Abs. 2 Nr. 1 Buchst. a BGB",
           vorbehalt:
-            "Die Frist beginnt nicht, bevor der Unternehmer ordnungsgemäß über das Widerrufsrecht unterrichtet hat (§ 356 Abs. 3 Satz 1 BGB). Das Widerrufsrecht erlischt spätestens zwölf Monate und 14 Tage nach dem gesetzlichen Fristbeginn (§ 356 Abs. 4 Satz 1 BGB).",
+            "Die Frist beginnt nicht, bevor der Unternehmer ordnungsgemäß über das Widerrufsrecht unterrichtet hat (§ 356 Abs. 3 Satz 1 BGB). Das Widerrufsrecht erlischt spätestens zwölf Monate und 14 Tage nach dem gesetzlichen Fristbeginn (§ 356 Abs. 4 Satz 1 BGB). Bei getrennt gelieferten Waren oder Teilsendungen beginnt die Frist mit dem Erhalt der letzten Ware oder Teilsendung (§ 356 Abs. 2 Nr. 1 Buchst. b und c BGB).",
         },
       ],
     },
@@ -1408,7 +1463,7 @@
           text: "Die Kündigungsschutzklage muss innerhalb von drei Wochen nach Zugang der schriftlichen Kündigung beim Arbeitsgericht erhoben werden, rechnerisch bis zum Ablauf des {ende}.",
           norm: "§ 4 Satz 1 KSchG",
           vorbehalt:
-            "Wird die Frist versäumt, gilt die Kündigung als von Anfang an rechtswirksam (§ 7 KSchG); eine nachträgliche Zulassung ist nur unter den Voraussetzungen des § 5 KSchG möglich.",
+            "Bedarf die Kündigung der Zustimmung einer Behörde, läuft die Frist erst ab Bekanntgabe der Behördenentscheidung an den Arbeitnehmer (§ 4 Satz 4 KSchG). Wird die Frist versäumt, gilt die Kündigung als von Anfang an rechtswirksam (§ 7 KSchG); eine nachträgliche Zulassung ist nur unter den Voraussetzungen des § 5 KSchG möglich.",
         },
       ],
     },
@@ -1422,6 +1477,7 @@
           werktag: true,
           text: "Die Anfechtungsklage muss innerhalb eines Monats nach der Beschlussfassung erhoben werden, rechnerisch bis zum Ablauf des {ende}.",
           norm: "§ 45 Satz 1 WEG",
+          vorbehalt: "Bei unverschuldeter Fristversäumung kommt Wiedereinsetzung in Betracht (§ 45 Satz 2 WEG, §§ 233 bis 238 ZPO).",
         },
         {
           titel: "Begründungsfrist",

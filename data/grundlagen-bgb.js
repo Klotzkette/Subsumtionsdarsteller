@@ -561,14 +561,22 @@
         ),
         claim(
           "357",
-          "Kaufpreis nach Widerruf im Fernabsatz zurückverlangen",
+          "Kaufpreis nach Widerruf zurückverlangen · Fernabsatz oder außerhalb von Geschäftsräumen",
           "§§ 312g Abs. 1, 355 Abs. 3, 357 BGB",
-          "Der Verbraucher könnte vom Unternehmer Rückzahlung des Kaufpreises nach dem Widerruf eines Fernabsatzkaufs verlangen.",
+          "Der Verbraucher könnte vom Unternehmer Rückzahlung des Kaufpreises nach dem Widerruf eines im Fernabsatz oder außerhalb von Geschäftsräumen geschlossenen Kaufs verlangen.",
           "Der Unternehmer muss den gezahlten Kaufpreis im gesetzlichen Umfang zurückgewähren. Bei einem Warenkauf ist das Leistungsverweigerungsrecht bis zur Rücksendung oder deren Nachweis zu berücksichtigen.",
-          fact(
-            "Fernabsatzkauf",
-            "Hat ein Verbraucher mit einem Unternehmer im Rahmen eines für den Fernabsatz organisierten Systems einen Warenkauf ausschließlich über Fernkommunikationsmittel geschlossen?",
-            "312c",
+          any(
+            "Fernabsatz oder außerhalb von Geschäftsräumen",
+            fact(
+              "Fernabsatzkauf",
+              "Hat ein Verbraucher mit einem Unternehmer im Rahmen eines für den Fernabsatz organisierten Systems einen Warenkauf ausschließlich über Fernkommunikationsmittel geschlossen?",
+              "312c",
+            ),
+            fact(
+              "Kauf außerhalb von Geschäftsräumen",
+              "Hat ein Verbraucher mit einem Unternehmer einen Warenkauf außerhalb von dessen Geschäftsräumen geschlossen, etwa bei gleichzeitiger körperlicher Anwesenheit an der Haustür, oder dort sein Angebot abgegeben?",
+              "312b",
+            ),
           ),
           fact(
             "Widerrufsrecht",

@@ -660,9 +660,14 @@
   );
 
   // ------------------------------------------------------------- KI-Verordnung
-  const conformity = (text) =>
+  const listed =
+    "Art. 16 KI-VO gilt für nach Art. 6 Abs. 2 und Anhang III eingestufte Systeme ab dem 2. Dezember 2027 (Art. 113 UAbs. 3 Buchst. c Ziff. i KI-VO).";
+  const product =
+    "Art. 16 KI-VO gilt für nach Art. 6 Abs. 1 und Anhang I eingestufte Systeme ab dem 2. August 2028 (Art. 113 UAbs. 3 Buchst. c Ziff. ii KI-VO).";
+  const conformity = (text, start) =>
     text +
-    " Der Anbieter hat das Verfahren durchzuführen, bevor er das System in Verkehr bringt oder in Betrieb nimmt (Art. 16 Buchst. f KI-VO). Den Geltungsbeginn regelt Art. 113 KI-VO.";
+    " Der Anbieter hat das Verfahren durchzuführen, bevor er das System in Verkehr bringt oder in Betrieb nimmt (Art. 16 Buchst. f KI-VO). " +
+    start;
   add(
     "KI-VO",
     "43",
@@ -692,13 +697,15 @@
             settled(
               "Ja, vollständig angewandt",
               conformity(
-                "Der Anbieter wählt zwischen der internen Kontrolle nach Anhang VI und der Bewertung des Qualitätsmanagementsystems und der technischen Dokumentation unter Beteiligung einer notifizierten Stelle nach Anhang VII (Art. 43 Abs. 1 UAbs. 1 KI-VO).",
+                "Der Anbieter wählt zwischen der internen Kontrolle nach Anhang VI und der Bewertung des Qualitätsmanagementsystems und der technischen Dokumentation unter Beteiligung einer notifizierten Stelle nach Anhang VII (Art. 43 Abs. 1 UAbs. 1 KI-VO). Für das Verfahren nach Anhang VII gilt: Soll das System von Strafverfolgungs-, Einwanderungs- oder Asylbehörden oder von Organen, Einrichtungen oder sonstigen Stellen der Union in Betrieb genommen werden, übernimmt die Marktüberwachungsbehörde die Funktion der notifizierten Stelle (Art. 43 Abs. 1 UAbs. 3 Satz 2 KI-VO).",
+                listed,
               ),
             ),
             settled(
               "Nein: nicht vorhanden, nicht oder nur teilweise angewandt oder nur eingeschränkt veröffentlicht",
               conformity(
-                "Der Anbieter muss das Verfahren nach Anhang VII unter Beteiligung einer notifizierten Stelle befolgen (Art. 43 Abs. 1 UAbs. 2 KI-VO). Soll das System von Strafverfolgungs-, Einwanderungs- oder Asylbehörden oder von Stellen der Union in Betrieb genommen werden, übernimmt die Marktüberwachungsbehörde die Funktion der notifizierten Stelle.",
+                "Der Anbieter muss das Verfahren nach Anhang VII unter Beteiligung einer notifizierten Stelle befolgen (Art. 43 Abs. 1 UAbs. 2 KI-VO). Soll das System von Strafverfolgungs-, Einwanderungs- oder Asylbehörden oder von Organen, Einrichtungen oder sonstigen Stellen der Union in Betrieb genommen werden, übernimmt die Marktüberwachungsbehörde die Funktion der notifizierten Stelle (Art. 43 Abs. 1 UAbs. 3 Satz 2 KI-VO).",
+                listed,
               ),
             ),
           ),
@@ -707,19 +714,26 @@
           "Anhang III Nr. 2 bis 8",
           conformity(
             "Der Anbieter befolgt das Verfahren der internen Kontrolle nach Anhang VI; eine notifizierte Stelle ist nicht beteiligt (Art. 43 Abs. 2 KI-VO).",
+            listed,
           ),
         ),
         settled(
           "Produkt oder Sicherheitsbauteil nach Anhang I Abschnitt A",
           conformity(
-            "Der Anbieter befolgt das Konformitätsbewertungsverfahren, das die einschlägige Harmonisierungsrechtsvorschrift der Union verlangt. Die Anforderungen aus Kapitel III Abschnitt 2 KI-VO werden in diese Bewertung einbezogen (Art. 43 Abs. 3 KI-VO).",
+            "Der Anbieter befolgt das Konformitätsbewertungsverfahren, das die einschlägige Harmonisierungsrechtsvorschrift der Union verlangt. Die Anforderungen aus Kapitel III Abschnitt 2 KI-VO werden in diese Bewertung einbezogen; die Bewertung des Qualitätsmanagementsystems nach Art. 17 KI-VO wird ebenfalls durchgeführt (Art. 43 Abs. 3 UAbs. 1 KI-VO). Eine Konformitätsbewertung ohne Beteiligung Dritter, die der Sektorrechtsakt bei Anwendung harmonisierter Normen zulässt, darf der Hersteller nur nutzen, wenn er auch harmonisierte Normen oder gemeinsame Spezifikationen angewandt hat, die alle Anforderungen aus Kapitel III Abschnitt 2 KI-VO abdecken (Art. 43 Abs. 3 UAbs. 3 Satz 1 KI-VO).",
+            product,
           ),
         ),
         settled(
           "Sowohl Anhang I Abschnitt A als auch Anhang III",
           conformity(
             "Maßgeblich ist das Konformitätsbewertungsverfahren der einschlägigen Harmonisierungsrechtsvorschrift nach Anhang I Abschnitt A (Art. 43 Abs. 3 UAbs. 4 KI-VO).",
+            "Art. 16 KI-VO gilt ab dem 2. Dezember 2027, soweit das System nach Art. 6 Abs. 2 und Anhang III eingestuft ist, und ab dem 2. August 2028, soweit es nach Art. 6 Abs. 1 und Anhang I eingestuft ist (Art. 113 UAbs. 3 Buchst. c Ziff. i und ii KI-VO).",
           ),
+        ),
+        barred(
+          "Produkt oder Sicherheitsbauteil nach Anhang I Abschnitt B",
+          "Für Hochrisiko-KI-Systeme im Zusammenhang mit Produkten, die unter die in Anhang I Abschnitt B aufgeführten Harmonisierungsrechtsvorschriften fallen, gelten nur Art. 6 Abs. 1, Art. 60a und Art. 102 bis 112 KI-VO (Art. 2 Abs. 2 KI-VO). Art. 16 und Art. 43 KI-VO sind auf sie nicht anwendbar; die KI-VO schreibt für diese Systeme kein eigenes Konformitätsbewertungsverfahren vor.",
         ),
       ),
       choose(
@@ -733,6 +747,10 @@
         barred(
           "Vorab festgelegte Änderung eines weiterlernenden Systems",
           "Änderungen, die der Anbieter bei der ursprünglichen Konformitätsbewertung vorab festgelegt und in der technischen Dokumentation ausgewiesen hat, gelten nicht als wesentliche Änderung; ein neues Verfahren ist dafür nicht erforderlich (Art. 43 Abs. 4 UAbs. 2 KI-VO).",
+        ),
+        barred(
+          "Sonstige Änderung, die keine wesentliche Veränderung ist",
+          "Eine Änderung, die weder die Konformität mit den Anforderungen aus Kapitel III Abschnitt 2 KI-VO beeinträchtigt noch die Zweckbestimmung ändert, ist keine wesentliche Veränderung (Art. 3 Nr. 23 KI-VO). Ein neues Konformitätsbewertungsverfahren verlangt Art. 43 Abs. 4 UAbs. 1 KI-VO nur bei einer wesentlichen Änderung.",
         ),
       ),
     ],

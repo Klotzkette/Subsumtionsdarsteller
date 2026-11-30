@@ -89,6 +89,19 @@ assert.match(target(follow("Prüfen, ob sich jemand strafbar", "Jemand wurde ver
 assert.match(target(follow("Einen Vertrag", "Ein Testament anfechten", "Der Erblasser hat sich geirrt")), /^BGB:2078 · /);
 assert.match(target(follow("Prüfen, ob sich jemand strafbar", "Jemand wurde getäuscht", "Getankt und weggefahren")), /^StGB:263 · Normalfall · Unbezahlte Tankfüllung/);
 assert.match(target(follow("Einen Vertrag", "Eine Bürgschaft für den Ehepartner")), /^BGB:138 · Ehegattenbürgschaft/);
+// Die Antwort verspricht nur, was der Zielpfad prüft: Drohung, Haustürkauf, Demenz, volle Erwerbsminderung.
+assert.match(target(follow("Einen Vertrag", "Ich wurde bedroht")), /^BGB:123 · Widerrechtliche Drohung/);
+assert.match(target(follow("Einen Vertrag", "Ich wurde getäuscht")), /^BGB:123 · Arglistige Täuschung/);
+assert.match(target(follow("Einen Vertrag", "Ein Testament anfechten", "Der Erblasser wurde bedroht")), /^BGB:2078 · § 2078 Abs\. 2/);
+const doorstep = W.resolveZiel(follow("Einen Vertrag", "Einen Online-, Telefon- oder Haustürkauf widerrufen").node.spec.ziel).schema;
+assert.match(doorstep.title, /außerhalb von Geschäftsräumen/);
+const doorstepAnswers = { "p0.0": "no", "p0.1": "yes", p1: "yes", p2: "yes", p3: "yes" };
+assert.equal(M.groupStatus(doorstep.checks, "p", doorstepAnswers), "yes");
+assert.equal(M.groupStatus(doorstep.checks, "p", { ...doorstepAnswers, "p0.1": "no" }), "no");
+assert.match(target(follow("Mich gegen eine Forderung", "Der Vertrag ist nicht wirksa", "Ein Beteiligter war geschäftsunfähig")), /^BGB:104 · Ausschluss freier Willensbestimmung/);
+assert.match(target(follow("Mich gegen eine Forderung", "Der Vertrag ist nicht wirksa", "Die Klausel wurde nie Vertragsbestandteil")), /^BGB:305 · Einbeziehung bei Vertragsschluss/);
+assert.match(target(follow("Prüfen, ob sich jemand strafbar", "Jemand wurde genötigt", "Jemand wurde mit einer Straftat bedroht")), /^StGB:241 · /);
+assert.match(target(follow("Eine Sache", "Reparatur oder Ersatz", "Ja, privat", "Geld statt Reparatur")), /^BGB:280 · Schadensersatz statt der Leistung/);
 
 // 4. Katalog- und Gesetzeswege bleiben geschlossen.
 const catalog = follow("Geld", "Nichts davon passt");
@@ -136,12 +149,21 @@ assert.equal(W.frist("mietkaution", "", {}, today).lines.length, 1);
 const dismissal = W.frist("kuendigung", "2026-11-07", {}, today);
 assert.equal(dismissal.lines[0].ende, "2026-11-28");
 assert.match(dismissal.lines[0].vorbehalt, /Sonnabend oder Sonntag/);
+// § 193 BGB: Fällt das Fristende auf einen Sonnabend, läuft die Frist am folgenden Montag noch.
+assert.match(dismissal.lines[0].stand, /bereits verstrichen; der nächste Werktag, der 30\.11\.2026 \(Montag\), ist noch nicht verstrichen/);
+assert.match(W.frist("kuendigung", "2026-11-07", {}, day("2026-12-01")).lines[0].stand, /bereits verstrichen\.$/);
+assert.match(W.frist("kuendigung", "2026-11-04", {}, today).lines[0].vorbehalt, /Feiertage prüft die Rechenhilfe nicht/);
 const filing = W.frist("insolvenzantrag", "2026-11-02", {}, today);
 assert.deepEqual(Array.from(filing.lines, (line) => line.ende), ["2026-11-23", "2026-12-14"]);
 // § 558b BGB rechnet nach Kalendermonaten: Zugang im November, Zustimmung bis Ende Januar.
 const increase = W.frist("mieterhoehung", "2026-11-12", {}, today);
 assert.deepEqual(Array.from(increase.lines, (line) => line.ende || ""), ["", "2027-01-31", "2027-04-30"]);
 assert.equal(W.frist("betriebskosten", "2025-12-31", {}, today).lines[0].ende, "2026-12-31");
+// "Ablauf des zwölften Monats" (§ 556 Abs. 3 Satz 2 BGB) rechnet ab dem Folgetag (§ 187 Abs. 2 BGB).
+assert.equal(W.frist("betriebskosten", "2027-02-28", {}, today).lines[0].ende, "2028-02-29");
+assert.equal(W.frist("betriebskosten", "2024-02-29", {}, today).lines[0].ende, "2025-02-28");
+assert.equal(W.frist("betriebskosten", "2025-06-15", {}, today).lines[0].ende, "2026-06-15");
+assert.equal(W.frist("betriebskosten", "2025-06-30", {}, today).lines[0].ende, "2026-06-30");
 const weg = W.frist("wegBeschluss", "2026-10-15", {}, today);
 assert.deepEqual(Array.from(weg.lines, (line) => line.ende), ["2026-11-15", "2026-12-15"]);
 
@@ -218,4 +240,20 @@ const heal = path("BGB", "543", "Fristlose Kündigung der Wohnung");
 const paid = leavesOf(heal.checks, "p", {}, (node) => node.label.startsWith("Schonfristzahlung") ? 1 : 0);
 assert.equal(M.groupStatus(heal.checks, "p", paid), "no");
 assert.match(M.conclusionFor(heal, paid, "no"), /§ 569 Abs\. 3 Nr\. 2 Satz 1 BGB/);
+// Ausnahmen des § 549 BGB: kein positives Ergebnis, sondern ein offener Hinweis; § 577a Abs. 1a BGB sperrt.
+const own573 = path("BGB", "573", "Ordentliche Kündigung der Wohnung wegen Eigenbedarfs");
+const exempt = leavesOf(own573.checks, "p", {}, (node) => node.label.startsWith("Geschütztes Mietverhältnis") ? 2 : 0);
+assert.equal(M.groupStatus(own573.checks, "p", exempt), "unknown");
+const fixedTerm = leavesOf(own573.checks, "p", {}, (node) => node.label.startsWith("Geschütztes Mietverhältnis") ? 1 : 0);
+assert.equal(M.groupStatus(own573.checks, "p", fixedTerm), "no");
+assert.match(M.conclusionFor(own573, fixedTerm, "no"), /§ 542 Abs\. 2 BGB/);
+assert.match(JSON.stringify(own573.checks), /§ 577a Abs\. 1a Satz 1 BGB/);
+const annexB = leavesOf(ai.checks, "p", {}, (node) => node.label === "Einstufungsweg" ? node.branches.length - 1 : 0);
+assert.equal(M.groupStatus(ai.checks, "p", annexB), "no");
+assert.match(M.conclusionFor(ai, annexB, "no"), /Art\. 2 Abs\. 2 KI-VO/);
+assert.match(M.conclusionFor(ai, annex3, "yes"), /2\. Dezember 2027/);
+const brake = path("BGB", "556g", "Zu viel gezahlte Miete");
+const oldLease = leavesOf(brake.checks, "p", {}, (node) => node.label.startsWith("Zeitraum der Rückforderung") ? 2 : 0);
+assert.equal(M.groupStatus(brake.checks, "p", oldLease), "yes");
+assert.match(M.conclusionFor(brake, oldLease, "yes"), /nur die nach Zugang der Rüge fällig gewordene/);
 console.log("Wegweiser geprüft: " + nodes + " Fragen, " + leaves.length + " Prüfziele, " + reachable + " Vorschriften erreichbar");

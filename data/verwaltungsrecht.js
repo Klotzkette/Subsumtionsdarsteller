@@ -179,7 +179,7 @@
       way("Abgelehnten Bescheid erlangen", q("Erlassziel nach Ablehnung", "Begehrt er den Erlass eines zuvor beantragten und abgelehnten Verwaltungsakts oder eine neue ermessensfehlerfreie Bescheidung?", "VwGO:113")),
       way("Bislang unterlassenen Bescheid erlangen", q("Erlassziel bei Untätigkeit", "Begehrt er den Erlass eines zuvor beantragten und noch nicht beschiedenen Verwaltungsakts oder eine Bescheidung?", "VwGO:75"))),
     ownRight);
-  g("42", "Zulässigkeit der Anfechtungsklage", "Gegen die Aufsichtsmaßnahme könnte eine Anfechtungsklage zulässig sein.", "Die Angaben tragen die geprüften Sachurteilsvoraussetzungen der Anfechtungsklage.",
+  g("42", "Zulässigkeit der Anfechtungsklage", "Gegen den belastenden Verwaltungsakt könnte eine Anfechtungsklage zulässig sein.", "Die Angaben tragen die geprüften Sachurteilsvoraussetzungen der Anfechtungsklage.",
     q("Statthaftigkeit", "Ist das tatsächliche Ziel die vollständige oder teilweise Aufhebung eines fortbestehenden belastenden Verwaltungsakts?", "VwVfG:35"),
     ownRight, access,
     q("Vorverfahren und Frist", "Ist ein nötiges Vorverfahren ordnungsgemäß abgeschlossen oder entbehrlich und die Klagefrist gewahrt, gegebenenfalls nach Wiedereinsetzung?", "VwGO:74"),

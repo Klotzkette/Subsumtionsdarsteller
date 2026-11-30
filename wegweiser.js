@@ -129,10 +129,18 @@
           return { titel: line.titel, text: line.text, norm: line.norm, vorbehalt: line.vorbehalt || "" };
         if (!start) return null;
         // "Ablauf des n-ten Kalendermonats nach dem Ereignis" endet am letzten Tag dieses Monats.
+        // "folgetag": Die Frist beginnt mit dem Tag nach dem Stichtag und endet am Tag vor dem
+        // entsprechenden Tag (§§ 187 Abs. 2, 188 Abs. 2 Alt. 2 BGB), etwa "Ablauf des zwölften Monats".
+        const DAY = 864e5;
         const end = line.monatsende
           ? new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth() + line.monatsende + 1, 0))
-          : addPeriod(start, ...line.plus);
+          : line.folgetag
+            ? new Date(addPeriod(new Date(start.getTime() + DAY), ...line.plus).getTime() - DAY)
+            : addPeriod(start, ...line.plus);
         const weekend = [0, 6].includes(end.getUTCDay());
+        // § 193 BGB: Statt eines Sonnabends oder Sonntags zählt der nächste Werktag.
+        const shifted =
+          weekend && line.werktag ? new Date(end.getTime() + (end.getUTCDay() === 6 ? 2 : 1) * DAY) : null;
         return {
           titel: line.titel,
           text: line.text.replace("{ende}", formatDate(end)),
@@ -141,12 +149,19 @@
             "Nach dem Datum Ihres Geräts, dem " +
             formatDate(today) +
             ", ist dieser Tag " +
-            (today > end ? "bereits verstrichen." : "noch nicht verstrichen."),
+            (today > end ? "bereits verstrichen" : "noch nicht verstrichen") +
+            (shifted && today > end && today <= shifted
+              ? "; der nächste Werktag, der " +
+                formatDate(shifted) +
+                ", ist noch nicht verstrichen (Feiertage sind nicht berücksichtigt)."
+              : "."),
           norm: line.norm,
           vorbehalt:
             (line.vorbehalt || "") +
-            (weekend && line.werktag
-              ? " Der Tag ist ein Sonnabend oder Sonntag; eine Verlängerung bis zum nächsten Werktag kommt in Betracht (§ 193 BGB, im Prozess § 222 Abs. 2 ZPO)."
+            (line.werktag
+              ? weekend
+                ? " Der Tag ist ein Sonnabend oder Sonntag; eine Verlängerung bis zum nächsten Werktag kommt in Betracht (§ 193 BGB, im Prozess § 222 Abs. 2 ZPO)."
+                : " Gesetzliche Feiertage prüft die Rechenhilfe nicht; fällt der Tag auf einen Feiertag, kommt der nächste Werktag in Betracht (§ 193 BGB, im Prozess § 222 Abs. 2 ZPO)."
               : ""),
         };
       })
