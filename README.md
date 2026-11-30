@@ -161,7 +161,7 @@ python3 scripts/bedienung-browser-test.py file:///absoluter/Pfad/Subsumtionsdars
 
 Der Schutzgesetzprüfer enthält 209 Fallgruppen zu § 823 Abs. 2 BGB. In 158 davon ist der Individualschutz im beschriebenen Umfang durch eine hinterlegte Gerichtsentscheidung bejaht; darunter sind Entscheidungen von Instanzgerichten. 38 Fallgruppen sind gerichtlich verneint oder abgegrenzt, sieben offen und sechs betreffen eigenständige Haftungsregeln. Ein Bestand von 500 verschiedenen anerkannten Schutzgesetzen ist nicht belegt. Randnummern und Fundstellen sind nicht durchgehend am Volltext nachgeprüft.
 
-Markengesetz, Designgesetz, Makler- und Bauträgerverordnung, HOAI, Betriebskostenverordnung und Heizkostenverordnung sind noch nicht eingebunden. Der Import setzt den Abruf der amtlichen XML-Fassungen von gesetze-im-internet.de voraus. Den Arbeitsstand und die nächsten Schritte beschreibt die [Übergabe](UEBERGABE.md).
+Markengesetz, Designgesetz, Makler- und Bauträgerverordnung, HOAI, Betriebskostenverordnung und Heizkostenverordnung sind noch nicht eingebunden. Der Import setzt den Abruf der amtlichen XML-Fassungen von gesetze-im-internet.de voraus.
 
 ## Lizenz und Haftung
 
