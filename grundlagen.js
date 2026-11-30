@@ -6,6 +6,8 @@
     bgb: ["BGB · Ansprüche", "Anspruchsgrundlage"],
     normalfaelle: ["Normalfälle nach Rechtsgebiet", "Normalfall"],
     wirtschaft: ["Wirtschaftsrecht", "Anspruchsgrundlage oder Normfrage"],
+    markendesign: ["Marken- und Designrecht", "Anspruch oder Schutzvoraussetzung"],
+    baurecht: ["Bau- und Architektenrecht", "Anspruch oder Vertragsfrage"],
     weg: [
       "Wohnungseigentumsrecht (WEG)",
       "Anspruchsgrundlage oder Beschlussfrage",
@@ -104,7 +106,16 @@
       }
       normalfaelle.push({ label: "Deliktsrecht", items });
     }
-    if (domain === "normalfaelle") return normalfaelle;
+    if (domain === "normalfaelle") {
+      const catalogues = [window.GRUNDLAGEN_MARKENDESIGN, window.GRUNDLAGEN_BAURECHT,
+        window.GRUNDLAGEN_BGB, window.GRUNDLAGEN_WIRTSCHAFT, window.GRUNDLAGEN_STRAF, window.GRUNDLAGEN_KI];
+      const extra = catalogues.filter(Boolean).flat().map((group) => ({
+        label: group.label,
+        items: group.items.filter((item) => item.path && M.paths(item.law, item.id)
+          .some((s) => s.ergaenzung && s.title.startsWith(item.path))),
+      })).filter((group) => group.items.length);
+      return [...normalfaelle, ...extra];
+    }
     const neueGruppen = normalfaelle.map((group) => ({
       label: group.label,
       items: group.items.filter((item) =>
@@ -115,6 +126,11 @@
     if (domain === "wirtschaft") return [...(window.GRUNDLAGEN_WIRTSCHAFT || []), ...neueGruppen];
     if (domain === "straf") return [...(window.GRUNDLAGEN_STRAF || []), ...neueGruppen];
     const curated = {
+      markendesign: window.GRUNDLAGEN_MARKENDESIGN,
+      baurecht: window.GRUNDLAGEN_BAURECHT && [
+        ...(window.GRUNDLAGEN_BGB || []).filter((g) => g.label.startsWith("Bauvertrag")),
+        ...window.GRUNDLAGEN_BAURECHT,
+      ],
       weg: window.GRUNDLAGEN_WEG,
       agg: window.GRUNDLAGEN_AGG,
       ki: window.GRUNDLAGEN_KI,
@@ -202,6 +218,8 @@
   function match(law, id, variant) {
     const main = domainFor(law);
     const candidates = law === "BGB" ? [main, "zivilfragen"] : [main];
+    if (law === "BGB" && ["632a", "650f", "650p", "650q", "650r", "650s", "650t", "650u", "650v"].includes(id))
+      candidates.unshift("baurecht");
     // A procedure specific to an AGG claim also belongs to the substantive menu.
     if (law === "ArbGG" && id === "61b") candidates.unshift("agg");
     if (law === "AsylG" && id === "87e") candidates.unshift("geas");
@@ -273,6 +291,24 @@
       return { caption, select };
     };
     const area = field("area", "grundlagen-domain", "Rechtsbereich").select;
+    const tiles = prefix === "grundlagen" ? el("details", "gebiets-kacheln") : null;
+    const tileButtons = new Map();
+    if (tiles) {
+      const grid = el("div", "gebiets-raster");
+      for (const [key, [name]] of Object.entries(domains)) {
+        const tile = el("button", "", name);
+        tile.type = "button";
+        tile.onclick = () => {
+          set(key);
+          tiles.open = false;
+          rule.select.focus();
+        };
+        tileButtons.set(key, tile);
+        grid.append(tile);
+      }
+      tiles.append(el("summary", "", "Rechtsgebiete als Kacheln"), grid);
+      form.append(tiles);
+    }
     const rule = field("rule", "grundlagen-choose", "Rechtsgrundlage");
     const help = el("p", "grundlagen-basis");
     help.id = prefix + "-vorschau";
@@ -328,6 +364,8 @@
     }
     function set(nextDomain, nextActive = null) {
       area.value = Object.hasOwn(domains, nextDomain) ? nextDomain : "bgb";
+      for (const [key, button] of tileButtons)
+        button.setAttribute("aria-pressed", String(area.value === key));
       const [_, caption] = domains[area.value];
       rule.caption.textContent = caption;
       rule.select.replaceChildren(option("", "Bitte auswählen"));

@@ -101,9 +101,16 @@ assert.equal(standing.checks[0].premise, true);
 const pocket = model.paths("StGB", "242").find((s) => s.title.startsWith("Normalfall · Zur Ansicht"));
 assert.equal(pocket.checks[1].premise, true);
 const bank = model.paths("KWG", "32").find((s) => s.title.startsWith("Normalfall · Gelder"));
-assert.match(bank.checks[1].question, /qualifizierte Nachrangabrede/);
-const scale = {p0:"yes", p1:"yes", "p2.0":"no", p3:"yes"};
+const rueckzahlung = bank.checks[1].all;
+assert.equal(rueckzahlung[1].rechtsprechung.az, "IX ZR 77/19");
+assert.equal(rueckzahlung[3].rechtsprechung.herkunft, "richterrecht");
+assert.equal(rueckzahlung[3].rechtsprechung.az, "VI ZR 245/09");
+const scale = {p0:"yes", "p2.0":"no", p3:"yes"};
+rueckzahlung.forEach((_, index) => { scale["p1." + index] = "yes"; });
 assert.equal(model.groupStatus(bank.checks, "p", scale), "unknown");
 scale["p2.1"] = "yes";
 assert.equal(model.groupStatus(bank.checks, "p", scale), "yes");
+for (const index of [1, 2, 3]) {
+  assert.equal(model.groupStatus(bank.checks, "p", {...scale, ["p1." + index]: "no"}), "no");
+}
 console.log("Sieben fachrechtliche Normalfälle mit Fundstellen, unbekannten Merkmalen und der Fallweiche Vollendung/Versuch geprüft.");

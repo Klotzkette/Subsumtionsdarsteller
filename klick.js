@@ -111,6 +111,8 @@
     ["#strafnorm", "straf"],
     ["#normalfaelle", "normalfaelle"],
     ["#wirtschaft", "wirtschaft"],
+    ["#markendesign", "markendesign"],
+    ["#baurecht", "baurecht"],
     ["#weg", "weg"],
     ["#agg", "agg"],
     ["#ai-act", "ki"],
@@ -262,6 +264,7 @@
     topicLabel,
     feeNote,
     relation,
+    deadline,
   }) {
     const target = frame(law, id, variant);
     const area = M.scope(law);
@@ -274,6 +277,7 @@
     record.topic = topic;
     record.topicLabel = topicLabel || "";
     record.feeNote = feeNote || "";
+    record.deadline = deadline || null;
     const fees = feeStateFor(record, [target]);
     fees.court = procedure || null;
     fees.open = mode === "both";
@@ -751,9 +755,17 @@
     ) {
       focusRule = false;
       $("subject").querySelector("h1")?.focus({ preventScroll: true });
-      $("subject").scrollIntoView({
-        block: matchMedia("(max-width: 710px)").matches ? "start" : "nearest",
-      });
+      const phone = matchMedia("(max-width: 710px)").matches;
+      $("subject").scrollIntoView({ block: phone ? "start" : "nearest" });
+      if (phone) {
+        const first = $("checks").querySelector(".choices, select[data-answer], select[data-branch], .branch-picks button");
+        const heading = $("subject").querySelector("h1");
+        if (first && heading) {
+          const overlap = first.getBoundingClientRect().bottom + 8 - $("result-strip").getBoundingClientRect().top;
+          const room = heading.getBoundingClientRect().top - 4;
+          if (overlap > 0 && room > 0) window.scrollBy(0, Math.min(overlap, room));
+        }
+      }
     }
     if (
       (pendingRelation || viewOptions().relation === "1") &&
@@ -924,6 +936,28 @@
     );
   }
   const schutzFilter = new WeakMap();
+  function fristHinweis(node, key) {
+    const saved = state.deadlines?.[key];
+    const settings = feeRecord();
+    if (!saved && !settings.deadline) return "";
+    const root = route[0];
+    const inSelection = settings.links?.some((e) =>
+      e.law === root.law && e.id === root.id && e.variant === root.v);
+    const candidate = inSelection ? settings.deadline : null;
+    const W = window.Wegweiser;
+    const get = (input) => W?.fristAmMerkmal?.(input, current.law, current.id, node.label);
+    const line = get(candidate), stored = get(saved);
+    if (!line && !stored) return "";
+    const show = (s) => '<p>' + esc(s.text) + ' ' + esc(s.norm) + '</p><p>' + esc(s.vorbehalt) + '</p>';
+    const differs = line && (!stored || saved.date !== candidate.date || saved.aid !== candidate.aid);
+    return '<details class="frist-am-merkmal"' + (stored ? ' open' : '') + '><summary>' +
+      (stored ? 'Übernommene Frist' : 'Frist aus dem Einstieg') + '</summary>' +
+      (stored ? show(stored) : '') +
+      (differs ? show(line) + '<button type="button" data-frist-merken="' + key +
+        '">Frist für dieses Merkmal übernehmen</button>' : '') +
+      (stored ? '<button type="button" data-frist-loesen="' + key + '">Zuordnung lösen</button>' : '') +
+      '</details>';
+  }
   const schutzStatus = {
     anerkannt: "Im bezeichneten Umfang anerkannt",
     verneint: "Für die Fallgruppe verneint",
@@ -987,6 +1021,8 @@
       "</p>" +
       caseCitation(node) +
       picker +
+      fristHinweis(node, key) +
+      linksFor(node, key, origin) +
       einordnung +
       note +
       source +
@@ -1001,9 +1037,7 @@
       ?.getVoices()
       .find((voice) => voice.localService && /^de(?:-|_|$)/i.test(voice.lang));
   }
-  function row(node, key, origin = current.law) {
-    if (node.branches) return decision(node, key, origin);
-    const list = node.any || node.all;
+  function linksFor(node, key, origin) {
     const refList = [
       ...new Set([node.ref, ...(node.refs || [])].filter(Boolean)),
     ]
@@ -1028,6 +1062,12 @@
         return result;
       })
       .join(" ");
+    return links ? '<div class="step-links">' + links + "</div>" : "";
+  }
+  function row(node, key, origin = current.law) {
+    if (node.branches) return decision(node, key, origin);
+    const list = node.any || node.all;
+    const links = linksFor(node, key, origin);
     const label = node.label.toLocaleLowerCase("de");
     // An explanation belongs to the whole word or to the head of a compound
     // ("Tötungsvorsatz"), never to a syllable inside another word ("Verschulden").
@@ -1083,9 +1123,7 @@
         question +
         caseCitation(node) +
         help +
-        '<div class="step-links">' +
         links +
-        "</div>" +
         list.map((c, i) => row(c, key + "." + i, origin)).join("") +
         "</details>"
       );
@@ -1102,9 +1140,10 @@
         : "<strong>" + esc(node.label) + "</strong>" + question) +
       "</div>" +
       controls(node, key) +
+      fristHinweis(node, key) +
       caseCitation(node) +
       help +
-      (links ? '<div class="step-links">' + links + "</div>" : "") +
+      links +
       "</section>"
     );
   }
@@ -2014,6 +2053,19 @@
     }
     const el = e.target.closest("button");
     if (!el) return;
+    if (el.dataset.fristMerken || el.dataset.fristLoesen) {
+      const key = el.dataset.fristMerken || el.dataset.fristLoesen;
+      if (el.dataset.fristMerken) (state.deadlines ||= {})[key] = feeRecord().deadline;
+      else if (state.deadlines) delete state.deadlines[key];
+      store();
+      renderChecks();
+      const replacement = document.querySelector('[data-frist-loesen="' + key + '"], [data-frist-merken="' + key + '"]');
+      if (replacement) {
+        replacement.closest("details").open = true;
+        replacement.focus();
+      }
+      return;
+    }
     if (el.dataset.pruefpunkt !== undefined) {
       const index = Number(el.dataset.pruefpunkt);
       if (data.view !== "menus") selectStep(index);
@@ -2289,7 +2341,7 @@
         pendingRelation = true;
         if (location.hash === dest) load();
         // The target takes the place of the dialog's own history entry.
-        else if (window.Relationsdialog.ownsEntry?.()) location.replace(dest);
+        else if (window.Relationsdialog.takeEntry()) location.replace(dest);
         else location.hash = dest;
       },
     });

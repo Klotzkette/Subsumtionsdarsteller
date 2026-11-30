@@ -283,7 +283,7 @@
     },
     bau: {
       frage: "Worum geht es am Bau?",
-      hilfe: "Erfasst sind die Regeln des BGB zum Werk- und Bauvertrag. Die Makler- und Bauträgerverordnung und die HOAI sind noch nicht eingebunden.",
+      hilfe: "Wählen Sie zwischen Bauvertrag, Bauträgervertrag und Architektenhonorar.",
       antworten: [
         [
           "Ich bin Bauunternehmer oder Handwerker und verlange eine Abschlagszahlung",
@@ -1292,6 +1292,56 @@
     },
   };
 
+  // Keep published numeric links valid when adding answers before the last way out.
+  function ergaenze(id, ...neu) {
+    const answers = knoten[id].antworten;
+    const last = answers.pop();
+    const lastIndex = answers.length;
+    neu.forEach(([label, target], i) => answers.push([label, target, null, lastIndex + 1 + i]));
+    answers.push([last[0], last[1], last[2], lastIndex]);
+  }
+  knoten.kaufMangelWer.antworten.push([none + ": Kaufrecht selbst auswählen", katalog("bgb")]);
+  knoten.markendesign = {
+    frage: "Was möchten Sie wegen der Marke oder des Designs erreichen?",
+    antworten: [
+      ["Die Verwendung meiner Marke unterbinden", Z("MarkenG", "14", "Markenverletzung unterbinden", "Sie wollen die weitere Nutzung des Zeichens untersagen lassen.")],
+      ["Ersatz wegen der Verwendung meiner Marke", Z("MarkenG", "14", "Schadensersatz wegen Markenverletzung", "Sie wollen Schadensersatz wegen einer Markenverletzung prüfen.")],
+      ["Die Nutzung meines eingetragenen Designs unterbinden", Z("DesignG", "42", "Designverletzung unterbinden", "Sie wollen die weitere Nutzung des eingetragenen Designs untersagen lassen.")],
+      ["Ersatz für die Verletzung meines Designs", Z("DesignG", "42", "Schadensersatz wegen Designverletzung", "Sie wollen Ersatz des durch die Designverletzung entstandenen Schadens prüfen.")],
+      [none + ": Schutz, Auskunft, Schranken oder Nichtigkeit prüfen", katalog("markendesign")],
+    ],
+  };
+  ergaenze("leistung", ["Eine Marke, eine geschäftliche Bezeichnung oder ein Design schützen", "markendesign"]);
+  ergaenze("schaden", ["Ein fremder Anbieter nutzt meine Marke oder mein Design", "markendesign"]);
+  ergaenze("ki",
+    ["Pflichten als Anbieter eines Hochrisiko-Systems", Z("KI-VO", "16", "Anbieterpflicht eines Hochrisiko", "Sie prüfen die Anbieterpflichten für das Hochrisiko-System.")],
+    ["Pflichten beim betrieblichen Einsatz eines Hochrisiko-Systems", Z("KI-VO", "26", "Betreiberpflicht beim Einsatz", "Sie prüfen die Pflichten des Betreibers.")],
+    ["Muss ich KI-Interaktion oder erzeugte Inhalte kennzeichnen?", Z("KI-VO", "50", "Transparenzpflicht für eine KI-Anwendung", "Sie prüfen die Transparenzpflicht für den konkreten Einsatz.")],
+    ["Ich biete ein KI-Modell mit allgemeinem Verwendungszweck an", Z("KI-VO", "53", "Pflichten des Anbieters eines Allzweck", "Sie prüfen die Pflichten für dieses Modell.")]);
+  ergaenze("krise",
+    ["Einen Schutzschirm für die Planvorbereitung beantragen", Z("InsO", "270d", "Schutzschirm zur Vorbereitung", "Sie prüfen die gesetzlichen Voraussetzungen des Schutzschirms.")],
+    ["Die Eigenverwaltung im eröffneten Verfahren beenden", Z("InsO", "272", "Eigenverwaltung im eröffneten Verfahren aufheben", "Sie prüfen die Aufhebung der Eigenverwaltung.")]);
+  ergaenze("starug",
+    ["Dem Plan fehlt die Zustimmung einer Gruppe", Z("StaRUG", "26", "Fehlende Gruppenzustimmung", "Sie prüfen, ob die Zustimmung der ablehnenden Gruppe ersetzt werden kann.")],
+    ["Bestellung eines Restrukturierungsbeauftragten", Z("StaRUG", "73", "Restrukturierungsbeauftragten von Amts wegen", "Sie prüfen die Bestellung von Amts wegen.")],
+    ["Sanierungsmoderation beantragen", Z("StaRUG", "94", "Sanierungsmoderation beantragen", "Sie prüfen, ob ein Sanierungsmoderator bestellt werden kann.")]);
+  knoten.bau.antworten.at(-1)[1] = katalog("baurecht");
+  ergaenze("bau",
+    ["Der Bauträger verlangt eine Rate", Z("MaBV", "3", "Bauträgerrate nach Baufortschritt", "Sie möchten prüfen, ob der Bauträger diese Rate entgegennehmen darf.")],
+    ["Der Bauträger bietet eine Bürgschaft für die Vorauszahlung", Z("MaBV", "7", "Bauträgervorauszahlung gegen Bürgschaft", "Sie prüfen die vorgeschlagene Sicherheit.")],
+    ["Der Vertrag weicht vom gesetzlichen Erwerberschutz ab", Z("MaBV", "12", "Abweichende Bauträgervereinbarung", "Sie prüfen, ob die Parteien von den Schutzvorschriften abweichen dürfen.")],
+    ["Architektenhonorar vereinbaren oder berechnen", Z("HOAI", "7", "Honorarvereinbarung und Basishonorarsatz", "Sie möchten den für das Honorar geltenden Maßstab bestimmen.")],
+    ["Ein Architekt verlangt seine Schlusszahlung", Z("HOAI", "15", "Fälligkeit des Architektenhonorars", "Sie prüfen die Fälligkeit der Honorarschlussrechnung.")]);
+  ergaenze("miete",
+    ["Eine Betriebskostenposition einordnen", Z("BetrKV", "2", "Betriebskostenposition einordnen", "Sie prüfen, ob die Kostenart umlagefähig ist.")],
+    ["Meinen Heizkostenanteil kürzen", Z("HeizkostenV", "12", "Heizkostenanteil kürzen", "Sie prüfen, ob ein gesetzliches Kürzungsrecht besteht.")],
+    ["Eine Mietpreisüberhöhung prüfen", Z("WiStG", "5", "Mietpreisüberhöhung", "Sie prüfen die Voraussetzungen der Mietpreisüberhöhung nach dem Wirtschaftsstrafgesetz.")],
+    ["Der Vermieter erhöht nach einer Modernisierung", Z("BGB", "559", "Mieterhöhung nach Modernisierung", "Sie prüfen die Modernisierungsumlage.")],
+    ["Der Formularmietvertrag verpflichtet mich zur Renovierung", Z("BGB", "307", "Schönheitsreparaturen in Wohnraum-AGB", "Sie prüfen die Klausel zu Schönheitsreparaturen.")],
+    ["Der Vertrag sieht eine Staffelmiete vor", Z("BGB", "557a", "Staffelmiete verlangen", "Sie prüfen die vereinbarte Mietstaffel.")],
+    ["Die Miete soll mit dem Preisindex steigen", Z("BGB", "557b", "Indexmiete anpassen", "Sie prüfen die verlangte Änderung der Indexmiete.")],
+    ["Balkon, Dachschräge oder andere Wohnfläche anrechnen", Z("WoFlV", "4", "Anrechenbare Wohnfläche", "Sie prüfen die anrechenbare Grundfläche.")]);
+
   // Fristenhilfen. Jede Zeile nennt Norm, Rechenregel und die Grenzen der Berechnung.
   const fristen = {
     kaufmangel: {
@@ -1299,28 +1349,28 @@
       feld: "Tag der Übergabe (Ablieferung)",
       zeilen: [
         {
-          titel: "Verjährung der Mängelansprüche",
+          titel: "Zweijährige Grundfrist für Mängelansprüche",
           plus: [2, "jahre"],
           werktag: true,
-          text: "Die zweijährige Verjährungsfrist beginnt mit der Ablieferung und endet rechnerisch mit Ablauf des {ende}.",
+          text: "Bei einer beweglichen Sache endet die zweijährige Grundfrist für Nacherfüllung und Schadensersatz rechnerisch mit Ablauf des {ende}. Bei Rücktritt und Minderung ist die Verjährung des Leistungs- oder Nacherfüllungsanspruchs nach § 218 zu prüfen.",
           norm: "§ 438 Abs. 1 Nr. 3, Abs. 2, §§ 187 Abs. 1, 188 Abs. 2 BGB",
           vorbehalt:
-            "Nicht berücksichtigt sind Hemmung und Neubeginn (§§ 203 ff., 212 BGB), die Fünfjahresfrist bei Bauwerken und Baustoffen (§ 438 Abs. 1 Nr. 2 BGB), arglistiges Verschweigen (§ 438 Abs. 3 BGB) und eine vereinbarte Verkürzung.",
+            "Andere Ergebnisse sind möglich bei den Rechtsmängeln mit 30-jähriger Frist, bei Bauwerken und bestimmten Baustoffen, Arglist, Hemmung, Neubeginn oder einer wirksamen Fristvereinbarung. Beim Verbrauchsgüterkauf ist zusätzlich § 475e zu prüfen.",
         },
         {
           wenn: "verbraucher",
           titel: "Beweislastumkehr beim Verbrauchsgüterkauf",
           plus: [1, "jahre"],
-          text: "Zeigt sich der Mangel bis zum Ablauf des {ende}, wird vermutet, dass die Ware schon bei Gefahrübergang mangelhaft war.",
+          text: "Fiel der Gefahrübergang auf den eingegebenen Tag, reicht die einjährige Vermutungsfrist rechnerisch bis zum Ablauf des {ende}. Zeigt sich in dieser Zeit der abweichende Zustand, wird ein Mangel bei Gefahrübergang vermutet, soweit die Vermutung mit der Art der Ware und des Zustands vereinbar ist.",
           norm: "§ 477 Abs. 1 Satz 1 BGB",
           vorbehalt:
-            "Beim Kauf eines lebenden Tieres gilt die Vermutung nur sechs Monate (§ 477 Abs. 1 Satz 2 BGB). Für Kaufverträge, die vor dem 1. Januar 2022 geschlossen wurden, galt allgemein eine Frist von sechs Monaten.",
+            "Bei einem lebenden Tier oder einem vor dem 1. Januar 2022 geschlossenen Kaufvertrag gilt regelmäßig die Sechsmonatsfrist. Bei dauerhaft bereitgestellten digitalen Elementen gilt § 477 Abs. 2. Die Vermutung ersetzt keine Prüfung der Verjährung.",
         },
         {
           wenn: "verbraucher",
-          titel: "Ablaufhemmung beim Verbrauchsgüterkauf",
-          text: "Hat sich der Mangel innerhalb der Verjährungsfrist gezeigt, tritt die Verjährung nicht vor Ablauf von vier Monaten nach dem ersten Auftreten ein. Nach einer Nachbesserung verlängert sich die ursprüngliche Frist einmalig um zwölf Monate.",
-          norm: "§ 475e Abs. 3 und 5 BGB",
+          titel: "Besondere Fristen beim Verbrauchsgüterkauf",
+          text: "Für Verträge ab 1. Januar 2022 gilt: Zeigt sich der Mangel innerhalb der Verjährungsfrist, bleiben ab dem ersten Auftreten mindestens vier Monate. Wurde die Ware zur Nacherfüllung oder Garantieleistung dem Unternehmer oder auf seine Veranlassung einem Dritten übergeben, bleiben für diesen Mangel mindestens zwei Monate nach Rückgabe der nachgebesserten oder ersetzten Ware. Für dauerhaft bereitgestellte digitale Elemente und Aktualisierungen gelten die Mindestfristen der Absätze 1 und 2. Nur bei Verträgen ab 31. Juli 2026 verlängert eine Nachbesserung als Nacherfüllung die ursprüngliche Frist zusätzlich einmalig um zwölf Monate.",
+          norm: "§ 475e Abs. 1–5 BGB; Art. 229 §§ 58, 72 EGBGB",
         },
       ],
     },
@@ -1335,12 +1385,12 @@
           text: "Ansprüche des Vermieters wegen Veränderungen oder Verschlechterungen der Mietsache verjähren sechs Monate nach der Rückgabe, rechnerisch mit Ablauf des {ende}.",
           norm: "§ 548 Abs. 1, §§ 187 Abs. 1, 188 Abs. 2 BGB",
           vorbehalt:
-            "Mit einer verjährten Forderung kann der Vermieter noch aufrechnen, wenn sie bei Eintritt der Aufrechnungslage unverjährt war (§ 215 BGB). Hemmung und Neubeginn sind nicht berücksichtigt.",
+            "Bei einer Barkaution kommt § 215 BGB in Betracht. Nach BGH, 10.07.2024 – VIII ZR 184/23, scheitert die Aufrechnung wegen Beschädigung bei einer typischen Barkautionsabrede nicht allein daran, dass der Vermieter erst nach Verjährung Geldersatz gewählt hat. Hemmung und Neubeginn sind gesondert zu prüfen.",
         },
         {
           titel: "Fälligkeit der Rückzahlung",
-          text: "Eine feste gesetzliche Abrechnungsfrist gibt es nicht. Der Anspruch wird fällig, wenn der Vermieter abgerechnet hat oder eine angemessene Überlegungsfrist abgelaufen ist und ihm keine gesicherten Forderungen mehr zustehen.",
-          norm: "BGH, Urteil vom 20. Juli 2016 – VIII ZR 263/14; Urteil vom 24. Juli 2019 – VIII ZR 141/17",
+          text: "Bei der Barkaution tritt Fälligkeit mit Zugang der abschließenden Abrechnung ein. Ohne Abrechnung sind eine angemessene Prüfungsfrist und der noch bestehende Sicherungsbedarf zu beurteilen. Der Vermieter darf für eine erwartete Betriebskostennachforderung einen angemessenen Teil bis zum Ablauf der Abrechnungsfrist einbehalten.",
+          norm: "BGH, 24.07.2019 – VIII ZR 141/17, Rn. 20–26 (Barkaution), 18.01.2006 – VIII ZR 71/05, Rn. 9–12, 15 (Einbehalt); zur verpfändeten Sicherheit 20.07.2016 – VIII ZR 263/14, Leitsätze 1 und 2",
         },
       ],
     },
@@ -1377,12 +1427,16 @@
           titel: "Abrechnungsfrist des Vermieters",
           plus: [12, "monate"],
           folgetag: true,
-          text: "Die Abrechnung muss dem Mieter spätestens bis zum Ablauf des {ende} zugehen. Danach ist eine Nachforderung ausgeschlossen, es sei denn, der Vermieter hat die Verspätung nicht zu vertreten.",
+          werktag: true,
+          text: "Nach der Rechnung über zwölf Monate endet die Abrechnungsfrist mit Ablauf des {ende}. Die Abrechnung muss rechtzeitig zugehen. Bei Verspätung ist eine Nachforderung ausgeschlossen, es sei denn, der Vermieter hat sie nicht zu vertreten.",
           norm: "§ 556 Abs. 3 Satz 2 und 3, §§ 187 Abs. 2, 188 Abs. 2 BGB",
+          quelle: ["LG Hamburg, 02.05.2017 – 316 S 77/16, Rn. 105 zur Anwendung des § 193 BGB",
+            "https://de.openlegaldata.io/case/lg-hamburg-2017-05-02-316-s-7716"],
+          vorbehalt: "Endet der Abrechnungszeitraum mitten im Monat, ist die taggenaue Berechnung umstritten. Das LG Frankfurt (Oder), Urteil vom 20.11.2012 – 16 S 47/12, hat für diesen Fall in den Gründen das Ende des zwölften Kalendermonats befürwortet.",
         },
         {
           titel: "Einwendungsfrist des Mieters",
-          text: "Einwendungen gegen die Abrechnung muss der Mieter dem Vermieter bis zum Ablauf des zwölften Monats nach Zugang der Abrechnung mitteilen.",
+          text: "Einwendungen sind grundsätzlich bis zum Ablauf des zwölften Monats nach Zugang der formell ordnungsgemäßen Abrechnung mitzuteilen. Taggenaue Frist und Monatsende können bei Zugang mitten im Monat auseinanderfallen. Bei unverschuldet verspäteten Einwendungen greift der Ausschluss nicht.",
           norm: "§ 556 Abs. 3 Satz 5 und 6 BGB",
         },
       ],
@@ -1440,17 +1494,22 @@
       ],
     },
     widerruf: {
-      frage: "Wann haben Sie die Ware erhalten?",
-      feld: "Tag des Warenerhalts (bei Dienstleistungen: Tag des Vertragsschlusses)",
+      frage: "Ab wann hatten Sie die Ware und die ordnungsgemäße Widerrufsbelehrung?",
+      feld: "Späterer Tag von maßgeblichem Warenerhalt und Belehrung. Fehlt die Belehrung, Datum offenlassen.",
       zeilen: [
         {
           titel: "Widerrufsfrist",
           plus: [14, "tage"],
           werktag: true,
-          text: "Die Widerrufsfrist beträgt 14 Tage und endet rechnerisch mit Ablauf des {ende}. Zur Fristwahrung genügt die rechtzeitige Absendung des Widerrufs.",
-          norm: "§ 355 Abs. 1 Satz 5, Abs. 2, § 356 Abs. 2 Nr. 1 Buchst. a BGB",
+          text: "Die reguläre 14-Tage-Frist für diesen Warenkauf endet ab dem eingegebenen Ereignis rechnerisch mit Ablauf des {ende}, höchstens bis zur gesetzlichen Erlöschensgrenze. Die rechtzeitige Absendung der eindeutigen Widerrufserklärung an den Unternehmer genügt.",
+          norm: "§ 355 Abs. 1 und 2, § 356 Abs. 2 Nr. 1, Abs. 3 Satz 1 und Abs. 4 Satz 1 BGB",
           vorbehalt:
-            "Die Frist beginnt nicht, bevor der Unternehmer ordnungsgemäß über das Widerrufsrecht unterrichtet hat (§ 356 Abs. 3 Satz 1 BGB). Das Widerrufsrecht erlischt spätestens zwölf Monate und 14 Tage nach dem gesetzlichen Fristbeginn (§ 356 Abs. 4 Satz 1 BGB). Bei getrennt gelieferten Waren oder Teilsendungen beginnt die Frist mit dem Erhalt der letzten Ware oder Teilsendung (§ 356 Abs. 2 Nr. 1 Buchst. b und c BGB).",
+            "Beim Warenkauf erlischt das Widerrufsrecht spätestens zwölf Monate und 14 Tage nach dem maßgeblichen Warenerhalt. Eine nachgeholte Belehrung verschiebt diese Grenze nicht.",
+        },
+        {
+          titel: "Maßgeblicher Warenerhalt",
+          text: "Es zählt die Übergabe an Sie oder einen von Ihnen benannten Dritten außer dem Frachtführer. Bei einer einheitlichen Bestellung mit getrennten Lieferungen zählt die letzte Ware, bei Teilsendungen das letzte Stück, bei regelmäßiger Lieferung über einen festgelegten Zeitraum die erste Ware. Die reguläre Widerrufsfrist beginnt frühestens mit ordnungsgemäßer Unterrichtung. Auch ohne Belehrung gilt beim Warenkauf die Höchstgrenze von zwölf Monaten und 14 Tagen ab dem maßgeblichen Warenerhalt.",
+          norm: "§ 356 Abs. 2–4 BGB, Art. 246a § 1 Abs. 2 Satz 1 Nr. 1 EGBGB",
         },
       ],
     },
@@ -1493,5 +1552,14 @@
     },
   };
 
+  for (const id of ["kaufmangel", "mietkaution"]) {
+    fristen[id].zeilen[0].quelle = ["§ 193 BGB bei Verjährung · BGH, 06.12.2007 – III ZR 146/07, Leitsatz b",
+      "https://recht.nulegal.eu/rechtsprechung/bgh/2007-12-06/iii-zr-146-07"];
+  }
+  for (const line of fristen.insolvenzantrag.zeilen) {
+    line.vorbehalt = "Der Antrag ist ohne schuldhaftes Zögern zu stellen. Ist eine rechtzeitige nachhaltige Beseitigung der Insolvenzreife aussichtslos oder die Sanierung gescheitert, rechtfertigt die Höchstfrist kein weiteres Zuwarten.";
+    line.quelle = ["BGH, 09.07.1979 – II ZR 211/76, BGHZ 75, 96, 111 f. zur damaligen Dreiwochenfrist",
+      "https://www.anwalt24.de/urteile/bgh/1979-07-09/ii-zr-211_76"];
+  }
   window.WEGWEISER = { start: "start", knoten, fristen };
 })();

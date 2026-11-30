@@ -9,6 +9,9 @@
     set hash(value) {
       parent.location.hash = "#detail/" + value.replace(/^#/, "");
     },
+    replace(value) {
+      parent.location.replace("#detail/" + value.replace(/^#/, ""));
+    },
     replaceState(_state, _unused, url) {
       parent.history.replaceState(
         parent.history.state,

@@ -1,11 +1,20 @@
 /* Bedienung auf dem Smartphone. Wird zuletzt geladen und ändert die Desktopansicht nicht. */
 
+.gebiets-kacheln { display: none; }
+@media screen and (max-width: 710px) {
+  .gebiets-kacheln { display: block; }
+  .gebiets-kacheln summary { display: list-item; min-height: 44px; padding: .7rem 0; cursor: pointer; color: var(--ink); }
+  .gebiets-raster { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; }
+  .gebiets-raster button { min-height: 48px; border: 1px solid #bdcad5; border-radius: .35rem; padding: .65rem; font: 600 .88rem/1.3 var(--sans); text-align: left; color: var(--ink); background: linear-gradient(#fff, #edf1f5); overflow-wrap: anywhere; }
+  .gebiets-raster button[aria-pressed="true"] { color: #fff; border-color: #314e62; background: #314e62; }
+}
+
 /* Die Prüfung steht vor der Auswahlspalte, das Ergebnis darunter. */
 @media (max-width: 710px) {
   .click-layout { display: flex; flex-direction: column; align-items: stretch; }
   .click-tree { order: 0; }
   .click-status { order: 1; }
-  .click-picker { order: 2; border-bottom: 0; border-top: 1px solid var(--line); }
+  .click-picker { order: 2; border-bottom: 0; border-top: 1px solid var(--line); overflow-x: clip; }
 }
 
 /* Ergebnisleiste: Der Prüfstand bleibt beim Durchklicken am unteren Rand sichtbar. */

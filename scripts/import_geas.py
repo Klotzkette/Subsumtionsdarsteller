@@ -95,6 +95,12 @@ def catalogue(content, law, *, extra_articles=()):
     doc = ET.fromstring(content)
     for node in doc.iter():
         node.tag = node.tag.rsplit("}", 1)[-1]
+        preceding = node.text
+        for child in node:
+            if (preceding and preceding[-1].isdigit() and child.get("class") == "superscript"
+                    and child.text and re.fullmatch(r"[0-9]+", child.text)):
+                child.text = child.text.translate(str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹"))
+            preceding = child.tail
         if node.tag == "img":
             if official_journal and node.get("src") == "europeanflag.gif":
                 continue

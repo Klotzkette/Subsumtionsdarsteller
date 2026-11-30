@@ -188,6 +188,7 @@
               (claim || state.relationRole === "claim"),
             defenses: ctx.defenses,
             counterAvailable: ctx.counterAvailable,
+            sharesClickAnswers: true,
             onChange(next) {
               // The click check shows the same case: carry the pleading on a feature over.
               for (const [key, fact] of Object.entries(next.facts || {})) {

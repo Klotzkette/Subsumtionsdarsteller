@@ -20,6 +20,21 @@ assert.equal(schema.relationsprofil, "zivil");
 assert.equal(schema.ergaenzung, true);
 const [picker] = schema.checks;
 assert.equal(picker.branches.length, catalogue.length);
+// A judgment may be reversed while the provision, or another version of it,
+// remains in force. The version controls the link to the local statute.
+const citationFixture = {
+  window: {
+    BGB_NORMS: [{ id: "823" }],
+    SCHUTZNORMEN: [
+      { id: "urteil", law: "BGB", norm: "§ 823 BGB", status: "offen", grenze: "Das Urteil wurde aufgehoben." },
+      { id: "norm", law: "BGB", norm: "§ 823 BGB", status: "offen", fassung: "aufgehoben" },
+    ],
+  },
+};
+vm.runInNewContext(read("data/schutzpruefung.js"), citationFixture);
+const [references] = citationFixture.window.KLICK_PFADE.BGB["823"];
+assert.equal(references.checks[0].branches[0].normVerweis, "BGB:823");
+assert.equal(references.checks[0].branches[1].normVerweis, undefined);
 assert.equal(new Set(picker.branches.map((b) => b.label)).size, catalogue.length, "Auswahleinträge müssen unterscheidbar sein");
 for (const [key, label] of [["anerkannt", "anerkannt"], ["verneint", "gerichtlich abgegrenzt"], ["offen", "ungeklärt"]]) {
   const count = catalogue.filter((entry) => entry.status === key).length;

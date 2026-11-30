@@ -29,12 +29,13 @@
     outcome: "no",
     negativeConclusion,
   });
-  function add(law, id, title, obersatz, conclusion, checks) {
+  function add(law, id, title, obersatz, conclusion, checks, sources) {
     ((catalog[law] ||= {})[id] ||= []).push({
       title,
       obersatz,
       conclusion,
       checks,
+      ...(sources ? { sources } : {}),
       ergaenzung: true,
     });
   }
@@ -274,6 +275,10 @@
       ),
       guilt(),
     ],
+    [{
+      label: "BGH, Beschluss vom 07.10.2025 – 6 StR 347/25, Rn. 2 zur Bezeichnung des § 250 Abs. 2 StGB im Schuldspruch",
+      url: "https://www.rechtsprechung-im-internet.de/jportal/?quelle=jlink&docid=KORE729912025&psml=bsjrsprod.psml&doc.part=L",
+    }],
   );
   add(
     "StGB",
@@ -766,7 +771,7 @@
     "BGH",
     "2016-07-20",
     "VIII ZR 263/14",
-    "NJW 2016, 3231",
+    "Leitsätze 1 und 2, Rn. 12 und 21–22 (verpfändetes Sparguthaben)",
     "Der Anspruch auf Rückgabe der Mietsicherheit wird erst fällig, wenn eine angemessene Überlegungsfrist abgelaufen ist und dem Vermieter keine Forderungen aus dem Mietverhältnis mehr zustehen, wegen derer er sich aus der Sicherheit befriedigen darf.",
     "richterrecht",
   );
@@ -774,7 +779,7 @@
     "BGH",
     "2019-07-24",
     "VIII ZR 141/17",
-    "NJW 2019, 3371",
+    "Leitsätze a–c, Rn. 19–26",
     "Der Vermieter kann die Barkaution ausdrücklich oder durch schlüssiges Verhalten abrechnen und sich nach Mietende auch wegen streitiger Forderungen durch Aufrechnung aus ihr befriedigen.",
     "richterrecht",
   );
@@ -782,10 +787,13 @@
     "BGH",
     "2006-01-18",
     "VIII ZR 71/05",
-    "NJW 2006, 1422",
+    "Leitsatz, Rn. 9–12 und 15",
     "Ist eine Betriebskostennachforderung zu erwarten, darf der Vermieter einen angemessenen Teil der Kaution bis zum Ablauf der Abrechnungsfrist einbehalten.",
     "richterrecht",
   );
+  due.url = "https://www.rechtsprechung-im-internet.de/jportal/?quelle=jlink&docid=KORE308752016&psml=bsjrsprod.psml&doc.part=L";
+  settle.url = "https://www.rechtsprechung-im-internet.de/jportal/?quelle=jlink&docid=KORE313112019&psml=bsjrsprod.psml&doc.part=L";
+  retain.url = "https://lexetius.com/2006,359";
   add(
     "BGB",
     "551",
@@ -799,8 +807,8 @@
         "535",
       ),
       fact(
-        "Kaution geleistet",
-        "Hat der Mieter die Sicherheit in der zurückverlangten Höhe an den Vermieter geleistet?",
+        "Barkaution geleistet",
+        "Hat der Mieter die zurückverlangte Geldsumme als Barkaution geleistet? Bei einem zugunsten des Vermieters verpfändeten Sparguthaben geht es um die Freigabe der Sicherheit.",
       ),
       fact(
         "Mietverhältnis beendet und Mietsache zurückgegeben",
@@ -809,7 +817,7 @@
       ),
       choose(
         "Abrechnung des Vermieters",
-        "Hat der Vermieter über die Kaution abgerechnet, etwa ausdrücklich, durch Aufrechnung oder durch Klage wegen seiner Forderungen?",
+        "Ist dem Mieter eine abschließende Abrechnung über die Barkaution zugegangen? Sie kann auch schlüssig erfolgen, etwa durch Aufrechnung oder gerichtliche Geltendmachung ohne erkennbaren Vorbehalt weiterer Forderungen.",
         settled("Ja, er hat abgerechnet"),
         way(
           "Nein, noch nicht",
@@ -831,7 +839,7 @@
           "",
           fact(
             "Kein Zugriffsrecht in Höhe des verlangten Betrags",
-            "Bestehen die Gegenforderungen in Höhe des zurückverlangten Betrags nicht? Rechnet der Vermieter mit einer bestrittenen Forderung auf, kommt es darauf an, ob sie tatsächlich besteht. Mit verjährten Betriebskostennachforderungen darf er sich aus der Kaution nicht mehr befriedigen.",
+            "Bleibt der verlangte Saldo nach Berechnung aller wirksam aufgerechneten Gegenforderungen oder noch zulässigen Einbehalte offen? Auch eine bestrittene Forderung kann zur Aufrechnung gestellt werden, muss aber bestehen. Bei verjährten Forderungen ist die frühere Aufrechnungslage nach § 215 BGB zu prüfen. Die Pfandverwertung unterliegt eigenen Regeln.",
             "387",
             settle,
           ),

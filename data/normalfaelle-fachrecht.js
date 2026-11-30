@@ -16,20 +16,27 @@
     "https://www.bverwg.de/de/230115B7VR6.14.0", "Rn. 8 zum allgemeinen Maßstab des § 80 Abs. 5 VwGO");
   const deposit = decision("BVerwG", "23.11.2011", "8 C 18.10",
     "https://www.bverwg.de/231111U8C18.10.0", "Rn. 14");
+  const rang = bgh("12.12.2019", "IX ZR 77/19", "KORE303102020", "Rn. 19–20");
+  const besicherung = {
+    ...decision("BGH", "23.11.2010", "VI ZR 245/09",
+      "https://www.anwalt24.de/urteile/bgh/2010-11-23/vi-zr-245_09", "Rn. 14"),
+    herkunft: "richterrecht",
+    aussage: "Der BGH leitet aus dem Gesetzeszweck eine ungeschriebene Ausnahme für banküblich besicherte Rückzahlungsansprüche ab.",
+  };
   const transfer = bgh("09.01.2025", "3 StR 111/24", "KORE706082025", "Rn. 39–40");
   const suspicious = decision("OLG Frankfurt am Main", "29.05.2024", "3 U 192/23",
     "https://de.openlegaldata.io/case/olghe-2024-05-29-3-u-19223",
     "Gründe II mit Bezug auf den abgedruckten Hinweisbeschluss vom 15.04.2024, dort zur Meldeberechtigung unter b) aa)");
 
-  function example(law, id, label, basis, obersatz, conclusion, checks, citation) {
+  function example(law, id, label, basis, obersatz, conclusion, checks, ...citations) {
     const book = (paths[law] ||= {});
     const title = "Normalfall · " + label;
     (book[id] ||= []).push({
       title, obersatz, conclusion, checks, ergaenzung: true,
-      sources: [{
+      sources: citations.map((citation) => ({
         label: citation.gericht + ", " + citation.datum + " – " + citation.az + ", " + citation.fundstelle,
         url: citation.url,
-      }],
+      })),
     });
     return { law, id, path: title, label, basis, claim: false };
   }
@@ -106,7 +113,12 @@
     "Das bestätigte Einlagengeschäft im Inland unterliegt dem Erlaubnisvorbehalt.",
     [
       fact("Annahme von Publikumsgeldern", "Nimmt der Betreiber fremde Gelder des Publikums für eigene Zwecke entgegen?", "KWG:1"),
-      fact("Unbedingte Rückzahlung", "Steht den Geldgebern die Rückzahlung unabhängig vom Geschäftserfolg des Betreibers zu, also ohne Verlustbeteiligung und ohne wirksame qualifizierte Nachrangabrede, und ist der Anspruch weder in Inhaber- oder Orderschuldverschreibungen verbrieft noch banküblich besichert?", "KWG:1", deposit),
+      { label: "Rückzahlungsanspruch und Ausnahmen", all: [
+        fact("Fester Rückzahlungsanspruch", "Ist den Geldgebern die Rückzahlung bei Fälligkeit unabhängig vom Geschäftserfolg und ohne weitere Bedingung versprochen?", "KWG:1", deposit),
+        fact("Kein wirksamer qualifizierter Rangrücktritt", "Fehlt eine wirksame Abrede, die Zahlungen schon vor der Insolvenz auf ungebundenes Vermögen und im Insolvenzverfahren auf einen Nachrang gegenüber allen gewöhnlichen Insolvenzgläubigern beschränkt? Bei einer AGB-Klausel sind Einbeziehung und Wirksamkeit zu prüfen.", "KWG:1", rang),
+        fact("Keine Verbriefung in Inhaber- oder Orderschuldverschreibungen", "Fehlt eine Verbriefung des Rückzahlungsanspruchs in Inhaber- oder Orderschuldverschreibungen?", "KWG:1"),
+        fact("Keine bankübliche Besicherung", "Fehlt für den Rückzahlungsanspruch eine bankübliche Besicherung?", "KWG:1", besicherung),
+      ] },
       {
         label: "Betrieb im Inland", any: [
           fact("Gewerbsmäßiges Betreiben", "War die Tätigkeit im Inland auf gewisse Dauer und die Erzielung von Gewinn angelegt? Ein tatsächlich erzielter Gewinn ist hierfür entbehrlich.", "KWG:32", deposit),
@@ -114,7 +126,7 @@
         ],
       },
       fact("Anwendungsbereich der Erlaubnis", "Gilt der deutsche Erlaubnisvorbehalt für diesen Betreiber, ohne einschlägige Bereichsausnahme, Freistellung oder grenzüberschreitende Berechtigung?", "KWG:2"),
-    ], deposit);
+    ], deposit, rang, besicherung);
 
   const remittance = example("ZAG", "10", "Geld für einen benannten Empfänger weiterleiten", "§ 10 Abs. 1, § 1 Abs. 1 Satz 2 Nr. 6 ZAG",
     "Ein selbständiger Anbieter nimmt Kundengeld zur Weiterleitung an Dritte entgegen. Dafür könnte eine Erlaubnis als Zahlungsinstitut erforderlich sein.",

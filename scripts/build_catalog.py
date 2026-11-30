@@ -73,10 +73,11 @@ def law_registers(bgb_registers):
         eu_json = eu_source.split("Object.assign(window.GESETZE,", 1)[1].strip().removesuffix(");")
         laws.update(json.loads(eu_json))
     scopes = {
-        "Zivil- und Wirtschaftsrecht": ("WEG", "AGG", "HGB", "GmbHG", "AktG", "InsO", "StaRUG", "ZPO", "UWG", "GWB",
+        "Zivil- und Wirtschaftsrecht": ("EGBGB", "WEG", "AGG", "HGB", "GmbHG", "AktG", "InsO", "StaRUG", "ZPO", "UWG", "GWB",
+                                       "MarkenG", "DesignG", "MaBV", "AbschlagsV", "HOAI", "BetrKV", "HeizkostenV", "WoFlV",
                                        "RVG", "GVG", "GKG", "FamGKG", "GNotKG", "JVEG", "GvKostG", "ArbGG", "FamFG", "KSchG",
                                        "PatG", "PatKostG", "WBVG", "PflegeZG", "FPfZG"),
-        "Strafrecht und Strafprozess": ("StGB", "StPO", "OWiG", "StVollzG"),
+        "Strafrecht und Strafprozess": ("StGB", "StPO", "OWiG", "StVollzG", "WiStG"),
         "Öffentliches Recht und Finanzaufsicht": ("GG", "VwVfG", "VwGO", "KWG", "ZAG", "WpIG", "KI-VO",
                                                  "FGO", "SGG", "BVerfGG", "UVgO", "AO", "SGB VI", "AufenthG", "AufenthV", "AsylG", "AsylbLG",
                                                  "FreizügG/EU", "StAG", "AZRG", "BeschV", "IntV", "AsylVfVO",

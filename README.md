@@ -11,7 +11,7 @@ Die Startseite bietet zwei Wege. Wer das Rechtsgebiet kennt, wählt den Rechtsbe
 
 ## In Fragen zum Einstieg
 
-Der Frage-Antwort-Einstieg ist rein regelbasiert und geschlossen: Es gibt keine Freitextfelder, und jeder Weg endet bei einer Prüfung. Die letzte Antwort jeder Frage lautet „Nichts davon passt“ und öffnet den Themenkatalog des Rechtsgebiets oder die Auswahl nach Gesetz und Vorschrift. Auf diesem Weg ist jede der 14.005 eingebundenen Vorschriften erreichbar. Die bisherigen Antworten stehen als „Ihr Weg“ über der Frage und lassen sich einzeln ändern. Der Weg steht in der Adresse, sodass Browser-Zurück, Neuladen und Direktlinks denselben Stand zeigen.
+Der Frage-Antwort-Einstieg ist rein regelbasiert und geschlossen: Es gibt keine Freitextfelder, und jeder Weg endet bei einer Prüfung. Die letzte Antwort jeder Frage lautet „Nichts davon passt“ und öffnet den Themenkatalog des Rechtsgebiets oder die Auswahl nach Gesetz und Vorschrift. Auf diesem Weg ist jede der 14.847 eingebundenen Vorschriften erreichbar. Die bisherigen Antworten stehen als „Ihr Weg“ über der Frage und lassen sich einzeln ändern. Der Weg steht in der Adresse, sodass Browser-Zurück, Neuladen und Direktlinks denselben Stand zeigen.
 
 | Anliegen in Alltagssprache | Prüfung am Ende des Wegs |
 | --- | --- |
@@ -128,7 +128,7 @@ Die Tarife beginnen im Juli 2004, August 2013, Januar 2021 und Juni 2025. Für d
 
 ## Gesetzesbestand und Quellen
 
-Die Anwendung enthält alle fünf Bücher des BGB mit 2.484 Vorschriften sowie 11.521 Vorschriften, Artikel und Anlagen aus 69 weiteren Regelwerken. Zu den europäischen Gesetzestexten führt die angegebene konsolidierte Fassung auf EUR-Lex. Alle eingebundenen Texte lassen sich am Wortlaut prüfen. Ausgewählte Normen haben zusätzlich fachlich ausgearbeitete Prüfpfade mit eigenen Tatbestandsmerkmalen, etwa für die Rückerstattung einer nicht autorisierten Zahlung, den Handelskauf oder die AGB-Kontrolle. „Gesetzestext und Quelle“ zeigt den eingebundenen Wortlaut, den Stand der jeweiligen Quelle und den Link zur amtlichen Quelle. [BGB-Quellenstand](data/README.md) · [Normkatalog aller vier Bereiche im GitHub-Dateibetrachter](katalog/README.md) · [Import der weiteren Gesetze](scripts/import_gesetze.py)
+Die Anwendung enthält alle fünf Bücher des BGB mit 2.484 Vorschriften sowie 12.363 Vorschriften, Artikel und Anlagen aus 79 weiteren Regelwerken. Zu den europäischen Gesetzestexten führt die angegebene konsolidierte Fassung auf EUR-Lex. Alle eingebundenen Texte lassen sich am Wortlaut prüfen. Ausgewählte Normen haben zusätzlich fachlich ausgearbeitete Prüfpfade mit eigenen Tatbestandsmerkmalen, etwa für die Rückerstattung einer nicht autorisierten Zahlung, den Handelskauf oder die AGB-Kontrolle. „Gesetzestext und Quelle“ zeigt den eingebundenen Wortlaut, den Stand der jeweiligen Quelle und den Link zur amtlichen Quelle. [BGB-Quellenstand](data/README.md) · [Normkatalog aller vier Bereiche im GitHub-Dateibetrachter](katalog/README.md) · [Import der weiteren Gesetze](scripts/import_gesetze.py)
 
 ## Betrieb und Falldaten
 
@@ -161,7 +161,11 @@ python3 scripts/bedienung-browser-test.py file:///absoluter/Pfad/Subsumtionsdars
 
 Der Schutzgesetzprüfer enthält 209 Fallgruppen zu § 823 Abs. 2 BGB. In 158 davon ist der Individualschutz im beschriebenen Umfang durch eine hinterlegte Gerichtsentscheidung bejaht; darunter sind Entscheidungen von Instanzgerichten. 38 Fallgruppen sind gerichtlich verneint oder abgegrenzt, sieben offen und sechs betreffen eigenständige Haftungsregeln. Ein Bestand von 500 verschiedenen anerkannten Schutzgesetzen ist nicht belegt. Randnummern und Fundstellen sind nicht durchgehend am Volltext nachgeprüft.
 
-Markengesetz, Designgesetz, Makler- und Bauträgerverordnung, HOAI, Betriebskostenverordnung und Heizkostenverordnung sind noch nicht eingebunden. Der Import setzt den Abruf der amtlichen XML-Fassungen von gesetze-im-internet.de voraus. Den Arbeitsstand und die nächsten Schritte beschreibt die [Übergabe](UEBERGABE.md).
+Im Marken- und Designrecht führen eigene Prüfbäume von der behaupteten Verletzung zu Unterlassung, Auskunft oder Schadensersatz. Schutzvoraussetzungen, Benutzung und Nichtigkeit lassen sich getrennt aufrufen. [Marken- und Designrecht](https://klotzkette.github.io/Subsumtionsdarsteller/#markendesign)
+
+Bei einer Bauträgerrate lässt sich aus § 650v BGB in den Ratenplan oder zur Prüfung der angebotenen Sicherheit wechseln. Beim Architektenhonorar stehen Honorarvereinbarung, Leistungsphase und Fälligkeit zur Wahl. Die Wohnraummiete umfasst unter anderem Betriebskosten, Heizkostenkürzung, Modernisierung, Staffel- und Indexmiete. Die Verweise auf AbschlagsV und EGBGB funktionieren auch offline. [Bau- und Architektenrecht](https://klotzkette.github.io/Subsumtionsdarsteller/#baurecht) · [Wohnraummiete im Frage-Antwort-Einstieg](https://klotzkette.github.io/Subsumtionsdarsteller/#wegweiser=2)
+
+Eine Frist aus dem Frage-Antwort-Einstieg kann am zugehörigen Merkmal gespeichert und wieder gelöst werden. So bleibt zum Beispiel das berechnete Ende der Klagefrist beim jeweiligen Prüfschritt sichtbar. Die Antwort zum Merkmal gibt der Nutzer selbst.
 
 ## Lizenz und Haftung
 

@@ -44,7 +44,7 @@
       if (!Number.isInteger(index) || index < 0) break;
       let next, label;
       if (node.type === "frage") {
-        const answer = data.knoten[node.id].antworten[index];
+        const answer = data.knoten[node.id].antworten.find((a, i) => (a[3] ?? i) === index);
         if (!answer) break;
         label = answer[0];
         Object.assign(flags, answer[2] || {});
@@ -156,17 +156,42 @@
                 ", ist noch nicht verstrichen (Feiertage sind nicht berücksichtigt)."
               : "."),
           norm: line.norm,
+          quelle: line.quelle,
           vorbehalt:
             (line.vorbehalt || "") +
             (line.werktag
               ? weekend
-                ? " Der Tag ist ein Sonnabend oder Sonntag; eine Verlängerung bis zum nächsten Werktag kommt in Betracht (§ 193 BGB, im Prozess § 222 Abs. 2 ZPO)."
-                : " Gesetzliche Feiertage prüft die Rechenhilfe nicht; fällt der Tag auf einen Feiertag, kommt der nächste Werktag in Betracht (§ 193 BGB, im Prozess § 222 Abs. 2 ZPO)."
+                ? " Der Tag ist ein Sonnabend oder Sonntag. Die Frist endet am nächsten Werktag, frühestens am " + formatDate(shifted) + ". Gesetzliche Feiertage am maßgeblichen Ort sind gesondert zu prüfen (§ 193 BGB, im Prozess § 222 Abs. 2 ZPO)."
+                : " Gesetzliche Feiertage prüft die Rechenhilfe nicht. Ist dieser Tag am maßgeblichen Ort ein gesetzlicher Feiertag, endet die Frist am nächsten Werktag (§ 193 BGB, im Prozess § 222 Abs. 2 ZPO)."
               : ""),
         };
       })
       .filter(Boolean);
     return { frage: rule.frage, feld: rule.feld, lines };
+  }
+
+  // Only the period for this concrete issue can be adopted. In particular,
+  // the landlord's six-month period is not the tenant's deposit repayment deadline.
+  const fristMerkmale = {
+    kaufmangel: {
+      "BGB:439": { "Verjährung eingetreten": 0 },
+      "BGB:214": { "Verjährter Anspruch": 0 },
+    },
+    mietkaution: { "BGB:551": { "Gegenforderungen des Vermieters": 0 } },
+    mieterhoehung: { "BGB:558": { "Durchsetzung · § 558b BGB": 1, "Klagefrist": 2 } },
+    betriebskosten: { "BGB:556": { "Abrechnungsfrist · § 556 Abs. 3 Satz 2 und 3 BGB": 0 } },
+    anfechtung123: { "BGB:124": { "Jahresfrist": 0 } },
+    widerruf: { "BGB:357": { "Widerruf erklärt": 0 } },
+    testament: { "BGB:2082": { "Die Anfechtung kann nur binnen Jahresfrist erfolgen.": 0 } },
+    insolvenzantrag: { "InsO:15a": { "Zahlungsunfähigkeit": 0, "Überschuldung": 1 } },
+    kuendigung: { "KSchG:4": { "Drei Wochen": 0 } },
+    wegBeschluss: { "WEG:44": { "Rechtzeitige Klageerhebung": 0, "Anfechtungsgrund rechtzeitig eingeführt": 1 } },
+  };
+  function fristAmMerkmal(input, law, id, label) {
+    const index = fristMerkmale[input?.aid]?.[law + ":" + id]?.[label];
+    if (!Number.isInteger(index) || !parseDate(input.date)) return null;
+    const line = frist(input.aid, input.date, input.flags).lines[index];
+    return line?.ende ? line : null;
   }
 
   // Prüft, dass jeder Weg bei einer vorhandenen Prüfung, einem Katalog oder einer Seite endet.
@@ -181,6 +206,10 @@
       if (!node) return problems.push("Knoten fehlt: " + id);
       if (!node.frage || !node.antworten?.length) problems.push("Frage ohne Antworten: " + id);
       const labels = new Set();
+      const tokens = node.antworten?.map((answer, i) => answer[3] ?? i) || [];
+      if (new Set(tokens).size !== tokens.length) problems.push("Doppelte Antwortadresse: " + id);
+      const exit = node.antworten?.at(-1)?.[1];
+      if (!exit?.katalog && !exit?.gesetz) problems.push("Katalog oder Gesetzesauswahl als letzter Weg fehlt: " + id);
       for (const [label, next, flags] of node.antworten || []) {
         if (!label || labels.has(label)) problems.push("Doppelte oder leere Antwort in " + id + ": " + label);
         labels.add(label);
@@ -290,7 +319,7 @@
       const question = data.knoten[node.id];
       heading.textContent = question.frage;
       if (question.hilfe) extra.push(el("p", "wegweiser-hilfe", question.hilfe));
-      question.antworten.forEach(([label], index) => list.append(choice(label, index)));
+      question.antworten.forEach(([label, , , token], index) => list.append(choice(label, token ?? index)));
     } else if (node.type === "katalog" && node.group == null) {
       heading.textContent = "Welches Themenfeld trifft zu?";
       extra.push(el("p", "wegweiser-hilfe", G().domains[node.domain][0]));
@@ -403,6 +432,7 @@
 
       const key = here.join(".");
       let summary = "";
+      let deadline;
       if (spec.frist) {
         const help = frist(spec.frist, "", flags);
         const section = el("div", "wegweiser-frist");
@@ -420,6 +450,7 @@
         const update = () => {
           dates.set(key, input.value);
           const result = frist(spec.frist, input.value, flags);
+          deadline = parseDate(input.value) ? { aid: spec.frist, date: input.value, flags } : null;
           output.replaceChildren();
           summary = "";
           for (const line of result.lines) {
@@ -427,6 +458,13 @@
             row.append(el("strong", "", line.titel), el("p", "", line.text));
             if (line.stand) row.append(el("p", "wegweiser-stand", line.stand));
             row.append(el("p", "wegweiser-quelle", line.norm));
+            if (line.quelle) {
+              const source = el("a", "wegweiser-quelle", line.quelle[0]);
+              source.href = line.quelle[1];
+              source.target = "_blank";
+              source.rel = "noreferrer";
+              row.append(source);
+            }
             if (line.vorbehalt) row.append(el("p", "wegweiser-vorbehalt", line.vorbehalt.trim()));
             output.append(row);
             if (line.ende) summary += " " + line.titel + ": " + line.text + " (" + line.norm + ")";
@@ -447,6 +485,11 @@
           return other && { law: cLaw, id: cId, variant: other.variant, label };
         })
         .filter(Boolean);
+      const limit = { anfechtung123: ["BGB", "124"], testament: ["BGB", "2082"] }[spec.frist];
+      if (limit) {
+        const other = resolveZiel(limit);
+        if (other) companions.push({ law: other.law, id: other.id, variant: other.variant, label: "Anfechtungsfrist prüfen" });
+      }
       const open = (relation) =>
         onOpen({
           law,
@@ -457,6 +500,7 @@
           companions,
           topic: "wegweiser-" + key,
           topicLabel: (spec.satz + summary).trim(),
+          deadline,
           relation,
         });
       const actions = el("div", "wegweiser-actions");
@@ -498,5 +542,5 @@
     return { heading, state };
   }
 
-  window.Wegweiser = { PREFIX, parse, address, walk, resolveZiel, frist, addPeriod, parseDate, formatDate, check, mount };
+  window.Wegweiser = { PREFIX, parse, address, walk, resolveZiel, frist, fristAmMerkmal, addPeriod, parseDate, formatDate, check, mount };
 })();

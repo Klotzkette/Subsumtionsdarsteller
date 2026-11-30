@@ -53,6 +53,7 @@ def relation_checks(page, base):
     expect(page.locator("#subject h1")).to_be_visible()
     page.locator("#show-relation").click()
     expect(dialog).to_be_visible()
+    expect(dialog).to_contain_text("Die Klickprüfung übernimmt Ihre Ausgangsannahmen")
     page.go_back()
     expect(dialog).to_be_hidden()
     assert fragment(page).startswith("#BGB:433"), fragment(page)
@@ -122,6 +123,11 @@ def detail_checks(page, base, offline):
     dialog = scope.locator("#relations-dialog")
     scope.get_by_role("button", name="Als Relation anzeigen").first.click()
     expect(dialog).to_be_visible()
+    page.go_back()
+    expect(dialog).to_be_hidden()
+    assert fragment(page) == start, fragment(page)
+    scope.get_by_role("button", name="Als Relation anzeigen").first.click()
+    expect(dialog).to_be_visible()
     dialog.locator("a, button").filter(has_text=re.compile(r"^§ ?145")).first.click()
     page.wait_for_function("target => decodeURIComponent(location.hash) === target", arg=sub)
     expect(dialog).to_be_hidden()
@@ -135,10 +141,50 @@ def detail_checks(page, base, offline):
     assert fragment(page) == start, fragment(page)
 
 
+def fee_dialog_back(page, base):
+    offline = base.startswith("file:")
+    page.goto(base + "#start")
+    page.goto(base + "#kosten/gericht" if offline else base.rsplit("/", 1)[0] + "/kosten.html#gericht")
+    scope = page.frame_locator("#offline-costs") if offline else page
+    scope.locator("#court-relation").click()
+    dialog = scope.locator("#relations-dialog")
+    expect(dialog).to_be_visible()
+    page.go_back()
+    expect(dialog).to_be_hidden()
+    expect(scope.locator("#court-relation")).to_be_visible()
+
+
+def deadline_checks(page, base):
+    page.goto(base + "#start")
+    page.get_by_text("Miete und Wohnung: Kaution, Mängel, Kündigung oder Miethöhe", exact=True).click()
+    page.get_by_text("Streit um die Betriebskostenabrechnung", exact=True).click()
+    page.locator("#wegweiser-datum").fill("2025-12-31")
+    page.locator("#wegweiser-oeffnen").click()
+    page.locator('[data-view="menus"]').click()
+    row = page.locator("#checks details.decision-fold").filter(has=page.locator(".frist-am-merkmal")).first
+    if not row.evaluate("n => n.open"):
+        row.locator(":scope > summary").click()
+    note = row.locator(".frist-am-merkmal")
+    note.locator("summary").click()
+    expect(note).to_contain_text("31.12.2026")
+    note.get_by_role("button", name="Frist für dieses Merkmal übernehmen").click()
+    expect(note.locator("summary")).to_have_text("Übernommene Frist")
+    expect(row.locator("select[data-branch]").first).to_have_value("-1")
+    page.reload(timeout=90000)
+    expect(note).to_contain_text("31.12.2026")
+    note.get_by_role("button", name="Zuordnung lösen").click()
+    expect(note.locator("summary")).to_have_text("Frist aus dem Einstieg")
+
+
 def phone_checks(page, base):
     """On a phone the check comes first and the status strip stays in view."""
     page.goto(base + "#start", timeout=90000)
     page.evaluate("localStorage.clear(); sessionStorage.clear()")
+    tiles = page.locator(".gebiets-kacheln")
+    tiles.locator("summary").click()
+    tiles.get_by_role("button", name="Marken- und Designrecht").click()
+    expect(page.locator("#grundlagen-area")).to_have_value("markendesign")
+    expect(page.locator("#grundlagen-rule")).to_be_focused()
     page.goto(base + "#wegweiser=2.0")
     expect(page.locator("#wegweiser-oeffnen")).to_be_in_viewport()
     page.locator(".wegweiser-frist input[type=date]").fill("2026-08-31")
@@ -147,6 +193,11 @@ def phone_checks(page, base):
     expect(page.locator(".wegweiser-frist input[type=date]")).to_have_value("2026-08-31")
     page.locator("#wegweiser-oeffnen").click()
     expect(page.locator("#subject h1")).to_be_in_viewport()
+    positions = page.evaluate("""() => [
+        document.querySelector('#checks .choices').getBoundingClientRect().bottom,
+        document.querySelector('#result-strip').getBoundingClientRect().top
+    ]""")
+    assert positions[0] <= positions[1] + 1, positions
     page.locator("#checks label:has(input[value=no])").first.click()
     strip = page.locator("#result-strip")
     expect(strip).to_be_in_viewport()
@@ -181,15 +232,18 @@ def phone_checks(page, base):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("url")
+    parser.add_argument("--engine", choices=["chromium", "webkit"], default="chromium")
     args = parser.parse_args()
     offline = args.url.startswith("file:")
     with sync_playwright() as pw:
         # CHROMIUM_PATH overrides the system browser; without either, Playwright uses its own.
         chromium = os.environ.get("CHROMIUM_PATH") or ("/usr/bin/chromium" if os.path.exists("/usr/bin/chromium") else None)
         opts = {"args": ["--no-sandbox"], **({"executable_path": chromium} if chromium else {})}
-        with pw.chromium.launch(**opts) as browser:
+        if args.engine == "webkit":
+            opts = {"executable_path": pw.webkit.executable_path}
+        with getattr(pw, args.engine).launch(**opts) as browser:
             for size, mobile, parts in (
-                ({"width": 1366, "height": 900}, False, (click_checks, relation_checks, None)),
+                ({"width": 1366, "height": 900}, False, (click_checks, relation_checks, None, fee_dialog_back, deadline_checks)),
                 ({"width": 360, "height": 740}, True, (phone_checks,)),
             ):
                 context = browser.new_context(viewport=size, is_mobile=mobile, has_touch=mobile, locale="de-DE")
