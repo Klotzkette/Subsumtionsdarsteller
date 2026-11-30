@@ -49,7 +49,7 @@
     "Wer bereits bei Beginn des Tankens nicht zahlen will, könnte einen vollendeten oder versuchten Betrug begehen.",
     "Die strafrechtliche Einordnung der unbezahlten Tankfüllung folgt aus dem bestätigten Verlauf.",
     [
-      fact("Erklärte Zahlungsbereitschaft", "War im üblichen Selbstbedienungsbetrieb nach dem Tanken zu zahlen und spiegelte die Person bei der Entnahme Zahlungsbereitschaft vor, obwohl sie bereits dann nicht zahlen wollte? Fasste sie den Entschluss erst nach dem Tanken, scheidet Betrug aus; dann kommt allenfalls Unterschlagung (§ 246 StGB) in Betracht.", "StGB:263", fraud),
+      fact("Erklärte Zahlungsbereitschaft", "War im üblichen Selbstbedienungsbetrieb nach dem Tanken zu zahlen und spiegelte die Person bei der Entnahme Zahlungsbereitschaft vor, obwohl sie bereits dann nicht zahlen wollte? Fasste sie den Entschluss erst nach dem Tanken, scheidet ein Betrug durch den Tankvorgang aus; dann kommt allenfalls Unterschlagung (§ 246 StGB) in Betracht.", "StGB:263", fraud),
       fact("Täuschungs- und Bereicherungsabsicht", "Wollte die Person das Personal im Vertrauen auf Bezahlung zur Kraftstoffabgabe veranlassen und sich oder einem Dritten durch den entsprechenden Vermögensnachteil einen rechtswidrigen Vorteil verschaffen?", "StGB:263"),
       {
         label: "Wahrnehmung beim Tanken", question: "Welcher Geschehensablauf ist festgestellt?",
@@ -88,7 +88,7 @@
       {
         label: "Vollziehungsanordnung und Begründung", question: "Was ist zur behördlichen Anordnung der sofortigen Vollziehung festgestellt?", ref: "VwGO:80",
         branches: [
-          { label: "Angeordnet und einzelfallbezogen schriftlich begründet", checks: [
+          { label: "Angeordnet und einzelfallbezogen schriftlich begründet oder Begründung nach § 80 Abs. 3 Satz 2 VwGO entbehrlich", checks: [
               fact("Offener Ausgang der Hauptsache", "Lassen sich die Erfolgsaussichten des Rechtsbehelfs auch nach summarischer Prüfung wegen der Dringlichkeit oder Komplexität nicht hinreichend beurteilen?", "VwGO:80", interim),
               fact("Folgenvergleich", "Wiegen die konkreten Nachteile für den Betrieb bei sofortigem Vollzug schwerer als die Gefahren für die Allgemeinheit oder Dritte bei einem Aufschub, jeweils für den Fall des späteren gegenteiligen Urteils?", "VwGO:80", interim),
             ],
@@ -129,7 +129,7 @@
 
   const bankReport = example("GwG", "43", "Meldepflicht einer Bank bei möglicher strafbarer Herkunft", "§ 43 Abs. 1 Satz 1 Nr. 1 GwG",
     "Bei der Prüfung eines Kundenkontos könnte die Bank auf Tatsachen gestoßen sein, die eine Verdachtsmeldung wegen der möglichen Herkunft von Geldern aus einer Straftat erfordern.",
-    "Der Sachverhalt ist unabhängig vom Betrag unverzüglich der Zentralstelle für Finanztransaktionsuntersuchungen zu melden. Die gemeldete Transaktion darf grundsätzlich erst nach Zustimmung oder nach Ablauf des dritten Werktags nach dem Abgangstag der Meldung durchgeführt werden (§ 46 Abs. 1 GwG). Der Vertragspartner darf von der Meldung nicht in Kenntnis gesetzt werden (§ 47 Abs. 1 GwG).",
+    "Der Sachverhalt ist unabhängig vom Betrag unverzüglich der Zentralstelle für Finanztransaktionsuntersuchungen zu melden. Die gemeldete Transaktion darf grundsätzlich erst nach Zustimmung oder nach Ablauf des dritten Werktags nach dem Abgangstag der Meldung durchgeführt werden (§ 46 Abs. 1 GwG). Der Vertragspartner, der Auftraggeber der Transaktion und sonstige Dritte dürfen von der Meldung nicht in Kenntnis gesetzt werden (§ 47 Abs. 1 GwG).",
     [
       fact("Verpflichtete Bank", "Handelt es sich um ein nach § 2 GwG verpflichtetes Kreditinstitut?", "GwG:2"),
       fact("Bezug zum Vermögensgegenstand", "Bezieht sich die fragliche Geschäftsbeziehung, das Maklergeschäft oder die Transaktion auf einen bestimmbaren Vermögensgegenstand?", "GwG:43"),

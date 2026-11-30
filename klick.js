@@ -1588,7 +1588,7 @@
       return [
         "no",
         "Diese Fallvariante trifft nicht zu",
-        "Eine tatsächliche Voraussetzung der gewählten Streitfrage liegt nach Ihrer Auswahl nicht vor.",
+        "Eine tatsächliche Voraussetzung der gewählten Fallvariante liegt nach Ihrer Auswahl nicht vor.",
       ];
     }
     if (value === "no")
