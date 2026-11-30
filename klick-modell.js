@@ -259,6 +259,36 @@
         ],
       ],
       [
+        "Gericht, Gebühren und Kosten",
+        [
+          ["Welches Zivilgericht ist zuständig?", "GVG", "23"],
+          ["Anwaltsvergütung bestimmen", "RVG", "2"],
+          ["Rahmengebühr bemessen", "RVG", "14"],
+          [
+            "Verfahrensgebühr im Vergütungsverzeichnis",
+            "RVG",
+            "Anlage 1",
+            "Verfahrensgebühr",
+          ],
+          ["Wertgebühr berechnen", "GKG", "34"],
+          [
+            "Kostenverzeichnis im Zivilprozess",
+            "GKG",
+            "Anlage 1",
+            "Zivilprozess erster Instanz",
+          ],
+          ["Verfahrenswert in Ehesachen", "FamGKG", "43"],
+          [
+            "Notargebühr beim Kaufvertrag",
+            "GNotKG",
+            "Anlage 1",
+            "Notarielle Beurkundung",
+          ],
+          ["Gerichtsvollzieherkosten prüfen", "GvKostG", "9"],
+          ["Zeugen- oder Sachverständigenvergütung", "JVEG", "1"],
+        ],
+      ],
+      [
         "Familie und Erbfolge",
         [
           ["Verwandtenunterhalt", "BGB", "1601"],

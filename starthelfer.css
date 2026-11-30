@@ -1,0 +1,115 @@
+.starthelfer {
+  margin: 0 0 1.1rem;
+  color: var(--ink, #172a24);
+  font: inherit;
+}
+.starthelfer-modes,
+.starthelfer-choices {
+  display: grid;
+  gap: 0.45rem;
+}
+.starthelfer-modes {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+.starthelfer-title {
+  display: none;
+}
+.guiding .starthelfer-title {
+  display: block;
+  margin: 0 0 1rem;
+  font: 500 clamp(1.65rem, 3vw, 2.35rem) / 1.16 var(--serif);
+}
+.starthelfer button {
+  min-height: 2.65rem;
+  font: inherit;
+  font-weight: 600;
+  white-space: normal;
+  text-align: left;
+  cursor: pointer;
+}
+.starthelfer-mode,
+.starthelfer-option {
+  width: 100%;
+  color: #193e32;
+  background: #fff;
+  border: 1px solid #b5c4b9;
+  border-radius: 0.45rem;
+  padding: 0.55rem 0.75rem;
+}
+.starthelfer-mode[aria-pressed="true"] {
+  color: #fff;
+  background: #173d33;
+  border-color: #173d33;
+}
+.starthelfer-option:hover,
+.starthelfer-mode[aria-pressed="false"]:hover {
+  border-color: #52765d;
+  background: #eff6ef;
+}
+.starthelfer-panel {
+  padding: 0.9rem 0 0.1rem;
+}
+.starthelfer-question {
+  margin: 0 0 0.65rem;
+  font-size: 1.02rem;
+  line-height: 1.35;
+}
+.starthelfer-citation {
+  color: #28573d;
+  font-weight: 650;
+  margin: 0;
+}
+.starthelfer-note {
+  margin: 0 0 0.35rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+.starthelfer-back,
+.starthelfer-link {
+  color: #345944;
+  background: transparent;
+  border: 0;
+  padding: 0.35rem 0.15rem;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.starthelfer-back {
+  margin-top: 0.25rem;
+}
+.starthelfer-open {
+  color: white;
+  background: #173d33;
+  border: 1px solid #173d33;
+  border-radius: 0.45rem;
+  padding: 0.6rem 0.78rem;
+}
+.starthelfer-findings {
+  min-width: 0;
+  border: 1px solid #cdd8cd;
+  border-radius: 0.45rem;
+  padding: 0.65rem;
+  margin: 0.5rem 0;
+}
+.starthelfer-findings legend {
+  font-weight: 650;
+  padding: 0 0.2rem;
+}
+.starthelfer-findings .starthelfer-finding {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  margin: 0.55rem 0;
+  font-size: 0.88rem;
+  font-weight: 400;
+  line-height: 1.45;
+}
+.starthelfer-finding input[type="checkbox"] {
+  flex: 0 0 auto;
+  width: 1rem;
+  height: 1rem;
+  margin: 0.15rem 0 0;
+}
+.starthelfer :focus-visible {
+  outline: 3px solid #976322;
+  outline-offset: 3px;
+}

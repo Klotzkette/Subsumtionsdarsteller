@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#173d33">
+  <title>Prozesskostenrechner · Subsumtionsdarsteller</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="kosten.css">
+</head>
+<body class="costs">
+<a class="skip-link" href="#parameters">Zu den Eingaben</a>
+<header class="masthead">
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">§</span>Subsumtionsdarsteller</a>
+  <nav aria-label="Seitennavigation"><a href="index.html">Zur Fallprüfung</a></nav>
+</header>
+<main class="cost-main">
+  <header class="cost-intro">
+    <div class="eyebrow">Zivilverfahren</div>
+    <p id="print-client" class="print-only" hidden></p>
+    <h1>Prozesskostenrechner</h1>
+    <p>Berechnen Sie die gesetzlichen Gebühren und Ihren Kostenanteil für den gewählten Verfahrensverlauf.</p>
+    <div class="cost-actions"><a class="result-anchor" href="#cost-results">Zum Ergebnis ↓</a><button type="button" class="secondary" id="new-calculation">Neue Berechnung</button></div>
+  </header>
+  <noscript>Aktivieren Sie JavaScript, um die Kosten zu berechnen.</noscript>
+  <div class="cost-layout">
+    <form id="parameters" aria-labelledby="input-title" novalidate>
+      <section class="cost-panel input-panel">
+        <h2 id="input-title">Berechnungsgrundlage</h2>
+        <label for="amount">Streitwert in Euro</label>
+        <div class="amount-field"><input id="amount" type="number" min="0.01" max="30000000" step="0.01" value="5000" required inputmode="decimal" aria-describedby="amount-error"><span aria-hidden="true">€</span></div>
+        <div class="presets" aria-label="Streitwert auswählen">
+          <button type="button" data-amount="1000">1.000 €</button>
+          <button type="button" data-amount="5000">5.000 €</button>
+          <button type="button" data-amount="10000">10.000 €</button>
+          <button type="button" data-amount="25000">25.000 €</button>
+        </div>
+        <p id="amount-error" class="cost-error" role="alert" hidden></p>
+        <div id="tariff-fields"></div>
+        <details class="cost-settings"><summary>Partei für den Ausdruck benennen</summary>
+          <label for="client-name">Partei / Mandant (optional)</label>
+          <input id="client-name" type="text" maxlength="120" autocomplete="off" placeholder="Name">
+          <p class="hint">Der Name erscheint in der Druck- und PDF-Kopfzeile und bleibt auf diesem Gerät.</p>
+        </details>
+      </section>
+      <section class="cost-panel input-panel" aria-labelledby="instance-title">
+        <h2 id="instance-title">Verfahrensverlauf</h2>
+        <div id="instance-fields"></div>
+      </section>
+      <section class="cost-panel input-panel" aria-labelledby="party-title">
+        <h2 id="party-title">Parteien und Kostenquote</h2>
+        <div id="party-fields"></div>
+        <label for="share">Eigener Anteil an den verteilbaren Kosten</label>
+        <div class="percent-field"><input id="share" type="number" min="0" max="100" step="0.01" inputmode="decimal" value="100" required aria-describedby="share-hint"><span aria-hidden="true">%</span></div>
+        <p id="share-hint" class="hint">0 % bei vollständigem Obsiegen, 100 % bei vollständigem Unterliegen. Für eine Kostenteilung tragen Sie Ihre Quote ein.</p>
+      </section>
+    </form>
+    <div class="cost-results" id="cost-results">
+      <section class="cost-summary" aria-labelledby="total-title">
+        <div class="eyebrow">Kostenübersicht</div>
+        <p id="print-meta" class="print-only"></p>
+        <h2 id="total-title">Ihr Kostenanteil</h2>
+        <output id="net-result" for="amount share" aria-live="polite">–</output>
+        <p id="summary-note"></p>
+        <dl id="summary-totals"></dl>
+      </section>
+      <p id="result-error" class="cost-error" role="alert" hidden></p>
+      <details class="cost-panel economics-panel"><summary>Teilerfolg und Vergleich berechnen</summary><div id="cost-economics"></div></details>
+      <section class="cost-panel" aria-labelledby="breakdown-title">
+        <h2 id="breakdown-title">Gebühren im Einzelnen</h2>
+        <div id="breakdown"></div>
+        <button type="button" class="secondary print-action" id="print">Drucken / als PDF sichern</button>
+      </section>
+    </div>
+  </div>
+  <details class="cost-panel cost-sources" open>
+    <summary>Rechenumfang, Rechtsstand und Quellen</summary>
+    <div id="model-notes"></div>
+    <ul id="source-links"></ul>
+  </details>
+</main>
+<script src="data/kostentarife.js"></script>
+<script src="kosten-modell.js"></script>
+<script src="kostenerfolg.js"></script>
+<script src="kosten.js"></script>
+</body>
+</html>

@@ -69,7 +69,8 @@ def law_registers(bgb_registers):
     source = (ROOT / "data" / "gesetze.js").read_text(encoding="utf-8")
     laws = json.loads(source.split("window.GESETZE = ", 1)[1].removesuffix(";\n"))
     scopes = {
-        "Zivil- und Wirtschaftsrecht": ("HGB", "GmbHG", "AktG", "InsO", "StaRUG", "ZPO", "UWG", "GWB"),
+        "Zivil- und Wirtschaftsrecht": ("HGB", "GmbHG", "AktG", "InsO", "StaRUG", "ZPO", "UWG", "GWB",
+                                       "RVG", "GVG", "GKG", "FamGKG", "GNotKG", "JVEG", "GvKostG"),
         "Strafrecht und Strafprozess": ("StGB", "StPO"),
         "Öffentliches Recht und Finanzaufsicht": ("GG", "VwVfG", "VwGO", "KWG", "ZAG", "WpIG"),
         "Geldwäscheprävention": ("GwG",),

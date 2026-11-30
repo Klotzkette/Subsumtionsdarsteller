@@ -439,3 +439,22 @@ p.decision-note, .decision-note p { font-size: 12px; }
 @media (forced-colors: active) {
   .view-switch button[aria-pressed=true], .branch-picks button[aria-pressed=true] { border: 2px solid Highlight; }
 }
+
+.case-tools { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .8rem; margin-block-end: 1.2rem; }
+.case-tools summary, .case-tools > a { color: var(--pine); font: 600 .86rem/1.45 var(--sans); }
+.case-tools details[open] { width: 100%; }
+.case-tools > a[hidden] { display: none; }
+.click-layout.guiding { display: block; max-width: 52rem; }
+.guiding .click-picker, .guiding .click-status, .guiding #tree > :not(.case-tools) { display: none; }
+.guiding .case-tools { display: grid; }
+.guiding #start-panel > summary { display: none; }
+.guiding #cost-entry { justify-self: start; }
+.fee-tables { margin: 1rem 0; padding: .8rem; border: 1px solid var(--line); background: var(--card); }
+.fee-tables > summary { font-weight: 600; color: var(--pine); cursor: pointer; }
+.fee-tables label { display: block; font-size: .85rem; margin-block: .7rem; }
+.fee-tables select { display: block; width: 100%; margin-block-start: .25rem; }
+.fee-table-scroll { overflow: auto; max-height: 55vh; position: relative; overscroll-behavior: contain; }
+.fee-table-scroll table { width: 100%; border-collapse: collapse; font: .85rem/1.45 var(--sans); }
+.fee-table-scroll caption { text-align: left; font-weight: 600; padding-block: .5rem; }
+.fee-table-scroll :is(th,td) { vertical-align: top; border: 1px solid var(--line); padding: .45rem; white-space: pre-line; }
+.fee-table-scroll [aria-current=true] { background: #e1eddd; color: #173d33; }

@@ -1,0 +1,644 @@
+// Scenario choices select an examination, never establish its elements.
+// Only the separately confirmed findings below may be carried into a case.
+(() => {
+  "use strict";
+
+  const target = (law, id, title, findings = []) => ({
+    law,
+    id,
+    title,
+    findings,
+  });
+  const ask = (question, choices) => ({ question, choices });
+  const fact = (text, ...labels) => ({ text, labels });
+  const personalSale = [
+    fact(
+      "Eine Partei hat der anderen den bestimmten Kaufgegenstand zu einem bestimmten Preis verbindlich angeboten.",
+      ["Angebot"],
+    ),
+    fact(
+      "Die andere Partei hat dieses Angebot rechtzeitig und unverändert angenommen. Die Annahme ist wirksam geworden.",
+      ["Annahme"],
+    ),
+    fact(
+      "Käufer und Verkäufer haben beide persönlich ihre eigenen Erklärungen abgegeben.",
+      ["Zurechnung auf der Verkäuferseite", "Eigene Erklärung"],
+      ["Zurechnung auf der Käuferseite", "Eigene Erklärung"],
+    ),
+  ];
+  const tenancy = [
+    fact(
+      "Die Parteien haben sich wirksam über die entgeltliche Überlassung der bestimmten Mietsache geeinigt.",
+      ["Mietvertrag"],
+    ),
+  ];
+  const transfer = target(
+    "BGB",
+    "812",
+    "Leistung ohne Rechtsgrund · Abs. 1 S. 1 Alt. 1",
+  );
+  const challenge = target("VwGO", "42", "Zulässigkeit der Anfechtungsklage");
+  const permit = target("VwGO", "42", "Zulässigkeit der Verpflichtungsklage");
+  const suspiciousReport = target(
+    "GwG",
+    "43",
+    "Verdachtsmeldung an die FIU prüfen",
+  );
+
+  const scenarios = {
+    civil: ask("Was ist in Ihrem Fall passiert?", [
+      [
+        "Es geht um einen Kauf.",
+        ask("Worüber sind sich Käufer und Verkäufer uneinig?", [
+          [
+            "Der Verkäufer wartet auf den Kaufpreis.",
+            target("BGB", "433", "Kaufpreiszahlung · Abs. 2", personalSale),
+          ],
+          [
+            "Der Käufer wartet auf Übergabe und Eigentum.",
+            target(
+              "BGB",
+              "433",
+              "Übergabe und Übereignung · Abs. 1",
+              personalSale,
+            ),
+          ],
+          [
+            "Der gelieferte Gegenstand hat einen Fehler.",
+            ask("Welche Frage ist bei dem Fehler offen?", [
+              [
+                "Der Käufer möchte Ersatz oder Reparatur.",
+                target("BGB", "439", "Nacherfüllung beim Kauf · Abs. 1"),
+              ],
+              [
+                "Zwei Kaufleute streiten über eine verspätete Mängelanzeige.",
+                target("HGB", "377", "Genehmigungsfiktion beim Handelskauf"),
+              ],
+            ]),
+          ],
+          [
+            "Jemand hat für eine andere Person bestellt.",
+            ask("Was steht bei der Bestellung im Streit?", [
+              [
+                "Ob die Person für den anderen handeln durfte.",
+                target(
+                  "BGB",
+                  "164",
+                  "Unmittelbare Wirkung der Stellvertretung",
+                ),
+              ],
+              [
+                "Ob der andere den Vertrag nachträglich genehmigt hat.",
+                target("BGB", "177"),
+              ],
+            ]),
+          ],
+        ]),
+      ],
+      [
+        "Geld wurde abgebucht oder überwiesen.",
+        ask("Wer hat den Zahlungsvorgang veranlasst?", [
+          [
+            "Das Konto wurde ohne meine Zustimmung belastet. Ich wende mich an die Bank.",
+            target(
+              "BGB",
+              "675u",
+              "Erstattung einer nicht autorisierten Zahlung",
+            ),
+          ],
+          [
+            "Ich habe selbst gezahlt und fordere das Geld vom Empfänger zurück.",
+            transfer,
+          ],
+        ]),
+      ],
+      [
+        "Es geht um die Nutzung einer Wohnung oder Sache.",
+        ask("Was verlangt die betroffene Person?", [
+          [
+            "Der Vermieter fordert Miete.",
+            target("BGB", "535", "Mietzahlung · Abs. 2", tenancy),
+          ],
+          [
+            "Der Mieter möchte die Mietsache nutzen.",
+            target("BGB", "535", "Gebrauchsgewährung · Abs. 1", tenancy),
+          ],
+          [
+            "Der Eigentümer möchte eine Sache vom Besitzer zurück.",
+            target("BGB", "985", "Herausgabe des Besitzes"),
+          ],
+        ]),
+      ],
+      [
+        "Ein Zivilverfahren steht an oder eine Kostenrechnung liegt vor.",
+        ask("Was möchten Sie anhand der Unterlagen klären?", [
+          [
+            "Bei welchem Gericht soll die Zivilklage eingereicht werden?",
+            target(
+              "GVG",
+              "23",
+              "Amtsgericht oder Landgericht · Zuständigkeit des Amtsgerichts",
+            ),
+          ],
+          [
+            "Der Anwalt hat Gebühren für seine Tätigkeit angesetzt.",
+            ask("Was fällt an der Rechnung auf?", [
+              [
+                "Ich möchte Gebührentatbestand und Berechnungsgrundlage prüfen.",
+                target("RVG", "2", "Gesetzliche Anwaltsvergütung bestimmen"),
+              ],
+              [
+                "Die Höhe einer Gebühr innerhalb eines Gebührenrahmens ist unklar.",
+                target("RVG", "14", "Bemessung einer Rahmengebühr"),
+              ],
+            ]),
+          ],
+          [
+            "Die Höhe der Gerichtsgebühr nach dem Streitwert ist unklar.",
+            target("GKG", "34", "Wertgebühr nach Streitwert bestimmen"),
+          ],
+        ]),
+      ],
+      [
+        "Ein Unternehmen hat Schwierigkeiten oder streitet mit Wettbewerbern.",
+        ask("Was ist konkret zu klären?", [
+          [
+            "Das Unternehmen kann fällige Rechnungen nicht bezahlen.",
+            target("InsO", "17", "Zahlungsunfähigkeit am Stichtag"),
+          ],
+          [
+            "Ein Kunde hält eine Werbeaussage für falsch.",
+            target("UWG", "5", "Irreführung durch eine geschäftliche Angabe"),
+          ],
+          [
+            "Wettbewerber haben Preise oder Konditionen miteinander abgestimmt.",
+            target(
+              "GWB",
+              "1",
+              "Kartellverbot · koordinierte Wettbewerbsbeschränkung",
+            ),
+          ],
+        ]),
+      ],
+    ]),
+    criminal: ask("Welcher Vorgang soll geklärt werden?", [
+      [
+        "Etwas wurde weggenommen, herausgegeben oder beschädigt.",
+        ask("Wie kam es zum Verlust?", [
+          [
+            "Jemand hat einen Gegenstand ohne Einverständnis an sich genommen.",
+            target("StGB", "242", "Diebstahl · Tatbestand"),
+          ],
+          [
+            "Jemand hat aufgrund einer falschen Angabe Geld oder eine Sache herausgegeben.",
+            target("StGB", "263", "Betrug · Tatbestand"),
+          ],
+          [
+            "Ein Gegenstand wurde beschädigt oder zerstört.",
+            target("StGB", "303", "Sachbeschädigung · Abs. 1", [
+              fact(
+                "Die betroffene körperliche Sache stand zur Tatzeit im Eigentum einer anderen Person.",
+                ["Fremde Sache"],
+              ),
+            ]),
+          ],
+        ]),
+      ],
+      [
+        "Eine Person wurde körperlich angegriffen.",
+        ask("Welches Verhalten steht im Mittelpunkt?", [
+          [
+            "Jemand soll eine andere Person verletzt haben.",
+            target("StGB", "223", "Vorsätzliche Körperverletzung · Tatbestand"),
+          ],
+          [
+            "Jemand hat sich oder eine andere Person gegen einen Angriff verteidigt.",
+            target("StGB", "32", "Rechtfertigung durch Notwehr oder Nothilfe"),
+          ],
+        ]),
+      ],
+      [
+        "Es geht um eine Anzeige, eine Anklage oder eine Zeugenaussage.",
+        ask("In welcher Situation befinden sich die Beteiligten?", [
+          [
+            "Eine Anzeige liegt vor und Ermittlungen sollen beginnen.",
+            target("StPO", "152", "Anfangsverdacht und Verfolgungspflicht"),
+          ],
+          [
+            "Nach den Ermittlungen steht die Anklageentscheidung an.",
+            target(
+              "StPO",
+              "170",
+              "Anklagereife nach Abschluss der Ermittlungen",
+            ),
+          ],
+          [
+            "Das Gericht hat eine Anklage erhalten und prüft die Eröffnung.",
+            target("StPO", "203", "Eröffnung des Hauptverfahrens"),
+          ],
+          [
+            "Eine Person soll als Zeuge gegen einen Angehörigen aussagen.",
+            target("StPO", "52", "Zeugnisverweigerungsrecht von Angehörigen", [
+              fact(
+                "Die betreffende Person soll im Strafverfahren als Zeuge über eine andere beschuldigte Person aussagen.",
+                ["Zeugenstellung"],
+              ),
+            ]),
+          ],
+        ]),
+      ],
+    ]),
+    public: ask("Was ist der Anlass für die Prüfung?", [
+      [
+        "Ein Unternehmen möchte Finanzgeschäfte anbieten.",
+        ask("Welche Tätigkeit ist konkret geplant?", [
+          [
+            "Kredite gewähren oder Einlagen entgegennehmen.",
+            target("KWG", "32", "Erlaubnispflicht für die geplante Tätigkeit"),
+          ],
+          [
+            "Zahlungsvorgänge für Kunden ausführen.",
+            target("ZAG", "10", "Erlaubnis für Zahlungsdienste"),
+          ],
+          [
+            "Elektronisch gespeicherte Geldwerte ausgeben.",
+            target("ZAG", "11", "Erlaubnis für das E-Geld-Geschäft"),
+          ],
+          [
+            "Kunden zu Wertpapieren beraten oder Geschäfte vermitteln.",
+            target(
+              "WpIG",
+              "15",
+              "Erlaubnispflicht für Wertpapierdienstleistungen",
+            ),
+          ],
+        ]),
+      ],
+      [
+        "Die Behörde bereitet eine Maßnahme vor oder hat geschrieben.",
+        ask("Worum geht es bei dem Schreiben?", [
+          [
+            "Die Behörde gibt vor der Entscheidung Gelegenheit zur Stellungnahme.",
+            target("VwVfG", "28", "Anhörung vor einem Eingriffsbescheid", [
+              fact(
+                "Die Behörde bereitet einen Verwaltungsakt vor, der in eigene Rechte des Beteiligten eingreift.",
+                ["Eingreifender Verwaltungsakt"],
+              ),
+            ]),
+          ],
+          [
+            "Ob die Mitteilung überhaupt verbindlich etwas regelt.",
+            target("VwVfG", "35", "Aufsichtsmaßnahme als Verwaltungsakt"),
+          ],
+          [
+            "Die Behörde will laufende Bankgeschäfte ohne Erlaubnis stoppen.",
+            target(
+              "KWG",
+              "37",
+              "Einstellungs- oder Abwicklungsanordnung · Abs. 1 Nr. 1",
+            ),
+          ],
+        ]),
+      ],
+      [
+        "Eine Person oder ein Unternehmen braucht gerichtlichen Rechtsschutz.",
+        ask("Was soll sich für den Betroffenen ändern?", [
+          [
+            "Ein bestehender belastender Bescheid soll aufgehoben werden.",
+            challenge,
+          ],
+          ["Die Behörde soll den beantragten Bescheid erlassen.", permit],
+          [
+            "Es wird dringend eine vorläufige Entscheidung gebraucht.",
+            ask("Was duldet keinen Aufschub?", [
+              [
+                "Ein bereits erlassener Verwaltungsakt wird vollzogen.",
+                target("VwGO", "80", "Eilrechtsschutz gegen die Vollziehung"),
+              ],
+              [
+                "Ein Recht soll vorläufig gesichert oder eine Lage vorläufig geregelt werden.",
+                target("VwGO", "123", "Einstweilige Anordnung"),
+              ],
+            ]),
+          ],
+        ]),
+      ],
+    ]),
+    aml: ask("An welcher Stelle ist die Frage aufgetreten?", [
+      [
+        "Ein Geschäft oder eine Kundenbeziehung beginnt.",
+        ask("Was ist beim Beginn noch offen?", [
+          [
+            "Ob mein Unternehmen in dieser Tätigkeit überhaupt verpflichtet ist.",
+            target("GwG", "2", "Verpflichtetenstatus nach Tätigkeit bestimmen"),
+          ],
+          [
+            "Ob dieser Kundenkontakt die Sorgfaltspflichten auslöst.",
+            target("GwG", "10", "Kundenprüfung bei einem Geschäft auslösen"),
+          ],
+          [
+            "Welche Person identifiziert und welche Angaben erhoben werden müssen.",
+            target("GwG", "11", "Identitätsangaben erheben und überprüfen"),
+          ],
+          [
+            "Welche natürliche Person hinter einer Gesellschaft steht.",
+            target("GwG", "3", "Wirtschaftlich Berechtigte ermitteln"),
+          ],
+        ]),
+      ],
+      [
+        "Ein Geschäft fällt bei der Prüfung auf.",
+        ask("Was ist bereits geschehen?", [
+          [
+            "Es gibt Auffälligkeiten. Eine Meldung wird erwogen.",
+            suspiciousReport,
+          ],
+          [
+            "Es wurde bereits gemeldet. Die Transaktion steht noch aus.",
+            target("GwG", "46", "Transaktion nach erfolgter Meldung", [
+              fact(
+                "Eine Meldung nach § 43 Abs. 1 GwG ist für genau diese Transaktion bereits abgegangen. Der Abgangszeitpunkt steht fest.",
+                ["Gemeldete Transaktion"],
+              ),
+            ]),
+          ],
+          [
+            "Ein erhöhtes Risiko wurde erkannt. Es geht um zusätzliche Sorgfalt.",
+            target("GwG", "15", "Verstärkte Sorgfalt nach Risikofall"),
+          ],
+        ]),
+      ],
+      [
+        "Es geht um Aufzeichnungen oder einen Registereintrag.",
+        ask("Welcher Vorgang ist betroffen?", [
+          [
+            "Unterlagen zu einer Geschäftsbeziehung sollen aufbewahrt werden.",
+            target("GwG", "8", "Aufzeichnungen und Aufbewahrung prüfen"),
+          ],
+          [
+            "Eine Vereinigung muss Angaben zum Transparenzregister machen.",
+            target("GwG", "20", "Mitteilung an das Transparenzregister"),
+          ],
+        ]),
+      ],
+    ]),
+  };
+
+  function resolve(candidate) {
+    const model = window.KlickModell;
+    const variants = model.paths(candidate.law, candidate.id);
+    const variant = candidate.title
+      ? variants.findIndex((path) => path.title === candidate.title)
+      : model.defaultIndex(candidate.law, candidate.id);
+    if (!variants[variant])
+      throw new Error(
+        "Fehlender Prüfpfad " + candidate.law + " " + candidate.id,
+      );
+    return {
+      law: candidate.law,
+      id: candidate.id,
+      variant,
+      path: variants[variant],
+    };
+  }
+
+  // Match the full chain of labels so later rearrangement of a schema cannot
+  // silently assign an answer to another element with the same index.
+  function factKeys(candidate, finding) {
+    const { path } = resolve(candidate);
+    const keys = [];
+    for (const chain of finding.labels) {
+      let children = path.checks;
+      let key = "p";
+      for (const [depth, label] of chain.entries()) {
+        const matches = children
+          .map((child, i) => (child.label === label ? i : -1))
+          .filter((i) => i >= 0);
+        if (matches.length !== 1) return [];
+        const index = matches[0],
+          child = children[index];
+        key += (depth ? "." : "") + index;
+        if (child.branches) return [];
+        children = child.all || child.any || [];
+        if (depth === chain.length - 1 && children.length) return [];
+      }
+      keys.push(key);
+    }
+    return keys;
+  }
+
+  function selection(candidate, confirmed = []) {
+    const { law, id, variant } = resolve(candidate);
+    const answers = {};
+    for (const i of new Set(confirmed)) {
+      if (!Number.isInteger(i) || !candidate.findings[i]) continue;
+      for (const key of factKeys(candidate, candidate.findings[i]))
+        answers[key] = "yes";
+    }
+    return { law, id, variant, answers };
+  }
+
+  function possible(node) {
+    const unique = new Map();
+    function visit(current) {
+      if (current.choices) {
+        current.choices.forEach(([, next]) => visit(next));
+      } else {
+        unique.set([current.law, current.id, current.title].join("/"), current);
+      }
+    }
+    visit(node);
+    return [...unique.values()];
+  }
+
+  const mounts = new WeakMap();
+  function mount(container, options) {
+    const { scope, caseKey } = options;
+    if (!scenarios[scope]) throw new Error("Unbekannter Prüfbereich " + scope);
+    const previous = mounts.get(container);
+    if (previous?.scope === scope && previous.caseKey === caseKey) {
+      previous.options = options;
+      return;
+    }
+    const session = {
+      scope,
+      caseKey,
+      options,
+      mode: null,
+      stack: [],
+      done: false,
+    };
+    mounts.set(container, session);
+    const doc = container.ownerDocument;
+    const element = (tag, cls, text) => {
+      const el = doc.createElement(tag);
+      if (cls) el.className = cls;
+      if (text) el.textContent = text;
+      return el;
+    };
+    function button(text, cls, action) {
+      const el = element("button", cls, text);
+      el.type = "button";
+      el.addEventListener("click", action);
+      return el;
+    }
+    function paint(focus = false) {
+      const body = element("div", "starthelfer");
+      const modes = element("div", "starthelfer-modes");
+      modes.setAttribute("role", "group");
+      modes.setAttribute("aria-label", "Einstieg wählen");
+      const facts = button(
+        "Ich kenne den Sachverhalt",
+        "starthelfer-mode",
+        () => {
+          session.mode = "facts";
+          if (!session.stack.length || session.done)
+            session.stack = [scenarios[scope]];
+          session.done = false;
+          session.options.onMode?.("facts");
+          paint(true);
+        },
+      );
+      const manual = button(
+        "Ich kenne das Prüfziel oder die Norm",
+        "starthelfer-mode",
+        () => {
+          session.mode = "manual";
+          session.options.onMode?.("manual");
+          paint();
+          session.options.onManual?.();
+        },
+      );
+      facts.setAttribute("aria-pressed", String(session.mode === "facts"));
+      manual.setAttribute("aria-pressed", String(session.mode === "manual"));
+      modes.append(facts, manual);
+      if (!session.mode || session.done) {
+        body.append(
+          element(
+            "h1",
+            "starthelfer-title",
+            "Was wissen Sie schon über Ihren Fall?",
+          ),
+        );
+      }
+      body.append(modes);
+      let heading;
+      if (session.mode === "facts" && !session.done) {
+        const screen = session.stack.at(-1);
+        const panel = element("div", "starthelfer-panel");
+        const next = (screen) => {
+          session.stack.push(screen);
+          paint(true);
+        };
+        const headingText = screen.choices
+          ? screen.question
+          : screen.candidates
+            ? "Welche Prüfung passt zu Ihrem Fall?"
+            : resolve(screen).path.title;
+        heading = element("h1", "starthelfer-question", headingText);
+        heading.tabIndex = -1;
+        panel.append(heading);
+        const choices = element("div", "starthelfer-choices");
+        if (screen.choices) {
+          for (const [text, destination] of screen.choices) {
+            choices.append(
+              button(text, "starthelfer-option", () => next(destination)),
+            );
+          }
+          choices.append(
+            button("Das ist noch unklar", "starthelfer-link", () =>
+              next({ candidates: possible(screen) }),
+            ),
+          );
+        } else if (screen.candidates) {
+          choices.append(
+            element(
+              "p",
+              "starthelfer-note",
+              "Sie können einen dieser Prüfpfade ansehen. Die offenen Angaben bleiben unbewertet.",
+            ),
+          );
+          for (const candidate of screen.candidates) {
+            const { path, law, id } = resolve(candidate);
+            choices.append(
+              button(
+                path.title + " · " + window.KlickModell.citation(law, id),
+                "starthelfer-option",
+                () => next(candidate),
+              ),
+            );
+          }
+        } else {
+          const { law, id, path } = resolve(screen);
+          choices.append(
+            element(
+              "p",
+              "starthelfer-citation",
+              window.KlickModell.citation(law, id),
+            ),
+            element("p", "starthelfer-note", path.obersatz),
+          );
+          const confirmed = new Set();
+          const available = screen.findings
+            .map((finding, i) => ({ finding, i }))
+            .filter(({ finding }) => factKeys(screen, finding).length);
+          if (available.length) {
+            const field = element("fieldset", "starthelfer-findings");
+            field.append(
+              element("legend", "", "Welche Tatsachen stehen bereits fest?"),
+              element(
+                "p",
+                "starthelfer-note",
+                "Nur markierte Angaben werden als erfüllt übernommen.",
+              ),
+            );
+            for (const { finding, i } of available) {
+              const label = element("label", "starthelfer-finding");
+              const input = element("input");
+              input.type = "checkbox";
+              input.addEventListener("change", () =>
+                input.checked ? confirmed.add(i) : confirmed.delete(i),
+              );
+              label.append(input, element("span", "", finding.text));
+              field.append(label);
+            }
+            choices.append(field);
+          }
+          choices.append(
+            button("Prüfpfad öffnen", "starthelfer-open", () => {
+              const result = selection(screen, [...confirmed]);
+              session.done = true;
+              paint();
+              session.options.onOpen(result);
+            }),
+          );
+          if (law === "GKG" || law === "RVG") {
+            const calculator = element(
+              "a",
+              "starthelfer-link",
+              "Prozesskosten berechnen",
+            );
+            calculator.href = "kosten.html";
+            choices.append(calculator);
+          }
+        }
+        panel.append(
+          choices,
+          button("Zurück", "starthelfer-back", () => {
+            session.stack.pop();
+            if (!session.stack.length) {
+              session.mode = null;
+            }
+            paint(true);
+          }),
+        );
+        body.append(panel);
+      }
+      container.replaceChildren(body);
+      if (focus) (heading || facts).focus({ preventScroll: true });
+    }
+    paint();
+  }
+
+  window.Starthelfer = { mount, scenarios, resolve, selection, possible };
+})();

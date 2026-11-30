@@ -169,7 +169,7 @@ for (const registry of [context.KLICK_PFADE, context.STREITFRAGEN]) {
   }
 }
 const scopes = {
-  civil: ["BGB", "HGB", "GmbHG", "AktG", "InsO", "ZPO", "StaRUG", "UWG", "GWB"],
+  civil: ["BGB", "HGB", "GmbHG", "AktG", "InsO", "ZPO", "StaRUG", "UWG", "GWB", "GVG", "RVG", "GKG", "FamGKG", "GNotKG", "GvKostG", "JVEG"],
   criminal: ["StGB", "StPO"],
   public: ["KWG", "ZAG", "WpIG", "GG", "VwVfG", "VwGO"],
   aml: ["GwG"],

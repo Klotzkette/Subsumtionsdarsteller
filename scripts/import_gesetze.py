@@ -26,6 +26,9 @@ LAWS = {
     )
 }
 LAWS.update({"KWG": "kredwg", "ZAG": "zag_2018", "GwG": "gwg_2017", "UWG": "uwg_2004"})
+COST_LAWS = {"RVG": "rvg", "GVG": "gvg", "GKG": "gkg_2004", "FamGKG": "famgkg",
+             "GNotKG": "gnotkg", "JVEG": "jveg", "GvKostG": "gvkostg"}
+LAWS.update(COST_LAWS)
 BASE = "https://www.gesetze-im-internet.de/"
 # These sections are displayed with their former wording in the consolidated text.
 VOID = {("StGB", "217"): "BVerfGE v. 26.2.2020 I 525"}
@@ -47,9 +50,14 @@ def compact(text):
     return "\n".join(" ".join(line.split()) for line in text.splitlines() if line.strip())
 
 
-def render(element, footnotes, archive):
+def render(element, footnotes, archive, tables=None):
     if element is None:
         return ""
+    if element.tag == "table" and tables is not None:
+        table = collect_table(element, footnotes, archive)
+        index = len(tables)
+        tables.append(table)
+        return f"\n{{{{TABLE-{index}}}}}\n"
     if element.tag == "FILE":
         filename = element.attrib["SRC"]
         if not filename.lower().endswith(".pdf"):
@@ -65,13 +73,84 @@ def render(element, footnotes, archive):
             result += "\n"
         if child.tag == "Footnote":
             result += "\n" + child.get("FnZ", "") + " "
-        result += render(child, footnotes, archive)
+        result += render(child, footnotes, archive, tables)
         if child.tag in ("DT", "entry"):
             result += " "
         if child.tag in ("DL", "row", "table"):
             result += "\n"
         result += child.tail or ""
     return result
+
+
+def collect_table(element, footnotes, archive):
+    """Resolve CALS spans against column numbers, including inherited row spans."""
+    group, = element.findall("tgroup")
+    columns = int(group.attrib["cols"])
+    names = {col.attrib["colname"]: int(col.get("colnum", pos))
+             for pos, col in enumerate(group.findall("colspec"), 1)}
+    label = " ".join(render(element.find("Title"), footnotes, archive).split())
+    table = {"columns": columns, "rows": []}
+    if label:
+        table["label"] = label
+    for section in group:
+        if section.tag not in ("thead", "tbody", "tfoot"):
+            continue
+        occupied_through = {}
+        for index, row in enumerate(section.findall("row")):
+            cells = []
+            next_column = 1
+            for entry in row.findall("entry"):
+                while occupied_through.get(next_column, -1) >= index:
+                    next_column += 1
+                start_name = entry.get("namest") or entry.get("colname")
+                start = names[start_name] if start_name else next_column
+                end = names[entry.get("nameend")] if entry.get("nameend") else start
+                extra_rows = int(entry.get("morerows", 0))
+                # RVG VV Teil 1 contains a continuation row already occupied by
+                # three inherited header spans and a single empty placeholder.
+                if next_column > columns and not start_name and not compact(render(entry, footnotes, archive)):
+                    continue
+                if not (next_column <= start <= end <= columns):
+                    raise ValueError(f"Invalid CALS column in {label}: {entry.attrib}")
+                for col in range(start, end + 1):
+                    if occupied_through.get(col, -1) >= index:
+                        raise ValueError(f"Overlapping CALS cells in {label}: {entry.attrib}")
+                    occupied_through[col] = index + extra_rows
+                next_column = end + 1
+                cells.append({"column": start, "colspan": end - start + 1, "rowspan": extra_rows + 1,
+                              "text": compact(render(entry, footnotes, archive))})
+            header = section.tag == "thead" or (index == 0 and cells and cells[0]["text"] == "Nr.")
+            table["rows"].append({"header": bool(header), "cells": cells})
+    return table
+
+
+def expand_tables(text, tables):
+    """Insert complete delimited rows in plain text and record their exact location."""
+    lines = []
+    since_table = []
+    for line in text.splitlines():
+        ref = re.fullmatch(r"\{\{TABLE-(\d+)\}\}", line)
+        if not ref:
+            lines.append(line)
+            since_table.append(line)
+            continue
+        table = tables[int(ref[1])]
+        if "label" in table:
+            lines.append(table["label"])
+        else:
+            for i in range(len(since_table) - 1, -1, -1):
+                if re.match(r"^(?:Teil|Abschnitt) [0-9]+\b", since_table[i]):
+                    table["label"] = " ".join(since_table[i:])
+                    break
+        table["startLine"] = len(lines)
+        table["lineCount"] = len(table["rows"])
+        for row in table["rows"]:
+            values = [""] * table["columns"]
+            for cell in row["cells"]:
+                values[cell["column"] - 1] = " ".join(cell["text"].split())
+            lines.append(" | ".join(values))
+        since_table = []
+    return "\n".join(lines)
 
 
 def extract(law, slug, files):
@@ -110,7 +189,10 @@ def extract(law, slug, files):
             number = PROVISION.fullmatch(identifier)
             refs = {e.get("ID"): e.get("FnZ", "") for e in entry.findall(".//Footnote")}
             title = " ".join(render(md.find("titel"), refs, archive).split())
-            text = compact(render(entry.find("textdaten/text/Content"), refs, archive))
+            tables = [] if law in COST_LAWS else None
+            text = compact(render(entry.find("textdaten/text/Content"), refs, archive, tables))
+            if tables:
+                text = expand_tables(text, tables)
             if DELETED.fullmatch(title) or DELETED.fullmatch(text):
                 continue
             if identifier.startswith("(XXXX)") and text in ("", "(Änderungsvorschriften)"):
@@ -141,6 +223,8 @@ def extract(law, slug, files):
             footnotes = compact(render(entry.find("textdaten/text/Footnotes"), refs, archive))
             norm = {"id": norm_id, "title": title or "Ohne amtliche Überschrift",
                     "text": text, "url": urljoin(origin, target), "path": subpath or result["title"]}
+            if tables:
+                norm["tables"] = tables
             if note or footnotes:
                 norm["note"] = "\n".join(filter(None, (note, footnotes)))
             result["norms"].append(norm)

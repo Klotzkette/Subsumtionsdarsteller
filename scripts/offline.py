@@ -1,19 +1,64 @@
-"""Bundle the static GitHub Pages app into one offline HTML file."""
+"""Bundle the click assessment and its fee calculator into one offline HTML file."""
 from pathlib import Path
+import json
 import re
 import sys
 
 root = Path(__file__).resolve().parents[1]
-html = (root / 'index.html').read_text(encoding='utf-8')
-html = html.replace('<html lang="de">', '<html lang="de" data-offline="true">')
-html = re.sub(r'<link\s+rel="stylesheet"\s+href="([^"]+)"\s*/?>',
-              lambda match: '<style>' + (root / match[1]).read_text(encoding='utf-8') + '</style>', html)
 
 
 def inline_script(match):
-    content = (root / match[1]).read_text(encoding='utf-8')
-    return '<script>' + re.sub(r'</script', r'<\\/script', content, flags=re.I) + '</script>'
+    content = (root / match[1]).read_text(encoding="utf-8")
+    return "<script>" + re.sub(r"</script", r"<\\/script", content, flags=re.I) + "</script>"
 
 
-html = re.sub(r'<script src="([^"]+)"></script>', inline_script, html)
-Path(sys.argv[1]).write_text(html, encoding='utf-8')
+def bundle(name):
+    html = (root / name).read_text(encoding="utf-8")
+    html = html.replace('<html lang="de">', '<html lang="de" data-offline="true">')
+    html = re.sub(r'<link\s+rel="stylesheet"\s+href="([^"]+)"\s*/?>',
+                  lambda match: "<style>" + (root / match[1]).read_text(encoding="utf-8") + "</style>", html)
+    return re.sub(r'<script src="([^"]+)"></script>', inline_script, html)
+
+
+fee_page = bundle("kosten.html").replace("</body>", r"""
+<script>
+document.addEventListener("click", event => {
+  const href = event.target.closest("a")?.getAttribute("href");
+  if (href && /^([.]\/)?index[.]html(#.*)?$/.test(href)) {
+    event.preventDefault();
+    parent.location.hash = href.includes("#") ? href.slice(href.indexOf("#")) : "#start";
+  }
+});
+</script></body>""")
+# Keep the calculator's document, styles, form and event handlers isolated.
+embedded = json.dumps(fee_page, ensure_ascii=False).replace("<", "\\u003c")
+switcher = """
+<style>
+body.show-costs > :is(header,.click-layout) { display: none; }
+#offline-costs { border: 0; width: 100%; height: 100vh; height: 100dvh; display: block; }
+#offline-costs[hidden] { display: none; }
+</style>
+<iframe id="offline-costs" title="Prozesskostenrechner" hidden></iframe>
+<script>
+const feeFrame = document.getElementById("offline-costs");
+function displayFeePage() {
+  const show = location.hash === "#kosten";
+  document.body.classList.toggle("show-costs", show);
+  feeFrame.hidden = !show;
+  if (show) {
+    if (!feeFrame.hasAttribute("srcdoc")) feeFrame.srcdoc = EMBEDDED_HTML;
+    document.title = "Prozesskostenrechner · Subsumtionsdarsteller";
+    feeFrame.focus();
+  }
+}
+document.addEventListener("click", event => {
+  if (event.target.closest('a[href="kosten.html"]')) {
+    event.preventDefault();
+    location.hash = "#kosten";
+  }
+});
+window.addEventListener("hashchange", displayFeePage);
+displayFeePage();
+</script>""".replace("EMBEDDED_HTML", embedded)
+html = bundle("index.html").replace('href="kosten.html"', 'href="#kosten"')
+Path(sys.argv[1]).write_text(html.replace("</body>", switcher + "</body>"), encoding="utf-8")

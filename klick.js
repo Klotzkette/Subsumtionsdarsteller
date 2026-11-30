@@ -76,7 +76,21 @@
       (law) => M.scope(law) === scope || law === current.law,
     );
   const models = (law, id) => M.paths(law, id);
+  const startingCases = {
+    civil: ["BGB", "433"],
+    criminal: ["StGB", "263"],
+    public: ["KWG", "32"],
+    aml: ["GwG", "10"],
+  };
+  function guideEntry() {
+    const hash = location.hash.slice(1);
+    if (!hash || hash === "start") return "civil";
+    const area = hash.startsWith("start-") && hash.slice(6);
+    return Object.hasOwn(startingCases, area) ? area : null;
+  }
   function parse() {
+    const opening = guideEntry();
+    if (opening) return [frame(...startingCases[opening])];
     const raw = location.hash.slice(1);
     if (/^\d+[a-z]*~/.test(raw) && !document.documentElement.dataset.offline) {
       location.replace("detail.html#" + raw);
@@ -172,7 +186,70 @@
     selectCatalog(current.law, group(norm), norm.id);
     if (goal < 0) $("library-picker").open = true;
   }
+  function record(path) {
+    const key = JSON.stringify(
+      path.map((r) => [r.law, r.id, models(r.law, r.id)[r.v].title, r.from]),
+    );
+    return (data.vault[slot() + key] ||= {
+      answers: {},
+      counter: "",
+      defenses: [],
+    });
+  }
+  function showGuide(active) {
+    $("case-workspace").classList.toggle("guiding", active);
+    $("start-panel").open = active;
+    for (const [area, [law, id]] of Object.entries(startingCases)) {
+      $(area).href = active
+        ? "#start-" + area
+        : law === "BGB"
+          ? "#" + id
+          : "#" + law + ":" + id;
+    }
+  }
+  function initGuide() {
+    if (!window.Starthelfer) return;
+    const entry = guideEntry();
+    showGuide(Boolean(entry));
+    $("cost-entry").hidden = scope !== "civil";
+    window.Starthelfer.mount($("fact-start"), {
+      scope,
+      caseKey: slot(),
+      onMode(mode) {
+        showGuide(mode === "facts");
+      },
+      onManual() {
+        showGuide(false);
+        $("goal").focus();
+      },
+      onOpen({ law, id, variant, answers }) {
+        const next = [frame(law, id, variant)];
+        const target = record(next);
+        for (const [key, value] of Object.entries(answers)) {
+          if (
+            M.scope(law) === scope &&
+            (!target.answers[key] || target.answers[key] === "unknown")
+          ) {
+            target.answers[key] = value;
+          }
+        }
+        const checks = models(law, id)[variant].checks;
+        const firstOpen = checks.findIndex(
+          (node, i) =>
+            M.nodeStatus(node, "p" + i, target.answers) === "unknown",
+        );
+        target.step = firstOpen < 0 ? checks.length : firstOpen;
+        data.view = "steps";
+        store();
+        showGuide(false);
+        go(next);
+        requestAnimationFrame(() => $("tree").focus());
+      },
+    });
+  }
   function load() {
+    if (document.documentElement.dataset.offline && location.hash === "#kosten")
+      return;
     const previous = route;
     const next = parse();
     if (next === null) return;
@@ -187,14 +264,7 @@
     norm = M.lookup(current.law, current.id);
     schema = models(current.law, current.id)[current.v];
     lawName = M.citation(current.law, current.id);
-    const key = JSON.stringify(
-      route.map((r) => [r.law, r.id, models(r.law, r.id)[r.v].title, r.from]),
-    );
-    state = data.vault[slot() + key] ||= {
-      answers: {},
-      counter: "",
-      defenses: [],
-    };
+    state = record(route);
     if (
       previous.length > route.length &&
       address(previous.slice(0, route.length)) === address(route)
@@ -210,6 +280,8 @@
     outcome();
     sources();
     caseList();
+    initGuide();
+    window.Gebuehrentabellen?.show($("fee-register"), current.law, norm);
     if (
       previous.length > route.length &&
       address(previous.slice(0, route.length)) === address(route)
@@ -633,7 +705,19 @@
       $("counter").insertAdjacentHTML("beforeend", companion());
   }
   function canCounter() {
-    if (scope !== "civil" || ["ZPO", "ArbGG"].includes(current.law))
+    if (
+      scope !== "civil" ||
+      [
+        "ZPO",
+        "GVG",
+        "RVG",
+        "GKG",
+        "FamGKG",
+        "GNotKG",
+        "JVEG",
+        "GvKostG",
+      ].includes(current.law)
+    )
       return false;
     return /anspruch|verlangen|fordern|ersatz|erstatt|herausgabe|forderung|zahlung|nacherfüllung|nachlieferung/i.test(
       schema.obersatz + " " + schema.title,

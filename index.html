@@ -7,10 +7,11 @@
     <title>Subsumtionsdarsteller · Klickprüfung</title>
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="klick.css" />
+    <link rel="stylesheet" href="starthelfer.css" />
   </head>
   <body class="click-app">
     <header class="masthead">
-      <a class="brand" href="#433"
+      <a class="brand" href="#start"
         ><span class="brand-mark" aria-hidden="true">§</span>
         Subsumtionsdarsteller</a
       >
@@ -21,7 +22,7 @@
         <a id="aml" href="#GwG:10">Geldwäscheprävention</a>
       </nav>
     </header>
-    <div class="click-layout">
+    <div class="click-layout" id="case-workspace">
       <aside class="click-picker" aria-label="Auswahl">
         <div class="eyebrow">Fallauswahl</div>
         <h2 id="picker-heading">Anspruch aufbauen</h2>
@@ -52,7 +53,15 @@
         <div id="case-list"></div>
       </aside>
       <main class="click-tree" id="tree" tabindex="-1">
+        <div class="case-tools">
+          <details id="start-panel">
+            <summary>Geführten Einstieg öffnen</summary>
+            <div id="fact-start"></div>
+          </details>
+          <a id="cost-entry" href="kosten.html">Prozesskosten berechnen</a>
+        </div>
         <div id="subject"></div>
+        <div id="fee-register"></div>
         <div id="checks"></div>
         <div id="counter"></div>
       </main>
@@ -82,8 +91,11 @@
     <script src="data/verwaltungsrecht.js"></script>
     <script src="data/geldwaesche.js"></script>
     <script src="data/wettbewerb.js"></script>
+    <script src="data/kostenrecht.js"></script>
     <script src="data/streitfragen.js"></script>
     <script src="klick-modell.js"></script>
+    <script src="starthelfer.js"></script>
+    <script src="gebuehrentabellen.js"></script>
     <script src="klick.js"></script>
   </body>
 </html>
