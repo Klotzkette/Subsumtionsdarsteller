@@ -82,6 +82,11 @@ Gewünscht sind Markenrecht, Designrecht (früher Geschmacksmusterrecht), das Um
 | `apbetro-beratung` | Status „offen“; BGH I ZR 40/11 ist eine lauterkeitsrechtliche Entscheidung |
 | `pflvg-pflichtversicherung`, `stvo-handfahrzeug-licht`, `stvo-wenden` | Sachverhaltsangaben neutral gefasst, weil die Fahrzeugart bzw. der Unfallhergang im Datensatz widersprüchlich oder unbelegt war |
 
+| `inso-305-schuldnerberatung-befugnis` | Klarstellung, dass das Verbot unbefugter Rechtsdienstleistung aus § 3 RDG folgt; prüfen, ob das OLG die Schutzgesetzprüfung an § 3 RDG knüpft |
+| `sp-stvo-anhaengerlicht` | Unverändert. Urteilsdatum 26.01.1994 und Aktenzeichen 18 U 100/94 passen zeitlich schlecht zusammen; am Volltext prüfen |
+
+**Noch nicht per Suche abgeglichen.** Für die Einträge aus `data/schutz-spezial.js` (28) und für 19 der 27 Einträge aus `data/schutz-arbeit-soziales.js` und `data/schutz-zusatz.js` fehlt der Abgleich von Gericht, Datum und Aktenzeichen ganz. Dort ist nur geprüft, was der lokale Gesetzeswortlaut und die Auswertung hergeben. Abgeglichen sind dagegen `data/schutz-wirtschaft.js`, `data/schutz-strafrecht.js`, `data/schutz-verkehr.js` und `data/schutz-zivil.js`. Vorrangig nachzuprüfen ist die jüngste hinterlegte Entscheidung BGH, 05.11.2026 – III ZR 199/25.
+
 Bei den Normalfällen sind Gericht, Datum und Aktenzeichen der zitierten Entscheidungen bestätigt, die Randnummern nicht.
 
 ### 3. Bedienung

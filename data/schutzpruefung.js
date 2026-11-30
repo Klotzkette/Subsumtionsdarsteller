@@ -60,11 +60,11 @@
             },
             {
               label: "Geschützte Person",
-              question: "Gehört die geschädigte Person in der konkreten Rolle zum geschützten Personenkreis? " + entry.schutz,
+              question: "Gehört die geschädigte Person in der konkreten Rolle zum geschützten Personenkreis? Zur Fallgruppe: " + entry.schutz,
             },
             {
               label: "Geschütztes Interesse und Gefahr",
-              question: "Schützt die Vorschrift gerade das betroffene Interesse gegen die Gefahr, die sich hier verwirklicht hat? " + entry.grenze,
+              question: "Schützt die Vorschrift gerade das betroffene Interesse gegen die Gefahr, die sich hier verwirklicht hat? Hinweis zur Fallgruppe: " + entry.grenze,
             },
             {
               label: "Objektiver Normverstoß",
