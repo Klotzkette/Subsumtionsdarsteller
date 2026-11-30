@@ -1,0 +1,19 @@
+{
+  "auftrag": "Veröffentliche die vorbereitete Anwendung Subsumtionsdarsteller als öffentliches GitHub-Repository mit funktionierender GitHub-Pages-Website. Führe die Schritte selbst aus, soweit dein GitHub-Zugang sie erlaubt.",
+  "ziel": {
+    "konto": "KlotzKette",
+    "repository": "Subsumtionsdarsteller",
+    "sichtbarkeit": "public",
+    "branch": "main",
+    "pages_quelle": "main, / (root)"
+  },
+  "eingabe": "Verwende den beigefügten Projektordner oder entpacke Subsumtionsdarsteller.zip. index.html, app.js, die Datenverzeichnisse und die README.md sollen direkt im Repository-Stamm liegen. Wenn dir das Projekt fehlt, bitte mich um die ZIP-Datei.",
+  "schritte": [
+    "Prüfe das angemeldete Konto und ob KlotzKette/Subsumtionsdarsteller bereits existiert. Lege ein fehlendes Repository öffentlich an, zum Beispiel mit gh repo create KlotzKette/Subsumtionsdarsteller --public.",
+    "Prüfe vorhandene Inhalte vor dem Zusammenführen. Lade ausschließlich die gelieferten Projektquellen einschließlich .nojekyll und katalog hoch. Erhalte bestehende Historie und fremde Änderungen. Verwende keinen Force-Push.",
+    "Aktiviere GitHub Pages für main und / (root). Warte auf die erfolgreiche Bereitstellung und ermittle die tatsächliche Pages-Adresse über GitHub.",
+    "Öffne die Pages-Adresse. Prüfe im Browser den Normalfall Kaufmangel, die AGB-Kontrolle, eine nicht autorisierte Zahlung sowie mindestens je eine Norm aus Sachenrecht, Familienrecht und Erbrecht. Prüfe außerdem den Normkatalog im GitHub-Dateibetrachter.",
+    "Gib die bestätigte Repository-URL, die öffentliche Pages-URL, den Commit und die tatsächlich überprüften Funktionen zurück. Wenn die Berechtigung fehlt, benenne die konkrete fehlgeschlagene Aktion und den kleinsten nötigen Freigabeschritt."
+  ],
+  "fachlicher_umfang": "Alle fünf Bücher des BGB, einschließlich Schuldrecht AT und BT. Die Anwendung trennt Schlüssigkeit, erhebliches Bestreiten und Gegenrechte. Unstreitige Tatsachen können im Normalfall zügig erfasst werden. Fehlende Tatsachen bleiben offen. Falldaten sind lokale Eingaben und gehören nicht ins Repository."
+}

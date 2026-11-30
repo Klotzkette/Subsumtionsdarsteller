@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#153f35" />
+    <title>Subsumtionsdarsteller · BGB</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="masthead">
+      <a class="brand" href="#433"
+        ><span class="brand-mark" aria-hidden="true">§</span>
+        Subsumtionsdarsteller</a
+      >
+      <nav aria-label="Bereiche">
+        <a href="#bibliothek">Normbibliothek</a
+        ><a href="#pruefung">Fallprüfung</a>
+      </nav>
+      <span class="status">Bürgerliches Gesetzbuch</span>
+    </header>
+    <div class="workspace">
+      <aside class="library" id="bibliothek">
+        <div class="eyebrow">Gesetzessammlung</div>
+        <h2>Normbibliothek</h2>
+        <label class="search"
+          ><span aria-hidden="true">⌕</span
+          ><input
+            id="search"
+            type="search"
+            aria-label="Norm suchen"
+            placeholder="Norm oder Begriff suchen"
+        /></label>
+        <label for="book" class="field-label">Buch auswählen</label
+        ><select id="book"></select>
+        <label for="entry" class="field-label">Direkt zur Prüfung</label
+        ><select id="entry">
+          <option value="">Prüfungsgegenstand wählen</option>
+          <optgroup label="Normalfälle und Schwerpunkte">
+            <option value="439">Kaufmangel · Nacherfüllung</option>
+            <option value="307">AGB · Inhaltskontrolle</option>
+            <option value="308">AGB · Klauselverbote mit Wertung</option>
+            <option value="309">AGB · Klauselverbote ohne Wertung</option>
+            <option value="675u">
+              Zahlungsdienst · nicht autorisierte Zahlung
+            </option>
+            <option value="675w">
+              Zahlungsdienst · Nachweis der Autorisierung
+            </option>
+            <option value="675y">
+              Zahlungsdienst · fehlerhafte Ausführung
+            </option>
+          </optgroup>
+          <option value="433">Kaufvertrag · § 433</option>
+          <option value="164">Stellvertretung · § 164</option>
+          <option value="280">Pflichtverletzung · § 280</option>
+          <option value="812">Ungerechtfertigte Bereicherung · § 812</option>
+          <option value="985">Eigentumsherausgabe · § 985</option>
+          <option value="1601">Verwandtenunterhalt · § 1601</option>
+          <option value="2303">Pflichtteil · § 2303</option>
+        </select>
+        <div class="list-heading"><span id="list-count"></span></div>
+        <div id="norm-list" class="norm-list"></div>
+      </aside>
+      <main class="reader" id="pruefung" tabindex="-1">
+        <div id="heading"></div>
+        <div id="content"></div>
+      </main>
+      <aside class="context" id="context" aria-label="Prüfstand"></aside>
+    </div>
+    <script src="data/norms.js"></script>
+    <script src="data/schemas.js"></script>
+    <script src="data/weitere.js"></script>
+    <script src="data/defenses.js"></script>
+    <script src="generic.js"></script>
+    <script src="data/buch1.js"></script>
+    <script src="data/buch2at.js"></script>
+    <script src="data/buch2bt.js"></script>
+    <script src="data/buch3.js"></script>
+    <script src="data/buch4.js"></script>
+    <script src="data/buch5.js"></script>
+    <script src="regelpruefung.js"></script>
+    <script src="normalfall.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
