@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="relation.css" />
     <link rel="stylesheet" href="pflegegrad.css" />
     <link rel="stylesheet" href="oberflaeche.css" />
+    <link rel="stylesheet" href="wegweiser.css" />
   </head>
   <body class="click-app at-home">
     <header class="masthead">
@@ -32,11 +33,31 @@
       <a href="download/Subsumtionsdarsteller-Offline.zip" download>Offline-ZIP herunterladen</a>
       <p>Für Mac und Windows. ZIP entpacken und im Ordner <strong>Subsumtionsdarsteller</strong> die Datei <strong>Start.html</strong> doppelklicken.</p>
     </aside>
+    <aside class="projekt-hinweis" aria-label="Hinweis zu diesem Projekt">
+      <p><strong>Experiment, keine Rechtsberatung.</strong> Diese Anwendung erprobt, wie weit sich Recht für den Normalfall als Prüfbaum darstellen lässt. Sie ist nicht dafür gedacht, eigene Fälle zu lösen. Benutzung auf eigene Gefahr.</p>
+      <details>
+        <summary>Hintergrund, Grenzen und Lizenz</summary>
+        <p>Der Subsumtionsdarsteller ist der Versuch, die Normalfallmethode von Fritjof Haft („Normalfalldenken statt Problemfalldenken“) mit KI-gestützter Programmierung umzusetzen, um zu sehen, wie weit das trägt. Es geht um die Frage, inwieweit eine formale Repräsentation des Rechts möglich ist. Vollständig gelingt das nicht; beim Normalfall gelingt es ein Stück weit, was immer im Einzelnen der Normalfall ist. Alle sind eingeladen, sich das anzusehen und es zu prüfen.</p>
+        <p>Die Anwendung wertet Klicks nach festen Regeln aus und verwendet zur Laufzeit keine KI. Prüfbäume, Fundstellen und Fristenhilfen können unvollständig, veraltet oder falsch sein. Sie ersetzen weder die Prüfung des Einzelfalls noch anwaltlichen Rat. Jede Gewährleistung und Haftung ist im gesetzlich zulässigen Umfang ausgeschlossen.</p>
+        <p>Quelltext und eigene Inhalte stehen wahlweise unter der MIT-Lizenz oder der Apache-Lizenz 2.0. Amtliche Gesetzestexte und Entscheidungen sind als amtliche Werke gemeinfrei (§ 5 UrhG). <a href="https://github.com/Klotzkette/Subsumtionsdarsteller#lizenz-und-haftung">Lizenz und Haftung im Repository</a></p>
+      </details>
+    </aside>
     <template id="grundlagen-vorlage">
       <section id="grundlagen-home" class="grundlagen-start" aria-labelledby="grundlagen-title">
         <h1 id="grundlagen-title">Rechtsgrundlage prüfen</h1>
-        <div id="grundlagen-form"></div>
+        <div class="start-wege">
+          <div class="start-weg" id="start-direkt">
+            <h2 id="start-direkt-titel" hidden>Ich kenne das Rechtsgebiet</h2>
+            <p id="start-direkt-hilfe" class="start-hilfe" hidden>Rechtsgebiet wählen, dann das Thema oder den Normalfall.</p>
+            <div id="grundlagen-form"></div>
+          </div>
+          <div class="start-weg" id="start-fragen" hidden>
+            <p class="start-hilfe start-kicker">Ich weiß nicht, wo ich bin · Schritt für Schritt</p>
+            <div id="wegweiser-start"></div>
+          </div>
+        </div>
         <nav class="grundlagen-more" aria-label="Weitere Einstiege">
+          <a href="#wegweiser" id="more-wegweiser">In Fragen zum Einstieg</a>
           <a href="#normalfaelle">Normalfälle aufblättern</a>
           <a href="#schutzgesetze">Schutzgesetz prüfen</a>
           <a href="#sachverhalt">Nach Sachverhalt einsteigen</a>
@@ -162,6 +183,9 @@
     <script src="data/geas-pruefung.js"></script>
     <script src="data/normalfaelle-zivil.js"></script>
     <script src="data/normalfaelle-fachrecht.js"></script>
+    <script src="data/ergaenzung-normalfaelle.js"></script>
+    <script src="data/mietrecht-normalfaelle.js"></script>
+    <script src="data/baurecht-normalfaelle.js"></script>
     <script src="data/schutz-wirtschaft.js"></script>
     <script src="data/schutz-strafrecht.js"></script>
     <script src="data/schutz-verkehr.js"></script>
@@ -177,6 +201,8 @@
     <script src="starthelfer.js"></script>
     <script src="gebuehrentabellen.js"></script>
     <script src="semantikstart.js"></script>
+    <script src="data/wegweiser.js"></script>
+    <script src="wegweiser.js"></script>
     <script src="data/kostentarife.js"></script>
     <script src="kosten-modell.js"></script>
     <script src="data/gerichtskosten-fach.js"></script>
@@ -191,5 +217,6 @@
     <script src="fallrelation.js"></script>
     <script src="pflegegrad.js"></script>
     <script src="klick.js"></script>
+    <footer class="projekt-fuss">Experiment zur formalen Darstellung von Recht nach der Normalfallmethode · keine Rechtsberatung · Benutzung auf eigene Gefahr · Lizenz: MIT oder Apache 2.0</footer>
   </body>
 </html>

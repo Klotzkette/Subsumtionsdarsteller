@@ -53,7 +53,7 @@
       check("Gesetzliche Vertretungsmacht", "Welche gesetzliche oder organschaftliche Vertretungsregel erfasst die Person und das Geschäft?"),
       check("Gesetzlicher Rechtsschein", "Woraus ergibt sich der fortwirkende Vertrauensschutz gegenüber dem Dritten nach §§ 170–173 BGB?", "170"),
       check("Duldungsvollmacht", "Kannte und duldete der Vertretene das Auftreten in seinem Namen, und durfte der Geschäftspartner dieses Verhalten als Bevollmächtigung verstehen und darauf vertrauen?", "164", 1),
-      check("Anscheinsvollmacht", "Hätte der Vertretene ein Auftreten von gewisser Dauer oder Häufigkeit erkennen und verhindern können, und schloss der gutgläubige Dritte gerade im Vertrauen darauf ab?", "164", 2)
+      check("Anscheinsvollmacht", "Hätte der Vertretene ein Auftreten von gewisser Dauer und Häufigkeit erkennen und verhindern können, und schloss der gutgläubige Dritte gerade im Vertrauen darauf ab?", "164", 2)
     ]);
   }
 

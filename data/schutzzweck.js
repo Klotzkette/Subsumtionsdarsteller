@@ -8,6 +8,23 @@
     url: "https://www.bundesarbeitsgericht.de/entscheidung/8-azr-120-22/",
     aussage: "Für den Individualschutz kommt es auf Inhalt, Zweck und Entstehungsgeschichte der Vorschrift an. Auch die deliktische Haftung muss sich in das gesetzliche Haftungssystem einfügen.",
   };
+  const einordnung = {
+    anerkannt: "im bezeichneten Umfang anerkannt",
+    verneint: "für die Fallgruppe verneint",
+    offen: "Schutzgesetzfrage offen",
+    eigenstaendig: "eigenständige Rechtsgrundlage",
+  };
+  // Die freie Bewertung zeigt, was der Katalog zu derselben Vorschrift bereits belegt.
+  function katalogHinweis(law, id) {
+    const treffer = (window.SCHUTZNORMEN || []).filter((e) =>
+      e.law === law &&
+      (e.normIds || [e.normId || e.norm.match(/^(?:§+|Art\.)\s*(\d+[a-z]*)/)?.[1]]).includes(id));
+    if (!treffer.length) return undefined;
+    return "Zu dieser Vorschrift sind im Katalog „Schutzgesetz auswählen und Schadensersatz prüfen“ bereits Fallgruppen hinterlegt: " +
+      treffer.map((e) => e.norm + " – " + einordnung[e.status] +
+        (e.gericht && e.az ? " (" + e.gericht + ", " + e.az + ")" : "")).join("; ") +
+      ". Gleichen Sie Ihre eigene Bewertung damit ab.";
+  }
   const checks = [
     { label: "Zeitlich und sachlich geltende Rechtsnorm", question: "Enthält die für den Fall geltende Fassung ein hinreichend bestimmtes Gebot oder Verbot für den in Anspruch genommenen Adressaten?" },
     { label: "Individualschutz bezweckt", question: "Soll die Norm nach Wortlaut, Regelungszusammenhang und Entstehungsgeschichte wenigstens auch einzelne Personen vor einer bestimmten Rechtsguts- oder Interessenverletzung schützen?", rechtsprechung },
@@ -31,6 +48,8 @@
           return {
             id: "n-" + token(norm.id), label: cite + (norm.title ? " · " + norm.title : ""),
             source: ["Gesetzestext · " + cite, url], checks,
+            note: katalogHinweis(law, norm.id),
+            negativeConclusion: "Nach der eingegebenen Bewertung greift der Individualschutz von " + cite + " im konkreten Fall nicht.",
             conclusion: "Nach der gewählten rechtlichen Bewertung erfasst " + cite + " die Person und die konkrete Beeinträchtigung. Ein Ersatzanspruch setzt außerdem einen rechtswidrigen und schuldhaften Verstoß sowie einen zurechenbaren Schaden voraus.",
           };
         });

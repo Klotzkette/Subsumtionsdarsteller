@@ -5,7 +5,26 @@
 1. ZIP entpacken. Auf dem **Mac** die ZIP-Datei im Finder doppelklicken. Auf **Windows** im Explorer mit der rechten Maustaste auf die ZIP-Datei klicken und **Alle extrahieren…** wählen.
 2. Im entpackten Ordner **Subsumtionsdarsteller** die Datei **Start.html** doppelklicken. Die gesamte Anwendung öffnet sich im Browser und funktioniert ohne Internetverbindung.
 
-Auf der Startseite wählen Sie einen Rechtsbereich und die Anspruchsgrundlage, den Grundtatbestand oder die Normfrage. **Prüfung öffnen** führt zum Obersatz und zu den einzelnen Voraussetzungen. Sie beantworten die Fragen per Klick oder Auswahlmenü. Die Anwendung wertet Ihre Angaben anhand des hinterlegten Prüfbaums im Browser aus. [Anwendung öffnen](https://klotzkette.github.io/Subsumtionsdarsteller/)
+> **Experiment, keine Rechtsberatung.** Der Subsumtionsdarsteller ist der Versuch, die Normalfallmethode von Fritjof Haft („Normalfalldenken statt Problemfalldenken“) mit KI-gestützter Programmierung umzusetzen, um zu sehen, wie weit das trägt. Die Frage ist, inwieweit sich Recht formal als Prüfbaum darstellen lässt. Vollständig gelingt das nicht; beim Normalfall gelingt es ein Stück weit, was immer im Einzelnen der Normalfall ist. Alle sind eingeladen, sich das anzusehen. Die Anwendung ist nicht dafür gedacht, eigene Fälle zu lösen. Benutzung auf eigene Gefahr. [Lizenz und Haftung](#lizenz-und-haftung)
+
+Die Startseite bietet zwei Wege. Wer das Rechtsgebiet kennt, wählt den Rechtsbereich und danach das Thema oder den Normalfall. Wer es nicht kennt, beantwortet geschlossene Fragen, beginnend mit „Was möchten Sie erreichen?“. Jede Antwort führt weiter, bis die passende Prüfung feststeht. **Prüfung öffnen** führt zum Obersatz und zu den einzelnen Voraussetzungen. Sie beantworten die Fragen per Klick oder Auswahlmenü. Die Anwendung wertet Ihre Angaben anhand des hinterlegten Prüfbaums im Browser aus und verwendet dabei keine KI. [Anwendung öffnen](https://klotzkette.github.io/Subsumtionsdarsteller/) · [In Fragen zum Einstieg](https://klotzkette.github.io/Subsumtionsdarsteller/#wegweiser)
+
+## In Fragen zum Einstieg
+
+Der Frage-Antwort-Einstieg ist rein regelbasiert und geschlossen: Es gibt keine Freitextfelder, und jeder Weg endet bei einer Prüfung. Die letzte Antwort jeder Frage lautet „Nichts davon passt“ und öffnet den Themenkatalog des Rechtsgebiets oder die Auswahl nach Gesetz und Vorschrift. Auf diesem Weg ist jede der 14.005 eingebundenen Vorschriften erreichbar. Die bisherigen Antworten stehen als „Ihr Weg“ über der Frage und lassen sich einzeln ändern. Der Weg steht in der Adresse, sodass Browser-Zurück, Neuladen und Direktlinks denselben Stand zeigen.
+
+| Anliegen in Alltagssprache | Prüfung am Ende des Wegs |
+| --- | --- |
+| Ich will meine Mietkaution zurück | [Mietkaution nach Mietende zurückverlangen](https://klotzkette.github.io/Subsumtionsdarsteller/#551) · Sicherungsabrede i. V. m. § 551 BGB |
+| Die gekaufte Sache hat einen Mangel | [Nacherfüllung beim Kauf](https://klotzkette.github.io/Subsumtionsdarsteller/#439) · §§ 437 Nr. 1, 439 Abs. 1 BGB, mit Fristenhilfe zu § 438 und § 477 BGB |
+| Ich leite Geld für andere weiter | [Finanztransfergeschäft](https://klotzkette.github.io/Subsumtionsdarsteller/#ZAG:1) · § 1 Abs. 1 Satz 2 Nr. 6, § 10 ZAG |
+| Welche Konformitätsbewertung braucht mein KI-System? | [Konformitätsbewertung](https://klotzkette.github.io/Subsumtionsdarsteller/#KI-VO:43) · Art. 43 KI-VO |
+| Das Unternehmen will sich selbst sanieren | [Eigenverwaltung](https://klotzkette.github.io/Subsumtionsdarsteller/#InsO:270a) · §§ 270a, 270b, 270f InsO |
+| Vollstreckungen der Gläubiger stoppen | [Stabilisierungsanordnung](https://klotzkette.github.io/Subsumtionsdarsteller/#StaRUG:51) · §§ 49 bis 51, 53 StaRUG |
+| Raub mit Waffe | [Schwerer Raub](https://klotzkette.github.io/Subsumtionsdarsteller/#StGB:250) · § 249 Abs. 1, § 250 StGB |
+| Das Opfer ist an der Körperverletzung gestorben | [Körperverletzung mit Todesfolge](https://klotzkette.github.io/Subsumtionsdarsteller/#StGB:227) · § 227 StGB |
+
+Wo eine Frist den Fall prägt, fragt die Ergebnisseite nach einem Datum und rechnet nach §§ 187 Abs. 1, 188 Abs. 2 und 3 BGB: Verjährung und Beweislastumkehr beim Kauf, Ersatzansprüche des Vermieters nach § 548 BGB, Zustimmungs- und Klagefrist bei der Mieterhöhung, Abrechnungsfrist für Betriebskosten, Höchstfristen für den Insolvenzantrag, Anfechtungsfristen, Widerrufsfrist, Klagefrist nach § 4 KSchG und Fristen der Beschlussanfechtung nach § 45 WEG. Die Angabe ist freiwillig. Jede Zeile nennt die Norm und sagt, was die Rechnung nicht berücksichtigt, etwa Hemmung und Neubeginn.
 
 **Normalfälle aufblättern** führt von der Anspruchsgrundlage, Strafnorm oder öffentlich-rechtlichen Frage direkt in den Prüfbaum. **Normalfall auf einen Blick** zeigt den Wortlaut und die Prüfstruktur. Ein Klick auf ein Merkmal öffnet die zugehörige Frage. Bei erschlossenen Rechtsprechungsmerkmalen stehen Gericht, Datum, Aktenzeichen und Fundstelle am Merkmal. [Normalfälle öffnen](https://klotzkette.github.io/Subsumtionsdarsteller/#normalfaelle)
 
@@ -17,6 +36,9 @@ Auf der Startseite wählen Sie einen Rechtsbereich und die Anspruchsgrundlage, d
 | [Tankbetrug](https://klotzkette.github.io/Subsumtionsdarsteller/#tankbetrug) | Hat das Personal den Vorgang wahrgenommen? Die Antwort führt zur Prüfung des vollendeten Betrugs oder des Versuchs. |
 | [Drittanfechtung](https://klotzkette.github.io/Subsumtionsdarsteller/#drittanfechtung) | Welche Vorschrift könnte ein eigenes Recht des Klägers schützen? |
 | [Bankerlaubnis](https://klotzkette.github.io/Subsumtionsdarsteller/#einlagengeschaeft) | Wann ist die Entgegennahme rückzahlbarer Gelder ein erlaubnispflichtiges Einlagengeschäft? |
+| [Kündigung wegen Zahlungsverzugs](https://klotzkette.github.io/Subsumtionsdarsteller/#543) | Erreicht der Rückstand die Schwellen des § 543 Abs. 2 Satz 1 Nr. 3 BGB, und heilt eine Schonfristzahlung die fristlose Kündigung? |
+| [Eigenbedarfskündigung](https://klotzkette.github.io/Subsumtionsdarsteller/#573) | Für wen wird die Wohnung benötigt, stehen die Gründe im Kündigungsschreiben, gilt eine Sperrfrist, und überwiegt eine Härte des Mieters? |
+| [Mieterhöhung](https://klotzkette.github.io/Subsumtionsdarsteller/#558) · [Betriebskosten](https://klotzkette.github.io/Subsumtionsdarsteller/#556) · [Mietpreisbremse](https://klotzkette.github.io/Subsumtionsdarsteller/#556g) | Wartefristen, Begründung und Kappungsgrenze; Abrechnungs- und Einwendungsfrist; Rüge und Zeitraum der Rückforderung. |
 
 Der **Schutzgesetzprüfer** verbindet § 823 Abs. 2 BGB mit der ausgewählten Vorschrift. Jede Fallgruppe erläutert, wen die Norm in welcher Situation schützt und wo das Gericht eine Grenze gezogen oder eine Frage offengelassen hat. Die Auswahl eines Urteils lässt sämtliche tatsächlichen Voraussetzungen offen. Die freie Schutzzweckprüfung führt für jede Vorschrift des lokalen Katalogs durch Normzweck, Haftungssystem und persönlichen sowie sachlichen Schutzbereich. Die dort eingegebene rechtliche Einordnung stammt vom Nutzer. [Schutzgesetzprüfer](https://klotzkette.github.io/Subsumtionsdarsteller/#schutzgesetze) · [Schutzzweck selbst prüfen](https://klotzkette.github.io/Subsumtionsdarsteller/#schutzzweck)
 
@@ -114,7 +136,7 @@ Die statische Anwendung wertet sämtliche Fallangaben nach festen Regeln im Brow
 
 GitHub Pages liefert die Anwendung von `main` aus dem Projektstamm aus. Lokal lässt sich `index.html` aus dem vollständigen Projektordner öffnen. Das Offline-Paket bündelt die Klickprüfung, BGB-Detailansicht, Relationsansichten, Kostenrechner und Gesetzestexte in `Subsumtionsdarsteller/Start.html`.
 
-Mit `python3 scripts/offline.py Subsumtionsdarsteller.html --zip download/Subsumtionsdarsteller-Offline.zip` lassen sich die Einzeldatei und der öffentliche Download gemeinsam erzeugen. Die Projektchecks laufen mit `node scripts/check.mjs`, `node scripts/check-starthelfer.mjs`, `node scripts/kosten-test.mjs` und `node scripts/kostenerfolg-test.mjs`. Die Relationslogik, den Verfahrensrahmen und die Zuordnung der Gegenrechte prüfen `node scripts/relation-test.mjs`, `node scripts/relationsprofile-test.mjs` und `node scripts/gegenrechte-test.mjs`. Fachtests für die Erweiterung liegen in `scripts/migrationsrecht-test.mjs`, `scripts/asylrecht-test.mjs`, `scripts/pflegerecht-test.mjs` und `scripts/pflegegrad-test.mjs`. Die Gesamtmaske und die rechtswegspezifischen Kostenregeln prüfen `node scripts/semantikstart-test.mjs`, `node scripts/gerichtskosten-fach-test.mjs` und `node scripts/gerichtskosten-ordentlich-test.mjs`.
+Mit `python3 scripts/offline.py Subsumtionsdarsteller.html --zip download/Subsumtionsdarsteller-Offline.zip` lassen sich die Einzeldatei und der öffentliche Download gemeinsam erzeugen. Den Frage-Antwort-Einstieg, seine Fristenhilfen und die ergänzten Normalfälle prüft `node scripts/wegweiser-test.mjs`: Der Test schlägt fehl, sobald eine Antwort kein Ziel hat, ein Prüfziel fehlt oder eine Vorschrift nicht mehr erreichbar ist. Die Projektchecks laufen mit `node scripts/check.mjs`, `node scripts/check-starthelfer.mjs`, `node scripts/kosten-test.mjs` und `node scripts/kostenerfolg-test.mjs`. Die Relationslogik, den Verfahrensrahmen und die Zuordnung der Gegenrechte prüfen `node scripts/relation-test.mjs`, `node scripts/relationsprofile-test.mjs` und `node scripts/gegenrechte-test.mjs`. Fachtests für die Erweiterung liegen in `scripts/migrationsrecht-test.mjs`, `scripts/asylrecht-test.mjs`, `scripts/pflegerecht-test.mjs` und `scripts/pflegegrad-test.mjs`. Die Gesamtmaske und die rechtswegspezifischen Kostenregeln prüfen `node scripts/semantikstart-test.mjs`, `node scripts/gerichtskosten-fach-test.mjs` und `node scripts/gerichtskosten-ordentlich-test.mjs`.
 
 ### Direkteinstiege testen
 
@@ -131,3 +153,15 @@ node scripts/geas-pruefung-test.mjs
 python3 scripts/ki-geas-browser-test.py --offline Subsumtionsdarsteller.html
 python3 scripts/grundlagen-browser-test.py --offline Subsumtionsdarsteller.html
 ```
+
+## Stand und Grenzen
+
+Der Schutzgesetzprüfer enthält 209 Fallgruppen zu § 823 Abs. 2 BGB. In 162 davon ist der Individualschutz im beschriebenen Umfang durch eine hinterlegte Gerichtsentscheidung bejaht; darunter sind Entscheidungen von Instanzgerichten. Ein Bestand von 500 verschiedenen anerkannten Schutzgesetzen ist nicht belegt. Randnummern und Fundstellen sind nicht durchgehend am Volltext nachgeprüft.
+
+Markengesetz, Designgesetz, Makler- und Bauträgerverordnung, HOAI, Betriebskostenverordnung und Heizkostenverordnung sind noch nicht eingebunden. Der Import setzt den Abruf der amtlichen XML-Fassungen von gesetze-im-internet.de voraus. Den Arbeitsstand und die nächsten Schritte beschreibt die [Übergabe](UEBERGABE.md).
+
+## Lizenz und Haftung
+
+Quelltext und eigene Inhalte dieses Projekts (Prüfbäume, Fragen, Erläuterungen, Rechenhilfen und Oberfläche) stehen wahlweise unter der [MIT-Lizenz](LICENSE-MIT) oder der [Apache-Lizenz 2.0](LICENSE-APACHE) (`SPDX-License-Identifier: MIT OR Apache-2.0`). Die eingebundenen Gesetze, Verordnungen und gerichtlichen Entscheidungen sind amtliche Werke und nach § 5 UrhG gemeinfrei. Für die Rechtsakte der Europäischen Union gelten die Weiterverwendungsregeln von EUR-Lex.
+
+Die Anwendung ist ein Experiment. Sie ist keine Rechtsberatung und nicht dazu bestimmt, eigene Rechtsfälle zu lösen. Prüfbäume, Fundstellen und Fristenhilfen können unvollständig, veraltet oder falsch sein. Die Benutzung erfolgt auf eigene Gefahr. Beide Lizenzen schließen Gewährleistung und Haftung aus.

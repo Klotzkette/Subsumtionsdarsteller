@@ -12,7 +12,7 @@
   const duldung = bgh("2011-05-11", "VIII ZR 289/09", "KORE310992011", "Rn. 15",
     "Der Geschäftsherr kennt und duldet das Auftreten. Der Vertragspartner muss das Verhalten als Bevollmächtigung für dieses Geschäft verstehen dürfen.");
   const anschein = bgh("2011-05-11", "VIII ZR 289/09", "KORE310992011", "Rn. 16–18",
-    "Das Auftreten muss für den Geschäftsherrn erkennbar und vermeidbar sein. In der Regel bedarf es einer gewissen Dauer oder Häufigkeit. Das Vertrauen des Geschäftspartners muss gerechtfertigt sein.");
+    "Das Auftreten muss für den Geschäftsherrn erkennbar und vermeidbar sein. In der Regel bedarf es einer gewissen Dauer und Häufigkeit. Das Vertrauen des Geschäftspartners muss gerechtfertigt sein.");
   duldung.herkunft = "richterrecht";
   anschein.herkunft = "richterrecht";
   const agb = bgh("2012-07-26", "VII ZR 262/11", "KORE311162012", "Leitsatz und Rn. 10 ff.",
@@ -21,6 +21,8 @@
     "Die gegenüber Verbrauchern verwendete Zustimmungsfiktion erlaubte der Bank weitreichende Änderungen ihrer Geschäftsbedingungen. Der BGH erklärte die konkret geprüften Klauseln für unwirksam.");
   const zustimmung = bgh("2024-11-19", "XI ZR 139/23", "KORE700182025", "Leitsätze und Rn. 19 ff.",
     "Allein die weitere Nutzung des Girokontos nach Mitteilung eines rechtsgrundlos erhöhten Entgelts begründete im entschiedenen Fall keine neue Preisvereinbarung.");
+  const dreijahr = bgh("2024-11-19", "XI ZR 139/23", "KORE700182025", "Leitsätze",
+    "Die Dreijahreslösung aus dem Energielieferungsrecht gilt für rechtsgrundlos erhobene Kontoführungsentgelte nicht. Der Kunde kann die Entgelte auch dann zurückverlangen, wenn er sie länger als drei Jahre widerspruchslos gezahlt hat.");
   const zahlung = bgh("2016-01-26", "XI ZR 91/14", "KORE303252016", "Leitsätze a bis c, zur damaligen Fassung des § 675w BGB",
     "Bei einem bestrittenen Zahlungsvorgang unterscheidet der BGH die technische Aufzeichnung von der Zustimmung des Zahlers. Für einen Anscheinsbeweis verlangte er Feststellungen zur Sicherheit, Anwendung und Funktion des Verfahrens im Einzelfall.");
   const items = [];
@@ -40,7 +42,7 @@
   attach("305c", "Überraschende Klausel", "§ 305c Abs. 1 BGB", false, { Überrumpelung: agb });
   attach("812", "Bankentgelt nach unwirksamer Zustimmungsfiktion zurückverlangen",
     "§ 812 Abs. 1 Satz 1 Alt. 1, §§ 307, 675g BGB", true,
-    { "Klausel unwirksam": gebuehr, "Keine anderweitige Preisvereinbarung": zustimmung });
+    { "Klausel unwirksam": gebuehr, "Keine anderweitige Preisvereinbarung": zustimmung, "Kein anderer Rechtsgrund": dreijahr });
   attach("675u", "Erstattung einer nicht autorisierten Zahlung", "§§ 675j, 675u, 675w BGB", true,
     { "Fehlende Autorisierung": zahlung });
   window.NORMALFAELLE_VERTRAG = [{ label: "Vertretung, AGB und Zahlungsdienste", items }];

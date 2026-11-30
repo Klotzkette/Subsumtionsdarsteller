@@ -117,13 +117,16 @@
     caseRules,
     activeRule,
     focusRule = false;
+  // The guided question-and-answer entry keeps its path in the fragment.
+  const wizardRoute = () => window.Wegweiser?.parse(location.hash) ?? null;
   function neutralStart() {
     return (
       directHomes.has(location.hash) ||
       Object.hasOwn(guideScreens, location.hash) ||
       ["#fallauswahl", "#relation", "#migration", "#pflege"].includes(
         location.hash,
-      )
+      ) ||
+      wizardRoute() !== null
     );
   }
   function selectRule(item) {
@@ -240,6 +243,7 @@
     topic,
     topicLabel,
     feeNote,
+    relation,
   }) {
     const target = frame(law, id, variant);
     const area = M.scope(law);
@@ -256,7 +260,8 @@
     fees.court = procedure || null;
     fees.open = mode === "both";
     store();
-    const dest = address([target]) + viewSuffix(mode, fees.court);
+    let dest = address([target]) + viewSuffix(mode, fees.court);
+    if (relation) dest += (dest.includes("?") ? "&" : "?") + "relation=1";
     if (location.hash === dest) load();
     else location.hash = dest;
   }
@@ -266,7 +271,10 @@
     $("case-workspace").hidden = active;
     $("semantic-home").hidden = !active;
     document.body.classList.toggle("at-home", active);
-    if (!active) return false;
+    if (!active) {
+      document.body.classList.remove("im-wegweiser");
+      return false;
+    }
     route = [];
     scope = "";
     document.title = "Fall beginnen · Subsumtionsdarsteller";
@@ -274,11 +282,42 @@
       $(area).setAttribute("aria-current", "false");
       $(area).href = areaHomes[area];
     }
+    const wizard = wizardRoute();
+    document.body.classList.toggle("im-wegweiser", !!wizard);
+    if (wizard) {
+      // Every answer is a link; the fragment carries the whole path.
+      homeRules = null;
+      document.title = "In Fragen zum Einstieg · Subsumtionsdarsteller";
+      const host = document.createElement("div");
+      host.className = "grundlagen-start wegweiser-seite";
+      $("semantic-home").replaceChildren(host);
+      const view = window.Wegweiser.mount(host, {
+        tokens: wizard,
+        onOpen: openSelection,
+      });
+      window.scrollTo(0, 0);
+      view.heading.focus({ preventScroll: true });
+      return true;
+    }
     if (window.GrundlagenWahl && directHomes.has(location.hash)) {
       document.title = "Rechtsgrundlage prüfen · Subsumtionsdarsteller";
       $("semantic-home").replaceChildren(
         $("grundlagen-vorlage").content.cloneNode(true),
       );
+      if (window.Wegweiser && ["", "#start"].includes(location.hash)) {
+        // The neutral start offers both ways: the area menu and the closed questions.
+        $("grundlagen-title").textContent = "Was möchten Sie prüfen?";
+        document.title = "Subsumtionsdarsteller · Einstieg";
+        for (const id of ["start-direkt-titel", "start-direkt-hilfe", "start-fragen"])
+          $(id).hidden = false;
+        $("more-wegweiser").hidden = true;
+        $("grundlagen-home").classList.add("start-zweiwege");
+        window.Wegweiser.mount($("wegweiser-start"), {
+          tokens: [],
+          embedded: true,
+          onOpen: openSelection,
+        });
+      }
       if (location.hash === "#normalfaelle") {
         $("grundlagen-title").textContent = "Normalfall aufblättern";
         document.title = "Normalfälle · Subsumtionsdarsteller";
@@ -1194,9 +1233,11 @@
     const law = current.law, id = current.id;
     const link = "#schutzzweck?gesetz=" + encodeURIComponent(law) + "&amp;norm=" + encodeURIComponent(id);
     if (law === "BGB" && id === "823")
-      return schema.schutzkatalog ? "" : '<p><a href="#schutzzweck">Individualschutz einer weiteren Vorschrift selbst prüfen</a></p>';
+      return schema.schutzkatalog ? "" : '<p><a href="#schutzgesetze">Schutzgesetz mit Fundstelle aus dem Katalog auswählen</a> · <a href="#schutzzweck">Individualschutz einer weiteren Vorschrift selbst prüfen</a></p>';
+    // A chain such as "§§ 10 ff., 43 GwG" belongs to every provision it names.
     const entries = (window.SCHUTZNORMEN || []).filter((e) =>
-      e.law === law && (e.normId || e.norm.match(/^(?:§+|Art\.)\s*(\d+[a-z]*)/)?.[1]) === id);
+      e.law === law &&
+      (e.normIds || [e.normId || e.norm.match(/^(?:§+|Art\.)\s*(\d+[a-z]*)/)?.[1]]).includes(id));
     const hits = entries.map((e) => '<li><a href="#schutzgesetze?fall=' + encodeURIComponent(e.id) +
       '">' + esc(e.norm) + '</a> · ' + esc(schutzStatus[e.status]) + '</li>');
     return '<details class="normalfall-schutz"><summary>Individualschutz nach § 823 Abs. 2 BGB</summary>' +
@@ -1419,6 +1460,14 @@
     id = current.id,
   ) {
     if (model.schutzzweck) return false;
+    // A path registered as a defence, classification or procedural question
+    // (claim: false) never gets counter-rights from the wording of its title.
+    const registered = window.GrundlagenWahl?.match(
+      law,
+      id,
+      models(law, id).indexOf(model),
+    );
+    if (registered?.claim === false) return false;
     if (law === "WEG" || law === "AGG")
       return !!window.Fallrelation?.isClaim(model, law, id);
     if (
@@ -1542,12 +1591,26 @@
       ) === "yes"
         ? base.text + " "
         : "";
-    if (value === "unknown")
+    if (value === "unknown") {
+      // A selected branch that ends without a decision explains why nothing is left to answer.
+      const openBranches = (node, key) => {
+        if (node.branches) {
+          const selected = M.chosenBranch(node, key, state.answers);
+          if (!selected) return [];
+          const { branch, prefix } = selected;
+          if (branch.outcome === "unknown" && branch.note) return [branch.note];
+          return (branch.checks || []).flatMap((n, i) => openBranches(n, prefix + i));
+        }
+        return (node.any || node.all || []).flatMap((n, i) => openBranches(n, key + "." + i));
+      };
+      const reasons = schema.checks.flatMap((node, i) => openBranches(node, "p" + i));
       return [
         "unknown",
         "Ergebnis liegt noch nicht vor.",
-        initialFinding + "Entscheidungserhebliche Merkmale sind offen.",
+        initialFinding +
+          (reasons.length ? reasons.join(" ") : "Entscheidungserhebliche Merkmale sind offen."),
       ];
+    }
     if (value === "disputed")
       return [
         "disputed",

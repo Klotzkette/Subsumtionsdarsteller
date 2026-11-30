@@ -1,0 +1,154 @@
+/* Geführter Einstieg, Projekthinweis und Fußzeile. */
+.projekt-hinweis { display: none; }
+.click-app.at-home > .projekt-hinweis {
+  display: block;
+  width: min(100% - 2rem, 56.25rem);
+  margin: 1rem auto 0;
+  padding: 0.7rem 0.95rem;
+  border: 1px solid #d9c59a;
+  border-left: 4px solid #a8731f;
+  border-radius: 6px;
+  background: #fdf8ec;
+  color: var(--ink, #202b36);
+  font: 400 0.92rem/1.5 var(--sans, system-ui, sans-serif);
+}
+/* Inside the question flow the question comes first; the footer keeps the notice. */
+.click-app.im-wegweiser > :is(.projekt-hinweis, .offline-download) { display: none !important; }
+.projekt-hinweis p { margin: 0; max-width: 78ch; }
+.projekt-hinweis details { margin-top: 0.35rem; }
+.projekt-hinweis details p { margin-top: 0.55rem; }
+.projekt-hinweis summary {
+  width: fit-content;
+  min-height: 1.9rem;
+  color: #6b4a12;
+  font-weight: 600;
+  cursor: pointer;
+}
+.projekt-hinweis a { color: var(--pine, #284e72); }
+.projekt-fuss {
+  margin: 1.5rem auto 0;
+  padding: 0.9rem 1rem 1.2rem;
+  border-top: 1px solid var(--line, #ccd4db);
+  color: var(--muted, #52606d);
+  font: 400 0.8rem/1.5 var(--sans, system-ui, sans-serif);
+  text-align: center;
+}
+body.show-costs > .projekt-fuss,
+body.show-detail > .projekt-fuss { display: none; }
+
+.start-wege { display: grid; gap: 1.4rem; }
+.start-weg h2,
+.wegweiser h2.wegweiser-frage {
+  margin: 0 0 0.3rem;
+  color: var(--ink);
+  font: 650 1.18rem/1.3 var(--sans);
+  letter-spacing: -0.01em;
+}
+.start-hilfe { margin: 0 0 0.8rem; color: var(--muted); font: 400 0.92rem/1.45 var(--sans); }
+.start-kicker {
+  margin-bottom: 0.3rem;
+  color: var(--pine);
+  font-weight: 650;
+  font-size: 0.8rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.start-zweiwege .start-weg {
+  padding: 1.05rem 1.1rem 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fbfcfd;
+}
+.start-zweiwege .grundlagen-controls { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 62rem) {
+  .start-zweiwege .start-wege { grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); align-items: start; }
+}
+
+.wegweiser { font-family: var(--sans); color: var(--ink); }
+.wegweiser h1.wegweiser-frage {
+  margin: 0 0 0.5rem;
+  font: 600 clamp(1.5rem, 3.2vw, 2.3rem) / 1.14 var(--sans);
+  letter-spacing: -0.02em;
+}
+.wegweiser-frage:focus { outline: none; }
+.wegweiser-frage:focus-visible { outline: 3px solid var(--focus, #17649b); outline-offset: 4px; }
+.wegweiser-hilfe { margin: 0 0 0.9rem; max-width: 70ch; color: var(--muted); font-size: 0.94rem; line-height: 1.5; }
+.wegweiser-satz { margin: 0 0 0.8rem; max-width: 70ch; font-size: 1.04rem; line-height: 1.5; font-weight: 600; }
+.wegweiser-options { display: grid; gap: 0.5rem; margin-top: 0.7rem; }
+@media (min-width: 46rem) {
+  .wegweiser-seite .wegweiser-options:has(> .wegweiser-choice:nth-child(6)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.wegweiser-choice {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.12rem;
+  min-height: 3rem;
+  padding: 0.62rem 0.9rem;
+  border: 1px solid var(--control-line, #a4b1bd);
+  border-radius: 6px;
+  background: var(--card, #fff);
+  color: var(--pine);
+  font-size: 0.97rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+}
+.wegweiser-choice small { color: var(--muted); font-size: 0.82rem; font-weight: 400; }
+.wegweiser-choice:hover { border-color: var(--pine); background: var(--pine-light); }
+.wegweiser a:focus-visible,
+.wegweiser button:focus-visible,
+.wegweiser select:focus-visible,
+.wegweiser input:focus-visible { outline: 3px solid var(--focus, #17649b); outline-offset: 2px; }
+
+.wegweiser-weg { margin: 0 0 1.1rem; padding-bottom: 0.9rem; border-bottom: 1px solid var(--line); }
+.wegweiser-weg-titel { display: block; margin-bottom: 0.35rem; color: var(--muted); font-size: 0.78rem; font-weight: 650; letter-spacing: 0.04em; text-transform: uppercase; }
+.wegweiser-weg ol { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+.wegweiser-weg li { display: flex; align-items: center; gap: 0.35rem; max-width: 100%; padding: 0.22rem 0.6rem 0.22rem 0.3rem; border: 1px solid var(--line); border-radius: 999px; background: var(--shelf, #edf1f4); font-size: 0.85rem; line-height: 1.3; }
+.wegweiser-weg a { color: var(--pine); text-underline-offset: 0.18em; }
+.wegweiser-nr { display: inline-grid; place-items: center; flex: none; width: 1.35rem; height: 1.35rem; border-radius: 50%; background: var(--pine); color: #fff; font-size: 0.72rem; font-weight: 700; }
+
+.wegweiser-ziel { display: grid; gap: 0.2rem; margin: 0 0 0.9rem; padding: 0.85rem 1rem; border: 1px solid var(--line); border-left: 4px solid var(--pine); border-radius: 6px; background: #f3f6f9; }
+.wegweiser-ziel strong { font-size: 1.02rem; line-height: 1.35; }
+.wegweiser-norm { color: var(--pine); font-size: 0.88rem; font-weight: 650; }
+.wegweiser-ziel p { margin: 0.3rem 0 0; max-width: 75ch; color: var(--muted); font-size: 0.93rem; line-height: 1.5; }
+
+.wegweiser-frist { margin: 0 0 1rem; padding: 0.85rem 1rem 1rem; border: 1px solid var(--line); border-radius: 6px; background: var(--card); }
+.wegweiser-frist h2, .wegweiser-auch h2 { margin: 0 0 0.5rem; font: 650 0.95rem/1.35 var(--sans); }
+.wegweiser-frist label { display: block; margin-bottom: 0.35rem; font-weight: 600; font-size: 0.94rem; }
+.wegweiser-frist input { min-height: 2.75rem; max-width: 100%; padding: 0.35rem 0.6rem; border: 1px solid var(--control-line); border-radius: 6px; font: 500 1rem/1.3 var(--sans); }
+.wegweiser-frist small { display: block; margin-top: 0.35rem; color: var(--muted); font-size: 0.82rem; }
+.wegweiser-frist-zeile { margin-top: 0.8rem; padding-top: 0.7rem; border-top: 1px solid var(--line); }
+.wegweiser-frist-zeile p { margin: 0.2rem 0 0; max-width: 75ch; font-size: 0.93rem; line-height: 1.5; }
+.wegweiser-frist-zeile .wegweiser-stand { font-weight: 600; }
+.wegweiser-frist-zeile .wegweiser-quelle { color: var(--pine); font-size: 0.84rem; font-weight: 600; }
+.wegweiser-vorbehalt { color: var(--muted); font-size: 0.86rem !important; }
+
+.wegweiser-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.wegweiser-open, .wegweiser-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.9rem;
+  padding: 0.55rem 1.15rem;
+  border: 1px solid var(--pine);
+  border-radius: 6px;
+  background: var(--pine);
+  color: #fff;
+  font: 650 0.97rem/1.3 var(--sans);
+  text-decoration: none;
+  cursor: pointer;
+}
+.wegweiser-secondary { background: var(--card); color: var(--pine); border-color: var(--control-line); }
+.wegweiser-open:disabled { border-color: var(--line); background: var(--shelf); color: var(--muted); cursor: not-allowed; }
+.wegweiser-open:not(:disabled):hover { background: #223f5a; }
+.wegweiser-secondary:hover { background: var(--pine-light); }
+.wegweiser-auch { margin-top: 0.4rem; color: var(--muted); font-size: 0.9rem; }
+.wegweiser-auch ul { margin: 0; padding-left: 1.1rem; }
+.wegweiser-picker { display: grid; gap: 0.7rem; }
+.wegweiser-picker label { display: grid; gap: 0.3rem; font-weight: 650; font-size: 0.88rem; }
+.wegweiser-picker select { width: 100%; min-height: 2.9rem; padding: 0.3rem 0.5rem; border: 1px solid var(--control-line); border-radius: 6px; background: var(--card); font: 500 0.97rem/1.3 var(--sans); }
+.wegweiser-picker button { width: fit-content; }
+.wegweiser-nav { display: flex; flex-wrap: wrap; gap: 1.4rem; margin-top: 1.2rem; padding-top: 0.9rem; border-top: 1px solid var(--line); }
+.wegweiser-back { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--pine); font: 600 0.92rem/1.4 var(--sans); text-underline-offset: 0.2em; }
+@media print { .projekt-hinweis details, .wegweiser-nav { display: none; } }

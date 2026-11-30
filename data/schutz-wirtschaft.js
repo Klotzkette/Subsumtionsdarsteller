@@ -282,7 +282,8 @@
     "url": "https://www.rechtsprechung-im-internet.de/jportal/?quelle=jlink&docid=KORE307042026&psml=bsjrsprod.psml&doc.part=L",
     "fundstelle": "Leitsatz 2 sowie Rn. 20–25 zur fehlenden Schutzgesetzeigenschaft.",
     "status": "verneint",
-    "normId": "10"
+    "normId": "10",
+    "normIds": ["10", "43"]
   },
   {
     "norm": "§ 34c Abs. 1 Nr. 1 Buchst. b GewO a. F.",

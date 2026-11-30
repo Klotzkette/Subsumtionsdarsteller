@@ -1,0 +1,473 @@
+// Geschlossener Frage-Antwort-Einstieg. Der Weg steht in der Adresse (#wegweiser=0.2.1),
+// damit Browser-Zurück, Neuladen und Direktlinks denselben Stand zeigen.
+(() => {
+  "use strict";
+  const data = window.WEGWEISER;
+  const M = () => window.KlickModell;
+  const G = () => window.GrundlagenWahl;
+  if (!data) return;
+  const PREFIX = "#wegweiser";
+
+  // ------------------------------------------------------------------ Modell
+  function resolveZiel([law, id, path]) {
+    if (!M().lookup(law, id)) return null;
+    const paths = M().paths(law, id);
+    const variant = path
+      ? paths.findIndex((schema) => schema.title.startsWith(path))
+      : M().defaultIndex(law, id);
+    if (variant < 0 || !paths[variant]) return null;
+    return { law, id, variant, schema: paths[variant] };
+  }
+  function target(value) {
+    if (typeof value === "string") return { type: "frage", id: value };
+    if (value.ziel) return { type: "ziel", spec: value };
+    if (value.katalog) return { type: "katalog", domain: value.katalog };
+    if (value.gesetz)
+      return {
+        type: "gesetz",
+        laws: value.gesetz.length ? value.gesetz : Object.keys(M().laws),
+      };
+    if (value.seite) return { type: "seite", spec: value };
+    throw new Error("Unbekanntes Wegweiser-Ziel");
+  }
+  const catalogLaws = (domain) => [
+    ...new Set(G().list(domain).flatMap((group) => group.items.map((item) => item.law))),
+  ];
+  // Walks the answer tokens. An invalid token ends the walk at the last valid step.
+  function walk(tokens) {
+    let node = { type: "frage", id: data.start };
+    const trail = [];
+    const flags = {};
+    const used = [];
+    for (const token of tokens) {
+      const index = Number(token);
+      if (!Number.isInteger(index) || index < 0) break;
+      let next, label;
+      if (node.type === "frage") {
+        const answer = data.knoten[node.id].antworten[index];
+        if (!answer) break;
+        label = answer[0];
+        Object.assign(flags, answer[2] || {});
+        next = target(answer[1]);
+      } else if (node.type === "katalog" && node.group == null) {
+        const groups = G().list(node.domain);
+        if (index === groups.length) {
+          label = "Andere Vorschrift";
+          next = { type: "gesetz", laws: catalogLaws(node.domain) };
+        } else if (groups[index]) {
+          label = groups[index].label;
+          next = { ...node, group: index };
+        } else break;
+      } else if (node.type === "katalog") {
+        const item = G().list(node.domain)[node.group].items[index];
+        if (!item) break;
+        label = item.label;
+        next = {
+          type: "ziel",
+          spec: { ziel: [item.law, item.id, null], variant: item.variant, satz: "" },
+        };
+      } else if (node.type === "gesetz" && node.law == null) {
+        if (!node.laws[index]) break;
+        label = node.laws[index];
+        next = { ...node, law: node.laws[index] };
+      } else break;
+      trail.push({ label, tokens: [...used] });
+      used.push(token);
+      node = next;
+      // A single law needs no question of its own.
+      if (node.type === "gesetz" && node.law == null && node.laws.length === 1)
+        node = { ...node, law: node.laws[0] };
+    }
+    return { node, trail, flags, tokens: used };
+  }
+  function zielFor(node) {
+    const spec = node.spec;
+    if (spec.variant != null) {
+      const [law, id] = spec.ziel;
+      return { law, id, variant: spec.variant, schema: M().paths(law, id)[spec.variant] };
+    }
+    return resolveZiel(spec.ziel);
+  }
+
+  // ---------------------------------------------------------------- Fristen
+  const pad = (n) => String(n).padStart(2, "0");
+  const DAYS = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Sonnabend"];
+  function parseDate(iso) {
+    const match = /^(\d{4})-(\d\d)-(\d\d)$/.exec(iso || "");
+    if (!match) return null;
+    const [y, m, d] = match.slice(1).map(Number);
+    const date = new Date(Date.UTC(y, m - 1, d));
+    return date.getUTCFullYear() === y && date.getUTCMonth() === m - 1 && date.getUTCDate() === d
+      ? date
+      : null;
+  }
+  // §§ 187 Abs. 1, 188 Abs. 2 und 3 BGB: Der Ereignistag zählt nicht mit; die Frist endet
+  // mit dem Tag, der dem Ereignistag entspricht, hilfsweise mit dem letzten Tag des Monats.
+  function addPeriod(start, amount, unit) {
+    const y = start.getUTCFullYear(),
+      m = start.getUTCMonth(),
+      d = start.getUTCDate();
+    if (unit === "tage") return new Date(Date.UTC(y, m, d + amount));
+    if (unit === "wochen") return new Date(Date.UTC(y, m, d + 7 * amount));
+    const months = unit === "jahre" ? 12 * amount : amount;
+    const last = new Date(Date.UTC(y, m + months + 1, 0)).getUTCDate();
+    return new Date(Date.UTC(y, m + months, Math.min(d, last)));
+  }
+  const formatDate = (date) =>
+    pad(date.getUTCDate()) + "." + pad(date.getUTCMonth() + 1) + "." + date.getUTCFullYear() + " (" + DAYS[date.getUTCDay()] + ")";
+  function todayUTC(now = new Date()) {
+    return new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+  }
+  function frist(key, iso, flags = {}, today = todayUTC()) {
+    const rule = data.fristen[key];
+    const start = parseDate(iso);
+    if (!rule) return null;
+    const lines = rule.zeilen
+      .filter((line) => !line.wenn || flags[line.wenn])
+      .map((line) => {
+        if (!line.plus && !line.monatsende)
+          return { titel: line.titel, text: line.text, norm: line.norm, vorbehalt: line.vorbehalt || "" };
+        if (!start) return null;
+        // "Ablauf des n-ten Kalendermonats nach dem Ereignis" endet am letzten Tag dieses Monats.
+        const end = line.monatsende
+          ? new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth() + line.monatsende + 1, 0))
+          : addPeriod(start, ...line.plus);
+        const weekend = [0, 6].includes(end.getUTCDay());
+        return {
+          titel: line.titel,
+          text: line.text.replace("{ende}", formatDate(end)),
+          ende: end.toISOString().slice(0, 10),
+          stand:
+            "Nach dem Datum Ihres Geräts, dem " +
+            formatDate(today) +
+            ", ist dieser Tag " +
+            (today > end ? "bereits verstrichen." : "noch nicht verstrichen."),
+          norm: line.norm,
+          vorbehalt:
+            (line.vorbehalt || "") +
+            (weekend && line.werktag
+              ? " Der Tag ist ein Sonnabend oder Sonntag; eine Verlängerung bis zum nächsten Werktag kommt in Betracht (§ 193 BGB, im Prozess § 222 Abs. 2 ZPO)."
+              : ""),
+        };
+      })
+      .filter(Boolean);
+    return { frage: rule.frage, feld: rule.feld, lines };
+  }
+
+  // Prüft, dass jeder Weg bei einer vorhandenen Prüfung, einem Katalog oder einer Seite endet.
+  function check() {
+    const problems = [];
+    const reached = new Set();
+    const leaves = [];
+    function visit(id) {
+      if (reached.has(id)) return;
+      reached.add(id);
+      const node = data.knoten[id];
+      if (!node) return problems.push("Knoten fehlt: " + id);
+      if (!node.frage || !node.antworten?.length) problems.push("Frage ohne Antworten: " + id);
+      const labels = new Set();
+      for (const [label, next, flags] of node.antworten || []) {
+        if (!label || labels.has(label)) problems.push("Doppelte oder leere Antwort in " + id + ": " + label);
+        labels.add(label);
+        if (flags && typeof flags !== "object") problems.push("Ungültige Merkmale in " + id);
+        if (typeof next === "string") visit(next);
+        else if (next?.ziel) {
+          const found = resolveZiel(next.ziel);
+          if (!found) problems.push("Prüfziel fehlt in " + id + ": " + next.ziel.join(" · "));
+          else leaves.push({ from: id, label, ...found });
+          if (!next.satz) problems.push("Bestätigungssatz fehlt in " + id + ": " + label);
+          if (next.frist && !data.fristen[next.frist]) problems.push("Fristenhilfe fehlt: " + next.frist);
+          for (const [name, law, lawId, path] of next.auch || [])
+            if (!name || !resolveZiel([law, lawId, path]))
+              problems.push("Weitere Rechtsfrage fehlt in " + id + ": " + [law, lawId, path].join(" · "));
+        } else if (next?.katalog) {
+          if (!G().domains[next.katalog] || !G().list(next.katalog).length)
+            problems.push("Katalog fehlt: " + next.katalog);
+        } else if (next?.gesetz) {
+          for (const law of next.gesetz) if (!M().laws[law]) problems.push("Gesetz fehlt: " + law);
+        } else if (next?.seite) {
+          if (!/^(#[a-z-]+|kosten\.html)$/.test(next.seite)) problems.push("Ungültige Seite: " + next.seite);
+        } else problems.push("Antwort ohne Ziel in " + id + ": " + label);
+      }
+    }
+    visit(data.start);
+    for (const id of Object.keys(data.knoten))
+      if (!reached.has(id)) problems.push("Unerreichbarer Knoten: " + id);
+    for (const [key, rule] of Object.entries(data.fristen)) {
+      if (!rule.frage || !rule.feld || !rule.zeilen?.length) problems.push("Unvollständige Fristenhilfe: " + key);
+      for (const line of rule.zeilen || [])
+        if (!line.titel || !line.text || !line.norm || ((line.plus || line.monatsende) && !line.text.includes("{ende}")))
+          problems.push("Unvollständige Fristzeile: " + key + " · " + line.titel);
+    }
+    return { problems, nodes: reached.size, leaves };
+  }
+
+  // -------------------------------------------------------------- Oberfläche
+  const parse = (hash) => {
+    if (hash !== PREFIX && !hash.startsWith(PREFIX + "=")) return null;
+    const raw = hash.slice(PREFIX.length + 1);
+    return raw ? raw.split(".") : [];
+  };
+  const address = (tokens) => PREFIX + (tokens.length ? "=" + tokens.join(".") : "");
+  const dates = new Map();
+
+  function mount(container, { tokens = [], embedded = false, onOpen }) {
+    const doc = container.ownerDocument;
+    const el = (tag, cls, text) => {
+      const node = doc.createElement(tag);
+      if (cls) node.className = cls;
+      if (text != null) node.textContent = text;
+      return node;
+    };
+    const state = walk(tokens);
+    const { node, trail, flags } = state;
+    const here = state.tokens;
+    const go = (next) => {
+      doc.defaultView.location.hash = address(next);
+    };
+    const choice = (label, index, detail) => {
+      const link = el("a", "wegweiser-choice");
+      link.href = address([...here, String(index)]);
+      link.append(el("span", "wegweiser-choice-label", label));
+      if (detail) link.append(el("small", "", detail));
+      return link;
+    };
+    const box = el("section", "wegweiser");
+    box.setAttribute("aria-labelledby", "wegweiser-frage");
+    const heading = el(embedded ? "h2" : "h1", "wegweiser-frage");
+    heading.id = "wegweiser-frage";
+    heading.tabIndex = -1;
+    const list = el("div", "wegweiser-options");
+    const extra = [];
+
+    if (!embedded && trail.length) {
+      const way = el("nav", "wegweiser-weg");
+      way.setAttribute("aria-label", "Ihre bisherigen Antworten");
+      way.append(el("span", "wegweiser-weg-titel", "Ihr Weg"));
+      const steps = el("ol");
+      trail.forEach((step, i) => {
+        const item = el("li");
+        const link = el("a", "", step.label);
+        link.href = address(step.tokens);
+        link.title = "Diese Antwort ändern";
+        item.append(el("span", "wegweiser-nr", String(i + 1)), link);
+        steps.append(item);
+      });
+      way.append(steps);
+      box.append(way);
+    }
+
+    if (node.type === "frage") {
+      const question = data.knoten[node.id];
+      heading.textContent = question.frage;
+      if (question.hilfe) extra.push(el("p", "wegweiser-hilfe", question.hilfe));
+      question.antworten.forEach(([label], index) => list.append(choice(label, index)));
+    } else if (node.type === "katalog" && node.group == null) {
+      heading.textContent = "Welches Themenfeld trifft zu?";
+      extra.push(el("p", "wegweiser-hilfe", G().domains[node.domain][0]));
+      const groups = G().list(node.domain);
+      groups.forEach((group, index) =>
+        list.append(choice(group.label, index, group.items.length + (group.items.length === 1 ? " Prüfung" : " Prüfungen"))),
+      );
+      list.append(choice("Nichts davon passt: Vorschrift direkt aus dem Gesetz wählen", groups.length));
+    } else if (node.type === "katalog") {
+      const group = G().list(node.domain)[node.group];
+      heading.textContent = "Welche Frage soll geprüft werden?";
+      extra.push(el("p", "wegweiser-hilfe", group.label));
+      if (group.items.length > 18) list.append(picker(group.items.map((item, index) => [String(index), item.basis + " · " + item.label]), "Vorschrift", (value) => go([...here, value])));
+      else group.items.forEach((item, index) => list.append(choice(item.label, index, item.basis)));
+    } else if (node.type === "gesetz" && node.law == null) {
+      heading.textContent = "In welchem Gesetz steht die Vorschrift?";
+      if (node.laws.length > 12)
+        list.append(picker(node.laws.map((law, index) => [String(index), law + " · " + M().laws[law].title]), "Gesetz", (value) => go([...here, value])));
+      else node.laws.forEach((law, index) => list.append(choice(law, index, M().laws[law].title)));
+    } else if (node.type === "gesetz") {
+      heading.textContent = "Welche Vorschrift des " + node.law + " möchten Sie prüfen?";
+      extra.push(
+        el("p", "wegweiser-hilfe", "Jede Vorschrift lässt sich mindestens am Wortlaut Absatz für Absatz prüfen. Zu ausgewählten Vorschriften gibt es ausgearbeitete Prüfpfade."),
+      );
+      list.append(normPicker(node.law));
+    } else if (node.type === "ziel") {
+      renderZiel();
+    } else if (node.type === "seite") {
+      heading.textContent = "Weiter zur passenden Auswahl";
+      extra.push(el("p", "wegweiser-satz", node.spec.satz));
+      const link = el("a", "wegweiser-open", "Weiter");
+      link.href = node.spec.seite;
+      list.append(link);
+    }
+
+    function picker(options, name, onPick) {
+      const wrap = el("form", "wegweiser-picker");
+      const label = el("label", "", name);
+      const select = el("select");
+      select.append(new Option("Bitte auswählen", ""));
+      for (const [value, text] of options) select.append(new Option(text, value));
+      label.append(select);
+      const button = el("button", "wegweiser-open", "Weiter");
+      button.type = "submit";
+      button.disabled = true;
+      select.addEventListener("change", () => (button.disabled = !select.value));
+      wrap.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (select.value) onPick(select.value);
+      });
+      wrap.append(label, button);
+      return wrap;
+    }
+    function normPicker(law) {
+      const wrap = el("form", "wegweiser-picker");
+      const label = el("label", "", "Vorschrift");
+      const select = el("select");
+      select.append(new Option("Bitte auswählen", ""));
+      const groups = new Map();
+      for (const norm of M().laws[law].norms) {
+        const section = (norm.path || "Vorschriften").split(" / ").slice(0, 2).join(" / ");
+        if (!groups.has(section)) {
+          const group = doc.createElement("optgroup");
+          group.label = section;
+          groups.set(section, group);
+          select.append(group);
+        }
+        const title = norm.title && norm.title !== "Ohne amtliche Überschrift" ? " · " + norm.title : "";
+        groups.get(section).append(new Option(M().citation(law, norm.id) + title, norm.id));
+      }
+      label.append(select);
+      const button = el("button", "wegweiser-open", "Prüfung öffnen");
+      button.type = "submit";
+      button.disabled = true;
+      select.addEventListener("change", () => (button.disabled = !select.value));
+      wrap.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (!M().lookup(law, select.value)) return;
+        onOpen({
+          law,
+          id: select.value,
+          variant: M().defaultIndex(law, select.value),
+          procedure: null,
+          mode: "law",
+          companions: [],
+          topic: null,
+        });
+      });
+      wrap.append(label, button);
+      return wrap;
+    }
+    function renderZiel() {
+      const found = zielFor(node);
+      heading.textContent = "Ihre Prüfung steht fest";
+      if (!found) {
+        extra.push(el("p", "wegweiser-hilfe", "Dieses Prüfziel ist im Katalog nicht mehr vorhanden. Bitte wählen Sie einen anderen Weg."));
+        return;
+      }
+      const { law, id, variant, schema } = found;
+      const spec = node.spec;
+      if (spec.satz) extra.push(el("p", "wegweiser-satz", spec.satz));
+      const card = el("div", "wegweiser-ziel");
+      card.append(
+        el("strong", "", schema.title),
+        el("span", "wegweiser-norm", M().citation(law, id)),
+      );
+      if (schema.obersatz) card.append(el("p", "", schema.obersatz));
+      extra.push(card);
+      if (spec.hinweis) extra.push(el("p", "wegweiser-hilfe", spec.hinweis));
+
+      const key = here.join(".");
+      let summary = "";
+      if (spec.frist) {
+        const help = frist(spec.frist, "", flags);
+        const section = el("div", "wegweiser-frist");
+        section.append(el("h2", "", "Fristenhilfe"));
+        const label = el("label", "", help.frage);
+        const input = el("input");
+        input.type = "date";
+        input.id = "wegweiser-datum";
+        input.setAttribute("aria-describedby", "wegweiser-datum-hinweis");
+        label.htmlFor = input.id;
+        const hint = el("small", "", help.feld + ". Die Angabe ist freiwillig; ohne Datum bleibt die Frist offen.");
+        hint.id = "wegweiser-datum-hinweis";
+        const output = el("div", "wegweiser-frist-ergebnis");
+        output.setAttribute("aria-live", "polite");
+        const update = () => {
+          dates.set(key, input.value);
+          const result = frist(spec.frist, input.value, flags);
+          output.replaceChildren();
+          summary = "";
+          for (const line of result.lines) {
+            const row = el("div", "wegweiser-frist-zeile");
+            row.append(el("strong", "", line.titel), el("p", "", line.text));
+            if (line.stand) row.append(el("p", "wegweiser-stand", line.stand));
+            row.append(el("p", "wegweiser-quelle", line.norm));
+            if (line.vorbehalt) row.append(el("p", "wegweiser-vorbehalt", line.vorbehalt.trim()));
+            output.append(row);
+            if (line.ende) summary += " " + line.titel + ": " + line.text + " (" + line.norm + ")";
+          }
+          if (input.value && !parseDate(input.value))
+            output.append(el("p", "wegweiser-vorbehalt", "Bitte ein gültiges Datum eingeben."));
+        };
+        input.value = dates.get(key) || "";
+        input.addEventListener("input", update);
+        section.append(label, input, hint, output);
+        extra.push(section);
+        update();
+      }
+
+      const companions = (spec.auch || [])
+        .map(([label, cLaw, cId, cPath]) => {
+          const other = resolveZiel([cLaw, cId, cPath]);
+          return other && { law: cLaw, id: cId, variant: other.variant, label };
+        })
+        .filter(Boolean);
+      const open = (relation) =>
+        onOpen({
+          law,
+          id,
+          variant,
+          procedure: null,
+          mode: "law",
+          companions,
+          topic: "wegweiser-" + key,
+          topicLabel: (spec.satz + summary).trim(),
+          relation,
+        });
+      const actions = el("div", "wegweiser-actions");
+      const start = el("button", "wegweiser-open", "Prüfung öffnen");
+      start.type = "button";
+      start.id = "wegweiser-oeffnen";
+      start.addEventListener("click", () => open(false));
+      const relation = el("button", "wegweiser-secondary", "Als Relation anzeigen");
+      relation.type = "button";
+      relation.id = "wegweiser-relation";
+      relation.addEventListener("click", () => open(true));
+      actions.append(start, relation);
+      list.append(actions);
+      if (companions.length) {
+        const more = el("div", "wegweiser-auch");
+        more.append(el("h2", "", "Im selben Fall stehen außerdem bereit"));
+        const items = el("ul");
+        for (const item of companions)
+          items.append(el("li", "", item.label + " · " + M().citation(item.law, item.id)));
+        more.append(items);
+        list.append(more);
+      }
+    }
+
+    box.append(heading, ...extra, list);
+    if (!embedded) {
+      const nav = el("div", "wegweiser-nav");
+      const back = el("a", "wegweiser-back", "Zurück");
+      back.href = here.length ? address(here.slice(0, -1)) : "#start";
+      nav.append(back);
+      if (here.length) {
+        const restart = el("a", "wegweiser-back", "Neu beginnen");
+        restart.href = "#start";
+        nav.append(restart);
+      }
+      box.append(nav);
+    }
+    container.replaceChildren(box);
+    return { heading, state };
+  }
+
+  window.Wegweiser = { PREFIX, parse, address, walk, resolveZiel, frist, addPeriod, parseDate, formatDate, check, mount };
+})();

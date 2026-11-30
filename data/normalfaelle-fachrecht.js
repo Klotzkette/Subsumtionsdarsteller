@@ -39,7 +39,7 @@
     "Die Angaben tragen einen vollendeten Diebstahl der zur Ansicht überlassenen Sache.",
     [
       fact("Fremde bewegliche Sache", "Gehörte die bewegliche Sache bei der Tat zumindest auch einer anderen Person?", "StGB:242"),
-      fact("Übergabe zur Ansicht", "Durfte die Person die Sache nur kurz in Anwesenheit des Inhabers ansehen, sodass dieser seine tatsächliche Herrschaft zunächst behielt?", "StGB:242", theft),
+      { ...fact("Übergabe zur Ansicht", "Durfte die Person die Sache nur kurz in Anwesenheit des Inhabers ansehen, sodass dieser seine tatsächliche Herrschaft zunächst behielt?", "StGB:242", theft), premise: true },
       fact("Gewahrsamswechsel", "Hat die Person die kleine Sache anschließend ohne Einverständnis in ihren persönlichen Herrschaftsbereich verbracht, sodass der Inhaber nicht mehr frei darauf zugreifen konnte?", "StGB:242", theft),
       fact("Vorsatz und Zueignung", "Wusste die Person um Fremdheit und Gewahrsamsbruch und wollte sie sich oder einem Dritten die Sache zumindest vorübergehend aneignen, wobei sie eine dauernde Verdrängung des Eigentümers zumindest billigend in Kauf nahm?", "StGB:15"),
       fact("Rechtswidrige Zueignung und Schuld", "War die beabsichtigte Zueignung rechtswidrig, war dies vom Vorsatz umfasst und handelte die Person ohne Rechtfertigung und schuldhaft?", "StGB:242"),
@@ -49,7 +49,7 @@
     "Wer bereits bei Beginn des Tankens nicht zahlen will, könnte einen vollendeten oder versuchten Betrug begehen.",
     "Die strafrechtliche Einordnung der unbezahlten Tankfüllung folgt aus dem bestätigten Verlauf.",
     [
-      fact("Erklärte Zahlungsbereitschaft", "War im üblichen Selbstbedienungsbetrieb nach dem Tanken zu zahlen und spiegelte die Person bei der Entnahme Zahlungsbereitschaft vor, obwohl sie bereits dann nicht zahlen wollte?", "StGB:263", fraud),
+      fact("Erklärte Zahlungsbereitschaft", "War im üblichen Selbstbedienungsbetrieb nach dem Tanken zu zahlen und spiegelte die Person bei der Entnahme Zahlungsbereitschaft vor, obwohl sie bereits dann nicht zahlen wollte? Fasste sie den Entschluss erst nach dem Tanken, scheidet Betrug aus; dann kommt allenfalls Unterschlagung (§ 246 StGB) in Betracht.", "StGB:263", fraud),
       fact("Täuschungs- und Bereicherungsabsicht", "Wollte die Person das Personal im Vertrauen auf Bezahlung zur Kraftstoffabgabe veranlassen und sich oder einem Dritten durch den entsprechenden Vermögensnachteil einen rechtswidrigen Vorteil verschaffen?", "StGB:263"),
       {
         label: "Wahrnehmung beim Tanken", question: "Welcher Geschehensablauf ist festgestellt?",
@@ -62,10 +62,11 @@
                 aussage: "Das irrtumsbedingte Dulden der Entnahme kann die Vermögensverfügung sein. Dieses Bindeglied zwischen Irrtum und Schaden ist im Wortlaut des § 263 Abs. 1 StGB nicht ausdrücklich benannt.",
               }),
               fact("Vermögensschaden", "Führte die Entnahme unter Berücksichtigung des wirtschaftlichen Werts des Zahlungsanspruchs zu einem Vermögensnachteil?", "StGB:263"),
-            ], conclusion: "Nach den bestätigten Tatsachen ist der Betrug vollendet (§ 263 Abs. 1 StGB)." },
-          { label: "Personal bemerkte den Tankvorgang nicht", checks: [
+            ], conclusion: "Nach den bestätigten Tatsachen ist der Betrug vollendet (§ 263 Abs. 1 StGB).",
+            negativeConclusion: "Der vollendete Betrug ist nicht belegt, weil Irrtum, Vermögensverfügung oder Vermögensschaden fehlt. Sind die vorgespiegelte Zahlungsbereitschaft und die Bereicherungsabsicht bestätigt, bleibt der versuchte Betrug zu prüfen (§ 263 Abs. 2, §§ 22, 23 StGB)." },
+          { label: "Personal bemerkte den Tankvorgang nicht oder dies ist nicht feststellbar", checks: [
               fact("Unmittelbares Ansetzen", "Hat die Person nach ihrer Vorstellung bereits unmittelbar zur Täuschung angesetzt und ist sie vom Versuch nicht strafbefreiend zurückgetreten?", "StGB:22", fraud),
-            ], conclusion: "Der Betrug blieb mangels wahrnehmungsbedingten Irrtums im strafbaren Versuch (§ 263 Abs. 2, §§ 22, 23 StGB)." },
+            ], conclusion: "Der Betrug blieb mangels feststellbaren Irrtums des Personals im strafbaren Versuch (§ 263 Abs. 2, §§ 22, 23 StGB)." },
         ],
       },
       fact("Rechtswidrigkeit und Schuld", "Handelte die Person ohne Rechtfertigung und schuldhaft?", "StGB:263"),
@@ -75,18 +76,29 @@
     "Ein Dritter könnte befugt sein, einen an jemand anderen gerichteten Verwaltungsakt anzufechten.",
     "Die mögliche Verletzung eines eigenen Rechts trägt die Klagebefugnis für die Drittanfechtung.",
     [
-      fact("Angriff auf einen Verwaltungsakt", "Wendet sich der Kläger gegen einen Verwaltungsakt, dessen Adressat jemand anderes ist?", "VwGO:42"),
+      { ...fact("Angriff auf einen Verwaltungsakt", "Wendet sich der Kläger gegen einen Verwaltungsakt, dessen Adressat jemand anderes ist?", "VwGO:42"), premise: true },
       fact("Eigene geschützte Position", "Kann sich der Kläger auf ein eigenes Recht stützen, etwa sein Grundstückseigentum oder eine Norm, die gerade auch Personen in seiner Lage schützt?", "VwGO:42", standing),
       fact("Mögliche Verletzung", "Lässt das konkrete Klagevorbringen eine Verletzung dieser eigenen Position möglich erscheinen? Die Möglichkeit entfällt, wenn eine Verletzung offensichtlich unter keinem Gesichtspunkt in Betracht kommt.", "VwGO:42", standing),
     ], standing);
 
   const provisional = example("VwGO", "80", "Eilantrag gegen eine Betriebsuntersagung bei offenem Prozessausgang", "§ 80 Abs. 2 Satz 1 Nr. 4, Abs. 3 und 5 VwGO",
-    "Bei einem zulässigen Antrag und formell ordnungsgemäß angeordnetem Sofortvollzug könnte die Folgenabwägung für eine Wiederherstellung der aufschiebenden Wirkung sprechen.",
+    "Bei einem zulässigen Antrag könnte der Eilantrag Erfolg haben, weil die Vollziehungsanordnung nicht ordnungsgemäß begründet ist oder weil bei offenem Prozessausgang die Folgenabwägung für die Wiederherstellung der aufschiebenden Wirkung spricht.",
     "Die selbständige gerichtliche Abwägung trägt die Wiederherstellung der aufschiebenden Wirkung.",
     [
-      fact("Sofortvollzugsanordnung", "Liegt eine behördliche Anordnung der sofortigen Vollziehung vor und ist das besondere Vollzugsinteresse formal ordnungsgemäß begründet? Geprüft wird hier die anschließende inhaltliche Abwägung.", "VwGO:80"),
-      fact("Offener Ausgang der Hauptsache", "Lassen sich die Erfolgsaussichten des Rechtsbehelfs auch nach summarischer Prüfung wegen der Dringlichkeit oder Komplexität nicht hinreichend beurteilen?", "VwGO:80", interim),
-      fact("Folgenvergleich", "Wiegen die konkreten Nachteile für den Betrieb bei sofortigem Vollzug schwerer als die Gefahren für die Allgemeinheit oder Dritte bei einem Aufschub, jeweils für den Fall des späteren gegenteiligen Urteils?", "VwGO:80", interim),
+      {
+        label: "Vollziehungsanordnung und Begründung", question: "Was ist zur behördlichen Anordnung der sofortigen Vollziehung festgestellt?", ref: "VwGO:80",
+        branches: [
+          { label: "Angeordnet und einzelfallbezogen schriftlich begründet", checks: [
+              fact("Offener Ausgang der Hauptsache", "Lassen sich die Erfolgsaussichten des Rechtsbehelfs auch nach summarischer Prüfung wegen der Dringlichkeit oder Komplexität nicht hinreichend beurteilen?", "VwGO:80", interim),
+              fact("Folgenvergleich", "Wiegen die konkreten Nachteile für den Betrieb bei sofortigem Vollzug schwerer als die Gefahren für die Allgemeinheit oder Dritte bei einem Aufschub, jeweils für den Fall des späteren gegenteiligen Urteils?", "VwGO:80", interim),
+            ],
+            negativeConclusion: "Diese Fallvariante trägt die Wiederherstellung nicht. Sie setzt offene Erfolgsaussichten und schwerer wiegende Nachteile des Betriebs voraus. Lassen sich die Erfolgsaussichten beurteilen, sind sie in die Abwägung einzustellen." },
+          { label: "Angeordnet, aber nicht oder nur formelhaft begründet (kein Fall des § 80 Abs. 3 Satz 2 VwGO)", outcome: "yes",
+            conclusion: "Die Vollziehungsanordnung genügt § 80 Abs. 3 Satz 1 VwGO nicht und ist schon deshalb aufzuheben. Der Eilantrag hat insoweit Erfolg, ohne dass es auf die Folgenabwägung ankommt. Die Behörde kann die sofortige Vollziehung mit ordnungsgemäßer Begründung erneut anordnen." },
+          { label: "Keine behördliche Vollziehungsanordnung", outcome: "no",
+            negativeConclusion: "Ohne Anordnung nach § 80 Abs. 2 Satz 1 Nr. 4 VwGO ist ein Antrag auf Wiederherstellung der aufschiebenden Wirkung nicht statthaft. Entfällt die aufschiebende Wirkung kraft Gesetzes, ist stattdessen ihre Anordnung zu beantragen (§ 80 Abs. 5 Satz 1 Alt. 1 VwGO)." },
+        ],
+      },
     ], interim);
 
   const investments = example("KWG", "32", "Gelder mit festem Rückzahlungsversprechen annehmen", "§ 32 Abs. 1, § 1 Abs. 1 Satz 2 Nr. 1 KWG",
@@ -94,7 +106,7 @@
     "Das bestätigte Einlagengeschäft im Inland unterliegt dem Erlaubnisvorbehalt.",
     [
       fact("Annahme von Publikumsgeldern", "Nimmt der Betreiber fremde Gelder des Publikums für eigene Zwecke entgegen?", "KWG:1"),
-      fact("Unbedingte Rückzahlung", "Steht den Geldgebern die Rückzahlung unabhängig davon zu, ob die geplanten Anlagen des Betreibers erfolgreich sind, ohne Verbriefung in Inhaber- oder Orderschuldverschreibungen?", "KWG:1", deposit),
+      fact("Unbedingte Rückzahlung", "Steht den Geldgebern die Rückzahlung unabhängig vom Geschäftserfolg des Betreibers zu, also ohne Verlustbeteiligung und ohne wirksame qualifizierte Nachrangabrede, und ist der Anspruch weder in Inhaber- oder Orderschuldverschreibungen verbrieft noch banküblich besichert?", "KWG:1", deposit),
       {
         label: "Betrieb im Inland", any: [
           fact("Gewerbsmäßiges Betreiben", "War die Tätigkeit im Inland auf gewisse Dauer und die Erzielung von Gewinn angelegt? Ein tatsächlich erzielter Gewinn ist hierfür entbehrlich.", "KWG:32", deposit),
@@ -117,10 +129,10 @@
 
   const bankReport = example("GwG", "43", "Meldepflicht einer Bank bei möglicher strafbarer Herkunft", "§ 43 Abs. 1 Satz 1 Nr. 1 GwG",
     "Bei der Prüfung eines Kundenkontos könnte die Bank auf Tatsachen gestoßen sein, die eine Verdachtsmeldung wegen der möglichen Herkunft von Geldern aus einer Straftat erfordern.",
-    "Der Sachverhalt ist unabhängig vom Betrag unverzüglich der Zentralstelle für Finanztransaktionsuntersuchungen zu melden.",
+    "Der Sachverhalt ist unabhängig vom Betrag unverzüglich der Zentralstelle für Finanztransaktionsuntersuchungen zu melden. Die gemeldete Transaktion darf grundsätzlich erst nach Zustimmung oder nach Ablauf des dritten Werktags nach dem Abgangstag der Meldung durchgeführt werden (§ 46 Abs. 1 GwG). Der Vertragspartner darf von der Meldung nicht in Kenntnis gesetzt werden (§ 47 Abs. 1 GwG).",
     [
       fact("Verpflichtete Bank", "Handelt es sich um ein nach § 2 GwG verpflichtetes Kreditinstitut?", "GwG:2"),
-      fact("Bezug zum Vermögensgegenstand", "Bezieht sich die fragliche Geschäftsbeziehung, der Maklervorgang oder die Transaktion auf einen bestimmbaren Vermögensgegenstand?", "GwG:43"),
+      fact("Bezug zum Vermögensgegenstand", "Bezieht sich die fragliche Geschäftsbeziehung, das Maklergeschäft oder die Transaktion auf einen bestimmbaren Vermögensgegenstand?", "GwG:43"),
       fact("Tatsächliche Anhaltspunkte", "Deuten konkrete, im Gesamtbild bewertete Tatsachen darauf hin, dass dieser Gegenstand aus einer strafbaren Handlung stammt, die eine Vortat der Geldwäsche sein könnte? Nach dem OLG muss die Bank die Vortat weder rechtlich sicher einordnen noch den Sachverhalt ausermitteln.", "GwG:43", suspicious),
     ], suspicious);
 
