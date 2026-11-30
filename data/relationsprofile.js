@@ -1105,6 +1105,229 @@
     label: "Verordnung (EU) 2024/1351 · Zuständigkeit und Überstellung",
     url: "https://eur-lex.europa.eu/eli/reg/2024/1351/oj/deu",
   };
+  const euAct = (label, number, kind = "reg") => ({
+    label,
+    url: "https://eur-lex.europa.eu/eli/" + kind + "/2024/" + number + "/oj/deu",
+  });
+  const kiVerordnung = {
+    label: "KI-Verordnung · konsolidierte Fassung vom 27. Juli 2026",
+    url: "https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/deu",
+  };
+  const geasInstruments = {
+    AsylVfVO: verfahrensVO,
+    AMMVO: managementVO,
+    AnerkennungsVO: euAct("Verordnung (EU) 2024/1347 · Anerkennung", 1347),
+    ScreeningVO: euAct("Verordnung (EU) 2024/1356 · Überprüfung", 1356),
+    EurodacVO: euAct("Verordnung (EU) 2024/1358 · Eurodac", 1358),
+    RückkehrgrenzVO: euAct("Verordnung (EU) 2024/1349 · Rückkehrgrenzverfahren", 1349),
+    KrisenVO: euAct("Verordnung (EU) 2024/1359 · Krise und höhere Gewalt", 1359),
+    AufnahmeRL: euAct("Richtlinie (EU) 2024/1346 · Aufnahmebedingungen", 1346, "dir"),
+    NeuansiedlungsVO: euAct(
+      "Verordnung (EU) 2024/1350 · Neuansiedlung und humanitäre Aufnahme",
+      1350,
+    ),
+  };
+  add(
+    "ki-einstufung",
+    "material",
+    "KI-Verordnung · Einstufung und Anwendbarkeit",
+    "Ausgangspunkt sind Zweckbestimmung, konkreter Einsatz und Rolle des Beteiligten. Einstufung und zeitliche Geltung der jeweils geprüften Pflicht erfordern eigene Entscheidungen.",
+    [
+      station(
+        "matter",
+        "Einsatz und Beteiligte",
+        "Welchem Zweck dient das System und wer bringt es in Verkehr, nimmt es in Betrieb oder setzt es ein?",
+        "Anwendungsbereich und Ausnahmen nach Art. 2 sowie die Rollen nach Art. 3 KI-VO prüfen.",
+      ),
+      station(
+        "record",
+        "Anknüpfung für Hochrisiko-KI",
+        "Geht es um ein reguliertes Produkt oder um einen Einsatzbereich des Anhangs III?",
+        "Für die Produktgruppe die Voraussetzungen des Art. 6 Abs. 1 prüfen. Im Bereich des Anhangs III auch die Ausnahme und die Profiling-Regel des Art. 6 Abs. 3 prüfen.",
+      ),
+      station(
+        "standard",
+        "Geltungsbeginn und Bestandssysteme",
+        "Welche Pflicht wird zu welchem Zeitpunkt geprüft?",
+        "Art. 113 der maßgeblichen Fassung bestimmt den Geltungsbeginn. Art. 111 kann für bereits in Verkehr gebrachte oder in Betrieb genommene Systeme eine Übergangsregel enthalten.",
+      ),
+      station(
+        "finding",
+        "Einordnung des Einsatzes",
+        "Welche Einstufung und welche zeitlich anwendbare Pflicht ergeben sich für die gewählte Rolle?",
+        "Offene Angaben zur Zweckbestimmung, zum Einsatz oder zur Änderung eines bestehenden Systems einzeln festhalten.",
+      ),
+    ],
+    [
+      kiVerordnung,
+      {
+        label: "Änderungsverordnung (EU) 2026/1744",
+        url: "https://eur-lex.europa.eu/eli/reg/2026/1744/oj/deu",
+      },
+    ],
+    "Ein Unternehmen prüft die Hochrisiko-Einstufung einer Software, die Bewerbungen filtert. Ob die konkret betrachtete Pflicht am Einsatztag gilt, wird anschließend geprüft.",
+  );
+  add(
+    "geas-zeit",
+    "material",
+    "GEAS · zeitlich anwendbares Recht",
+    "Die Überleitung richtet sich nach der einzelnen Vorschrift. Registrierung, Einreichung und der Beginn einer Überprüfung zum Entzug des Schutzes können zu unterschiedlichen Ergebnissen führen.",
+    [
+      station(
+        "matter",
+        "Rechtsfrage und Regelwerk",
+        "Geht es um das Zuerkennungsverfahren, eine Zuständigkeitsbestimmung, eine Statusprüfung oder eine andere Regelung?",
+        "Den geprüften Verfahrensschritt bezeichnen. Bei einem Altverfahren auch die frühere Rechtsgrundlage ermitteln.",
+      ),
+      station(
+        "record",
+        "Maßgebliche Handlung",
+        "Wann wurde der Antrag registriert, wann eingereicht oder wann begann die maßgebliche Überprüfung?",
+        "Das jeweilige Ereignis etwa anhand des Registrierungsnachweises, der Eingangsbestätigung oder der Akte zeitlich einordnen.",
+      ),
+      station(
+        "standard",
+        "Stichtag der Einzelvorschrift",
+        "Welche Übergangsbestimmung erfasst dieses Ereignis?",
+        "Art. 79 AsylVfVO und Art. 84 AMMVO knüpfen an verschiedene Vorgänge an. Die amtlich berichtigte Fassung des Art. 84 AMMVO nennt den 12. Juni 2026.",
+      ),
+      station(
+        "finding",
+        "Ergebnis für den Verfahrensschritt",
+        "Welche Fassung gilt für die konkret ausgewählte Frage?",
+        "Die Zuordnung für die Zuständigkeitsbestimmung und die Zuordnung für das Zuerkennungsverfahren können auseinanderfallen.",
+      ),
+    ],
+    [
+      verfahrensVO,
+      managementVO,
+      geasInstruments.AnerkennungsVO,
+      {
+        label: "Berichtigung zu Art. 84 und 85 AMMVO",
+        url: "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32024R1351R(02)",
+      },
+      {
+        label: "Berichtigung zu Art. 42 Anerkennungsverordnung",
+        url: "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32024R1347R(02)",
+      },
+      ...refs("AsylG", "87e"),
+    ],
+    "Ein Schutzantrag wurde am 11. Juni 2026 registriert und am 12. Juni eingereicht. Beide Daten gehören in die Prüfung.",
+  );
+  add(
+    "ki-aufsicht",
+    "administrative",
+    "KI-Verordnung · Aufsicht und Maßnahmen",
+    "Die Aufgaben der nationalen Behörden, des Büros für Künstliche Intelligenz und der Kommission richten sich nach dem betroffenen System oder Modell und der konkret beanspruchten Befugnis.",
+    [
+      station(
+        "matter",
+        "Stelle und Befugnis",
+        "Welche Stelle handelt gegenüber welchem Anbieter, Betreiber oder anderen Akteur?",
+        "Die Zuständigkeit für ein KI-System von der Aufsicht über KI-Modelle mit allgemeinem Verwendungszweck unterscheiden.",
+      ),
+      station(
+        "record",
+        "Anlass und Sachverhalt",
+        "Welche konkrete Pflicht, welches Risiko oder welche Beschwerde veranlasst die Prüfung?",
+        "Unterlagen, Feststellungen und Stellungnahmen der Beteiligten zuordnen.",
+      ),
+      station(
+        "standard",
+        "Maßnahme und Verfahrensrechte",
+        "Welche Voraussetzungen und Verfahrensgarantien verlangt die ausgewählte Rechtsgrundlage?",
+        "Aufsichtsmaßnahmen und die Verhängung einer Geldbuße jeweils nach ihrer eigenen Rechtsgrundlage prüfen.",
+      ),
+      station(
+        "finding",
+        "Ergebnis und Rechtsschutz",
+        "Welche Maßnahme kommt in Betracht und wer könnte darüber entscheiden?",
+        "Bei einem Rechtsbehelf zuerst Urheber und Gegenstand der angegriffenen Entscheidung bestimmen.",
+      ),
+    ],
+    [kiVerordnung],
+    "Eine nationale Marktüberwachungsbehörde fordert vom Anbieter eines KI-Systems Unterlagen zu einem möglichen Verstoß an.",
+  );
+  const geasProfileByLaw = new Map();
+  function geasProfile(id, law, label, question, rule, example) {
+    geasProfileByLaw.set(law, id);
+    add(
+      id,
+      "material",
+      label,
+      rule,
+      [
+        station(
+          "matter",
+          "Anliegen und Anwendungsbereich",
+          question,
+          "Betroffene Person, zuständige Stelle und den konkreten Verfahrensschritt bestimmen.",
+        ),
+        station(
+          "record",
+          "Entscheidungserhebliche Angaben",
+          "Welche Tatsachen und Unterlagen betreffen den ausgewählten Prüfpunkt?",
+          rule,
+        ),
+        station(
+          "finding",
+          "Folge für die geprüfte Frage",
+          "Welche Rechtsfolge trägt der festgehaltene Sachverhalt?",
+          "Zuständigkeit, konkrete Maßnahme und einen möglichen Rechtsbehelf anhand des Verfahrensstands gesondert prüfen.",
+        ),
+      ],
+      [geasInstruments[law]],
+      example,
+    );
+  }
+  geasProfile(
+    "geas-screening",
+    "ScreeningVO",
+    "GEAS · Überprüfung an der Grenze oder im Hoheitsgebiet",
+    "Aus welchem Anlass wird die Person überprüft?",
+    "Ort, erfasster Personenkreis, Anlass, Dauer und Garantien der Überprüfung sowie die anschließende Weiterleitung prüfen.",
+    "Eine Person wird nach einem Außengrenzübertritt identifiziert und über die nächsten Verfahrensschritte informiert.",
+  );
+  geasProfile(
+    "geas-eurodac",
+    "EurodacVO",
+    "Eurodac · Erhebung und Verarbeitung",
+    "Wer will welche Daten zu welchem Zweck erfassen, abgleichen oder abrufen?",
+    "Personengruppe, Alter, zugriffsberechtigte Stelle, Zweckbindung und Rechte der betroffenen Person anhand der einschlägigen Regelung prüfen.",
+    "Nach einem Schutzgesuch soll geklärt werden, welche biometrischen Daten der betroffenen Person erfasst werden dürfen.",
+  );
+  geasProfile(
+    "geas-aufnahme",
+    "AufnahmeRL",
+    "GEAS · Aufnahmebedingungen",
+    "Welche Aufnahmeleistung oder Schutzvorkehrung wird für eine schutzsuchende Person geprüft?",
+    "Persönlichen Anwendungsbereich, besonderen Aufnahmebedarf und einschlägige nationale Umsetzung bestimmen. Für einen Leistungsanspruch die konkrete nationale Anspruchsgrundlage prüfen.",
+    "Eine schutzsuchende Person mit besonderem Aufnahmebedarf fragt nach geeigneter Unterbringung.",
+  );
+  geasProfile(
+    "geas-rueckkehrgrenze",
+    "RückkehrgrenzVO",
+    "GEAS · Rückkehrgrenzverfahren",
+    "Welches Verfahren ist der geplanten Rückkehrmaßnahme vorausgegangen?",
+    "Die Entscheidung im vorausgegangenen Asylgrenzverfahren, das Recht zum Verbleib und die Voraussetzungen der konkreten Rückkehrmaßnahme prüfen.",
+    "Nach Ablehnung eines Antrags im Grenzverfahren prüft die zuständige Stelle den weiteren Verfahrensweg.",
+  );
+  geasProfile(
+    "geas-krise",
+    "KrisenVO",
+    "GEAS · Krise und höhere Gewalt",
+    "Auf welche unionsrechtliche Entscheidung wird eine Abweichung vom regulären Verfahren gestützt?",
+    "Den betroffenen Mitgliedstaat, die festgestellte Situation sowie sachliche und zeitliche Reichweite einer genehmigten Abweichung prüfen.",
+    "Ein Mitgliedstaat beruft sich bei einer Verfahrensfrist auf eine vorübergehende Abweichung.",
+  );
+  geasProfile(
+    "geas-neuansiedlung",
+    "NeuansiedlungsVO",
+    "GEAS · Neuansiedlung und humanitäre Aufnahme",
+    "Welcher Aufnahmeweg und welches Auswahlverfahren stehen im Raum?",
+    "Unionsrahmen, Aufnahmeplan, beteiligten Mitgliedstaat sowie die Voraussetzungen der Auswahl und Zulassung bestimmen. Die Verordnung begründet kein individuelles Recht auf Aufnahme.",
+    "Eine Person wird für die humanitäre Aufnahme nach dem Unionsrahmen vorgeschlagen.",
+  );
   const asylZeit = station(
     "standard",
     "Welche Fassung gilt?",
@@ -1688,6 +1911,11 @@
       return "asyl-behoerde";
     }
     if (law === "AsylVfVO" || law === "AMMVO" || law === "AnerkennungsVO") {
+      if (
+        (law === "AsylVfVO" && id === "79") ||
+        (law === "AMMVO" && ["84", "85"].includes(id)) ||
+        (law === "AnerkennungsVO" && id === "42")
+      ) return "geas-zeit";
       if (law === "AsylVfVO" && id === "68") return "asyl-eil";
       if (
         (law === "AsylVfVO" && id === "67") ||
@@ -1696,6 +1924,7 @@
         return "asyl-gericht";
       return "asyl-behoerde";
     }
+    if (geasProfileByLaw.has(law)) return geasProfileByLaw.get(law);
     if (law === "AufenthG") {
       if (["95", "95a", "96", "97"].includes(id)) return "straf-materiell";
       if (id === "98") return "owi";
@@ -1790,6 +2019,16 @@
       return "kosten";
     const fachprofil = migrationPflegeProfil(law, id, topic, procedure);
     if (fachprofil) return fachprofil;
+    if (law === "KI-VO") {
+      if (["2", "3", "6", "111", "113", "Anhang I", "Anhang III"].includes(id)) return "ki-einstufung";
+      const article = Number(id);
+      if (
+        (article >= 74 && article <= 85) ||
+        (article >= 88 && article <= 94) ||
+        ["99", "100", "101"].includes(id)
+      ) return "ki-aufsicht";
+      return "materiell";
+    }
     if (law === "WEG" && ["44", "45"].includes(id)) return "weg-beschluss";
     if (law === "AGG") {
       if (id === "24") return "agg-dienst";
@@ -1895,6 +2134,28 @@
   function caseCosts(context) {
     const { law } = context;
     const id = String(context.id);
+    if (law === "KI-VO") {
+      if (resolve(context).id === "ki-aufsicht") return {
+        court: "",
+        note: "Eine Aufsichtsprüfung löst für sich keine Gerichtskosten aus. Für einen Rechtsbehelf gegen eine nationale Maßnahme oder einen Bußgeldbescheid das einschlägige Verfahren bestimmen. Für Entscheidungen von Unionsorganen gelten eigene Rechtsschutzregeln.",
+      };
+      return {
+        court: "",
+        note: "Die Einstufung eines KI-Systems oder die Prüfung einer Pflicht legt keinen Gerichtszweig fest. Für einen Rechtsbehelf die handelnde nationale oder europäische Stelle und die konkrete Maßnahme bestimmen.",
+      };
+    }
+    if (Object.hasOwn(geasInstruments, law)) {
+      if (["asyl-gericht", "asyl-eil"].includes(resolve(context).id)) return {
+        court: "vg",
+        note: "Im deutschen verwaltungsgerichtlichen Verfahren prüfen, ob die konkrete Streitigkeit nach dem AsylG unter § 83b AsylG fällt. Bei Gerichtskostenfreiheit können Anwaltskosten verbleiben.",
+      };
+      return {
+        court: "",
+        note: law === "AufnahmeRL"
+          ? "Für Aufnahmeleistungen zuerst die nationale Anspruchsgrundlage bestimmen. Bei Leistungen nach dem AsylbLG kommt der Sozialrechtsweg in Betracht. Gerichtskosten richten sich nach dem konkreten Verfahren und der Beteiligtenstellung."
+          : "Die Prüfung dieser EU-Vorschrift legt noch keinen Gerichtszweig fest. Für die Kosten sind die konkrete Maßnahme und der nationale oder unionsrechtliche Rechtsbehelf maßgeblich.",
+      };
+    }
     if (law === "WEG") {
       if (["44", "45"].includes(id) || context.topic === "weg-ladestation" || resolve(context).id === "weg-beschluss")
         return { court: "zivil", note: wegKosten };

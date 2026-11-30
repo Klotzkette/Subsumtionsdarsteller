@@ -14,7 +14,12 @@
     zivilfragen: ["BGB · Wirksamkeit und Gegenrechte", "Normfrage"],
     verfahren: ["Verfahrens- und Kostenrecht", "Verfahrensfrage"],
     oeffentlich: ["Öffentliches Recht und Aufsicht", "Normfrage"],
+    ki: ["KI-Verordnung (AI Act)", "Prüffrage oder Vorschrift"],
     migration: ["Migrationsrecht", "Anspruchsgrundlage oder Normfrage"],
+    geas: [
+      "Gemeinsames Europäisches Asylsystem (GEAS)",
+      "Prüffrage oder Vorschrift",
+    ],
     pflege: ["Pflegerecht", "Anspruchsgrundlage oder Normfrage"],
     gwg: ["Geldwäscheprävention", "Normfrage"],
   };
@@ -60,32 +65,42 @@
       (M.scope(law) === "public" ? "oeffentlich" : "wirtschaft")
     );
   }
-  function lawMenu(law, curated) {
+  function remainingProvisions(law, curated) {
     const selected = new Set(
       curated.flatMap((group) =>
         group.items.filter((item) => item.law === law).map((item) => item.id),
       ),
     );
     const others = M.laws[law].norms.filter((norm) => !selected.has(norm.id));
-    return [
-      ...curated,
-      {
-        label: "Weitere Vorschriften des " + law,
-        items: others.map((norm) => ({
-          label: norm.title,
-          basis: M.citation(law, norm.id),
-          law,
-          id: norm.id,
-        })),
-      },
-    ];
+    return {
+      label: law + " · weitere Vorschriften",
+      items: others.map((norm) => ({
+        label: norm.title,
+        basis: M.citation(law, norm.id),
+        law,
+        id: norm.id,
+      })),
+    };
   }
   function selectGroups(domain) {
     if (domain === "bgb") return window.GRUNDLAGEN_BGB || [];
     if (domain === "wirtschaft") return window.GRUNDLAGEN_WIRTSCHAFT || [];
     if (domain === "straf") return window.GRUNDLAGEN_STRAF || [];
-    if (domain === "weg") return lawMenu("WEG", window.GRUNDLAGEN_WEG);
-    if (domain === "agg") return lawMenu("AGG", window.GRUNDLAGEN_AGG);
+    const curated = {
+      weg: window.GRUNDLAGEN_WEG,
+      agg: window.GRUNDLAGEN_AGG,
+      ki: window.GRUNDLAGEN_KI,
+      geas: window.GRUNDLAGEN_GEAS,
+    }[domain];
+    if (curated) {
+      const laws = Object.keys(M.laws).filter(
+        (law) => M.domainOf(law) === domain,
+      );
+      return [
+        ...curated,
+        ...laws.map((law) => remainingProvisions(law, curated)),
+      ];
+    }
     if (domain === "zivilfragen")
       return [
         fromChoices("Erklärung und Vertrag", [
@@ -120,7 +135,11 @@
       .map(([label, list]) =>
         fromChoices(
           label,
-          list.filter(([, law]) => domainFor(law) === domain),
+          list.filter(
+            ([, law]) =>
+              domainFor(law) === domain ||
+              (domain === "migration" && domainFor(law) === "geas"),
+          ),
         ),
       )
       .filter((group) => group.items.length);
@@ -153,6 +172,7 @@
     const candidates = law === "BGB" ? [main, "zivilfragen"] : [main];
     // A procedure specific to an AGG claim also belongs to the substantive menu.
     if (law === "ArbGG" && id === "61b") candidates.unshift("agg");
+    if (law === "AsylG" && id === "87e") candidates.unshift("geas");
     for (const domain of candidates) {
       for (const group of list(domain)) {
         const item = group.items.find(
@@ -234,9 +254,31 @@
     function refresh() {
       const selected = selection();
       submit.disabled = !selected;
-      help.hidden = !selected;
       help.replaceChildren();
-      if (!selected) return;
+      if (!selected) {
+        if (prefix !== "fallgrundlagen" && area.value === "ki") {
+          help.append(
+            el("strong", "", "Wann gelten die Hochrisiko-Regeln?"),
+            el(
+              "span",
+              "",
+              "Für Hochrisiko-Anwendungen nach Anhang III gilt der 2. Dezember 2027, etwa bei der Auswahl von Bewerbern. Für Hochrisiko-Produkte und ihre Sicherheitsbauteile nach Art. 6 Abs. 1 und Anhang I gilt der 2. August 2028. Die Termine betreffen Kapitel III Abschnitte 1 bis 3 mit Ausnahme von Art. 6 Abs. 5.",
+            ),
+          );
+        } else if (prefix !== "fallgrundlagen" && area.value === "geas") {
+          help.append(
+            el("strong", "", "Welches Datum zählt für Ihren Fall?"),
+            el(
+              "span",
+              "",
+              "Für das Asylverfahren zählt die Einreichung des Antrags, für den Wechsel von Dublin III zur AMMVO die Registrierung. Der Stichtag für diese beiden Prüfungen ist der 12. Juni 2026.",
+            ),
+          );
+        }
+        help.hidden = !help.childElementCount;
+        return;
+      }
+      help.hidden = false;
       help.append(el("strong", "", rule.select.selectedOptions[0].textContent));
       if (prefix !== "fallgrundlagen") {
         const schema = M.paths(selected.law, selected.id)[selected.variant];

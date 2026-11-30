@@ -68,6 +68,31 @@ Die Anlagen 1 und 2 zum SGB XI enthalten die amtlichen Tabellen zur Pflegebeguta
 `python3 scripts/import_gesetze.py` erneuert den Bundesrechtsbestand für alle zusätzlichen Gesetze. Mit `--sources VERZEICHNIS` können zuvor gespeicherte Archive und Verzeichnisse verarbeitet werden.
 
 
+## Europäische KI-Verordnung
+
+Der Katalog enthält die 119 Artikel und 14 Anhänge der deutschen EUR-Lex-Fassung vom 27. Juli 2026. Die Fassung 001.002 berücksichtigt die Digital-Omnibus-Verordnung (EU) 2026/1744 sowie die für den deutschen Wortlaut ausgewiesenen Berichtigungen vom 9. Oktober 2025 und 29. September 2026. Die Daten wurden am 30. November 2026 beim EU-Veröffentlichungsamt abgerufen. [Konsolidierung](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02024R1689-20260727) · [Änderungsverordnung](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/deu) · [Berichtigung des Änderungsakts](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32026R1744R%2801%29)
+
+Artikel 113 regelt, ab wann einzelne Vorschriften anzuwenden sind. So gelten die in Artikel 5 Absatz 1 Unterabsatz 1 Buchstaben ba und bb sowie Absätzen 1a und 1b bezeichneten Regelungen ab dem 2. Dezember 2026. Für Kapitel III Abschnitte 1 bis 3 bestimmt Artikel 113 Buchstabe c den 2. Dezember 2027 für Hochrisiko-Systeme nach Artikel 6 Absatz 2 und Anhang III sowie den 2. August 2028 für solche nach Artikel 6 Absatz 1 und Anhang I. Artikel 6 Absatz 5 ist von dieser Staffelung ausgenommen. [Artikel 113](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02024R1689-20260727#art_113)
+
+`python3 scripts/import_ki.py` übernimmt den Wortlaut aus der festgelegten deutschen XHTML-Quelldatei und prüft ihren SHA-256-Wert. Mit `--cache VERZEICHNIS` kann dieselbe Datei unter dem Namen `celex-02024R1689-20260727` lokal eingelesen werden. [Quelldatei des EU-Veröffentlichungsamts](https://publications.europa.eu/resource/cellar/b1730fb2-8f1c-11f1-9262-01aa75ed71a1.0003.02/DOC_2) · [KI-VO-Register](../katalog/gesetz-ki-vo.md)
+
 ## Europäisches Asylrecht
 
-Die drei Verordnungen stehen mit ihren Artikeln und Anhängen in der deutschen konsolidierten Fassung offline zur Verfügung. Jeder Eintrag enthält einen Link auf die Fassung und die entsprechende Fundstelle. Bei der Fallprüfung sind die Übergangsvorschriften der jeweiligen Verordnung und des AsylG zu berücksichtigen. Die Quelldaten lassen sich mit `python3 scripts/import_geas.py` neu aufbereiten. [Asylverfahrensverordnung](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02024R1348-20260227) · [Anerkennungsverordnung](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02024R1347-20240522) · [Asyl- und Migrationsmanagementverordnung](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02024R1351-20240522)
+Der Bestand umfasst die zehn Rechtsakte des 2024 verabschiedeten Migrations- und Asylpakts mit insgesamt 395 deutschsprachigen Artikeln und Anhängen. Jede Vorschrift verweist auf ihre Fundstelle bei EUR-Lex. Die Redaktion hat die Textfassungen am 30.11.2026 abgeglichen.
+
+| Regelwerk | Artikel und Anhänge | Gegenstand | Amtliche Fassung |
+| --- | ---: | --- | --- |
+| AnerkennungsVO | 44 | Zuerkennung und Inhalt internationalen Schutzes | [Konsolidiert 22.05.2024](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02024R1347-20240522) |
+| AsylVfVO | 81 | Gemeinsames Asylverfahren und Rechtsschutz | [Konsolidiert 27.02.2026](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02024R1348-20260227) |
+| AMMVO | 87 | Zuständigkeit und Asyl- und Migrationsmanagement | [Konsolidiert 22.05.2024](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02024R1351-20240522) |
+| ScreeningVO | 25 | Überprüfung an den Außengrenzen und im Hoheitsgebiet | [Konsolidiert 22.05.2024](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02024R1356-20240522) |
+| EurodacVO | 65 | Biometrische Daten, Zugang und Schutzrechte | [Konsolidiert 22.05.2024](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02024R1358-20240522) |
+| RückkehrgrenzVO | 14 | Rückkehrverfahren an der Grenze | [Konsolidiert 22.05.2024](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02024R1349-20240522) |
+| KrisenVO | 20 | Krisensituationen und höhere Gewalt | [Konsolidiert 22.05.2024](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02024R1359-20240522) |
+| AufnahmeRL | 40 | Aufnahmebedingungen für Schutzsuchende | [Konsolidiert 22.05.2024](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02024L1346-20240522) |
+| NeuansiedlungsVO | 16 | Neuansiedlung und Aufnahme aus humanitären Gründen | [Konsolidiert 22.05.2024](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02024R1350-20240522) |
+| ScreeningÄndVO | 3 | Änderung von ECRIS-TCN und Interoperabilitätsrahmen | [ABl. 22.05.2024](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32024R1352) |
+
+Die zeitliche Anwendung richtet sich nach der Schlussvorschrift des jeweiligen Akts und den Übergangsbestimmungen für den konkreten Fall. Die AufnahmeRL enthält Umsetzungsaufträge an die Mitgliedstaaten. Art. 63 EurodacVO nimmt bestimmte Fälle vorübergehenden Schutzes aus und bestimmt für Art. 26 einen späteren Beginn. Die ScreeningÄndVO ändert die Verordnungen (EU) 2019/816 und 2019/818. Ob eine konkrete Abfrage zulässig ist, richtet sich nach den geänderten Stammvorschriften und den Voraussetzungen des Screenings. [Umsetzung der AufnahmeRL](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02024L1346-20240522#art_35) · [Zeitlicher Geltungsbereich der EurodacVO](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02024R1358-20240522#art_63) · [ScreeningÄndVO im Amtsblatt](https://eur-lex.europa.eu/eli/reg/2024/1352/oj)
+
+`python3 scripts/import_geas.py --save-raw QUELLORDNER` lädt die festgeschriebenen deutschen XHTML-Dateien vom EU-Veröffentlichungsamt, speichert sie und erzeugt den Katalog. Mit `python3 scripts/import_geas.py --cache QUELLORDNER` lässt er sich aus denselben Rohdateien offline neu erzeugen. Der Import prüft zu jedem Rechtsakt die SHA-256-Prüfsumme und die Reihenfolge der Artikel und Anhänge.

@@ -88,6 +88,20 @@ const expected = [
   ["asyl-gericht", { law: "AsylVfVO", id: "67" }],
   ["asyl-eil", { law: "AsylVfVO", id: "68" }],
   ["asyl-gericht", { law: "AMMVO", id: "43" }],
+  ["geas-zeit", { law: "AMMVO", id: "84", procedure: "vg" }],
+  ["geas-zeit", { law: "AsylVfVO", id: "79" }],
+  ["geas-zeit", { law: "AnerkennungsVO", id: "42" }],
+  ["geas-screening", { law: "ScreeningVO", id: "5" }],
+  ["geas-eurodac", { law: "EurodacVO", id: "15" }],
+  ["geas-aufnahme", { law: "AufnahmeRL", id: "19" }],
+  ["geas-rueckkehrgrenze", { law: "RückkehrgrenzVO", id: "4" }],
+  ["geas-krise", { law: "KrisenVO", id: "10" }],
+  ["geas-neuansiedlung", { law: "NeuansiedlungsVO", id: "5" }],
+  ["ki-einstufung", { law: "KI-VO", id: "113" }],
+  ["ki-einstufung", { law: "KI-VO", id: "Anhang III" }],
+  ["ki-aufsicht", { law: "KI-VO", id: "85" }],
+  ["ki-aufsicht", { law: "KI-VO", id: "101" }],
+  ["materiell", { law: "KI-VO", id: "50" }],
   ["asyl-leistungen", { law: "AsylbLG", id: "4", procedure: "sg" }],
   ["pflege-pruefung", { law: "SGB XI", id: "15" }],
   ["pflegekasse", { law: "SGB XI", id: "18c" }],
@@ -150,6 +164,16 @@ assert.equal(caseCosts({ law: "AGG", id: 21 }).court, "zivil");
 assert.equal(caseCosts({ law: "AGG", id: 24 }).court, "");
 assert.equal(caseCosts({ law: "AGG", id: 24, procedure: "vg" }).court, "vg");
 assert.equal(caseCosts({ law: "BGB", id: 433 }), null);
+assert.equal(caseCosts({ law: "KI-VO", id: 113 }).court, "");
+assert.equal(caseCosts({ law: "KI-VO", id: 101 }).court, "");
+assert.match(caseCosts({ law: "KI-VO", id: 101 }).note, /Unionsorganen/);
+assert.equal(caseCosts({ law: "AsylVfVO", id: 79 }).court, "");
+assert.equal(caseCosts({ law: "AMMVO", id: 84 }).court, "");
+assert.equal(caseCosts({ law: "AufnahmeRL", id: 19 }).court, "");
+assert.match(caseCosts({ law: "AufnahmeRL", id: 19 }).note, /Sozialrechtsweg/);
+assert.equal(caseCosts({ law: "AMMVO", id: 43 }).court, "vg");
+assert.equal(caseCosts({ law: "AsylVfVO", id: 68 }).court, "vg");
+assert.match(caseCosts({ law: "AsylVfVO", id: 68 }).note, /§ 83b AsylG/);
 console.log(
   list().length +
     " Relationsprofile und " +

@@ -73,9 +73,18 @@
     "IntV",
     "AsylG",
     "AsylbLG",
+  ]);
+  const geasLaws = new Set([
     "AsylVfVO",
     "AnerkennungsVO",
     "AMMVO",
+    "ScreeningVO",
+    "ScreeningÄndVO",
+    "EurodacVO",
+    "RückkehrgrenzVO",
+    "KrisenVO",
+    "AufnahmeRL",
+    "NeuansiedlungsVO",
   ]);
   const careLaws = new Set([
     "SGB I",
@@ -90,6 +99,8 @@
     "FPfZG",
   ]);
   function domainOf(law) {
+    if (law === "KI-VO") return "ki";
+    if (geasLaws.has(law)) return "geas";
     if (migrationLaws.has(law)) return "migration";
     if (careLaws.has(law)) return "pflege";
     if (law === "WEG") return "weg";
@@ -99,6 +110,8 @@
   function scope(law) {
     if (
       migrationLaws.has(law) ||
+      geasLaws.has(law) ||
+      law === "KI-VO" ||
       (careLaws.has(law) && !["WBVG", "PflegeZG", "FPfZG"].includes(law))
     )
       return "public";
@@ -249,10 +262,12 @@
     }
     return combine(values);
   }
-  // A more specific legal consequence only comes from a satisfied, active branch.
-  function conclusionFor(schema, answers = {}) {
+  // Only decisive branches that are active in this assessment can supply its result.
+  function conclusionFor(schema, answers = {}, status = "yes") {
+    const property = status === "no" ? "negativeConclusion" : "conclusion";
+    const fallback = status === "no" ? "" : schema?.conclusion || "";
     function specific(node, key) {
-      if (nodeStatus(node, key, answers) !== "yes") return [];
+      if (nodeStatus(node, key, answers) !== status) return [];
       if (node.branches) {
         const { branch, prefix } = chosenBranch(node, key, answers);
         const nested = (branch.checks || []).flatMap((child, index) =>
@@ -260,22 +275,20 @@
         );
         return nested.length
           ? nested
-          : branch.conclusion
-            ? [branch.conclusion]
+          : branch[property]
+            ? [branch[property]]
             : [];
       }
       return (node.any || node.all || []).flatMap((child, index) =>
         specific(child, key + "." + index),
       );
     }
-    if (!schema || groupStatus(schema.checks, "p", answers) !== "yes")
-      return schema?.conclusion || "";
+    if (!schema || groupStatus(schema.checks, "p", answers) !== status)
+      return fallback;
     const statements = schema.checks.flatMap((node, index) =>
       specific(node, "p" + index),
     );
-    return statements.length
-      ? [...new Set(statements)].join(" ")
-      : schema.conclusion;
+    return statements.length ? [...new Set(statements)].join(" ") : fallback;
   }
   // Each choice names a legal question and its actual basis. The rule chooses
   // a variant where one paragraph supports different legal consequences.
@@ -633,7 +646,12 @@
       ],
     ],
   ]);
-  for (const catalog of [window.GRUNDLAGEN_WEG, window.GRUNDLAGEN_AGG]) {
+  for (const catalog of [
+    window.GRUNDLAGEN_WEG,
+    window.GRUNDLAGEN_AGG,
+    window.GRUNDLAGEN_KI,
+    window.GRUNDLAGEN_GEAS,
+  ]) {
     for (const group of catalog || []) {
       const choices = group.items.map(({ label, law, id, path }) => [
         label,
@@ -641,7 +659,8 @@
         id,
         path,
       ]);
-      goals.civil.push([group.label, choices]);
+      if (choices.length)
+        goals[scope(choices[0][1])].push([group.label, choices]);
     }
   }
   window.KlickModell = {

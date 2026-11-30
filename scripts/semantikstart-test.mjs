@@ -78,7 +78,7 @@ function checkOpened(context, mode, key, court = context.procedure) {
   assert.equal(opened.procedure, court);
   assert.ok(
     knownCourts.has(court) ||
-      (court === null && context.id === "pflege-betreuung"),
+      (court === null && context.procedure === null),
     "Unbekannter Gerichtskostenbereich " + court,
   );
   assert.equal(opened.topic, context.id);
@@ -140,6 +140,8 @@ for (const [court, entry] of Object.entries(guide.proceedings)) {
 }
 // The shared and deep-linked topic entries use the same facts and never assume a court decision.
 const themes = [
+  ["ai-act", "KI-Verordnung und Hochrisiko-KI", "ai-act-hochrisiko-frist", "aiTiming"],
+  ["geas", "Gemeinsames Europäisches Asylsystem (GEAS)", "geas-stichtag", "geasLodging"],
   [
     "migration",
     "Migration, Aufenthalt und Asyl",
@@ -153,6 +155,31 @@ const themes = [
     "careObjection",
   ],
 ];
+const aiDeadline = guide.resolve("aiTiming");
+assert.equal(aiDeadline.law, "KI-VO");
+assert.equal(aiDeadline.id, "113");
+const geasDeadline = guide.resolve("geasLodging");
+assert.equal(geasDeadline.law, "AsylVfVO");
+assert.equal(geasDeadline.id, "79");
+const jurisdictionDate = guide.resolve("geasRegistration");
+assert.equal(jurisdictionDate.law, "AMMVO");
+assert.equal(jurisdictionDate.id, "84");
+for (const group of guide.examples) {
+  for (const scenario of group.cases) {
+    if (
+      [
+        "ai-act-hochrisiko-frist",
+        "geas-stichtag",
+        "ai-act-asylverfahren",
+        "geas-aufnahmebedarf",
+        "geas-aussengrenze",
+      ].includes(scenario.id)
+    )
+      assert.equal(scenario.procedure, null, scenario.id);
+    if (scenario.id === "geas-asylbescheid")
+      assert.equal(scenario.procedure, "vg", scenario.id);
+  }
+}
 for (const [topic, label, caseId, targetKey] of themes) {
   const group = guide.examples.find((g) =>
     g.cases.some((c) => c.id === caseId),

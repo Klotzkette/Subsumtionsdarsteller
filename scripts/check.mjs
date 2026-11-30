@@ -168,10 +168,11 @@ for (const registry of [context.KLICK_PFADE, context.STREITFRAGEN]) {
     }
   }
 }
+const europeanPublicLaws = ["KI-VO", "AsylVfVO", "AnerkennungsVO", "AMMVO", "ScreeningVO", "ScreeningÄndVO", "EurodacVO", "RückkehrgrenzVO", "KrisenVO", "AufnahmeRL", "NeuansiedlungsVO"];
 const scopes = {
   civil: ["WEG", "AGG", "WBVG", "PflegeZG", "FPfZG", "BGB", "HGB", "GmbHG", "AktG", "InsO", "ZPO", "StaRUG", "UWG", "GWB", "GVG", "RVG", "GKG", "FamGKG", "GNotKG", "GvKostG", "JVEG", "ArbGG", "KSchG", "FamFG", "PatKostG", "PatG"],
   criminal: ["StGB", "StPO", "StVollzG", "OWiG"],
-  public: ["AufenthG", "AufenthV", "AsylG", "AsylbLG", "FreizügG/EU", "StAG", "AZRG", "BeschV", "IntV", "AsylVfVO", "AnerkennungsVO", "AMMVO", "SGB I", "SGB V", "SGB IX", "SGB X", "SGB XI", "SGB XII", "PflBG", "KWG", "ZAG", "WpIG", "GG", "VwVfG", "VwGO", "FGO", "AO", "SGG", "SGB VI", "BVerfGG", "UVgO"],
+  public: ["AufenthG", "AufenthV", "AsylG", "AsylbLG", "FreizügG/EU", "StAG", "AZRG", "BeschV", "IntV", ...europeanPublicLaws, "SGB I", "SGB V", "SGB IX", "SGB X", "SGB XI", "SGB XII", "PflBG", "KWG", "ZAG", "WpIG", "GG", "VwVfG", "VwGO", "FGO", "AO", "SGG", "SGB VI", "BVerfGG", "UVgO"],
   aml: ["GwG"],
 };
 assert.deepEqual(Object.keys(engine.areas).sort(), Object.keys(scopes).sort());
@@ -201,7 +202,7 @@ assert.equal(engine.citation("GG", "19"), "Art. 19 GG");
 assert.equal(engine.citation("GG", "20a"), "Art. 20a GG");
 assert.equal(engine.citation("GG", "Präambel"), "Präambel GG");
 assert.equal(engine.citation("VwGO", "80a"), "§ 80a VwGO");
-for (const law of ["WEG", "AGG"]) {
+for (const law of ["WEG", "AGG", ...europeanPublicLaws]) {
   const domain = context.GrundlagenWahl.domainFor(law);
   const entries = context.GrundlagenWahl.list(domain).flatMap(group => group.items);
   for (const norm of engine.laws[law].norms) {

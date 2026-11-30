@@ -201,7 +201,7 @@
               "Registrierung ab dem 12. Juni 2026",
               q(
                 "Neue Zuständigkeitskriterien",
-                "Sind die neuen Zuständigkeitsregeln mit ihren Übergangsbestimmungen für das registrierte Gesuch geprüft?",
+                "Sind die neuen Kriterien zeitlich anwendbar? Art. 84 Abs. 1 zur Berücksichtigung früherer Tatsachen nennt ausdrücklich Anträge, die nach dem 12. Juni 2026 registriert wurden.",
                 "AMMVO:84",
               ),
             ),
@@ -519,7 +519,7 @@
           "Ab dem 12. Juni 2026",
           q(
             "Neue Zuständigkeitskriterien",
-            "Wird bei Anwendung der neuen Kriterien auch geklärt, inwieweit frühere Tatsachen gemäß Art. 84 Abs. 1 berücksichtigt werden müssen?",
+            "Sind die neuen Kriterien angewandt und frühere Tatsachen bei einer Registrierung nach dem 12. Juni berücksichtigt? Die besondere Anordnung des Art. 84 Abs. 1 nennt nur Registrierungen nach dem Stichtag.",
             "AMMVO:85",
           ),
         ),

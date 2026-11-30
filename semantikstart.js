@@ -452,6 +452,60 @@
       "25",
     ),
     citizenship: right("Einbürgerung auf Antrag", "StAG", "10"),
+    aiRisk: right(
+      "Einsatz als Hochrisiko-KI einstufen",
+      "KI-VO",
+      "6",
+      "Hochrisiko-KI nach Zweckbestimmung einstufen",
+    ),
+    aiTiming: right(
+      "Geltungsbeginn für Hochrisiko-KI bestimmen",
+      "KI-VO",
+      "113",
+      "Geltungsbeginn der Hochrisiko-Regeln prüfen",
+    ),
+    aiExisting: right(
+      "Übergang für ein bestehendes KI-System prüfen",
+      "KI-VO",
+      "111",
+      "Übergangsrecht für bestehende KI-Systeme prüfen",
+    ),
+    aiAsylum: right(
+      "Einsatz durch die Asylbehörde einordnen",
+      "KI-VO",
+      "Anhang III",
+      "Hochrisiko-KI im Asylverfahren einstufen",
+    ),
+    geasLodging: process(
+      "Verfahrensrecht nach Einreichung bestimmen",
+      "AsylVfVO",
+      "79",
+      "Zuerkennungsverfahren zeitlich zuordnen",
+    ),
+    geasRegistration: process(
+      "Zuständigkeitsregeln nach Registrierung bestimmen",
+      "AMMVO",
+      "84",
+      "Zuständigkeitskriterien nach Registrierung bestimmen",
+    ),
+    geasScreening: process(
+      "Überprüfung an der Außengrenze prüfen",
+      "ScreeningVO",
+      "5",
+      "Überprüfung an der Außengrenze einordnen",
+    ),
+    geasVulnerability: process(
+      "Besonderen Schutzbedarf bei der Überprüfung erkennen",
+      "ScreeningVO",
+      "12",
+      "Besonderen Schutzbedarf bei der Überprüfung feststellen",
+    ),
+    geasReception: right(
+      "Materielle Aufnahmeleistungen prüfen",
+      "AufnahmeRL",
+      "19",
+      "Materielle Aufnahmeleistungen ab Antragstellung prüfen",
+    ),
     asylumRules: process(
       "Welches Verfahrensrecht gilt für diesen Antrag?",
       "AsylG",
@@ -676,6 +730,8 @@
   const topicLabels = {
     migration: "Migration, Aufenthalt und Asyl",
     pflege: "Pflege, Pflegegrad und Angehörige",
+    "ai-act": "KI-Verordnung und Hochrisiko-KI",
+    geas: "Gemeinsames Europäisches Asylsystem (GEAS)",
   };
   const laterVg = {
     feeNote:
@@ -1013,6 +1069,77 @@
   ];
   const examples = [
     ...migrationAndCareCases,
+    {
+      label: "Einstufung und Geltungsbeginn",
+      topics: ["ai-act"],
+      cases: [
+        record(
+          "ai-act-hochrisiko-frist",
+          "Ein Unternehmen führt Software zur Vorauswahl von Bewerbungen ein. Ab wann gelten die Hochrisiko-Pflichten?",
+          null,
+          ["aiTiming", "aiRisk", "aiExisting"],
+          {
+            feeNote:
+              "Für die Einstufung und den Geltungsbeginn ist kein Gerichtsverfahren angegeben.",
+          },
+        ),
+      ],
+    },
+    {
+      label: "Zeitlicher Übergang und Zuständigkeit",
+      topics: ["geas", "migration"],
+      cases: [
+        record(
+          "geas-stichtag",
+          "Mein Schutzantrag wurde am 11. Juni 2026 registriert und am 12. Juni 2026 eingereicht. Welches Recht gilt?",
+          null,
+          ["geasLodging", "geasRegistration", "asylumRules"],
+          {
+            feeNote:
+              "Der Stichtag betrifft das Verfahren über den Schutzantrag. Für eine Kostenprüfung ist die konkrete gerichtliche Streitigkeit zu bestimmen.",
+          },
+        ),
+        record(
+          "geas-aussengrenze",
+          "Nach dem Überschreiten einer Außengrenze soll ich überprüft werden. Welche Regeln gelten?",
+          null,
+          ["geasScreening", "geasVulnerability"],
+        ),
+        record(
+          "geas-aufnahmebedarf",
+          "Ich habe Schutz beantragt und brauche wegen meiner Gesundheit eine geeignete Unterkunft. Welche Aufnahmebedingungen gelten?",
+          null,
+          ["geasReception", "asylumBenefits"],
+          {
+            feeNote:
+              "Für einen Streit über Unterbringung oder Leistungen zuerst die nationale Rechtsgrundlage prüfen. Bei AsylbLG-Leistungen kommt der Sozialrechtsweg in Betracht.",
+          },
+        ),
+        record(
+          "geas-asylbescheid",
+          "Das Bundesamt hat meinen Schutzantrag abgelehnt. Ich möchte den Bescheid vor dem Verwaltungsgericht anfechten.",
+          "vg",
+          ["asylumClaim", "asylumInterim", "geasLodging"],
+          asylumCourt,
+        ),
+      ],
+    },
+    {
+      label: "KI im Asylverfahren",
+      topics: ["ai-act", "geas"],
+      cases: [
+        record(
+          "ai-act-asylverfahren",
+          "Eine Asylbehörde will Software zur Bewertung von Angaben eines Antragstellers einsetzen. Welche KI-Regeln greifen?",
+          null,
+          ["aiAsylum", "aiTiming", "geasLodging"],
+          {
+            feeNote:
+              "Für den geplanten Einsatz ist kein gerichtliches Verfahren angegeben. Eine spätere Klage gegen einen Asylbescheid und Rechtsschutz gegen eine Aufsichtsmaßnahme haben unterschiedliche Kostenregeln.",
+          },
+        ),
+      ],
+    },
     {
       label: "Wohnungseigentum und Eigentümergemeinschaft",
       cases: [

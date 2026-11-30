@@ -16,7 +16,7 @@ Auf der Startseite wählen Sie einen Rechtsbereich und die Anspruchsgrundlage, d
 | --- | --- | --- |
 | Zivil- und Wirtschaftsrecht | BGB, WEG, AGG, HGB, GmbHG, AktG, InsO, StaRUG, ZPO, UWG, GWB, GVG, RVG, GKG, FamGKG, GNotKG, JVEG, GvKostG, ArbGG, KSchG, FamFG, PatG, PatKostG, WBVG, PflegeZG, FPfZG | [Kaufpreis](https://klotzkette.github.io/Subsumtionsdarsteller/#433) · [Unterlassung nach UWG](https://klotzkette.github.io/Subsumtionsdarsteller/#UWG:8) · [Kartellschadensersatz](https://klotzkette.github.io/Subsumtionsdarsteller/#GWB:33a) |
 | Strafrecht und Strafprozess | StGB, StPO, OWiG, StVollzG | [Betrug](https://klotzkette.github.io/Subsumtionsdarsteller/#StGB:263) · [Anfangsverdacht](https://klotzkette.github.io/Subsumtionsdarsteller/#StPO:152) |
-| Öffentliches Recht einschließlich Migration, Sozialrecht und Finanzaufsicht | GG, VwVfG, VwGO, KWG, ZAG, WpIG, AO, FGO, SGG, BVerfGG, UVgO, AufenthG, AufenthV, AsylG, AsylbLG, FreizügG/EU, StAG, AZRG, BeschV, IntV, Asylverfahrens-, Anerkennungs- und Asylmanagement-Verordnung der EU, SGB I, V, VI, IX, X, XI und XII, PflBG | [Bankerlaubnis](https://klotzkette.github.io/Subsumtionsdarsteller/#KWG:32) · [Zahlungsdiensteerlaubnis](https://klotzkette.github.io/Subsumtionsdarsteller/#ZAG:10) · [Verwaltungsgerichtlicher Eilrechtsschutz](https://klotzkette.github.io/Subsumtionsdarsteller/#VwGO:80) |
+| Öffentliches Recht einschließlich Migration, Sozialrecht und Finanzaufsicht | GG, VwVfG, VwGO, KWG, ZAG, WpIG, AO, FGO, SGG, BVerfGG, UVgO, AufenthG, AufenthV, AsylG, AsylbLG, FreizügG/EU, StAG, AZRG, BeschV, IntV, KI-Verordnung, EU-Asyl- und Migrationspakt, SGB I, V, VI, IX, X, XI und XII, PflBG | [Bankerlaubnis](https://klotzkette.github.io/Subsumtionsdarsteller/#KWG:32) · [Zahlungsdiensteerlaubnis](https://klotzkette.github.io/Subsumtionsdarsteller/#ZAG:10) · [Verwaltungsgerichtlicher Eilrechtsschutz](https://klotzkette.github.io/Subsumtionsdarsteller/#VwGO:80) |
 | Geldwäscheprävention | GwG | [Verpflichtete](https://klotzkette.github.io/Subsumtionsdarsteller/#GwG:2) · [Allgemeine Sorgfaltspflichten](https://klotzkette.github.io/Subsumtionsdarsteller/#GwG:10) · [Meldepflicht](https://klotzkette.github.io/Subsumtionsdarsteller/#GwG:43) · [Strafrechtliche Prüfung der Geldwäsche](https://klotzkette.github.io/Subsumtionsdarsteller/#StGB:261) |
 
 ## Wohnungseigentum und Gleichbehandlung
@@ -26,6 +26,12 @@ Auf der Startseite wählen Sie einen Rechtsbereich und die Anspruchsgrundlage, d
 Bei der Absage eines privaten Arbeitgebers führt die Auswahl zu § 15 AGG und zum Arbeitsgericht. Für die schriftliche Geltendmachung gelten grundsätzlich zwei Monate ab Zugang der Ablehnung. Erfährt die Person erst später von den Tatsachen, die auf eine Benachteiligung schließen lassen, berücksichtigt der Prüfpfad diesen späteren Fristbeginn. Für die Entschädigungsklage läuft ab schriftlicher Geltendmachung eine eigene Dreimonatsfrist (§ 61b Abs. 1 ArbGG). Bei der verweigerten Mitgliedschaft im Fitnessstudio oder einer abgesagten Hotelbuchung stehen Ansprüche nach §§ 19–21 AGG und der Zivilrechtsweg zur Wahl. [AGG-Auswahl](https://klotzkette.github.io/Subsumtionsdarsteller/#agg) · [§ 61b ArbGG](https://klotzkette.github.io/Subsumtionsdarsteller/#ArbGG:61b)
 
 Die Auswahllisten erschließen alle 52 WEG- und 42 AGG-Vorschriften. Für typische Fälle gibt es 19 WEG-Prüfpfade und zwölf zum AGG einschließlich der Klagefrist aus § 61b ArbGG. Weitere Vorschriften lassen sich direkt am Wortlaut prüfen. Beide amtlichen XML-Fassungen tragen das Erstellungsdatum 6. Mai 2026. [WEG-Register](katalog/gesetz-weg.md) · [AGG-Register](katalog/gesetz-agg.md) · [Amtliches WEG](https://www.gesetze-im-internet.de/woeigg/) · [Amtliches AGG](https://www.gesetze-im-internet.de/agg/)
+
+## KI-Verordnung und europäisches Asylsystem
+
+Bei der KI-Verordnung führt Art. 6 von der Zweckbestimmung zur Hochrisiko-Einstufung. Art. 113 klärt anschließend den Geltungsbeginn in der Fassung der Digital-Omnibus-Verordnung (EU) 2026/1744. Für Hochrisiko-Anwendungen nach Anhang III, etwa die Auswahl von Bewerbern, gilt der **2. Dezember 2027**. Für die von Art. 6 Abs. 1 und Anhang I erfassten Produkte und Sicherheitsbauteile mit vorgeschriebener Drittprüfung gilt der **2. August 2028**. Diese Staffelung betrifft Kapitel III Abschnitte 1 bis 3 mit Ausnahme von Art. 6 Abs. 5. Ein eigener Prüfpfad behandelt bestehende Systeme nach Art. 111. [AI Act prüfen](https://klotzkette.github.io/Subsumtionsdarsteller/#ai-act) · [Digital-Omnibus im Amtsblatt](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/deu)
+
+Beim Gemeinsamen Europäischen Asylsystem (GEAS) hängt der Übergang vom konkreten Verfahrensschritt ab. Für das Zuerkennungsverfahren zählt, ob der Antrag vor oder ab dem **12. Juni 2026** eingereicht wurde. Beim Entzug zählt der Beginn der Überprüfung. Für die Zuständigkeit des Mitgliedstaats fragt der Prüfer nach dem Registrierungstag und unterscheidet den Stichtag selbst. Alle zehn Rechtsakte des EU-Pakts sind im Normkatalog zugänglich. Die Fallauswahl führt etwa zur Überprüfung an der Außengrenze, zu Eurodac oder zur Zuständigkeit bei Familienangehörigen. Der Schutzanspruch bleibt eine eigene Prüfung. [GEAS prüfen](https://klotzkette.github.io/Subsumtionsdarsteller/#geas) · [Art. 79 Asylverfahrensverordnung](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02024R1348-20260227#art_79) · [Art. 84 Asyl- und Migrationsmanagement-Verordnung](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02024R1351-20240522#art_84)
 
 ## Migrationsrecht und Pflegerecht
 
@@ -82,7 +88,7 @@ Die Tarife beginnen im Juli 2004, August 2013, Januar 2021 und Juni 2025. Für d
 
 ## Gesetzesbestand und Quellen
 
-Die Anwendung enthält alle fünf Bücher des BGB mit 2.484 Vorschriften sowie 11.205 Vorschriften, Artikel und Anlagen aus 61 weiteren Regelwerken. Zu den europäischen Gesetzestexten führt die angegebene konsolidierte Fassung auf EUR-Lex. Alle eingebundenen Texte lassen sich am Wortlaut prüfen. Ausgewählte Normen haben zusätzlich fachlich ausgearbeitete Prüfpfade mit eigenen Tatbestandsmerkmalen, etwa für die Rückerstattung einer nicht autorisierten Zahlung, den Handelskauf oder die AGB-Kontrolle. „Gesetzestext und Quelle“ zeigt den eingebundenen Wortlaut, den Stand der jeweiligen Quelle und den Link zur amtlichen Quelle. [BGB-Quellenstand](data/README.md) · [Normkatalog aller vier Bereiche im GitHub-Dateibetrachter](katalog/README.md) · [Import der weiteren Gesetze](scripts/import_gesetze.py)
+Die Anwendung enthält alle fünf Bücher des BGB mit 2.484 Vorschriften sowie 11.521 Vorschriften, Artikel und Anlagen aus 69 weiteren Regelwerken. Zu den europäischen Gesetzestexten führt die angegebene konsolidierte Fassung auf EUR-Lex. Alle eingebundenen Texte lassen sich am Wortlaut prüfen. Ausgewählte Normen haben zusätzlich fachlich ausgearbeitete Prüfpfade mit eigenen Tatbestandsmerkmalen, etwa für die Rückerstattung einer nicht autorisierten Zahlung, den Handelskauf oder die AGB-Kontrolle. „Gesetzestext und Quelle“ zeigt den eingebundenen Wortlaut, den Stand der jeweiligen Quelle und den Link zur amtlichen Quelle. [BGB-Quellenstand](data/README.md) · [Normkatalog aller vier Bereiche im GitHub-Dateibetrachter](katalog/README.md) · [Import der weiteren Gesetze](scripts/import_gesetze.py)
 
 ## Betrieb und Falldaten
 
@@ -102,5 +108,8 @@ node scripts/grundlagen-wirtschaft-test.mjs
 node scripts/weg-test.mjs
 node scripts/agg-test.mjs
 node scripts/strafgrundlagen-test.mjs
+node scripts/ki-verordnung-test.mjs
+node scripts/geas-pruefung-test.mjs
+python3 scripts/ki-geas-browser-test.py --offline Subsumtionsdarsteller.html
 python3 scripts/grundlagen-browser-test.py --offline Subsumtionsdarsteller.html
 ```

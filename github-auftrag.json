@@ -11,6 +11,8 @@
   "direkteinstiege": {
     "bgb_anspruchsgrundlagen": "https://klotzkette.github.io/Subsumtionsdarsteller/#anspruch",
     "wohnungseigentum": "https://klotzkette.github.io/Subsumtionsdarsteller/#weg",
+    "ki_verordnung": "https://klotzkette.github.io/Subsumtionsdarsteller/#ai-act",
+    "geas": "https://klotzkette.github.io/Subsumtionsdarsteller/#geas",
     "gleichbehandlung": "https://klotzkette.github.io/Subsumtionsdarsteller/#agg",
     "diebstahl_mit_moeglichem_einbruch": "https://klotzkette.github.io/Subsumtionsdarsteller/#einbruch",
     "rueckgewaehr_nach_vorsatzanfechtung": "https://klotzkette.github.io/Subsumtionsdarsteller/#vorsatzanfechtung"
@@ -18,7 +20,7 @@
   "pruefbereiche": {
     "Zivil- und Wirtschaftsrecht": ["BGB", "WEG", "AGG", "HGB", "GmbHG", "AktG", "InsO", "StaRUG", "ZPO", "UWG", "GWB", "GVG", "RVG", "GKG", "FamGKG", "GNotKG", "JVEG", "GvKostG", "ArbGG", "KSchG", "FamFG", "PatKostG", "PatG", "WBVG", "PflegeZG", "FPfZG"],
     "Strafrecht und Strafprozess": ["StGB", "StPO", "OWiG", "StVollzG"],
-    "Öffentliches Recht und Finanzaufsicht": ["GG", "VwVfG", "VwGO", "KWG", "ZAG", "WpIG", "AO", "FGO", "SGG", "SGB VI", "BVerfGG", "UVgO", "AufenthG", "AufenthV", "FreizügG/EU", "StAG", "AZRG", "BeschV", "IntV", "AsylG", "AsylbLG", "AsylVfVO", "AnerkennungsVO", "AMMVO", "SGB I", "SGB V", "SGB IX", "SGB X", "SGB XI", "SGB XII", "PflBG"],
+    "Öffentliches Recht und Finanzaufsicht": ["GG", "VwVfG", "VwGO", "KWG", "ZAG", "WpIG", "AO", "FGO", "SGG", "SGB VI", "BVerfGG", "UVgO", "AufenthG", "AufenthV", "FreizügG/EU", "StAG", "AZRG", "BeschV", "IntV", "AsylG", "AsylbLG", "KI-VO", "AsylVfVO", "AnerkennungsVO", "AMMVO", "ScreeningVO", "ScreeningÄndVO", "EurodacVO", "RückkehrgrenzVO", "KrisenVO", "AufnahmeRL", "NeuansiedlungsVO", "SGB I", "SGB V", "SGB IX", "SGB X", "SGB XI", "SGB XII", "PflBG"],
     "Geldwäscheprävention": ["GwG"]
   },
   "schritte": [
@@ -30,6 +32,7 @@
     "Gib die bestätigte Repository-URL, die öffentliche Pages-URL, den Commit und die tatsächlich geprüften Funktionen zurück. Wenn eine Berechtigung fehlt, benenne die fehlgeschlagene Aktion und den kleinsten nötigen Freigabeschritt."
   ],
   "funktionspruefungen": [
+    "Prüfe unter #ai-act die Geltung vor und ab dem 2. Dezember 2027 für Anhang III und vor und ab dem 2. August 2028 für Art. 6 Abs. 1 mit Anhang I. Prüfe im GEAS-Einstieg getrennt die Einreichung, die Registrierung und ein offenes Datum. Wiederhole die Auswahl in der Offline-Fassung.",
     "Öffne #anspruch. Wähle im BGB-Menü einen Kaufpreisanspruch, eine Rückforderung wegen einer unwirksamen AGB-Klausel und die Erstattung einer nicht autorisierten Zahlung jeweils gesondert. Kontrolliere Anspruchsnorm, Obersatz und zugehörige Fragen. Beantworte Merkmale mit Ja, Nein oder Unbekannt. Schalte den Streitstatus bei Bedarf ein und öffne denselben Fall als Relation.",
     "Öffne #weg und #agg. Prüfe eine Beschlussanfechtung nach §§ 44, 45 WEG und eine Entschädigung nach § 15 Abs. 2 AGG. Beginne über #sachverhalt auch die Fälle zur Einsicht in Unterlagen der Gemeinschaft, zur Absage eines privaten Arbeitgebers und zur verweigerten Mitgliedschaft im Fitnessstudio. Kontrolliere den Zivilrechtsweg, den Arbeitsrechtsweg und die zum gewählten Fall gehörenden Gerichtskosten.",
     "Öffne #einbruch. Prüfe zunächst den Grundtatbestand des § 242 StGB. Verfolge nach den ausgewählten Tatsachen das Regelbeispiel nach § 243 Abs. 1 Satz 2 Nr. 1 StGB, den Wohnungseinbruchdiebstahl nach § 244 Abs. 1 Nr. 3 StGB und die dauerhaft genutzte Privatwohnung nach § 244 Abs. 4 StGB. Lasse eine entscheidende Angabe offen und prüfe das Ergebnis.",

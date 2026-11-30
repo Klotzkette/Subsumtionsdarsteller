@@ -4,6 +4,8 @@ Wähle einen Prüfbereich und ein Gesetz. Die Normlinks öffnen die jeweilige Vo
 
 [Wohnungseigentumsrecht als Fall öffnen](https://klotzkette.github.io/Subsumtionsdarsteller/#weg) · [Gleichbehandlungsrecht als Fall öffnen](https://klotzkette.github.io/Subsumtionsdarsteller/#agg)
 
+[KI-Verordnung als Fall öffnen](https://klotzkette.github.io/Subsumtionsdarsteller/#ki-vo) · [GEAS als Fall öffnen](https://klotzkette.github.io/Subsumtionsdarsteller/#geas)
+
 [Migrationsrecht als Fall öffnen](https://klotzkette.github.io/Subsumtionsdarsteller/#migration) · [Pflegerecht als Fall öffnen](https://klotzkette.github.io/Subsumtionsdarsteller/#pflege)
 
 ## Zivil- und Wirtschaftsrecht
@@ -59,6 +61,7 @@ Wähle einen Prüfbereich und ein Gesetz. Die Normlinks öffnen die jeweilige Vo
 - [KWG · Gesetz über das Kreditwesen](gesetz-kwg.md)
 - [ZAG · Gesetz über die Beaufsichtigung von Zahlungsdiensten](gesetz-zag.md)
 - [WpIG · Gesetz zur Beaufsichtigung von Wertpapierinstituten](gesetz-wpig.md)
+- [KI-VO · Verordnung (EU) 2024/1689 über künstliche Intelligenz](gesetz-ki-vo.md)
 - [FGO · Finanzgerichtsordnung](gesetz-fgo.md)
 - [SGG · Sozialgerichtsgesetz](gesetz-sgg.md)
 - [BVerfGG · Gesetz über das Bundesverfassungsgericht](gesetz-bverfgg.md)
@@ -77,6 +80,13 @@ Wähle einen Prüfbereich und ein Gesetz. Die Normlinks öffnen die jeweilige Vo
 - [AsylVfVO · Verordnung (EU) 2024/1348 über das gemeinsame Asylverfahren](gesetz-asylvfvo.md)
 - [AnerkennungsVO · Verordnung (EU) 2024/1347 über die Anerkennung internationalen Schutzes](gesetz-anerkennungsvo.md)
 - [AMMVO · Verordnung (EU) 2024/1351 über Asyl- und Migrationsmanagement](gesetz-ammvo.md)
+- [ScreeningVO · Verordnung (EU) 2024/1356 über die Überprüfung von Drittstaatsangehörigen an den Außengrenzen](gesetz-screeningvo.md)
+- [ScreeningÄndVO · Verordnung (EU) 2024/1352 zur Änderung von ECRIS-TCN und des Interoperabilitätsrahmens für die Überprüfung](gesetz-screeningändvo.md)
+- [EurodacVO · Verordnung (EU) 2024/1358 über Eurodac und den Abgleich biometrischer Daten](gesetz-eurodacvo.md)
+- [RückkehrgrenzVO · Verordnung (EU) 2024/1349 zur Festlegung des Rückkehrverfahrens an der Grenze](gesetz-rückkehrgrenzvo.md)
+- [KrisenVO · Verordnung (EU) 2024/1359 zur Bewältigung von Krisensituationen und Situationen höherer Gewalt im Bereich Migration und Asyl](gesetz-krisenvo.md)
+- [AufnahmeRL · Richtlinie (EU) 2024/1346 zur Festlegung von Normen für die Aufnahme von Personen, die internationalen Schutz beantragen](gesetz-aufnahmerl.md)
+- [NeuansiedlungsVO · Verordnung (EU) 2024/1350 zur Schaffung eines Unionsrahmens für Neuansiedlung und Aufnahme aus humanitären Gründen](gesetz-neuansiedlungsvo.md)
 - [SGB I · Sozialgesetzbuch (SGB) Erstes Buch (I) - Allgemeiner Teil - (Artikel I des Gesetzes vom 11. Dezember 1975, BGBl. I S. 3015)](gesetz-sgb-i.md)
 - [SGB V · Sozialgesetzbuch (SGB) Fünftes Buch (V) - Gesetzliche Krankenversicherung - (Artikel 1 des Gesetzes v. 20. Dezember 1988, BGBl. I S. 2477)](gesetz-sgb-v.md)
 - [SGB IX · Sozialgesetzbuch Neuntes Buch – Rehabilitation und Teilhabe von Menschen mit Behinderungen – (Artikel 1 des Gesetzes v. 23. Dezember 2016, BGBl. I S. 3234)](gesetz-sgb-ix.md)

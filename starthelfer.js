@@ -576,6 +576,43 @@
     ]),
     public: ask("Was ist der Anlass für die Prüfung?", [
       [
+        "Ein KI-System soll eingesetzt oder weiterbetrieben werden.",
+        ask("Welche Frage soll zuerst geklärt werden?", [
+          [
+            "Ob die Zweckbestimmung das System zu Hochrisiko-KI macht.",
+            target(
+              "KI-VO",
+              "6",
+              "Hochrisiko-KI nach Zweckbestimmung einstufen",
+            ),
+          ],
+          [
+            "Ab wann die Hochrisiko-Regeln für dieses System gelten.",
+            target(
+              "KI-VO",
+              "113",
+              "Geltungsbeginn der Hochrisiko-Regeln prüfen",
+            ),
+          ],
+          [
+            "Ob für ein bestehendes System Übergangsrecht greift.",
+            target(
+              "KI-VO",
+              "111",
+              "Übergangsrecht für bestehende KI-Systeme prüfen",
+            ),
+          ],
+          [
+            "Ob die Unterstützung einer Asylbehörde unter Anhang III fällt.",
+            target(
+              "KI-VO",
+              "Anhang III",
+              "Hochrisiko-KI im Asylverfahren einstufen",
+            ),
+          ],
+        ]),
+      ],
+      [
         "Es geht um Einreise, Aufenthalt, Staatsangehörigkeit oder Familiennachzug.",
         stay,
       ],

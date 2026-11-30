@@ -68,18 +68,21 @@ def write(path, lines):
 def law_registers(bgb_registers):
     source = (ROOT / "data" / "gesetze.js").read_text(encoding="utf-8")
     laws = json.loads(source.split("window.GESETZE = ", 1)[1].removesuffix(";\n"))
-    eu_source = (ROOT / "data" / "geas-gesetze.js").read_text(encoding="utf-8")
-    eu_json = eu_source.split("Object.assign(window.GESETZE,", 1)[1].strip().removesuffix(");")
-    laws.update(json.loads(eu_json))
+    for filename in ("geas-gesetze.js", "ki-gesetz.js"):
+        eu_source = (ROOT / "data" / filename).read_text(encoding="utf-8")
+        eu_json = eu_source.split("Object.assign(window.GESETZE,", 1)[1].strip().removesuffix(");")
+        laws.update(json.loads(eu_json))
     scopes = {
         "Zivil- und Wirtschaftsrecht": ("WEG", "AGG", "HGB", "GmbHG", "AktG", "InsO", "StaRUG", "ZPO", "UWG", "GWB",
                                        "RVG", "GVG", "GKG", "FamGKG", "GNotKG", "JVEG", "GvKostG", "ArbGG", "FamFG", "KSchG",
                                        "PatG", "PatKostG", "WBVG", "PflegeZG", "FPfZG"),
         "Strafrecht und Strafprozess": ("StGB", "StPO", "OWiG", "StVollzG"),
-        "Öffentliches Recht und Finanzaufsicht": ("GG", "VwVfG", "VwGO", "KWG", "ZAG", "WpIG",
+        "Öffentliches Recht und Finanzaufsicht": ("GG", "VwVfG", "VwGO", "KWG", "ZAG", "WpIG", "KI-VO",
                                                  "FGO", "SGG", "BVerfGG", "UVgO", "AO", "SGB VI", "AufenthG", "AufenthV", "AsylG", "AsylbLG",
                                                  "FreizügG/EU", "StAG", "AZRG", "BeschV", "IntV", "AsylVfVO",
-                                                 "AnerkennungsVO", "AMMVO", "SGB I", "SGB V", "SGB IX", "SGB X",
+                                                 "AnerkennungsVO", "AMMVO", "ScreeningVO", "ScreeningÄndVO",
+                                                 "EurodacVO", "RückkehrgrenzVO", "KrisenVO", "AufnahmeRL", "NeuansiedlungsVO",
+                                                 "SGB I", "SGB V", "SGB IX", "SGB X",
                                                  "SGB XI", "SGB XII", "PflBG"),
         "Geldwäscheprävention": ("GwG",),
     }
@@ -88,6 +91,7 @@ def law_registers(bgb_registers):
     contents = ["# Normkatalog", "", "Wähle einen Prüfbereich und ein Gesetz. "
                 "Die Normlinks öffnen die jeweilige Vorschrift in der Klickprüfung.", "",
                 f"[Wohnungseigentumsrecht als Fall öffnen]({APP}#weg) · [Gleichbehandlungsrecht als Fall öffnen]({APP}#agg)", "",
+                f"[KI-Verordnung als Fall öffnen]({APP}#ki-vo) · [GEAS als Fall öffnen]({APP}#geas)", "",
                 f"[Migrationsrecht als Fall öffnen]({APP}#migration) · [Pflegerecht als Fall öffnen]({APP}#pflege)", ""]
     for scope, keys in scopes.items():
         contents.extend(["## " + scope, ""])

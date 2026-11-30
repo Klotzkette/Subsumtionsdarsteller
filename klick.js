@@ -95,6 +95,9 @@
     ["#wirtschaft", "wirtschaft"],
     ["#weg", "weg"],
     ["#agg", "agg"],
+    ["#ai-act", "ki"],
+    ["#ki-vo", "ki"],
+    ["#geas", "geas"],
     ["#normfrage", "oeffentlich"],
     ["#geldwaesche-normen", "gwg"],
   ]);
@@ -145,9 +148,10 @@
     );
   }
   function feeStateFor(settings, path = route) {
-    const currentTopic = /^(migration|pflege|asylg|asylblg|weg|agg)-/.test(
-      settings.topic || "",
-    );
+    const currentTopic =
+      /^(migration|pflege|asylg|asylblg|weg|agg|ai-act|geas)-/.test(
+        settings.topic || "",
+      );
     const matched = belongsToSelection(settings, path);
     const head = path[0];
     if (!head || (!currentTopic && !M.domainOf(head.law))) return settings;
@@ -1421,7 +1425,8 @@
       return [
         "no",
         "Voraussetzung verneint",
-        "Mindestens ein notwendiger Prüfpunkt ist nach Ihrer Auswahl nicht erfüllt.",
+        M.conclusionFor(schema, state.answers, "no") ||
+          "Mindestens ein notwendiger Prüfpunkt ist nach Ihrer Auswahl nicht erfüllt.",
       ];
     const base = schema.grundergebnis;
     const initialFinding =

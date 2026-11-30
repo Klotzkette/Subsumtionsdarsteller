@@ -553,7 +553,12 @@
                 : "Voraussetzungen im gewählten Fachpfad verneint",
               mainF === "yes"
                 ? subject
-                : "Mindestens eine notwendige Voraussetzung des gewählten Prüfziels fehlt.",
+                : window.KlickModell?.conclusionFor?.(
+                    schema,
+                    findingAnswers,
+                    "no",
+                  ) ||
+                    "Mindestens eine notwendige Voraussetzung des gewählten Prüfziels fehlt.",
             );
     }
     if (profileId === "straf-haupt") {
