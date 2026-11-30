@@ -16,9 +16,53 @@
     ]),
   );
   const lookup = (law, id) => catalog.get(law)?.get(id);
-  const citation = (law, id) => (/^\d/.test(id) ? "§ " : "") + id + " " + law;
-  const scope = (law) =>
-    ["StGB", "StPO"].includes(law) ? "criminal" : "civil";
+  const normPrefix = (law, id) =>
+    /^\d/.test(id) ? (law === "GG" ? "Art. " : "§ ") : "";
+  const citation = (law, id) => normPrefix(law, id) + id + " " + law;
+  const areas = {
+    civil: {
+      heading: "Anspruch aufbauen",
+      parties: ["Prüfung für", "Gegenseite"],
+      roles: [
+        "Anspruchsgrundlage",
+        "Ergänzende Norm",
+        "Gegenrecht",
+        "Verfahren",
+      ],
+    },
+    criminal: {
+      heading: "Strafrecht prüfen",
+      parties: ["Beschuldigte Person", "Weitere beteiligte Person"],
+      roles: [
+        "Tatbestand",
+        "Ergänzende Norm",
+        "Rechtfertigung / Schuld",
+        "Verfahren",
+      ],
+    },
+    public: {
+      heading: "Aufsicht und Rechtsschutz",
+      parties: ["Betroffene Person / Unternehmen", "Behörde"],
+      roles: [
+        "Ermächtigungsgrundlage",
+        "Voraussetzung",
+        "Verfahren",
+        "Rechtsschutz",
+      ],
+    },
+    aml: {
+      heading: "Sorgfaltspflichten prüfen",
+      parties: ["Verpflichtete Stelle", "Vertragspartner"],
+      roles: ["Pflicht", "Anwendungsbereich", "Ergänzende Norm", "Aufsicht"],
+    },
+  };
+  function scope(law) {
+    if (law === "GwG") return "aml";
+    if (["GG", "VwVfG", "VwGO", "KWG", "ZAG", "WpIG"].includes(law))
+      return "public";
+    if (["StGB", "StPO"].includes(law)) return "criminal";
+    return "civil";
+  }
   const cache = new Map();
   function paths(law, id) {
     const key = law + ":" + id;
@@ -40,7 +84,7 @@
     }
     const passages = window.normParagraphs(n.text).map((p) => ({
       sourceLabel:
-        (/^\d/.test(id) ? "§ " : "") +
+        normPrefix(law, id) +
         id +
         (p.number ? " Abs. " + p.number : "") +
         " " +
@@ -56,11 +100,21 @@
             "Ist die konkret geprüfte Regelung trotz der amtlichen Einschränkung auf diesen Fall anwendbar? " +
             n.note,
         });
-    const result = [...authored, ...statutory];
+    // Published numeric links for § 261 StGB originally pointed to statutory passages.
+    const existing =
+      law === "StGB" && id === "261"
+        ? [...statutory, ...authored]
+        : [...authored, ...statutory];
+    const result = [...existing, ...(window.STREITFRAGEN[law]?.[id] || [])];
     cache.set(key, result);
     return result;
   }
   function defaultIndex(law, id) {
+    if (law === "StGB" && id === "261")
+      return Math.max(
+        0,
+        paths(law, id).findIndex((v) => !v.statutory),
+      );
     if (law === "BGB" && id === "307")
       return Math.max(
         0,
@@ -78,7 +132,20 @@
     if (values.includes("disputed")) return "disputed";
     return any ? "no" : "yes";
   }
+  function chosenBranch(node, key, answers) {
+    const index = answers[key + "-choice"];
+    if (!Number.isInteger(index) || !node.branches[index]) return null;
+    return { branch: node.branches[index], prefix: key + ".b" + index + "." };
+  }
   function nodeStatus(node, key, answers) {
+    if (node.branches) {
+      const selected = chosenBranch(node, key, answers);
+      if (!selected) return "unknown";
+      return (
+        selected.branch.outcome ||
+        groupStatus(selected.branch.checks, selected.prefix, answers)
+      );
+    }
     const group = node.any || node.all;
     if (group)
       return combine(
@@ -89,7 +156,13 @@
     return ["yes", "no", "disputed"].includes(value) ? value : "unknown";
   }
   function groupStatus(nodes, prefix, answers) {
-    return combine(nodes.map((n, i) => nodeStatus(n, prefix + i, answers)));
+    const values = nodes.map((n, i) => nodeStatus(n, prefix + i, answers));
+    const premises = values.filter((_, i) => nodes[i].premise);
+    if (premises.length) {
+      const applicability = combine(premises);
+      if (applicability !== "yes") return applicability;
+    }
+    return combine(values);
   }
   // Each choice names a legal question and its actual basis. The rule chooses
   // a variant where one paragraph supports different legal consequences.
@@ -164,6 +237,19 @@
         ],
       ],
       [
+        "Wettbewerb und Kartellrecht",
+        [
+          ["Irreführende Handlung", "UWG", "5"],
+          ["Beseitigung und Unterlassung", "UWG", "8"],
+          ["Kartellverbot", "GWB", "1"],
+          ["Kartellschadensersatz", "GWB", "33a"],
+        ],
+      ],
+      [
+        "Streitfrage entscheiden",
+        [["Angebot ohne Erklärungsbewusstsein", "BGB", "145", "Streitfrage"]],
+      ],
+      [
         "Zivilprozess und Vollstreckung",
         [
           ["Klage erheben", "ZPO", "253"],
@@ -182,6 +268,61 @@
         ],
       ],
     ],
+    public: [
+      [
+        "Erlaubnis oder Aufsichtsmaßnahme",
+        [
+          ["Bankgeschäfte und Finanzdienstleistungen", "KWG", "32"],
+          ["Einschreiten bei unerlaubten Geschäften", "KWG", "37"],
+          ["Zahlungsdienste", "ZAG", "10"],
+          ["E-Geld-Geschäft", "ZAG", "11"],
+          ["Wertpapierdienstleistungen", "WpIG", "15"],
+        ],
+      ],
+      [
+        "Verwaltungsverfahren und Grundrechte",
+        [
+          ["Verwaltungsakt", "VwVfG", "35"],
+          ["Anhörung", "VwVfG", "28"],
+          ["Berufsfreiheit", "GG", "12"],
+          ["Gerichtlicher Rechtsschutz", "GG", "19"],
+        ],
+      ],
+      [
+        "Verwaltungsgerichtlicher Rechtsschutz",
+        [
+          ["Klageart und Klagebefugnis", "VwGO", "42"],
+          ["Aufschiebende Wirkung", "VwGO", "80"],
+          ["Einstweilige Anordnung", "VwGO", "123"],
+        ],
+      ],
+    ],
+    aml: [
+      [
+        "Anwendungsbereich bestimmen",
+        [
+          ["Verpflichtete", "GwG", "2"],
+          ["Wirtschaftlich Berechtigte", "GwG", "3"],
+        ],
+      ],
+      [
+        "Präventionspflichten prüfen",
+        [
+          ["Allgemeine Sorgfaltspflichten", "GwG", "10"],
+          ["Risikomanagement", "GwG", "4"],
+          ["Dokumentation und Aufbewahrung", "GwG", "8"],
+          ["Transparenzregister", "GwG", "20"],
+        ],
+      ],
+      [
+        "Meldung und Aufsicht",
+        [
+          ["Meldepflicht", "GwG", "43"],
+          ["Transaktion nach Meldung", "GwG", "46"],
+          ["Zuständige Aufsichtsbehörde", "GwG", "50"],
+        ],
+      ],
+    ],
     criminal: [
       [
         "Straftat prüfen",
@@ -191,12 +332,14 @@
           ["Körperverletzung", "StGB", "223"],
           ["Sachbeschädigung", "StGB", "303"],
           ["Untreue", "StGB", "266"],
+          ["Geldwäsche", "StGB", "261"],
         ],
       ],
       [
         "Allgemeine Voraussetzungen",
         [
           ["Vorsatz und Fahrlässigkeit", "StGB", "15"],
+          ["Bedingter Vorsatz · Streitfrage", "StGB", "15", "Streitfrage"],
           ["Tatbestandsirrtum", "StGB", "16"],
           ["Versuch", "StGB", "22"],
           ["Notwehr", "StGB", "32"],
@@ -230,6 +373,8 @@
     citation,
     scope,
     paths,
+    areas,
+    chosenBranch,
     defaultIndex,
     goals,
     nodeStatus,

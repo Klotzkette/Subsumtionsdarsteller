@@ -1,5 +1,5 @@
 {
-  "auftrag": "Veröffentliche die vorbereitete Anwendung Subsumtionsdarsteller als öffentliches GitHub-Repository mit funktionierender GitHub-Pages-Website. Führe die Schritte selbst aus, soweit dein GitHub-Zugang sie erlaubt.",
+  "auftrag": "Veröffentliche die vorbereitete Version des Subsumtionsdarstellers im öffentlichen GitHub-Repository und verifiziere die GitHub-Pages-Website.",
   "ziel": {
     "konto": "KlotzKette",
     "repository": "Subsumtionsdarsteller",
@@ -7,13 +7,27 @@
     "branch": "main",
     "pages_quelle": "main, / (root)"
   },
-  "eingabe": "Verwende den beigefügten Projektordner oder entpacke Subsumtionsdarsteller.zip. index.html, app.js, die Datenverzeichnisse und die README.md sollen direkt im Repository-Stamm liegen. Wenn dir das Projekt fehlt, bitte mich um die ZIP-Datei.",
+  "eingabe": "Verwende den bereitgestellten Projektordner oder entpacke Subsumtionsdarsteller.zip. Lege die vollständige statische Anwendung mit index.html, detail.html, ihren lokalen Skripten und Stylesheets, den Datenverzeichnissen, katalog, scripts, README.md und .nojekyll direkt im Repository-Stamm ab. Falls das Projekt fehlt, bitte um die ZIP-Datei.",
+  "pruefbereiche": {
+    "Zivil- und Wirtschaftsrecht": ["BGB", "HGB", "GmbHG", "AktG", "InsO", "StaRUG", "ZPO", "UWG", "GWB"],
+    "Strafrecht und Strafprozess": ["StGB", "StPO"],
+    "Öffentliches Recht und Finanzaufsicht": ["GG", "VwVfG", "VwGO", "KWG", "ZAG", "WpIG"],
+    "Geldwäscheprävention": ["GwG"]
+  },
   "schritte": [
-    "Prüfe das angemeldete Konto und ob KlotzKette/Subsumtionsdarsteller bereits existiert. Lege ein fehlendes Repository öffentlich an, zum Beispiel mit gh repo create KlotzKette/Subsumtionsdarsteller --public.",
-    "Prüfe vorhandene Inhalte vor dem Zusammenführen. Lade ausschließlich die gelieferten Projektquellen einschließlich .nojekyll und katalog hoch. Erhalte bestehende Historie und fremde Änderungen. Verwende keinen Force-Push.",
-    "Aktiviere GitHub Pages für main und / (root). Warte auf die erfolgreiche Bereitstellung und ermittle die tatsächliche Pages-Adresse über GitHub.",
-    "Öffne die Pages-Adresse. Prüfe die Klickauswahl vom Ziel zur Anspruchsgrundlage, die Zustände erfüllt, verneint, unbekannt und streitig sowie einen Wechsel zwischen StGB und StPO im selben Fall. Prüfe außerdem die BGB-Detailansicht und den Normkatalog im GitHub-Dateibetrachter.",
-    "Gib die bestätigte Repository-URL, die öffentliche Pages-URL, den Commit und die tatsächlich überprüften Funktionen zurück. Wenn die Berechtigung fehlt, benenne die konkrete fehlgeschlagene Aktion und den kleinsten nötigen Freigabeschritt."
+    "Prüfe das angemeldete Konto und das Zielrepository. Existiert es bereits, prüfe seine Inhalte und den aktuellen Stand von main. Lege es bei Bedarf öffentlich an, etwa mit gh repo create KlotzKette/Subsumtionsdarsteller --public.",
+    "Führe ausschließlich die gelieferten Projektänderungen mit dem aktuellen Stand zusammen. Erhalte Historie und fremde Änderungen. Führe node scripts/check.mjs aus und veröffentliche den geprüften Commit ohne Force-Push.",
+    "Prüfe die Pages-Konfiguration für main und / (root) und richte sie bei Bedarf ein. Warte auf den erfolgreichen Build dieses Commits und ermittle die öffentliche Pages-Adresse über GitHub.",
+    "Teste die bereitgestellte Website mit den folgenden Funktionsprüfungen. Verwende dafür einen lokalen Beispielfall ohne personenbezogene Daten.",
+    "Gib die bestätigte Repository-URL, die öffentliche Pages-URL, den Commit und die tatsächlich geprüften Funktionen zurück. Wenn eine Berechtigung fehlt, benenne die fehlgeschlagene Aktion und den kleinsten nötigen Freigabeschritt."
   ],
-  "fachlicher_umfang": "Zivilrecht mit BGB, HGB, GmbHG, AktG, InsO, StaRUG und ZPO sowie ein gemeinsamer Strafrechtsbereich für StGB und StPO. Die Klickprüfung funktioniert ohne freie Texteingabe. Namen sind optional. Falldaten werden im jeweiligen Browser gespeichert."
+  "funktionspruefungen": [
+    "Öffne alle vier Prüfbereiche. Rufe beispielhaft § 8 UWG, § 33a GWB, § 263 StGB, § 152 StPO, § 32 KWG, § 10 ZAG, § 15 WpIG, § 80 VwGO, Art. 12 GG und § 10 GwG auf. Prüfe Obersatz, Normtext, Quellenstand und Navigation.",
+    "Öffne beim Kaufpreisanspruch ein Merkmal im Modus Durchklicken. Wechsle zu Auswahlmenüs und zurück. Prüfe, dass dieselben Antworten im selben Fall erhalten bleiben und Normverweise die Rückkehr zum Ausgangsmerkmal erlauben.",
+    "Lasse ein entscheidungserhebliches Merkmal unbekannt. Prüfe die Anzeige „Ergebnis liegt noch nicht vor.“ und die Merkmalshilfe. Prüfe getrennt ein verneintes notwendiges Merkmal und eine erfüllte Alternative.",
+    "Markiere eine entscheidungserhebliche Tatsache in einem ansonsten geklärten Pfad als streitig. Wähle dann bei § 145 BGB oder § 15 StGB den eigenen Prüfungsgegenstand „Streitfrage“. Wechsle die Rechtsauffassung, kontrolliere die zugehörigen Folgefragen oder die Rechtsfolge und lasse die Wahl anschließend offen.",
+    "Prüfe eine zivilrechtliche Einwendung und einen Wechsel von StGB zu StPO im selben Fall. Öffne die BGB-Detailansicht für Fallnotizen sowie den BGB-Normkatalog im GitHub-Dateibetrachter.",
+    "Öffne die lokale Klickprüfung ohne Internetverbindung. Prüfe einen Fall und lade die Seite neu. Kontrolliere die lokale Auswertung und, bei verfügbarem Browserspeicher, die gespeicherten Antworten."
+  ],
+  "falldaten": "Bewertungen, optionale Namen und Prüfketten werden im Browser ausgewertet und im lokalen Browserspeicher verwaltet. Die statische Website benötigt für die Fallauswertung keinen Anwendungsserver."
 }

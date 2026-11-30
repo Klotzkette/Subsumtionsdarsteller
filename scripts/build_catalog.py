@@ -4,6 +4,7 @@ import re
 from collections import defaultdict
 from itertools import groupby
 from pathlib import Path
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "katalog"
@@ -64,6 +65,58 @@ def write(path, lines):
     (OUT / path).write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
 
 
+def law_registers(bgb_registers):
+    source = (ROOT / "data" / "gesetze.js").read_text(encoding="utf-8")
+    laws = json.loads(source.split("window.GESETZE = ", 1)[1].removesuffix(";\n"))
+    scopes = {
+        "Zivil- und Wirtschaftsrecht": ("HGB", "GmbHG", "AktG", "InsO", "StaRUG", "ZPO", "UWG", "GWB"),
+        "Strafrecht und Strafprozess": ("StGB", "StPO"),
+        "Öffentliches Recht und Finanzaufsicht": ("GG", "VwVfG", "VwGO", "KWG", "ZAG", "WpIG"),
+        "Geldwäscheprävention": ("GwG",),
+    }
+    if sorted(key for keys in scopes.values() for key in keys) != sorted(laws):
+        raise ValueError("Jedes Gesetz muss einem Prüfbereich zugeordnet sein.")
+    contents = ["# Normkatalog", "", "Wähle einen Prüfbereich und ein Gesetz. "
+                "Die Normlinks öffnen die jeweilige Vorschrift in der Klickprüfung.", ""]
+    for scope, keys in scopes.items():
+        contents.extend(["## " + scope, ""])
+        if "HGB" in keys:
+            contents.extend(["### Bürgerliches Gesetzbuch (BGB)", "", *bgb_registers, "",
+                             "### Weitere Gesetze", ""])
+        for key in keys:
+            law = laws[key]
+            page = f"gesetz-{key.lower()}.md"
+            contents.append(f"- [{key} · {law['title']}]({page})")
+            rows = [f"# {key} · {law['title']}", "", f"[Zum Normkatalog](README.md) · {scope}", "",
+                    "Ein Klick auf eine Vorschrift öffnet die zugehörige Prüfung.", ""]
+            if any(n["title"] == "Ohne amtliche Überschrift" for n in law["norms"]):
+                rows.extend(["Bei Vorschriften ohne amtliche Überschrift steht der Anfang des "
+                             "Normtexts in Anführungszeichen.", ""])
+            rows.extend([f"{law['stand']}. [Amtlicher Datenbestand]({law['source']})", ""])
+            for chapter, entries in groupby(law["norms"], key=lambda n: n["path"]):
+                rows.extend(["## " + flatten(chapter), ""])
+                for norm in entries:
+                    number = norm["id"]
+                    prefix = ("Art. " if key == "GG" else "§ ") if number[0].isdigit() else ""
+                    title = flatten(norm["title"])
+                    if title == "Ohne amtliche Überschrift":
+                        excerpt = flatten(norm["text"])
+                        if len(excerpt) > 86:
+                            excerpt = excerpt[:86].rsplit(" ", 1)[0] + " …"
+                        title = f"„{excerpt}“"
+                    title = re.sub(r"([\\*\[\]_`])", r"\\\1", title)
+                    jump = f"{APP}#{key}:{quote(number, safe='')}"
+                    rows.append(f"- [{prefix}{number} · {title}]({jump}) · [Normtext]({norm['url']})")
+                rows.append("")
+            rows.append("[Zum Normkatalog](README.md)")
+            write(page, rows)
+        contents.append("")
+    contents.extend(["[BGB-Quellenstand und Datenherkunft](../data/README.md) · "
+                     "[Zur Projektübersicht](../README.md)"])
+    write("README.md", contents)
+    print(f"{len(laws)} weitere Register mit {sum(len(l['norms']) for l in laws.values())} Einträgen")
+
+
 def main():
     source = (ROOT / "data" / "norms.js").read_text(encoding="utf-8")
     norms = json.loads(source.split("window.BGB_NORMS = ", 1)[1].removesuffix(";\n"))
@@ -76,9 +129,7 @@ def main():
                 locations[n["id"]] = page
             books[block[0]["book"]].extend(block)
     OUT.mkdir(exist_ok=True)
-    catalog = ["# BGB-Normkatalog", "",
-               "Wähle ein Buch und anschließend eine Vorschrift. Am Normtext führt "
-               "„Prüfung öffnen“ zum interaktiven Subsumtionsbaum.", ""]
+    catalog = []
     for book, entries in books.items():
         label = split_path(entries[0])[0]
         book_file = f"buch-{book}.md"
@@ -90,9 +141,7 @@ def main():
                            for n in group)
             listing.append("")
         write(book_file, listing)
-    catalog.extend(["", "[Quellenstand und Datenherkunft](../data/README.md) · "
-                     "[Zur Projektübersicht](../README.md)"])
-    write("README.md", catalog)
+    law_registers(catalog)
 
     for page, entries in pages.items():
         book = entries[0]["book"]

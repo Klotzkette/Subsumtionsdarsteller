@@ -19,11 +19,17 @@ from urllib.request import Request, urlopen
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
-LAWS = {key: key.lower() for key in ("HGB", "GmbHG", "AktG", "InsO", "StaRUG", "ZPO", "StGB", "StPO")}
+LAWS = {
+    key: key.lower() for key in (
+        "HGB", "GmbHG", "AktG", "InsO", "StaRUG", "ZPO", "StGB", "StPO",
+        "GG", "VwVfG", "VwGO", "WpIG", "GWB",
+    )
+}
+LAWS.update({"KWG": "kredwg", "ZAG": "zag_2018", "GwG": "gwg_2017", "UWG": "uwg_2004"})
 BASE = "https://www.gesetze-im-internet.de/"
 # These sections are displayed with their former wording in the consolidated text.
 VOID = {("StGB", "217"): "BVerfGE v. 26.2.2020 I 525"}
-PARAGRAPH = re.compile(r"§\s+(\d+[a-z]*)")
+PROVISION = re.compile(r"(§|Art)\s+(\d+[a-z]*)")
 DELETED = re.compile(r"\(?\s*weggefallen\s*\)?|[-–—\s]+")
 
 
@@ -99,21 +105,27 @@ def extract(law, slug, files):
                 path = " / ".join(sections[key[:i]] for i in range(3, len(key) + 1, 3))
                 continue
             identifier = md.findtext("enbez", "").strip()
-            if identifier in ("", "Inhaltsübersicht", "Eingangsformel"):
+            if identifier in ("", "Inhaltsübersicht") or (identifier == "Eingangsformel" and law != "GG"):
                 continue
-            number = PARAGRAPH.fullmatch(identifier)
+            number = PROVISION.fullmatch(identifier)
             refs = {e.get("ID"): e.get("FnZ", "") for e in entry.findall(".//Footnote")}
             title = " ".join(render(md.find("titel"), refs, archive).split())
             text = compact(render(entry.find("textdaten/text/Content"), refs, archive))
-            if DELETED.fullmatch(title) or DELETED.fullmatch(text) or (identifier.startswith("(XXXX)") and not text):
+            if DELETED.fullmatch(title) or DELETED.fullmatch(text):
+                continue
+            if identifier.startswith("(XXXX)") and text in ("", "(Änderungsvorschriften)"):
                 continue
             if not text:
                 raise ValueError(f"Missing full text for {law} {identifier}")
             if number:
-                norm_id = number[1]
-                target = f"__{norm_id}.html"
+                norm_id = number[2]
+                target = ("art_" if number[1] == "Art" else "__") + norm_id + ".html"
                 subpath = path
-            elif re.fullmatch(r"Anlage(?: \d+)?|Anhang EV", identifier):
+            elif identifier in ("Präambel", "Eingangsformel"):
+                norm_id = identifier
+                target = "pr_ambel.html" if identifier == "Präambel" else "eingangsformel.html"
+                subpath = result["title"]
+            elif re.fullmatch(r"Anlage(?: \d+)?|Anhang(?: EV| [IVX]+)?", identifier):
                 norm_id = identifier
                 target = identifier.lower().replace(" ", "_") + ".html"
                 subpath = "Anlagen und Anhänge"

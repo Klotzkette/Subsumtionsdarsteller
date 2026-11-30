@@ -1,6 +1,10 @@
-# BGB-Normkatalog
+# Normkatalog
 
-Wähle ein Buch und anschließend eine Vorschrift. Am Normtext führt „Prüfung öffnen“ zum interaktiven Subsumtionsbaum.
+Wähle einen Prüfbereich und ein Gesetz. Die Normlinks öffnen die jeweilige Vorschrift in der Klickprüfung.
+
+## Zivil- und Wirtschaftsrecht
+
+### Bürgerliches Gesetzbuch (BGB)
 
 - [Buch 1 · Allgemeiner Teil](buch-1.md) · 248 Vorschriften
 - [Buch 2 · Recht der Schuldverhältnisse](buch-2.md) · 889 Vorschriften
@@ -8,4 +12,33 @@ Wähle ein Buch und anschließend eine Vorschrift. Am Normtext führt „Prüfun
 - [Buch 4 · Familienrecht](buch-4.md) · 477 Vorschriften
 - [Buch 5 · Erbrecht](buch-5.md) · 436 Vorschriften
 
-[Quellenstand und Datenherkunft](../data/README.md) · [Zur Projektübersicht](../README.md)
+### Weitere Gesetze
+
+- [HGB · Handelsgesetzbuch](gesetz-hgb.md)
+- [GmbHG · Gesetz betreffend die Gesellschaften mit beschränkter Haftung](gesetz-gmbhg.md)
+- [AktG · Aktiengesetz](gesetz-aktg.md)
+- [InsO · Insolvenzordnung](gesetz-inso.md)
+- [StaRUG · Gesetz über den Stabilisierungs- und Restrukturierungsrahmen für Unternehmen](gesetz-starug.md)
+- [ZPO · Zivilprozessordnung](gesetz-zpo.md)
+- [UWG · Gesetz gegen den unlauteren Wettbewerb](gesetz-uwg.md)
+- [GWB · Gesetz gegen Wettbewerbsbeschränkungen](gesetz-gwb.md)
+
+## Strafrecht und Strafprozess
+
+- [StGB · Strafgesetzbuch](gesetz-stgb.md)
+- [StPO · Strafprozeßordnung](gesetz-stpo.md)
+
+## Öffentliches Recht und Finanzaufsicht
+
+- [GG · Grundgesetz für die Bundesrepublik Deutschland](gesetz-gg.md)
+- [VwVfG · Verwaltungsverfahrensgesetz](gesetz-vwvfg.md)
+- [VwGO · Verwaltungsgerichtsordnung](gesetz-vwgo.md)
+- [KWG · Gesetz über das Kreditwesen](gesetz-kwg.md)
+- [ZAG · Gesetz über die Beaufsichtigung von Zahlungsdiensten](gesetz-zag.md)
+- [WpIG · Gesetz zur Beaufsichtigung von Wertpapierinstituten](gesetz-wpig.md)
+
+## Geldwäscheprävention
+
+- [GwG · Gesetz über das Aufspüren von Gewinnen aus schweren Straftaten](gesetz-gwg.md)
+
+[BGB-Quellenstand und Datenherkunft](../data/README.md) · [Zur Projektübersicht](../README.md)

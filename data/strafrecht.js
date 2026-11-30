@@ -262,5 +262,39 @@
   stpo("335", "Sprungrevision", "gegen das Urteil anstelle der Berufung Revision eingelegt werden kann", "Der Rechtsmittelweg der Sprungrevision ist für das Urteil grundsätzlich eröffnet.",
     c("Mit Berufung anfechtbares Urteil", "Welches mit Berufung anfechtbare Urteil liegt vor?", "StPO:312"),
     c("Wahl und Zusammentreffen von Rechtsmitteln", "Ist als Rechtsmittel die Revision gewählt worden und steht keine Berufung eines anderen Beteiligten der Behandlung als Revision nach Abs. 3 entgegen?"));
+  const predicateProceeds = c("Gegenstand aus rechtswidriger Tat", "Welcher konkrete Vermögensgegenstand rührt nach den festgestellten Tatsachen aus welcher tatbestandsmäßigen und rechtswidrigen Vortat her? Bei einer Auslandstat müssen zusätzlich die Voraussetzungen des Abs. 9 vorliegen. Für den FIU-Meldeanlass nach § 43 Abs. 1 Satz 1 Nr. 1 GwG genügen bei einem Verpflichteten Tatsachen, die im gesetzlich erfassten Geschäftszusammenhang auf die Herkunft aus einer möglichen Geldwäschevortat hindeuten.");
+  const thirdPartyAcquisition = c("Kein privilegierter Dritterwerb", "Steht fest, dass der Gegenstand nicht zuvor von einem Dritten erlangt wurde, ohne dass dieser durch den Erwerb eine rechtswidrige Tat beging (Abs. 1 Satz 2)?");
+  const defenceFee = c("Kenntnis bei Verteidigerhonorar", "Fällt der Erwerb außerhalb der Honorarannahme durch einen Strafverteidiger oder hatte der Verteidiger bereits bei Annahme sichere Kenntnis von der Herkunft?");
+  const criminalReporting = " Für die präventive Meldung an die FIU gelten die eigenständigen Tatsachenindikatoren des § 43 GwG.";
+  stgb("261", "Vorsätzliche Geldwäsche am Gegenstand · Abs. 1", "der festgestellte Sachverhalt den objektiven und subjektiven Tatbestand des § 261 Abs. 1 erfüllt", "Der geprüfte Tatbestand ist erfüllt. Für eine Bestrafung sind insbesondere Rechtswidrigkeit, Schuld und die persönlichen Regeln der Absätze 7 und 8 gesondert zu prüfen." + criminalReporting,
+    predicateProceeds,
+    {label: "Gesetzliche Tatvariante", question: "Welcher gesetzliche Tatbestand ergibt sich aus dem bereits festgestellten Geschehen?", branches: [
+      {label: "Verbergen · Nr. 1", checks: [c("Gegenstand verborgen", "Welche Feststellungen belegen das Verbergen des konkreten Gegenstands?")]},
+      {label: "Umtauschen, Übertragen oder Verbringen · Nr. 2", checks: [
+        c("Handlung am Gegenstand", "Welche der drei in Nr. 2 genannten Handlungen ist festgestellt?"),
+        c("Vereitelungsabsicht", "Tragen die Beweise die Absicht, das Auffinden, die Einziehung oder die Ermittlung der Herkunft des Gegenstands zu vereiteln?")]},
+      {label: "Sich oder einem Dritten verschaffen · Nr. 3", checks: [
+        c("Verfügungsgewalt", "Ist festgestellt, dass die Person sich oder einem Dritten tatsächliche Verfügungsgewalt über den Gegenstand verschafft hat?"),
+        thirdPartyAcquisition, defenceFee]},
+      {label: "Verwahren oder Verwenden · Nr. 4", checks: [
+        c("Verwahrung oder Verwendung", "Ist die Verwahrung des Gegenstands oder dessen Verwendung für sich oder einen Dritten festgestellt?"),
+        c("Kenntnis beim Erlangen", "Kannte die Person die rechtswidrige Herkunft bereits in dem Zeitpunkt, in dem sie den Gegenstand erlangte?"),
+        thirdPartyAcquisition, defenceFee]}
+    ]},
+    c("Vorsatz belegt", "Tragen die Feststellungen den Vorsatz hinsichtlich der Handlung und der Herkunft des Gegenstands sowie die gewählte besondere Vorsatzform?", "StGB:15"));
+  stgb("261", "Verheimlichen oder Verschleiern von Tatsachen · Abs. 2", "der festgestellte Sachverhalt den Tatbestand des § 261 Abs. 2 erfüllt", "Der geprüfte Tatbestand des Absatzes 2 ist erfüllt. Rechtswidrigkeit, Schuld und die persönlichen Regeln der Absätze 7 und 8 bleiben zu prüfen." + criminalReporting,
+    predicateProceeds,
+    c("Bedeutsame Tatsache", "Welche bestimmte Tatsache konnte für das Auffinden des Gegenstands, dessen Einziehung oder die Ermittlung seiner Herkunft von Bedeutung sein?"),
+    c("Verheimlicht oder verschleiert", "Welche festgestellte Handlung erfüllt das gesetzliche Merkmal des Verheimlichens oder Verschleierns dieser Tatsache?"),
+    c("Vorsatz", "Erfasste der Vorsatz die Handlung, den Bezug zum Gegenstand und die mögliche Bedeutung der Tatsache?", "StGB:15"));
+  stgb("261", "Leichtfertige Unkenntnis der Herkunft · Abs. 6", "die Person bei einer Handlung nach Absatz 1 oder 2 die Herkunft des Gegenstands leichtfertig nicht erkannt hat", "Die geprüften Voraussetzungen des Absatzes 6 sind erfüllt. Für eine Bestrafung sind Rechtswidrigkeit, Schuld und die persönlichen Regeln der Absätze 7 und 8 zu prüfen." + criminalReporting,
+    predicateProceeds,
+    c("Gesetzliche Handlung", "Welche Handlung nach Abs. 1 oder 2 ist objektiv festgestellt? Sind die von der Herkunftskenntnis unabhängigen subjektiven Anforderungen dieser Variante erfüllt, insbesondere die besondere Absicht bei Abs. 1 Satz 1 Nr. 2?"),
+    c("Leichtfertigkeit", "Musste sich die rechtswidrige Herkunft nach den persönlichen Kenntnissen und Fähigkeiten geradezu aufdrängen und wurde dies aus besonderer Gleichgültigkeit oder grober Unachtsamkeit übersehen? Für Abs. 1 Satz 1 Nr. 4 ist der Erlangungszeitpunkt maßgeblich."),
+    c("Grenzen bei Nr. 3 und 4", "Greift für die geprüfte Handlung weder der Ausschluss wegen straflosen Dritterwerbs nach Abs. 1 Satz 2 noch das Honorarprivileg des Strafverteidigers nach Abs. 6 Satz 2?"));
+  stgb("261", "Handeln als GwG-Verpflichteter · Abs. 4", "die persönliche Qualifikation des § 261 Abs. 4 erfüllt ist", "Für die geprüfte Tat als Verpflichteter gilt der Strafrahmen des Absatzes 4." + criminalReporting,
+    c("Tat nach Abs. 1 oder 2", "Sind die Voraussetzungen einer vorsätzlichen Tat nach § 261 Abs. 1 oder 2 einschließlich Rechtswidrigkeit und Schuld festgestellt?"),
+    c("Verpflichtetenstellung", "Fällt die Person mit dieser Tätigkeit unter einen der Verpflichtetentatbestände des § 2 GwG?", "GwG:2"),
+    c("Handeln in dieser Eigenschaft", "Wurde die Tat gerade in Ausübung der Tätigkeit als Verpflichteter begangen?"));
   Object.assign(window.KLICK_PFADE ||= {}, paths);
 })();

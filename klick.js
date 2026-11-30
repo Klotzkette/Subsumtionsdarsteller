@@ -72,7 +72,9 @@
   const names = () => (data.parties[slot()] ||= ["", ""]);
   const bookmarks = () => (data.saved[slot()] ||= []);
   const availableLaws = () =>
-    Object.keys(M.laws).filter((law) => M.scope(law) === scope);
+    Object.keys(M.laws).filter(
+      (law) => M.scope(law) === scope || law === current.law,
+    );
   const models = (law, id) => M.paths(law, id);
   function parse() {
     const raw = location.hash.slice(1);
@@ -82,6 +84,8 @@
     }
     if (!raw || raw === "zivilrecht") return [frame("BGB", "433")];
     if (raw === "strafrecht") return [frame("StGB", "263")];
+    if (raw === "aufsicht") return [frame("KWG", "32")];
+    if (raw === "geldwaesche") return [frame("GwG", "10")];
     const parts = raw.split("/"),
       result = [];
     for (const part of parts) {
@@ -109,14 +113,18 @@
     (n.path || "Vorschriften").split(" / ").slice(0, 2).join(" / ");
   function groupFor(law, id) {
     const groups = M.goals[scope];
-    // Retain the selected goal when several routes cover the same paragraph.
-    const selected = groups[goal]?.[1].findIndex(
-      (b) => b[1] === law && b[2] === id,
-    );
-    if (selected >= 0) return [goal, selected];
-    for (let i = 0; i < groups.length; i++) {
-      const j = groups[i][1].findIndex((b) => b[1] === law && b[2] === id);
-      if (j >= 0) return [i, j];
+    const order = groups.map((_, index) => index);
+    if (goal >= 0) order.unshift(...order.splice(order.indexOf(goal), 1));
+    const matches = (basis) => basis[1] === law && basis[2] === id;
+    for (const exact of [true, false]) {
+      for (const index of order) {
+        const which = groups[index][1].findIndex((basis) => {
+          if (!matches(basis)) return false;
+          if (basis[3]) return schema.title.startsWith(basis[3]);
+          return !exact || current.v === M.defaultIndex(law, id);
+        });
+        if (which >= 0) return [index, which];
+      }
     }
     return [-1, -1];
   }
@@ -149,20 +157,11 @@
     $("norm").value = list.some((n) => n.id === id) ? id : list[0].id;
   }
   function picker() {
-    $("civil").setAttribute(
-      "aria-current",
-      scope === "civil" ? "page" : "false",
-    );
-    $("criminal").setAttribute(
-      "aria-current",
-      scope === "criminal" ? "page" : "false",
-    );
-    $("picker-heading").textContent =
-      scope === "civil" ? "Anspruch aufbauen" : "Strafrecht prüfen";
-    $("party-a-label").textContent =
-      scope === "civil" ? "Prüfung für" : "Beschuldigte Person";
-    $("party-b-label").textContent =
-      scope === "civil" ? "Gegenseite" : "Weitere beteiligte Person";
+    for (const area of Object.keys(M.areas))
+      $(area).setAttribute("aria-current", area === scope ? "page" : "false");
+    $("picker-heading").textContent = M.areas[scope].heading;
+    [$("party-a-label").textContent, $("party-b-label").textContent] =
+      M.areas[scope].parties;
     [$("party-a").value, $("party-b").value] = names();
     [goal, activeBasis] = groupFor(current.law, current.id);
     goalOptions();
@@ -179,7 +178,7 @@
     if (next === null) return;
     route = next.length ? next : [frame("BGB", "433")];
     current = route.at(-1);
-    const newScope = M.scope(current.law);
+    const newScope = M.scope(route[0].law);
     if (scope !== newScope) {
       scope = newScope;
       goal = -1;
@@ -196,6 +195,15 @@
       counter: "",
       defenses: [],
     };
+    if (
+      previous.length > route.length &&
+      address(previous.slice(0, route.length)) === address(route)
+    ) {
+      const from = previous[route.length].from;
+      const matched = /^p(\d+)/.exec(from);
+      if (matched) state.step = Number(matched[1]);
+      else if (from.startsWith("d")) state.step = schema.checks.length;
+    }
     document.title = lawName + " · Subsumtionsdarsteller";
     picker();
     body();
@@ -215,6 +223,28 @@
   }
   function controls(node, key) {
     const value = M.nodeStatus(node, key, state.answers);
+    if (data.view === "menus") {
+      return (
+        '<select aria-label="' +
+        esc(node.label) +
+        '" data-answer="' +
+        key +
+        '">' +
+        Object.entries(statusLabels)
+          .map(
+            ([v, label]) =>
+              '<option value="' +
+              v +
+              '" ' +
+              (v === value ? "selected" : "") +
+              ">" +
+              label +
+              "</option>",
+          )
+          .join("") +
+        "</select>"
+      );
+    }
     return (
       '<fieldset class="choices"><legend class="sr-only">' +
       esc(node.label) +
@@ -250,7 +280,80 @@
       return null;
     return frame(law, id, v);
   }
+  function decision(node, key, origin) {
+    const selected = M.chosenBranch(node, key, state.answers);
+    const index = state.answers[key + "-choice"];
+    const choice = (value, text) =>
+      '<option value="' +
+      value +
+      '" ' +
+      (index === value ? "selected" : "") +
+      ">" +
+      esc(text) +
+      "</option>";
+    const picker =
+      data.view === "menus"
+        ? '<select data-branch="' +
+          key +
+          '" aria-label="' +
+          esc(node.label) +
+          '">' +
+          choice(-1, "Offenlassen") +
+          node.branches.map((b, i) => choice(i, b.label)).join("") +
+          "</select>"
+        : '<div class="branch-picks">' +
+          [...node.branches.map((b, i) => [i, b.label]), [-1, "Offenlassen"]]
+            .map(
+              ([v, label]) =>
+                '<button type="button" data-branch="' +
+                key +
+                '" value="' +
+                v +
+                '" aria-pressed="' +
+                ((index ?? -1) === v) +
+                '">' +
+                esc(label) +
+                "</button>",
+            )
+            .join("") +
+          "</div>";
+    const branch = selected?.branch;
+    const note = branch?.note
+      ? '<p class="decision-note">' + esc(branch.note) + "</p>"
+      : "";
+    const source = branch?.source
+      ? '<p class="decision-note"><a href="' +
+        esc(branch.source[1]) +
+        '" target="_blank" rel="noreferrer">' +
+        esc(branch.source[0]) +
+        "</a></p>"
+      : "";
+    return (
+      '<details class="decision-fold" id="merkmal-' +
+      key +
+      '" open><summary>' +
+      esc(node.kind || "Fallweiche") +
+      " · " +
+      esc(node.label) +
+      "</summary><p>" +
+      esc(node.question) +
+      "</p>" +
+      picker +
+      note +
+      source +
+      (branch?.checks || [])
+        .map((child, i) => row(child, selected.prefix + i, origin))
+        .join("") +
+      "</details>"
+    );
+  }
+  function localVoice() {
+    return window.speechSynthesis
+      ?.getVoices()
+      .find((voice) => voice.localService && /^de(?:-|_|$)/i.test(voice.lang));
+  }
   function row(node, key, origin = current.law) {
+    if (node.branches) return decision(node, key, origin);
     const list = node.any || node.all;
     const refList = [
       ...new Set([node.ref, ...(node.refs || [])].filter(Boolean)),
@@ -258,14 +361,23 @@
       .map((r) => refFor(r, node, origin))
       .filter(Boolean);
     const links = refList
-      .map(
-        (r) =>
+      .flatMap((target) => {
+        const link = (v, label) =>
           '<a href="' +
-          address([...route, { ...r, from: key }]) +
+          address([...route, { ...target, v, from: key }]) +
           '">' +
-          esc(M.citation(r.law, r.id)) +
-          " prüfen</a>",
-      )
+          esc(label) +
+          "</a>";
+        const result = [
+          link(target.v, M.citation(target.law, target.id) + " prüfen"),
+        ];
+        const disputes = window.STREITFRAGEN[target.law]?.[target.id] || [];
+        for (const dispute of disputes) {
+          const v = models(target.law, target.id).indexOf(dispute);
+          if (v !== target.v) result.push(link(v, dispute.title));
+        }
+        return result;
+      })
       .join(" ");
     const label = node.label.toLocaleLowerCase("de");
     const hint =
@@ -281,7 +393,7 @@
       "<p>" +
       esc(node.question || node.label) +
       "</p>" +
-      ("speechSynthesis" in window
+      (localVoice()
         ? '<button type="button" data-speak>Erklärung vorlesen</button>'
         : "") +
       "</details>";
@@ -372,7 +484,20 @@
           "</button>";
   }
   function companion() {
-    if (scope !== "criminal") return "";
+    let related = "";
+    if (current.law === "GwG" && current.id === "43") {
+      related =
+        '<div class="step-links"><a href="' +
+        address([...route, frame("StGB", "261")]) +
+        '">Strafbarkeit gesondert prüfen · § 261 StGB</a></div>';
+    } else if (current.law === "StGB" && current.id === "261") {
+      related =
+        '<div class="step-links"><a href="' +
+        address([...route, frame("GwG", "43")]) +
+        '">FIU-Meldepflicht gesondert prüfen · § 43 GwG</a></div>';
+    }
+    if (scope !== "criminal" || !["StGB", "StPO"].includes(current.law))
+      return related;
     const procedural = current.law === "StGB";
     const choices = procedural
       ? [
@@ -402,7 +527,8 @@
           ),
         )
         .join("") +
-      "</select>"
+      "</select>" +
+      related
     );
   }
   function body() {
@@ -436,12 +562,75 @@
       esc(schema.obersatz) +
       "</p></details>";
     $("variant").value = current.v;
+    renderChecks();
+  }
+  function stepCount() {
+    return schema.checks.length + Number(canCounter());
+  }
+  function stepIndex() {
+    return Math.max(0, Math.min(state.step || 0, stepCount() - 1));
+  }
+  function selectStep(step, focus = false) {
+    state.step = Math.max(0, Math.min(step, stepCount() - 1));
+    store();
+    renderChecks();
+    if (focus) $("step-title")?.focus({ preventScroll: true });
+  }
+  function renderChecks() {
+    const menus = data.view === "menus";
+    const toggle =
+      '<div class="view-switch" aria-label="Ansicht">' +
+      [
+        ["steps", "Durchklicken"],
+        ["menus", "Auswahlmenüs"],
+      ]
+        .map(
+          ([v, title]) =>
+            '<button type="button" data-view="' +
+            v +
+            '" aria-pressed="' +
+            ((v === "menus") === menus) +
+            '">' +
+            title +
+            "</button>",
+        )
+        .join("") +
+      "</div>";
+    const step = stepIndex(),
+      last = stepCount() - 1,
+      main = step < schema.checks.length;
+    const back =
+      '<button type="button" data-step="back" ' +
+      (step === 0 ? "disabled" : "") +
+      ">Zurück</button>";
+    const next =
+      step === last
+        ? '<button type="button" data-result>Zum Ergebnis</button>'
+        : '<button type="button" data-step="next">Weiter</button>';
+    const rows = menus
+      ? schema.checks.map((n, i) => row(n, "p" + i)).join("")
+      : main
+        ? row(schema.checks[step], "p" + step)
+        : "";
     $("checks").innerHTML =
-      "<h2>Voraussetzungen</h2>" +
-      shortcutHtml() +
-      schema.checks.map((n, i) => row(n, "p" + i)).join("");
-    $("checks").insertAdjacentHTML("beforeend", companion());
-    renderCounter();
+      toggle +
+      (menus
+        ? "<h2>Voraussetzungen</h2>"
+        : '<div class="stepper">' +
+          back +
+          '<span class="step-count" id="step-title" tabindex="-1">Prüfpunkt ' +
+          (step + 1) +
+          " von " +
+          stepCount() +
+          "</span>" +
+          next +
+          "</div>") +
+      (menus || step === 0 ? shortcutHtml() : "") +
+      rows;
+    $("counter").innerHTML = "";
+    if (menus || !main) renderCounter();
+    if (menus || step === last)
+      $("counter").insertAdjacentHTML("beforeend", companion());
   }
   function canCounter() {
     if (scope !== "civil" || ["ZPO", "ArbGG"].includes(current.law))
@@ -504,6 +693,19 @@
   }
   function result() {
     const value = M.groupStatus(schema.checks, "p", state.answers);
+    if (
+      value === "no" &&
+      schema.checks.some(
+        (node, i) =>
+          node.premise && M.nodeStatus(node, "p" + i, state.answers) === "no",
+      )
+    ) {
+      return [
+        "no",
+        "Diese Fallvariante trifft nicht zu",
+        "Eine tatsächliche Voraussetzung der gewählten Streitfrage liegt nach Ihrer Auswahl nicht vor.",
+      ];
+    }
     if (value === "no")
       return [
         "no",
@@ -566,10 +768,32 @@
         : schema.conclusion,
     ];
   }
+  function activeChoices(node, key) {
+    if (node.branches) {
+      const selected = M.chosenBranch(node, key, state.answers);
+      if (!selected) return [];
+      const { branch, prefix } = selected;
+      const description = [node.label, branch.label].map(esc).join(" · ");
+      const note =
+        branch.outcome && branch.note ? " — " + esc(branch.note) : "";
+      return [
+        description + note,
+        ...(branch.checks || []).flatMap((n, i) =>
+          activeChoices(n, prefix + i),
+        ),
+      ];
+    }
+    return (node.any || node.all || []).flatMap((n, i) =>
+      activeChoices(n, key + "." + i),
+    );
+  }
   function outcome() {
     const [tone, title, detail] = result();
     const counts = schema.checks.map((c, i) =>
       M.nodeStatus(c, "p" + i, state.answers),
+    );
+    const choices = schema.checks.flatMap((node, i) =>
+      activeChoices(node, "p" + i),
     );
     const people = names().filter(Boolean).map(esc).join(" · ");
     $("outcome").innerHTML =
@@ -587,7 +811,12 @@
       counts.filter((s) => s !== "unknown").length +
       " von " +
       counts.length +
-      " Hauptmerkmalen bewertet</p>";
+      " Hauptmerkmalen bewertet</p>" +
+      (choices.length
+        ? '<details class="click-card"><summary>Gewählte Prüfzweige</summary><ul>' +
+          choices.map((choice) => "<li>" + choice + "</li>").join("") +
+          "</ul></details>"
+        : "");
     if (!persisted)
       $("outcome").insertAdjacentHTML(
         "beforeend",
@@ -623,15 +852,7 @@
   function caseList() {
     const list = bookmarks(),
       currentUrl = address(route);
-    const roles =
-      scope === "civil"
-        ? ["Anspruchsgrundlage", "Ergänzende Norm", "Gegenrecht", "Verfahren"]
-        : [
-            "Tatbestand",
-            "Ergänzende Norm",
-            "Rechtfertigung / Schuld",
-            "Verfahren",
-          ];
+    const roles = M.areas[scope].roles;
     const count = (data.caseCounts ||= {})[scope] || 1;
     const caseOptions = Array.from({ length: count }, (_, i) =>
       option(i + 1, "Fall " + (i + 1)),
@@ -661,7 +882,7 @@
       caseOptions +
       '</select><button type="button" class="secondary" id="new-case">Neuen Fall beginnen</button></details>';
     $("case-number").value = fileIndex();
-    if ($("chain-role") && (current.law === "StPO" || current.law === "ZPO"))
+    if ($("chain-role") && ["StPO", "ZPO", "VwVfG"].includes(current.law))
       $("chain-role").value = "Verfahren";
   }
   document.addEventListener("change", (e) => {
@@ -696,21 +917,36 @@
       go([...route, frame(current.law === "StGB" ? "StPO" : "StGB", el.value)]);
     } else if (el.id === "variant") {
       go([...route.slice(0, -1), { ...current, v: Number(el.value) }]);
+    } else if (el.dataset.branch) {
+      setBranch(el);
     } else if (el.dataset.answer) {
       state.answers[el.dataset.answer] = el.value;
+      if (el.value === "unknown") {
+        const help = el.closest(".click-row")?.querySelector(".help");
+        if (help) help.open = true;
+      }
       store();
       outcome();
       if ($("shortcut") && !shortcutHtml()) $("shortcut").remove();
+      if (data.view !== "menus" && el.value !== "unknown") {
+        const i = stepIndex();
+        if (
+          i < schema.checks.length &&
+          i + 1 < stepCount() &&
+          M.nodeStatus(schema.checks[i], "p" + i, state.answers) !== "unknown"
+        )
+          selectStep(i + 1, true);
+      }
     } else if (el.id === "counter-mode") {
       state.counter = el.value;
       store();
-      renderCounter();
+      renderChecks();
       outcome();
     } else if (el.dataset.defense) {
       state.defenses = state.defenses.filter((id) => id !== el.dataset.defense);
       if (el.checked) state.defenses.push(el.dataset.defense);
       store();
-      renderCounter();
+      renderChecks();
       outcome();
     }
   });
@@ -721,6 +957,20 @@
       outcome();
     }
   });
+  function setBranch(el) {
+    state.answers[el.dataset.branch + "-choice"] = Number(el.value);
+    store();
+    renderChecks();
+    outcome();
+    const choices = [...document.querySelectorAll("[data-branch]")];
+    choices
+      .find(
+        (n) =>
+          n.dataset.branch === el.dataset.branch &&
+          (n.tagName === "SELECT" || n.value === el.value),
+      )
+      ?.focus({ preventScroll: true });
+  }
   document.addEventListener("click", (e) => {
     if (e.target.matches('input[data-answer][value="unknown"]')) {
       const details = e.target.closest(".click-row")?.querySelector(".help");
@@ -728,7 +978,22 @@
     }
     const el = e.target.closest("button");
     if (!el) return;
-    if (el.id === "new-case") {
+    if (el.dataset.view) {
+      data.view = el.dataset.view;
+      store();
+      renderChecks();
+      document
+        .querySelector('[data-view="' + data.view + '"]')
+        .focus({ preventScroll: true });
+    } else if (el.dataset.branch) {
+      setBranch(el);
+    } else if (el.dataset.step) {
+      selectStep(stepIndex() + (el.dataset.step === "next" ? 1 : -1), true);
+    } else if (el.hasAttribute("data-result")) {
+      $("outcome").tabIndex = -1;
+      $("outcome").focus();
+      $("outcome").scrollIntoView({ block: "center" });
+    } else if (el.id === "new-case") {
       const number = (data.caseCounts[scope] || 1) + 1;
       data.caseCounts[scope] = number;
       data.activeCases[scope] = number;
@@ -738,6 +1003,12 @@
       const choice = shortcut();
       if (choice && shortcutHtml()) {
         choice.keys.forEach((k) => (state.answers[k] = "yes"));
+        if (data.view !== "menus") {
+          const missing = schema.checks.findIndex(
+            (n, i) => M.nodeStatus(n, "p" + i, state.answers) === "unknown",
+          );
+          state.step = missing >= 0 ? missing : stepCount() - 1;
+        }
         store();
         body();
         outcome();
@@ -763,7 +1034,10 @@
           .map((p) => p.textContent)
           .join(" "),
       );
-      spoken.lang = "de-DE";
+      const voice = localVoice();
+      if (!voice) return;
+      spoken.voice = voice;
+      spoken.lang = voice.lang;
       window.speechSynthesis.speak(spoken);
     }
   });

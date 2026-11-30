@@ -136,9 +136,12 @@
           checks.push({
             label: "Zusammenhang mit der übrigen Vorschrift",
             question:
-              "Trägt die gewählte Regelung die Beurteilung auch unter Berücksichtigung der einschlägigen weiteren Aussagen, Verweisungen und Ausnahmen des § " +
+              "Trägt die gewählte Regelung die Beurteilung auch unter Berücksichtigung der einschlägigen weiteren Aussagen, Verweisungen und Ausnahmen der Vorschrift " +
+              (/^\d/.test(norm.id) ? (law === "GG" ? "Art. " : "§ ") : "") +
               norm.id +
-              " " + law + "? Welche Bedeutung haben sie für den Fall?",
+              " " +
+              law +
+              "? Welche Bedeutung haben sie für den Fall?",
           });
         const links = law === "BGB" ? references(source, norm.id) : [];
         checks[0].refs = links;
