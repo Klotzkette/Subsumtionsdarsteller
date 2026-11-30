@@ -314,6 +314,8 @@
   );
 
   // ------------------------------------------------- Insolvenz und Restrukturierung
+  // Fehlt ein Bestandteil der Planung, entscheidet die Fallweiche über behebbare
+  // Mängel. Die Bestandteile stehen deshalb im Zweig der vollständigen Planung.
   add(
     "InsO",
     "270a",
@@ -328,31 +330,8 @@
       ),
       fact(
         "Antrag des Schuldners",
-        "Hat der Schuldner die Eröffnung des Insolvenzverfahrens und die Anordnung der Eigenverwaltung beantragt?",
+        "Hat der Schuldner die Anordnung der Eigenverwaltung beantragt (§ 270a Abs. 1, § 270f Abs. 1 InsO) und liegt ein Antrag auf Eröffnung des Insolvenzverfahrens vor? Den Eröffnungsantrag kann auch ein Gläubiger gestellt haben (§ 13 Abs. 1 Satz 2 InsO).",
         "InsO:13",
-      ),
-      all(
-        "Eigenverwaltungsplanung · § 270a Abs. 1 InsO",
-        fact(
-          "Finanzplan für sechs Monate · Nr. 1",
-          "Liegt ein Finanzplan vor, der sechs Monate abdeckt und fundiert darstellt, aus welchen Finanzierungsquellen die Fortführung des gewöhnlichen Geschäftsbetriebs und die Verfahrenskosten in diesem Zeitraum gedeckt werden sollen?",
-        ),
-        fact(
-          "Konzept für die Durchführung · Nr. 2",
-          "Beschreibt ein Konzept auf Grundlage von Art, Ausmaß und Ursachen der Krise das Ziel der Eigenverwaltung und die dafür vorgesehenen Maßnahmen?",
-        ),
-        fact(
-          "Stand der Verhandlungen · Nr. 3",
-          "Ist der Stand der Verhandlungen mit Gläubigern, den am Schuldner beteiligten Personen und Dritten zu den vorgesehenen Maßnahmen dargestellt?",
-        ),
-        fact(
-          "Vorkehrungen für insolvenzrechtliche Pflichten · Nr. 4",
-          "Ist dargestellt, welche Vorkehrungen der Schuldner getroffen hat, um seine insolvenzrechtlichen Pflichten erfüllen zu können?",
-        ),
-        fact(
-          "Mehr- oder Minderkosten · Nr. 5",
-          "Sind die voraussichtlichen Mehr- oder Minderkosten der Eigenverwaltung gegenüber einem Regelverfahren und im Verhältnis zur Insolvenzmasse begründet dargestellt?",
-        ),
       ),
       all(
         "Erklärungen des Schuldners · § 270a Abs. 2 InsO",
@@ -375,43 +354,74 @@
         way(
           "Vollständig und schlüssig",
           "",
-          fact(
-            "Keine unzutreffenden Tatsachen bekannt",
-            "Sind keine Umstände bekannt, aus denen sich ergibt, dass die Planung in wesentlichen Punkten auf unzutreffenden Tatsachen beruht?",
-            "InsO:270b",
+          all(
+            "Eigenverwaltungsplanung · § 270a Abs. 1 InsO",
+            fact(
+              "Finanzplan für sechs Monate · Nr. 1",
+              "Liegt ein Finanzplan vor, der sechs Monate abdeckt und fundiert darstellt, aus welchen Finanzierungsquellen die Fortführung des gewöhnlichen Geschäftsbetriebs und die Verfahrenskosten in diesem Zeitraum gedeckt werden sollen?",
+            ),
+            fact(
+              "Konzept für die Durchführung · Nr. 2",
+              "Beschreibt ein Konzept auf Grundlage von Art, Ausmaß und Ursachen der Krise das Ziel der Eigenverwaltung und die dafür vorgesehenen Maßnahmen?",
+            ),
+            fact(
+              "Stand der Verhandlungen · Nr. 3",
+              "Ist der Stand der Verhandlungen mit Gläubigern, den am Schuldner beteiligten Personen und Dritten zu den vorgesehenen Maßnahmen dargestellt?",
+            ),
+            fact(
+              "Vorkehrungen für insolvenzrechtliche Pflichten · Nr. 4",
+              "Ist dargestellt, welche Vorkehrungen der Schuldner getroffen hat, um seine insolvenzrechtlichen Pflichten erfüllen zu können?",
+            ),
+            fact(
+              "Mehr- oder Minderkosten · Nr. 5",
+              "Sind die voraussichtlichen Mehr- oder Minderkosten der Eigenverwaltung gegenüber einem Regelverfahren und im Verhältnis zur Insolvenzmasse begründet dargestellt?",
+            ),
           ),
         ),
         settled(
           "Behebbare Mängel",
-          "Wegen der behebbaren Mängel kann das Gericht die vorläufige Eigenverwaltung nur einstweilen anordnen und setzt dem Schuldner eine Nachbesserungsfrist von höchstens 20 Tagen (§ 270b Abs. 1 Satz 2 InsO). Werden die Mängel nicht fristgerecht behoben, wird die vorläufige Eigenverwaltung aufgehoben (§ 270e Abs. 1 Nr. 2 InsO).",
+          "Im Eröffnungsverfahren kann das Gericht die vorläufige Eigenverwaltung wegen der behebbaren Mängel nur einstweilen anordnen; es setzt dem Schuldner eine Nachbesserungsfrist von höchstens 20 Tagen (§ 270b Abs. 1 Satz 2 InsO). Werden die Mängel nicht fristgerecht behoben, wird die vorläufige Eigenverwaltung aufgehoben (§ 270e Abs. 1 Nr. 2 InsO).",
         ),
         barred(
           "Unvollständig oder unschlüssig ohne Aussicht auf Nachbesserung",
           "Die Eigenverwaltungsplanung trägt die Anordnung nicht (§ 270b Abs. 1 Satz 1 Nr. 1 InsO).",
         ),
       ),
-      choose(
-        "Erschwerende Umstände · § 270b Abs. 2 InsO",
-        "Ist einer der folgenden Umstände gegeben oder bekannt: nach dem Finanzplan nicht gedeckte Kosten der Eigenverwaltung und der Betriebsfortführung, wesentlich höhere Kosten als im Regelverfahren, Zahlungsrückstände gegenüber Arbeitnehmern oder erhebliche Rückstände gegenüber den weiteren in § 270a Abs. 2 Nr. 1 InsO genannten Gläubigern, Vollstreckungs- oder Verwertungssperren in den letzten drei Jahren oder ein Verstoß gegen Offenlegungspflichten in einem der letzten drei Jahre?",
-        settled("Nein, keiner dieser Umstände"),
-        way(
-          "Ja, mindestens ein Umstand",
-          "",
-          fact(
-            "Gläubigerorientierte Geschäftsführung dennoch zu erwarten",
-            "Ist trotz dieser Umstände zu erwarten, dass der Schuldner bereit und in der Lage ist, seine Geschäftsführung an den Interessen der Gläubiger auszurichten?",
-            "InsO:270b",
-          ),
-        ),
+      fact(
+        "Keine unzutreffenden Tatsachen bekannt · § 270b Abs. 1 Satz 1 Nr. 2 InsO",
+        "Sind keine Umstände bekannt, aus denen sich ergibt, dass die Planung in wesentlichen Punkten auf unzutreffenden Tatsachen beruht?",
+        "InsO:270b",
       ),
       choose(
         "Vorläufiger Gläubigerausschuss · § 270b Abs. 3 InsO",
         "Wie hat sich ein vorläufiger Gläubigerausschuss geäußert?",
-        settled("Kein Ausschuss bestellt oder kein einstimmiges Votum"),
+        way(
+          "Kein Ausschuss bestellt oder kein einstimmiges Votum",
+          "",
+          fact(
+            "Gelegenheit zur Äußerung · § 270b Abs. 3 Satz 1 und 2 InsO",
+            "Hatte ein bestellter vorläufiger Gläubigerausschuss Gelegenheit zur Äußerung und hat er sich geäußert oder sind seit der Antragstellung zwei Werktage vergangen? Ist kein Ausschuss bestellt, ist die Frage zu bejahen.",
+            "InsO:270b",
+          ),
+          choose(
+            "Erschwerende Umstände · § 270b Abs. 2 InsO",
+            "Ist einer der folgenden Umstände gegeben oder bekannt: nach dem Finanzplan nicht gedeckte Kosten der Eigenverwaltung und der Betriebsfortführung, wesentlich höhere Kosten als im Regelverfahren, Zahlungsrückstände gegenüber Arbeitnehmern oder erhebliche Rückstände gegenüber den weiteren in § 270a Abs. 2 Nr. 1 InsO genannten Gläubigern, Vollstreckungs- oder Verwertungssperren in den letzten drei Jahren oder ein Verstoß gegen Offenlegungspflichten in einem der letzten drei Jahre?",
+            settled("Nein, keiner dieser Umstände"),
+            way(
+              "Ja, mindestens ein Umstand",
+              "",
+              fact(
+                "Gläubigerorientierte Geschäftsführung dennoch zu erwarten",
+                "Ist trotz dieser Umstände zu erwarten, dass der Schuldner bereit und in der Lage ist, seine Geschäftsführung an den Interessen der Gläubiger auszurichten?",
+                "InsO:270b",
+              ),
+            ),
+          ),
+        ),
         settled(
           "Einstimmig für die Eigenverwaltung",
           "",
-          "An einen einstimmigen Beschluss, der die vorläufige Eigenverwaltung unterstützt, ist das Gericht gebunden (§ 270b Abs. 3 Satz 3 InsO).",
+          "An einen einstimmigen Beschluss, der die vorläufige Eigenverwaltung unterstützt, ist das Gericht gebunden (§ 270b Abs. 3 Satz 3, § 270f Abs. 3 InsO); auf die Erwartung nach § 270b Abs. 2 InsO kommt es dann nicht an.",
         ),
         barred(
           "Einstimmig gegen die Eigenverwaltung",
@@ -435,13 +445,25 @@
           ),
           fact(
             "Kein Aufhebungsgrund nach § 270e InsO",
-            "Fehlt ein Grund, aus dem eine vorläufige Eigenverwaltung nach § 270e InsO aufzuheben wäre, etwa schwerwiegende Pflichtverstöße, eine aussichtslose Sanierung oder ein Antrag des vorläufigen Gläubigerausschusses?",
+            "Fehlt ein Grund, aus dem eine vorläufige Eigenverwaltung nach § 270e InsO aufzuheben wäre, etwa schwerwiegende Pflichtverstöße, nicht fristgerecht behobene Mängel der Eigenverwaltungsplanung, eine aussichtslose Sanierung oder ein Antrag des vorläufigen Gläubigerausschusses?",
             "InsO:270e",
           ),
         ),
       ),
     ],
   );
+  const pending = () =>
+    fact(
+      "Rechtshängige Restrukturierungssache",
+      "Hat der Schuldner das Restrukturierungsvorhaben beim zuständigen Restrukturierungsgericht angezeigt und ist die Anzeige noch wirksam (§ 31 Abs. 1, 3 und 4 StaRUG)?",
+      "StaRUG:31",
+    );
+  const eligible = () =>
+    fact(
+      "Restrukturierungsfähiger Schuldner",
+      "Ist der Schuldner insolvenzfähig, bei einer natürlichen Person unternehmerisch tätig und kein Unternehmen der Finanzbranche (§ 30 StaRUG)?",
+      "StaRUG:30",
+    );
   add(
     "StaRUG",
     "51",
@@ -449,31 +471,12 @@
     "Das Restrukturierungsgericht könnte auf Antrag des Schuldners eine Stabilisierungsanordnung nach § 49 Abs. 1 StaRUG erlassen, wenn Antrag und Restrukturierungsplanung den §§ 50, 51 StaRUG genügen.",
     "Das Restrukturierungsgericht erlässt die beantragte Stabilisierungsanordnung durch Beschluss (§ 51 Abs. 1 und 5 StaRUG).",
     [
-      fact(
-        "Rechtshängige Restrukturierungssache",
-        "Hat der Schuldner das Restrukturierungsvorhaben beim zuständigen Restrukturierungsgericht angezeigt und ist die Anzeige noch wirksam (§ 31 Abs. 1, 3 und 4 StaRUG)?",
-        "StaRUG:31",
-      ),
-      fact(
-        "Restrukturierungsfähiger Schuldner",
-        "Ist der Schuldner insolvenzfähig, bei einer natürlichen Person unternehmerisch tätig und kein Unternehmen der Finanzbranche (§ 30 StaRUG)?",
-        "StaRUG:30",
-      ),
+      pending(),
+      eligible(),
       fact(
         "Bestimmter Antrag · § 50 Abs. 1 StaRUG",
         "Bezeichnet der Antrag die begehrte Vollstreckungs- oder Verwertungssperre nach Inhalt, Adressatenkreis und Dauer?",
         "StaRUG:50",
-      ),
-      all(
-        "Restrukturierungsplanung · § 50 Abs. 2 StaRUG",
-        fact(
-          "Planentwurf oder Konzept · Nr. 1",
-          "Ist ein auf den Tag der Antragstellung aktualisierter Entwurf des Restrukturierungsplans oder ein aktualisiertes Restrukturierungskonzept beigefügt?",
-        ),
-        fact(
-          "Finanzplan für sechs Monate · Nr. 2",
-          "Liegt ein Finanzplan vor, der sechs Monate umfasst und fundiert darstellt, aus welchen mit dem Restrukturierungsziel vereinbaren Quellen die Fortführung des Unternehmens finanziert wird?",
-        ),
       ),
       fact(
         "Erklärungen · § 50 Abs. 3 StaRUG",
@@ -482,7 +485,21 @@
       choose(
         "Qualität der Planung · § 51 Abs. 1 StaRUG",
         "Wie ist die vorgelegte Restrukturierungsplanung zu bewerten?",
-        settled("Vollständig und schlüssig"),
+        way(
+          "Vollständig und schlüssig",
+          "",
+          all(
+            "Restrukturierungsplanung · § 50 Abs. 2 StaRUG",
+            fact(
+              "Planentwurf oder Konzept · Nr. 1",
+              "Ist ein auf den Tag der Antragstellung aktualisierter Entwurf des Restrukturierungsplans oder ein aktualisiertes Restrukturierungskonzept beigefügt?",
+            ),
+            fact(
+              "Finanzplan für sechs Monate · Nr. 2",
+              "Liegt ein Finanzplan vor, der sechs Monate umfasst und fundiert darstellt, aus welchen mit dem Restrukturierungsziel vereinbaren Quellen die Fortführung des Unternehmens finanziert wird?",
+            ),
+          ),
+        ),
         settled(
           "Behebbare Mängel",
           "Wegen der behebbaren Mängel ergeht die Anordnung nur für höchstens 20 Tage; in dieser Zeit hat der Schuldner die Mängel zu beheben (§ 51 Abs. 1 Satz 3 StaRUG).",
@@ -540,6 +557,8 @@
     "Das Restrukturierungsgericht könnte den Restrukturierungsplan auf Antrag des Schuldners bestätigen (§ 60 Abs. 1 StaRUG), wenn die Planbetroffenen ihn angenommen haben und weder ein Versagungsgrund nach § 63 StaRUG noch ein begründeter Minderheitenschutzantrag nach § 64 StaRUG entgegensteht.",
     "Das Gericht bestätigt den Restrukturierungsplan durch Beschluss (§ 60 Abs. 1 Satz 1 StaRUG). Mit der Bestätigung treten die im gestaltenden Teil festgelegten Wirkungen ein, auch gegenüber überstimmten Planbetroffenen (§ 67 Abs. 1 StaRUG).",
     [
+      pending(),
+      eligible(),
       fact(
         "Antrag des Schuldners",
         "Hat der Schuldner die Bestätigung des Restrukturierungsplans beantragt?",
@@ -547,13 +566,13 @@
       choose(
         "Zustimmung persönlich haftender Gesellschafter · § 60 Abs. 2 StaRUG",
         "Ist der Schuldner eine rechtsfähige Personengesellschaft oder eine KGaA, deren Plan die persönlich haftenden Gesellschafter nicht von der Haftung für die gestalteten Forderungen befreit?",
-        settled("Nein, oder persönlich haftend sind nur Gesellschaften ohne natürliche Person als Vollhafter"),
+        settled("Nein, oder persönlich haftend sind nur juristische Personen oder Gesellschaften ohne natürliche Person als Vollhafter"),
         way(
           "Ja",
           "",
           fact(
-            "Zustimmung aller persönlich haftenden Gesellschafter",
-            "Haben alle persönlich haftenden Gesellschafter dem Bestätigungsantrag zugestimmt?",
+            "Zustimmung der persönlich haftenden Gesellschafter",
+            "Haben alle persönlich haftenden Gesellschafter dem Bestätigungsantrag zugestimmt, die weder juristische Personen noch rechtsfähige Personengesellschaften ohne natürliche Person als (mittelbar) persönlich haftenden Gesellschafter sind (§ 60 Abs. 2 Satz 2 StaRUG)?",
           ),
         ),
       ),
@@ -575,6 +594,20 @@
           ),
         ),
       ),
+      choose(
+        "Bedingter Restrukturierungsplan · § 62 StaRUG",
+        "Sieht der Plan vor, dass vor der Bestätigung bestimmte Leistungen erbracht oder andere Maßnahmen verwirklicht werden?",
+        settled("Nein"),
+        way(
+          "Ja",
+          "",
+          fact(
+            "Planbedingungen erfüllt",
+            "Sind die im Plan vorgesehenen Leistungen erbracht und die vorgesehenen Maßnahmen verwirklicht?",
+            "StaRUG:62",
+          ),
+        ),
+      ),
       all(
         "Kein Versagungsgrund von Amts wegen · § 63 Abs. 1 StaRUG",
         fact(
@@ -584,7 +617,8 @@
         ),
         fact(
           "Inhalt, Verfahren und Annahme eingehalten · Nr. 2",
-          "Sind die Vorschriften über Inhalt und verfahrensmäßige Behandlung des Plans sowie über seine Annahme in allen wesentlichen Punkten beachtet oder ist ein Mangel fristgerecht behoben worden?",
+          "Sind die Vorschriften über Inhalt und verfahrensmäßige Behandlung des Plans sowie über seine Annahme in allen wesentlichen Punkten beachtet oder ist ein Mangel fristgerecht behoben worden? Fehlen allein wegen einer unzutreffenden Unternehmensbewertung die Voraussetzungen der §§ 26 bis 28 StaRUG, zählt dieser Mangel nur, wenn ein dadurch benachteiligter Planbetroffener die Versagung beantragt und dem Plan im Abstimmungsverfahren widersprochen hat (§ 63 Abs. 2 StaRUG).",
+          "StaRUG:63",
         ),
         fact(
           "Erfüllbarkeit · Nr. 3",
@@ -600,7 +634,7 @@
           "",
           fact(
             "Tragfähiges Restrukturierungskonzept",
-            "Ist das zugrunde liegende Restrukturierungskonzept schlüssig, geht es von den tatsächlichen Gegebenheiten aus und vermittelt es eine begründete Aussicht auf Erfolg?",
+            "Ist das zugrunde liegende Restrukturierungskonzept schlüssig und sind keine Umstände bekannt, aus denen sich ergibt, dass es nicht von den tatsächlichen Gegebenheiten ausgeht oder keine begründete Aussicht auf Erfolg vermittelt?",
           ),
         ),
       ),
@@ -610,7 +644,7 @@
       ),
       choose(
         "Minderheitenschutz · § 64 StaRUG",
-        "Hat ein Planbetroffener, der gegen den Plan gestimmt und ihm im Abstimmungsverfahren unter Hinweis auf seine Schlechterstellung widersprochen hat, die Versagung beantragt?",
+        "Hat ein Planbetroffener, der gegen den Plan gestimmt hat, zulässig die Versagung der Bestätigung beantragt? Der Antrag setzt voraus, dass der Antragsteller dem Plan im Abstimmungsverfahren unter Hinweis auf seine voraussichtliche Schlechterstellung widersprochen hat (§ 64 Abs. 2 Satz 1 StaRUG). Bei einer Abstimmung außerhalb des gerichtlichen Termins gilt das nur, wenn im Planangebot oder im Einberufungsschreiben besonders auf dieses Erfordernis hingewiesen wurde (§ 64 Abs. 4 Satz 1 und 2 StaRUG).",
         settled("Nein"),
         way(
           "Ja",
@@ -825,7 +859,7 @@
   });
   (window.GRUNDLAGEN_WIRTSCHAFT ||= []).push(
     {
-      label: "Insolvenzrecht · Antrag, Eröffnungsgründe und Eigenverwaltung",
+      label: "Insolvenzrecht · Antrag, Eröffnungsgründe, Eigenverwaltung, Aussonderung und Forderungsanmeldung",
       items: [
         question("InsO", "15a", "Insolvenzantragspflicht", "§ 15a InsO", "Insolvenzantragspflicht"),
         question("InsO", "17", "Zahlungsunfähigkeit", "§ 17 InsO", "Zahlungsunfähigkeit am Stichtag"),

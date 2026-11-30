@@ -384,13 +384,13 @@
         "Krasse finanzielle Überforderung bei Übernahme",
         fact(
           "Vermögen deckt die Bürgenschuld nicht",
-          "Reicht das bei Vertragsschluss vorhandene pfändbare, realisierbare Vermögen des Bürgen nicht aus, um die Bürgenschuld ganz oder zu wesentlichen Teilen zu tilgen? Dingliche Belastungen sind wertmindernd zu berücksichtigen.",
+          "Reicht das bei Vertragsschluss vorhandene pfändbare, realisierbare Vermögen des Bürgen nicht aus, um die Bürgenschuld abzudecken? Dingliche Belastungen sind wertmindernd zu berücksichtigen. Ein verbleibender Vermögenswert ist von der Bürgenschuld abzuziehen; für den Restbetrag entscheidet das folgende Merkmal.",
           "138",
           spouse,
         ),
         fact(
           "Laufende Zinsen dauerhaft untragbar",
-          "War nach realistischer Prognose bei Vertragsschluss im Sicherungsfall selbst die laufende Zinslast des maßgeblichen Haftungsbetrags auf Dauer voraussichtlich nicht tragbar? Erfasst die Haftung für Nebenforderungen nur die Höchstbürgschaftssumme, ist diese für die Zinslast maßgeblich.",
+          "War nach realistischer Prognose bei Vertragsschluss im Sicherungsfall selbst die laufende Zinslast des maßgeblichen Haftungsbetrags aus dem pfändbaren Teil des Einkommens auf Dauer voraussichtlich nicht tragbar? Erfasst die Haftung für Nebenforderungen nur die Höchstbürgschaftssumme, ist diese für die Zinslast maßgeblich.",
           "138",
           limit,
         ),
@@ -409,7 +409,7 @@
       ),
       fact(
         "Vermutung der Ausnutzung nicht widerlegt",
-        "Tragen Verbundenheit und Überforderung nach Würdigung der Gegenindizien die widerlegliche Vermutung, dass die Bürgschaft aus emotionaler Verbundenheit übernommen und dies vom Gläubiger in anstößiger Weise ausgenutzt wurde? Ein eigenes unmittelbares wirtschaftliches Interesse kann dagegen sprechen; bloße Vorteile aus der Ehe reichen regelmäßig nicht. Die Vermutung entfällt auch, wenn der Gläubiger die Umstände der Überforderung weder kannte noch sich ihnen bewusst verschloss.",
+        "Tragen Verbundenheit und Überforderung nach Würdigung der Gegenindizien die widerlegliche Vermutung, dass die Bürgschaft aus emotionaler Verbundenheit übernommen und dies vom Gläubiger in anstößiger Weise ausgenutzt wurde? Ein eigenes unmittelbares wirtschaftliches Interesse kann dagegen sprechen; bloße Vorteile aus der Ehe reichen regelmäßig nicht. Die Vermutung kann auch widerlegt sein, wenn der Gläubiger die krasse Überforderung trotz sorgfältiger Prüfung nicht kannte; Wertangaben des Bürgen in einer Selbstauskunft, die die Überforderung nicht erkennen lassen, genügen dafür nicht ohne Weiteres.",
         "138",
         spouse,
       ),
@@ -693,7 +693,7 @@
     [
       fact(
         "Eigentum übertragen",
-        "Haben sich die Berechtigten über die Übereignung der im Vertrag bestimmt bezeichneten Sache geeinigt und die Übergabe wirksam durch ein Besitzmittlungsverhältnis ersetzt? Bei Sachgesamtheiten muss anhand einfacher äußerer Abgrenzungskriterien ohne Weiteres ersichtlich sein, welche Sachen erfasst sind.",
+        "Haben sich die Berechtigten über die Übereignung der im Vertrag bestimmt bezeichneten Sache geeinigt und die Übergabe wirksam durch ein Besitzmittlungsverhältnis ersetzt? Bei Sachgesamtheiten muss für jeden, der die Parteiabreden kennt, anhand einfacher äußerer Abgrenzungskriterien ohne Weiteres ersichtlich sein, welche Sachen erfasst sind.",
         "930",
       ),
       fact(
@@ -739,7 +739,7 @@
       ),
       fact(
         "Zahlung durchsetzbar",
-        "Liegt die Forderung innerhalb vereinbarter Laufzeit und Haftungshöhe, greift kein Einwand aus dem Garantieverhältnis und ist die Inanspruchnahme nicht offensichtlich oder liquide beweisbar rechtsmissbräuchlich (§ 242 BGB)?",
+        "Liegt die Forderung innerhalb vereinbarter Laufzeit und Haftungshöhe, greift kein Einwand aus dem Garantieverhältnis und ist die Inanspruchnahme nicht rechtsmissbräuchlich (§ 242 BGB)? Bei einer Garantie auf erstes Anfordern greift der Missbrauchseinwand nur, wenn offensichtlich oder liquide beweisbar ist, dass der materielle Garantiefall nicht eingetreten ist.",
         "242",
       ),
     ],

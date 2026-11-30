@@ -73,7 +73,7 @@
     "Leitsätze 1a und 1b, Rn. 12, 17–22",
   );
   add(
-    "§ 1004 Abs. 1 Satz 2 BGB · drohender Wasserzufluss",
+    "§ 1004 Abs. 1 Satz 2 BGB (drohender Wasserzufluss)",
     "BGB",
     "bgb-1004-wasserzufluss",
     "Bauen und Nachbarschaft",
@@ -164,12 +164,12 @@
     "Leitsätze 1–3, Rn. 38–47",
   );
   add(
-    "§ 305 Abs. 1 Nr. 1 InsO · Befugnis zur Schuldnerberatung",
+    "§ 305 Abs. 1 Nr. 1 InsO (Befugnis zur Schuldnerberatung)",
     "InsO",
     "inso-305-schuldnerberatung-befugnis",
     "Insolvenz und Schuldnerberatung",
     "Das OLG zählt einen Schuldner, der Beratung zur außergerichtlichen Schuldenbereinigung sucht, zum geschützten Personenkreis, wenn die Beratung ohne die erforderliche Befugnis erfolgt.",
-    "Die Beratungsstelle war anerkannt. Für Fehler ihres befugten Vorstands begründete diese Vorschrift deshalb keine persönliche deliktische Haftung. Für den Beratungsfehler haftete im entschiedenen Fall der Verein aus dem Beratungsverhältnis.",
+    "Die Beratungsstelle war anerkannt. Für Fehler ihres befugten Vorstands begründete diese Vorschrift deshalb keine persönliche deliktische Haftung. Für den Beratungsfehler haftete im entschiedenen Fall der Verein aus dem Beratungsverhältnis. § 305 Abs. 1 Nr. 1 InsO bestimmt, wer als geeignete Stelle befugt ist; ein Verbot unbefugter Rechtsdienstleistung enthält § 3 RDG.",
     "OLG Brandenburg",
     "2019-11-13",
     "4 U 38/19",
@@ -177,7 +177,7 @@
     "Entscheidungsgründe II B 2 zum Anspruch gegen den Vereinsvorstand",
   );
   add(
-    "Art. 1 § 1 Abs. 1 Satz 2 Nr. 2 RBerG a. F. · Versicherungsberatung",
+    "Art. 1 § 1 Abs. 1 Satz 2 Nr. 2 RBerG a. F. (Versicherungsberatung)",
     "RBerG",
     "rberg-versicherung-beratung-alt",
     "Versicherung und Beratung",

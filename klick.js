@@ -39,6 +39,23 @@
   const hints = [...window.MERKMALSHILFEN].sort(
     (a, b) => b.match.length - a.match.length,
   );
+  const hintPatterns = new Map();
+  function hintPattern(h) {
+    if (!hintPatterns.has(h)) {
+      const letter = "[\\p{L}\\p{N}]";
+      const word =
+        h.match.toLocaleLowerCase("de").replace(/[.*+?^${}()|[\]\\]/g, "\\$&") +
+        "(?:e|en|n|s|es)?(?!" + letter + ")";
+      hintPatterns.set(
+        h,
+        new RegExp(
+          "(?<!" + letter + ")" + word + (h.wort ? "" : "|" + letter + word),
+          "u",
+        ),
+      );
+    }
+    return hintPatterns.get(h);
+  }
   const bgbDefenses = window.BGB_DEFENSES;
   function store() {
     try {
@@ -980,12 +997,13 @@
       })
       .join(" ");
     const label = node.label.toLocaleLowerCase("de");
+    // An explanation belongs to the whole word or to the head of a compound
+    // ("Tötungsvorsatz"), never to a syllable inside another word ("Verschulden").
+    const fits = (h) => !h.scope || h.scope === scope;
     const hint =
-      hints.find((h) => label === h.match.toLocaleLowerCase("de")) ||
+      hints.find((h) => fits(h) && label === h.match.toLocaleLowerCase("de")) ||
       hints.find(
-        (h) =>
-          h.match.length >= 5 &&
-          label.includes(h.match.toLocaleLowerCase("de")),
+        (h) => fits(h) && h.match.length >= 5 && hintPattern(h).test(label),
       );
     const original = (node.question || "").trim();
     // An open prompt such as "Wer hat wem angeboten?" belongs in the help.

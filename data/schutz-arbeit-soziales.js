@@ -57,7 +57,7 @@
     status: "anerkannt",
   },
   {
-    norm: "§ 164 Abs. 4 Satz 1 SGB IX",
+    norm: "§ 164 Abs. 4 Satz 1 Nr. 1 SGB IX",
     law: "SGB IX",
     id: "sgb9-164-behinderungsgerechte-beschaeftigung",
     bereich: "Schwerbehindertenrecht und Teilhabe am Arbeitsleben",
@@ -85,7 +85,7 @@
     status: "anerkannt",
   },
   {
-    norm: "§ 7 Abs. 2 Satz 2 SGB XI (Pflegeberatung im Krankenhaus)",
+    norm: "§ 7 Abs. 2 Satz 2 SGB XI (Benachrichtigung der Pflegekasse durch das Krankenhaus)",
     law: "SGB XI",
     id: "sgb11-7-pflegeberatung",
     bereich: "Pflegeversicherung und Krankenhausentlassung",
@@ -160,7 +160,7 @@
     id: "uwg-20-telefonwerbung-verbraucher",
     bereich: "Telefonwerbung und Energieverträge",
     schutz: "Ein Verbraucher erhielt ohne vorherige ausdrückliche Einwilligung einen Werbeanruf. Als der Energielieferant anschließend trotz Widerspruchs von Verträgen ausging, sprach das AG Lörrach dem Verbraucher die erforderlichen vorgerichtlichen Anwaltskosten zu.",
-    grenze: "Das AG stützte die Schutzgesetzqualität auf den Bußgeldtatbestand für Verbraucherwerbung. Maßgeblich waren die fortdauernde Vertragsbehauptung und die begonnene Gasbelieferung. Zur Reichweite bei einem tatsächlich geschlossenen Vertrag vgl. BGH, 21.04.2016 – I ZR 276/14.",
+    grenze: "Das AG stützte die Schutzgesetzqualität auf den Bußgeldtatbestand für Verbraucherwerbung; es ist die Entscheidung eines einzelnen Amtsgerichts. Das UWG selbst sieht für Verbraucher bei Verstößen gegen § 7 keinen Schadensersatz vor: § 9 Abs. 1 UWG berechtigt insoweit nur Mitbewerber, § 9 Abs. 2 UWG erfasst nur nach § 3 unzulässige Handlungen. Maßgeblich waren die fortdauernde Vertragsbehauptung und die begonnene Gasbelieferung. Zur Reichweite bei einem tatsächlich geschlossenen Vertrag vgl. BGH, 21.04.2016 – I ZR 276/14.",
     gericht: "AG Lörrach",
     datum: "2024-02-05",
     az: "3 C 661/23",
