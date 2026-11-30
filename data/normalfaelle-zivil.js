@@ -199,7 +199,7 @@
     "§ 812 Abs. 1 Satz 1 Alt. 2, § 818 BGB; bei Zahlungsdiensten §§ 675j, 675p, 675u BGB",
     true,
     "Der Zuwendende B könnte unmittelbar vom Empfänger C herausverlangen, was C ohne zurechenbare Leistung des A auf Kosten des B erlangt hat.",
-    "B kann den Empfänger im festgestellten Umfang aus Nichtleistungskondiktion in Anspruch nehmen. Eine Kontoberichtigung zugunsten des Zahlers ist nach § 675u gesondert zu prüfen.",
+    "B kann den Empfänger im festgestellten Umfang aus Nichtleistungskondiktion in Anspruch nehmen.",
     [
       fact(
         "Empfänger erhielt einen Vermögensvorteil",
@@ -211,7 +211,7 @@
         "Ist Zahlungsdiensterecht einschlägig oder geht es um eine andere Anweisung?",
         way(
           "Zahlungsdienst · Autorisierung fehlte von Anfang an",
-          null,
+          "B kann den Empfänger im festgestellten Umfang aus Nichtleistungskondiktion in Anspruch nehmen. Eine Kontoberichtigung zugunsten des Zahlers ist nach § 675u BGB gesondert zu prüfen.",
           fact(
             "Kein autorisierter Zahlungsvorgang",
             "Hat der Zahler der konkreten Zahlung weder selbst noch durch einen Bevollmächtigten wirksam zugestimmt und liegt auch keine wirksame vereinbarte nachträgliche Genehmigung vor?",
@@ -221,10 +221,10 @@
         ),
         way(
           "Zahlungsdienst · Auftrag wirksam widerrufen",
-          null,
+          "B kann den Empfänger im festgestellten Umfang aus Nichtleistungskondiktion in Anspruch nehmen. Eine Kontoberichtigung zugunsten des Zahlers ist nach § 675u BGB gesondert zu prüfen.",
           fact(
             "Ursprünglicher Auftrag",
-            "Lag zunächst ein vom Zahler autorisierter Auftrag vor?",
+            "Lag zunächst ein vom Zahler autorisierter Auftrag vor? Fehlte die Zustimmung von Anfang an, wählen Sie stattdessen den Zweig „Zahlungsdienst · Autorisierung fehlte von Anfang an“.",
             "675j",
           ),
           any(
@@ -246,7 +246,7 @@
           "Andere Zuwendung · keine zurechenbare Anweisung",
           null,
           fact(
-            "Zuweisung an A fehlt",
+            "Wirksame Anweisung des A fehlt",
             "Fehlt eine wirksame Anweisung? Bei einer zunächst veranlassten Zuwendung nach Widerruf sind die Veranlassung und eine etwaige Kenntnis des C gesondert zu würdigen.",
             "812",
             instruction,
@@ -383,14 +383,14 @@
       all(
         "Krasse finanzielle Überforderung bei Übernahme",
         fact(
-          "Haftung und verfügbare Mittel ermittelt",
-          "Sind der gesicherte Betrag und die laufenden Vertragszinsen den bei Vertragsschluss voraussehbaren pfändbaren Einkünften und dem realisierbaren Vermögen gegenübergestellt? Belastungen des Vermögens sind wertmindernd zu berücksichtigen.",
+          "Vermögen deckt die Bürgenschuld nicht",
+          "Reicht das bei Vertragsschluss vorhandene pfändbare, realisierbare Vermögen des Bürgen nicht aus, um die Bürgenschuld abzudecken? Dingliche Belastungen sind wertmindernd zu berücksichtigen. Ein verbleibender Vermögenswert ist von der Bürgenschuld abzuziehen; für den Restbetrag entscheidet das folgende Merkmal.",
           "138",
           spouse,
         ),
         fact(
           "Laufende Zinsen dauerhaft untragbar",
-          "War nach realistischer Prognose bei Vertragsschluss im Sicherungsfall selbst die laufende Zinslast des maßgeblichen Haftungsbetrags auf Dauer voraussichtlich nicht tragbar? Erfasst die Haftung für Nebenforderungen nur die Höchstbürgschaftssumme, ist diese für die Zinslast maßgeblich.",
+          "War nach realistischer Prognose bei Vertragsschluss im Sicherungsfall selbst die laufende Zinslast des maßgeblichen Haftungsbetrags aus dem pfändbaren Teil des Einkommens auf Dauer voraussichtlich nicht tragbar? Erfasst die Haftung für Nebenforderungen nur die Höchstbürgschaftssumme, ist diese für die Zinslast maßgeblich.",
           "138",
           limit,
         ),
@@ -409,7 +409,7 @@
       ),
       fact(
         "Vermutung der Ausnutzung nicht widerlegt",
-        "Tragen Verbundenheit und Überforderung nach Würdigung der Gegenindizien die widerlegliche Vermutung, dass die Bürgschaft aus emotionaler Verbundenheit übernommen und dies vom Gläubiger in anstößiger Weise ausgenutzt wurde? Ein eigenes unmittelbares wirtschaftliches Interesse kann dagegen sprechen; bloße Vorteile aus der Ehe reichen regelmäßig nicht.",
+        "Tragen Verbundenheit und Überforderung nach Würdigung der Gegenindizien die widerlegliche Vermutung, dass die Bürgschaft aus emotionaler Verbundenheit übernommen und dies vom Gläubiger in anstößiger Weise ausgenutzt wurde? Ein eigenes unmittelbares wirtschaftliches Interesse kann dagegen sprechen; bloße Vorteile aus der Ehe reichen regelmäßig nicht. Die Vermutung kann auch widerlegt sein, wenn der Gläubiger die krasse Überforderung trotz sorgfältiger Prüfung nicht kannte; Wertangaben des Bürgen in einer Selbstauskunft, die die Überforderung nicht erkennen lassen, genügen dafür nicht ohne Weiteres.",
         "138",
         spouse,
       ),
@@ -428,7 +428,7 @@
     "§ 242 i. V. m. §§ 765, 767 BGB",
     false,
     "Der Bürge könnte einer Forderung aus einer wirksamen Bürgschaft entgegenhalten, dass der Gläubiger sein Recht im konkreten Fall treuwidrig ausübt.",
-    "Der Gläubiger kann die Forderung im Umfang des festgestellten Rechtsmissbrauchs gegenwärtig nicht durchsetzen. Die Wirksamkeit bei Vertragsschluss ist gesondert nach § 138 BGB zu beurteilen.",
+    "Der Gläubiger kann die Forderung im Umfang des festgestellten Rechtsmissbrauchs nicht durchsetzen. Die Wirksamkeit bei Vertragsschluss ist gesondert nach § 138 BGB zu beurteilen.",
     [
       fact(
         "Wirksame und an sich durchsetzbare Bürgschaft",
@@ -569,7 +569,7 @@
         "768",
       ),
       any(
-        "Einrede der Vorausklage",
+        "Keine durchgreifende Einrede der Vorausklage",
         fact(
           "Nicht erhoben oder ausgeschlossen",
           "Wurde die Vorausklage nicht eingewandt oder ist sie gesetzlich oder durch wirksame selbstschuldnerische Bürgschaft ausgeschlossen?",
@@ -588,7 +588,7 @@
     "1147",
     "Duldung der Zwangsvollstreckung",
     "Hypothek – Duldung der Zwangsvollstreckung",
-    "§§ 1113, 1147 BGB",
+    "§§ 1113, 1137, 1147 BGB",
     true,
   );
   existing(
@@ -662,6 +662,11 @@
           "Weiter Sicherungszweck",
           null,
           fact(
+            "Gesicherte Forderungen erledigt",
+            "Sind alle von der weiten Sicherungsabrede erfassten Forderungen in dem Umfang endgültig erledigt, in dem Rückgewähr verlangt wird, sodass die Grundschuld insoweit nicht mehr valutiert ist?",
+            "1191",
+          ),
+          fact(
             "Revalutierung endgültig ausgeschlossen",
             "Ist auch eine spätere Inanspruchnahme für weitere Forderungen endgültig ausgeschlossen, etwa durch Beendigung der Geschäftsbeziehung oder Einschränkung der Sicherungsabrede?",
             "1191",
@@ -688,7 +693,7 @@
     [
       fact(
         "Eigentum übertragen",
-        "Haben sich die Berechtigten über die Übereignung der bestimmbaren Sache geeinigt und die Übergabe wirksam durch ein Besitzmittlungsverhältnis ersetzt?",
+        "Haben sich die Berechtigten über die Übereignung der im Vertrag bestimmt bezeichneten Sache geeinigt und die Übergabe wirksam durch ein Besitzmittlungsverhältnis ersetzt? Bei Sachgesamtheiten muss für jeden, der die Parteiabreden kennt, anhand einfacher äußerer Abgrenzungskriterien ohne Weiteres ersichtlich sein, welche Sachen erfasst sind.",
         "930",
       ),
       fact(
@@ -734,7 +739,7 @@
       ),
       fact(
         "Zahlung durchsetzbar",
-        "Liegt die Forderung innerhalb vereinbarter Laufzeit und Haftungshöhe und greift kein Einwand aus dem Garantieverhältnis?",
+        "Liegt die Forderung innerhalb vereinbarter Laufzeit und Haftungshöhe, greift kein Einwand aus dem Garantieverhältnis und ist die Inanspruchnahme nicht rechtsmissbräuchlich (§ 242 BGB)? Bei einer Garantie auf erstes Anfordern greift der Missbrauchseinwand nur, wenn offensichtlich oder liquide beweisbar ist, dass der materielle Garantiefall nicht eingetreten ist.",
         "242",
       ),
     ],

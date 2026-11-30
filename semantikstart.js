@@ -1791,6 +1791,7 @@
             "Zurück",
             () => {
               session.stack.pop();
+              if (session.stack.length === 1 && session.options.onHome?.()) return;
               render(true);
             },
             "semantik-back",

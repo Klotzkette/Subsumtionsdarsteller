@@ -33,7 +33,7 @@
 
   function branchFor(entry) {
     const citation = (hasDecision(entry)
-      ? [entry.gericht, entry.datum, entry.az, entry.fundstelle]
+      ? [entry.gericht, /^\d{4}-\d\d-\d\d$/.test(entry.datum) ? entry.datum.split("-").reverse().join(".") : entry.datum, entry.az, entry.fundstelle]
       : ["Gesetzestext", entry.fundstelle]).filter(Boolean).join(" · ");
     const branch = {
       id: entry.id,
@@ -45,12 +45,14 @@
       note: entry.schutz + " " + entry.grenze,
       source: [citation, entry.url],
     };
+    // "… a. F." already ends the sentence; a second full stop would follow otherwise.
+    const normSatz = entry.norm.replace(/\.$/u, "");
     switch (entry.status) {
       case "anerkannt":
         return {
           ...branch,
-          conclusion: "Für den geprüften Schaden besteht dem Grunde nach ein Ersatzanspruch aus § 823 Abs. 2 BGB in Verbindung mit " + entry.norm + ".",
-          negativeConclusion: "Für den geprüften Schaden fehlt eine Voraussetzung des Anspruchs aus § 823 Abs. 2 BGB in Verbindung mit " + entry.norm + ".",
+          conclusion: "Für den geprüften Schaden besteht dem Grunde nach ein Ersatzanspruch aus § 823 Abs. 2 BGB in Verbindung mit " + normSatz + ".",
+          negativeConclusion: "Für den geprüften Schaden fehlt eine Voraussetzung des Anspruchs aus § 823 Abs. 2 BGB in Verbindung mit " + normSatz + ".",
           checks: [
             {
               label: "Anwendbarkeit und Normadressat",
@@ -58,11 +60,11 @@
             },
             {
               label: "Geschützte Person",
-              question: "Gehört die geschädigte Person in der konkreten Rolle zum geschützten Personenkreis? " + entry.schutz,
+              question: "Gehört die geschädigte Person in der konkreten Rolle zum geschützten Personenkreis? Zur Fallgruppe: " + entry.schutz,
             },
             {
               label: "Geschütztes Interesse und Gefahr",
-              question: "Schützt die Vorschrift gerade das betroffene Interesse gegen die Gefahr, die sich hier verwirklicht hat? " + entry.grenze,
+              question: "Schützt die Vorschrift gerade das betroffene Interesse gegen die Gefahr, die sich hier verwirklicht hat? Hinweis zur Fallgruppe: " + entry.grenze,
             },
             {
               label: "Objektiver Normverstoß",
@@ -75,7 +77,7 @@
             },
             {
               label: "Verschulden",
-              question: "War die Person deliktsrechtlich verantwortlich und handelte sie mit der erforderlichen Schuldform? Verlangt das Schutzgesetz Vorsatz, ist dieser festzustellen. Ist der Verstoß auch ohne Verschulden möglich, setzt § 823 Abs. 2 Satz 2 BGB für den Ersatzanspruch Verschulden voraus.",
+              question: "War die Person deliktsrechtlich verantwortlich und handelte sie mit der erforderlichen Schuldform? Verlangt das Schutzgesetz Vorsatz, ist dieser festzustellen. Ist der Verstoß auch ohne Verschulden möglich, setzt § 823 Abs. 2 Satz 2 BGB für den Ersatzanspruch Verschulden voraus. Bezugspunkt des Verschuldens ist der Verstoß gegen das Schutzgesetz; auf den daraus entstandenen Schaden muss es sich nicht erstrecken.",
               ref: "BGB:827",
               refs: ["BGB:828"],
             },
@@ -85,9 +87,9 @@
             },
             {
               label: "Schaden und Folgezusammenhang",
-              question: "Ist aus dieser Beeinträchtigung ein zurechenbarer, nach §§ 249 ff. BGB ersatzfähiger Schaden entstanden? Bei einem immateriellen Schaden ist die gesetzliche Grundlage für Geldentschädigung zu prüfen.",
+              question: "Ist aus dieser Beeinträchtigung ein zurechenbarer, nach §§ 249 ff. BGB ersatzfähiger Schaden entstanden? Bei einem immateriellen Schaden ist die gesetzliche Grundlage für Geldentschädigung zu prüfen. Ein Mitverschulden der geschädigten Person kann den Anspruch nach § 254 BGB mindern oder ausschließen und ist gesondert zu prüfen.",
               ref: "BGB:249",
-              refs: ["BGB:253"],
+              refs: ["BGB:253", "BGB:254"],
             },
           ],
         };
@@ -101,7 +103,7 @@
               {
                 label: "Ja, die Fallgruppe trifft zu",
                 outcome: "no",
-                negativeConclusion: "Für diese Fallgruppe trägt " + entry.norm + " den geltend gemachten Ersatzanspruch aus § 823 Abs. 2 BGB nicht. " + entry.grenze,
+                negativeConclusion: "Für diese Fallgruppe lässt sich der geltend gemachte Ersatzanspruch aus § 823 Abs. 2 BGB nicht auf " + entry.norm.split(" · ")[0] + " stützen. " + entry.grenze,
               },
               {
                 label: "Nein, der Fall liegt anders",

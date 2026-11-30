@@ -3,6 +3,7 @@
 Pass a running Pages or localhost URL, or an absolute file URL and --engine webkit.
 """
 import argparse
+import os
 import re
 
 from playwright.sync_api import expect, sync_playwright
@@ -82,7 +83,10 @@ if __name__ == "__main__":
     parser.add_argument("--engine", choices=["chromium", "webkit"], default="chromium")
     args = parser.parse_args()
     with sync_playwright() as pw:
-        opts = {"executable_path": "/usr/bin/chromium", "args": ["--no-sandbox"]} if args.engine == "chromium" else {"executable_path": pw.webkit.executable_path}
+        # CHROMIUM_PATH overrides the system browser; without either, Playwright uses its own.
+        chromium = os.environ.get("CHROMIUM_PATH") or ("/usr/bin/chromium" if os.path.exists("/usr/bin/chromium") else None)
+        opts = ({"args": ["--no-sandbox"], **({"executable_path": chromium} if chromium else {})}
+                if args.engine == "chromium" else {"executable_path": pw.webkit.executable_path})
         with getattr(pw, args.engine).launch(**opts) as browser:
             context = browser.new_context(viewport={"width": 390, "height": 844})
             if args.url.startswith("file:"):

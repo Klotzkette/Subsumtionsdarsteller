@@ -286,5 +286,6 @@ dialog::backdrop { background: #18362966; }
 .quick-entry { margin: 1rem 0; }
 .quick-entry form { display: grid; gap: .9rem; padding-top: 1rem; }
 .quick-entry form > label { display: grid; gap: .25rem; }
+.quick-entry form, .quick-entry form > label { grid-template-columns: minmax(0, 1fr); }
 .quick-entry form > .defense-choice { display: flex; }
 .quick-entry .primary { justify-self: start; }

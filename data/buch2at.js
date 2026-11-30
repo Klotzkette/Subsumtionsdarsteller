@@ -162,7 +162,7 @@
   add("305c", "Überraschende Klausel", "Die Klausel könnte nach § 305c Abs. 1 BGB vom Vertragsschluss ausgenommen sein.", "Die überraschende Bestimmung ist nicht Vertragsbestandteil geworden.",
     check("AGB", "Liegt eine gestellte Allgemeine Geschäftsbedingung vor?", "305"),
     check("Ungewöhnlichkeit", "Ist die Klausel für diesen Vertrag unter Berücksichtigung von Inhalt, Gestaltung und Platzierung ungewöhnlich?"),
-    check("Überrumpelung", "Musste der Vertragspartner nach den konkreten Umständen trotz etwaiger Hinweise mit der Klausel an dieser Stelle nicht rechnen?"));
+    check("Überrumpelung", "Überrumpelt die Klausel den Vertragspartner, weil er nach den konkreten Umständen, auch unter Berücksichtigung etwaiger Hinweise oder Hervorhebungen, an dieser Stelle nicht mit ihr zu rechnen brauchte?"));
   add("305c", "Mehrdeutige Auslegung", "Verbleibende Auslegungszweifel könnten nach § 305c Abs. 2 BGB zulasten des Verwenders gehen.", "Für den Streitfall geht die verbleibende Unklarheit zulasten des Verwenders.",
     clause,
     check("Mehrere vertretbare Bedeutungen", "Lassen Wortlaut, Zusammenhang und typischer Vertragszweck nach Ausschöpfung der Auslegung mindestens zwei ernsthaft vertretbare Ergebnisse offen?"),

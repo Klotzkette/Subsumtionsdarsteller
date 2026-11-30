@@ -257,14 +257,14 @@
     "norm": "§ 20 Abs. 1 ApBetrO",
     "law": "ApBetrO",
     "bereich": "Gesundheit und Beratung",
-    "schutz": "Die pharmazeutische Informations- und Beratungspflicht schützt die Kunden der Apotheke bei der Abgabe von Arzneimitteln.",
-    "grenze": "Welche Beratung erforderlich war und ob ihr Ausbleiben einen konkreten Schaden verursachte, entscheidet sich nach den Umständen. Der BGH behandelte die Pflicht im Zusammenhang mit grenzüberschreitendem Arzneimittelversand.",
+    "schutz": "Der BGH ordnete die pharmazeutische Informations- und Beratungspflicht in einem Wettbewerbsprozess als Marktverhaltensregelung ein (§ 4 Nr. 11 UWG a. F., heute § 3a UWG) und untersagte eine nur gegen Gebühr erreichbare Beratungs-Hotline einer Versandapotheke.",
+    "grenze": "Über einen Schadensersatzanspruch einzelner Apothekenkunden aus § 823 Abs. 2 BGB hat der BGH in diesem Urteil nicht entschieden. Ob § 20 Abs. 1 ApBetrO insoweit Schutzgesetz ist, welche Beratung erforderlich war und ob ihr Ausbleiben einen konkreten Schaden verursachte, ist gesondert zu klären.",
     "gericht": "BGH",
     "datum": "2012-07-19",
     "az": "I ZR 40/11",
     "url": "https://www.rechtsprechung-im-internet.de/jportal/?quelle=jlink&docid=KORE305412013&psml=bsjrsprod.psml&doc.part=L",
     "fundstelle": "Rn. 18 und 36",
-    "status": "anerkannt"
+    "status": "offen"
   },
   {
     "id": "vermg-rueckgabe",

@@ -39,6 +39,23 @@
   const hints = [...window.MERKMALSHILFEN].sort(
     (a, b) => b.match.length - a.match.length,
   );
+  const hintPatterns = new Map();
+  function hintPattern(h) {
+    if (!hintPatterns.has(h)) {
+      const letter = "[\\p{L}\\p{N}]";
+      const word =
+        h.match.toLocaleLowerCase("de").replace(/[.*+?^${}()|[\]\\]/g, "\\$&") +
+        "(?:e|en|n|s|es)?(?!" + letter + ")";
+      hintPatterns.set(
+        h,
+        new RegExp(
+          "(?<!" + letter + ")" + word + (h.wort ? "" : "|" + letter + word),
+          "u",
+        ),
+      );
+    }
+    return hintPatterns.get(h);
+  }
   const bgbDefenses = window.BGB_DEFENSES;
   function store() {
     try {
@@ -116,14 +133,18 @@
   let homeRules,
     caseRules,
     activeRule,
-    focusRule = false;
+    focusRule = false,
+    loadedOnce = false;
+  // The guided question-and-answer entry keeps its path in the fragment.
+  const wizardRoute = () => window.Wegweiser?.parse(location.hash) ?? null;
   function neutralStart() {
     return (
       directHomes.has(location.hash) ||
       Object.hasOwn(guideScreens, location.hash) ||
       ["#fallauswahl", "#relation", "#migration", "#pflege"].includes(
         location.hash,
-      )
+      ) ||
+      wizardRoute() !== null
     );
   }
   function selectRule(item) {
@@ -240,6 +261,7 @@
     topic,
     topicLabel,
     feeNote,
+    relation,
   }) {
     const target = frame(law, id, variant);
     const area = M.scope(law);
@@ -256,7 +278,9 @@
     fees.court = procedure || null;
     fees.open = mode === "both";
     store();
-    const dest = address([target]) + viewSuffix(mode, fees.court);
+    focusRule = true;
+    let dest = address([target]) + viewSuffix(mode, fees.court);
+    if (relation) dest += (dest.includes("?") ? "&" : "?") + "relation=1";
     if (location.hash === dest) load();
     else location.hash = dest;
   }
@@ -266,7 +290,10 @@
     $("case-workspace").hidden = active;
     $("semantic-home").hidden = !active;
     document.body.classList.toggle("at-home", active);
-    if (!active) return false;
+    if (!active) {
+      document.body.classList.remove("im-wegweiser");
+      return false;
+    }
     route = [];
     scope = "";
     document.title = "Fall beginnen · Subsumtionsdarsteller";
@@ -274,11 +301,42 @@
       $(area).setAttribute("aria-current", "false");
       $(area).href = areaHomes[area];
     }
+    const wizard = wizardRoute();
+    document.body.classList.toggle("im-wegweiser", !!wizard);
+    if (wizard) {
+      // Every answer is a link; the fragment carries the whole path.
+      homeRules = null;
+      document.title = "In Fragen zum Einstieg · Subsumtionsdarsteller";
+      const host = document.createElement("div");
+      host.className = "grundlagen-start wegweiser-seite";
+      $("semantic-home").replaceChildren(host);
+      const view = window.Wegweiser.mount(host, {
+        tokens: wizard,
+        onOpen: openSelection,
+      });
+      window.scrollTo(0, 0);
+      view.heading.focus({ preventScroll: true });
+      return true;
+    }
     if (window.GrundlagenWahl && directHomes.has(location.hash)) {
       document.title = "Rechtsgrundlage prüfen · Subsumtionsdarsteller";
       $("semantic-home").replaceChildren(
         $("grundlagen-vorlage").content.cloneNode(true),
       );
+      if (window.Wegweiser && ["", "#start"].includes(location.hash)) {
+        // The neutral start offers both ways: the area menu and the closed questions.
+        $("grundlagen-title").textContent = "Was möchten Sie prüfen?";
+        document.title = "Subsumtionsdarsteller · Einstieg";
+        for (const id of ["start-direkt-titel", "start-direkt-hilfe", "start-fragen"])
+          $(id).hidden = false;
+        $("more-wegweiser").hidden = true;
+        $("grundlagen-home").classList.add("start-zweiwege");
+        window.Wegweiser.mount($("wegweiser-start"), {
+          tokens: [],
+          embedded: true,
+          onOpen: openSelection,
+        });
+      }
       if (location.hash === "#normalfaelle") {
         $("grundlagen-title").textContent = "Normalfall aufblättern";
         document.title = "Normalfälle · Subsumtionsdarsteller";
@@ -305,6 +363,11 @@
         location.hash = "#start-" + area;
       },
       onManual: manual,
+      onHome() {
+        if (["#fallauswahl", "#relation"].includes(location.hash)) return false;
+        location.hash = "#start";
+        return true;
+      },
     });
     if (["#migration", "#pflege"].includes(location.hash)) {
       const topic = location.hash.slice(1);
@@ -617,6 +680,8 @@
     });
   }
   function load() {
+    const firstLoad = !loadedOnce;
+    loadedOnce = true;
     if (window.Relationsdialog?.isOpen()) window.Relationsdialog.close();
     if (
       document.documentElement.dataset.offline &&
@@ -630,7 +695,12 @@
     const previous = route;
     const next = parse();
     if (next === null) return;
-    route = next.length ? next : [frame("BGB", "433")];
+    // An unknown or mistyped address leads to the start page, not to an arbitrary provision.
+    if (!next.length) {
+      location.replace("#start");
+      return;
+    }
+    route = next;
     current = route.at(-1);
     const newScope = M.scope(route[0].law);
     if (scope !== newScope) {
@@ -672,9 +742,18 @@
     initGuide();
     updateCaseModules();
     showCareGrade();
-    if (focusRule) {
+    // A newly opened check or sub-check starts at its title; on a phone the check
+    // comes before the selection column, so the title has to be scrolled into view.
+    // The first load of a page keeps the browser's own focus and scroll position.
+    if (
+      focusRule ||
+      (!firstLoad && (!previous.length || route.length > previous.length))
+    ) {
       focusRule = false;
-      $("subject").querySelector("h1")?.focus();
+      $("subject").querySelector("h1")?.focus({ preventScroll: true });
+      $("subject").scrollIntoView({
+        block: matchMedia("(max-width: 710px)").matches ? "start" : "nearest",
+      });
     }
     if (
       (pendingRelation || viewOptions().relation === "1") &&
@@ -695,7 +774,7 @@
         anchor.scrollIntoView({ block: "center" });
         (anchor.matches("a")
           ? anchor
-          : anchor.querySelector("input:checked")
+          : anchor.querySelector("input:checked, select[data-answer], [data-branch]")
         )?.focus({ preventScroll: true });
       }
     }
@@ -941,12 +1020,13 @@
       })
       .join(" ");
     const label = node.label.toLocaleLowerCase("de");
+    // An explanation belongs to the whole word or to the head of a compound
+    // ("Tötungsvorsatz"), never to a syllable inside another word ("Verschulden").
+    const fits = (h) => !h.scope || h.scope === scope;
     const hint =
-      hints.find((h) => label === h.match.toLocaleLowerCase("de")) ||
+      hints.find((h) => fits(h) && label === h.match.toLocaleLowerCase("de")) ||
       hints.find(
-        (h) =>
-          h.match.length >= 5 &&
-          label.includes(h.match.toLocaleLowerCase("de")),
+        (h) => fits(h) && h.match.length >= 5 && hintPattern(h).test(label),
       );
     const original = (node.question || "").trim();
     // An open prompt such as "Wer hat wem angeboten?" belongs in the help.
@@ -1194,9 +1274,11 @@
     const law = current.law, id = current.id;
     const link = "#schutzzweck?gesetz=" + encodeURIComponent(law) + "&amp;norm=" + encodeURIComponent(id);
     if (law === "BGB" && id === "823")
-      return schema.schutzkatalog ? "" : '<p><a href="#schutzzweck">Individualschutz einer weiteren Vorschrift selbst prüfen</a></p>';
+      return schema.schutzkatalog ? "" : '<p><a href="#schutzgesetze">Schutzgesetz mit Fundstelle aus dem Katalog auswählen</a> · <a href="#schutzzweck">Individualschutz einer weiteren Vorschrift selbst prüfen</a></p>';
+    // A chain such as "§§ 10 ff., 43 GwG" belongs to every provision it names.
     const entries = (window.SCHUTZNORMEN || []).filter((e) =>
-      e.law === law && (e.normId || e.norm.match(/^(?:§+|Art\.)\s*(\d+[a-z]*)/)?.[1]) === id);
+      e.law === law &&
+      (e.normIds || [e.normId || e.norm.match(/^(?:§+|Art\.)\s*(\d+[a-z]*)/)?.[1]]).includes(id));
     const hits = entries.map((e) => '<li><a href="#schutzgesetze?fall=' + encodeURIComponent(e.id) +
       '">' + esc(e.norm) + '</a> · ' + esc(schutzStatus[e.status]) + '</li>');
     return '<details class="normalfall-schutz"><summary>Individualschutz nach § 823 Abs. 2 BGB</summary>' +
@@ -1271,7 +1353,13 @@
     state.step = Math.max(0, Math.min(step, stepCount() - 1));
     store();
     renderChecks();
-    if (focus) $("step-title")?.focus({ preventScroll: true });
+    if (focus) {
+      const title = $("step-title");
+      title?.focus({ preventScroll: true });
+      // A shorter next step must not leave answer buttons on screen without their question.
+      if (title && title.getBoundingClientRect().top < 0)
+        title.scrollIntoView({ block: "start" });
+    }
   }
   function bindTreeGroups(menus) {
     const groups = [
@@ -1319,7 +1407,9 @@
     const updateAncestors = (event) => {
       if (!event.target.dataset.answer) return;
       const parent = event.target.closest("[data-tree-group]");
-      Promise.resolve().then(() => {
+      // A microtask would run between the two handlers of a trusted event,
+      // before the document handler has stored the answer.
+      setTimeout(() => {
         for (
           let el = parent;
           el?.isConnected;
@@ -1419,6 +1509,16 @@
     id = current.id,
   ) {
     if (model.schutzzweck) return false;
+    // A path registered as a defence, classification or procedural question
+    // (claim: false) never gets counter-rights from the wording of its title.
+    const registered = window.GrundlagenWahl?.match(
+      law,
+      id,
+      models(law, id).indexOf(model),
+    );
+    // Einwendungen, Einreden und Wirksamkeitsfragen sind selbst Gegenrechte, keine Ansprüche.
+    if (registered?.claim === false || registered?.domain === "zivilfragen")
+      return false;
     if (law === "WEG" || law === "AGG")
       return !!window.Fallrelation?.isClaim(model, law, id);
     if (
@@ -1521,7 +1621,7 @@
       return [
         "no",
         "Diese Fallvariante trifft nicht zu",
-        "Eine tatsächliche Voraussetzung der gewählten Streitfrage liegt nach Ihrer Auswahl nicht vor.",
+        "Eine tatsächliche Voraussetzung der gewählten Fallvariante liegt nach Ihrer Auswahl nicht vor.",
       ];
     }
     if (value === "no")
@@ -1542,12 +1642,26 @@
       ) === "yes"
         ? base.text + " "
         : "";
-    if (value === "unknown")
+    if (value === "unknown") {
+      // A selected branch that ends without a decision explains why nothing is left to answer.
+      const openBranches = (node, key) => {
+        if (node.branches) {
+          const selected = M.chosenBranch(node, key, state.answers);
+          if (!selected) return [];
+          const { branch, prefix } = selected;
+          if (branch.outcome === "unknown" && branch.note) return [branch.note];
+          return (branch.checks || []).flatMap((n, i) => openBranches(n, prefix + i));
+        }
+        return (node.any || node.all || []).flatMap((n, i) => openBranches(n, key + "." + i));
+      };
+      const reasons = schema.checks.flatMap((node, i) => openBranches(node, "p" + i));
       return [
         "unknown",
         "Ergebnis liegt noch nicht vor.",
-        initialFinding + "Entscheidungserhebliche Merkmale sind offen.",
+        initialFinding +
+          (reasons.length ? reasons.join(" ") : "Entscheidungserhebliche Merkmale sind offen."),
       ];
+    }
     if (value === "disputed")
       return [
         "disputed",
@@ -1626,6 +1740,13 @@
   }
   function outcome() {
     const [tone, title, detail] = result();
+    // Phones show the status column at the end of the page; the strip keeps the result in view.
+    const strip = $("result-strip");
+    if (strip) {
+      strip.hidden = false;
+      strip.className = "result-strip " + tone;
+      $("strip-result").textContent = "Prüfstand: " + title;
+    }
     const counts = schema.checks.map((c, i) =>
       M.nodeStatus(c, "p" + i, state.answers),
     );
@@ -1818,6 +1939,9 @@
       setBranch(el);
     } else if (el.dataset.answer) {
       state.answers[el.dataset.answer] = el.value;
+      // The relation follows the answer given here instead of an older entry of its own.
+      if (state.relation?.facts?.[el.dataset.answer])
+        delete state.relation.facts[el.dataset.answer].allegation;
       if (el.value === "unknown") {
         const help = el.closest(".click-row")?.querySelector(".help");
         if (help) help.open = true;
@@ -1964,6 +2088,11 @@
   });
   function openRelation(trigger) {
     if (neutralStart()) {
+      // On the wizard's result page the relation of the selected check is meant.
+      if (wizardRoute() !== null && $("wegweiser-relation")) {
+        $("wegweiser-relation").click();
+        return;
+      }
       if (directHomes.has(location.hash) && homeRules) {
         const chosen = homeRules.selection();
         if (chosen) {
@@ -2000,6 +2129,7 @@
               location.hash = "#start-" + area;
             },
           });
+          window.SemantikStart.reset(host);
           chooser.resumeFrom($("semantic-home"));
           return () => {
             if (neutralStart()) semanticHome?.resumeFrom(host);
@@ -2153,7 +2283,7 @@
     });
   }
   if (window.Fallrelation) {
-    for (const id of ["show-relation", "result-relation"])
+    for (const id of ["show-relation", "result-relation", "strip-relation"])
       $(id).onclick = () => openRelation($(id));
   }
   window.addEventListener("hashchange", load);

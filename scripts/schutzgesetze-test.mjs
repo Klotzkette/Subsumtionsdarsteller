@@ -55,7 +55,7 @@ for (const entry of catalogue) {
   assert.equal(branch.source[1], entry.url);
   if (hasDecision) {
     for (const field of ["gericht", "datum", "az", "fundstelle"])
-      assert.ok(branch.source[0].includes(entry[field]));
+      assert.ok(branch.source[0].includes(field === "datum" ? entry.datum.split("-").reverse().join(".") : entry[field]));
   } else {
     assert.ok(branch.source[0].startsWith("Gesetzestext"));
   }

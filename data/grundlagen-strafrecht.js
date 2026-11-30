@@ -389,7 +389,7 @@
   add(
     "263",
     fraudTitle,
-    "Beruht die Vermögensminderung auf der Entscheidung einer getäuschten Person oder auf einem automatisierten Vorgang?",
+    "Die Person könnte den Tatbestand des Betrugs nach § 263 Abs. 1 StGB oder, bei einem automatisierten Vorgang, des Computerbetrugs nach § 263a Abs. 1 StGB verwirklicht haben.",
     "Die Angaben tragen den gewählten Vermögenstatbestand.",
     [
       choose(

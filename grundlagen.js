@@ -143,6 +143,8 @@
           ["Formmangel", "BGB", "125"],
           ["Irrtumsanfechtung", "BGB", "119"],
           ["Täuschung oder Drohung", "BGB", "123"],
+          ["Testament anfechten wegen Irrtums", "BGB", "2078", "Anfechtbarkeit wegen Irrtums"],
+          ["Testament anfechten wegen Übergehung eines Pflichtteilsberechtigten", "BGB", "2079", "Übergehung eines Pflichtteilsberechtigten"],
         ]),
         fromChoices("Allgemeine Geschäftsbedingungen", [
           ["Einbeziehung", "BGB", "305"],

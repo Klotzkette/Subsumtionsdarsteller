@@ -6,6 +6,8 @@
     active,
     printDetails = [];
   let quick;
+  // Number of history steps this module triggered itself and must not react to.
+  let ownSteps = 0;
   function finish() {
     if (!active) return;
     const old = active;
@@ -13,6 +15,11 @@
     old.cleanup?.();
     old.onClose?.();
     if (old.trigger?.isConnected) old.trigger.focus({ preventScroll: true });
+  }
+  function mark() {
+    try {
+      history.pushState({ relationsdialog: true }, "");
+    } catch {}
   }
   function preparePrint() {
     if (!dialog?.open) return;
@@ -42,6 +49,17 @@
     dialog.addEventListener("close", () => {
       if (!dialog.open) finish();
     });
+    window.addEventListener("popstate", () => {
+      if (ownSteps) {
+        ownSteps--;
+        if (!ownSteps && dialog.open && !history.state?.relationsdialog) mark();
+        return;
+      }
+      if (dialog.open) {
+        dialog.close();
+        finish();
+      }
+    });
     window.addEventListener("beforeprint", preparePrint);
     window.addEventListener("afterprint", endPrint);
   }
@@ -63,7 +81,12 @@
     active = { trigger: opener, onClose };
     title.textContent = caption;
     content.replaceChildren();
-    if (!dialog.open) dialog.showModal();
+    if (!dialog.open) {
+      dialog.showModal();
+      // Browser back closes the relation instead of leaving the check. While a
+      // step back of our own is still pending, the entry is added once it has arrived.
+      if (!ownSteps) mark();
+    }
     const cleanup = render(content);
     if (typeof cleanup === "function") active.cleanup = cleanup;
     dialog.scrollTop = 0;
@@ -72,6 +95,10 @@
   function close() {
     if (dialog?.open) dialog.close();
     finish();
+    if (history.state?.relationsdialog) {
+      ownSteps++;
+      history.back();
+    }
   }
   // Keep the relation within reach when the original controls are scrolled away.
   function installShortcut() {
@@ -88,7 +115,7 @@
       frame = 0;
       const visible = [
         ...document.querySelectorAll(
-          '#show-relation,#result-relation,[data-action="relation"],#court-relation,#process-relation,#comparison-relation',
+          '#show-relation,#result-relation,#strip-relation,[data-action="relation"],#court-relation,#process-relation,#comparison-relation',
         ),
       ]
         .map((button) => ({ button, rect: button.getBoundingClientRect() }))
@@ -100,7 +127,12 @@
       target = visible.sort(
         (a, b) => Math.abs(a.rect.top - h / 2) - Math.abs(b.rect.top - h / 2),
       )[0]?.button;
-      quick.hidden = !target || window.scrollY < 100 || inView;
+      // On the start pages the button would only cover answers of the question flow.
+      quick.hidden =
+        !target ||
+        window.scrollY < 100 ||
+        inView ||
+        document.body.classList.contains("at-home");
     }
     function schedule() {
       if (!frame) frame = requestAnimationFrame(measure);

@@ -17,6 +17,7 @@
     az,
     url,
     fundstelle,
+    status = "anerkannt",
   ) {
     catalogue.push({
       norm,
@@ -30,14 +31,14 @@
       az,
       url,
       fundstelle,
-      status: "anerkannt",
+      status,
     });
   }
   add(
     "§ 1134 Abs. 1 i. V. m. § 1192 Abs. 1 BGB",
     "BGB",
     "bgb-1134-gefaehrdung",
-    "Grundpfandrechte",
+    "Besitz, Bau und Grundstücke",
     "Der Grundschuldgläubiger ist gegen Verschlechterungen des belasteten Grundstücks geschützt, die die Sicherheit seines Rechts gefährden. Das Verbot erfasst auch Dritte, die das Grundstück im Auftrag des Eigentümers abbauen oder umgestalten.",
     "Der Eigentümer kann den Eingriff nicht für den Grundpfandgläubiger erlauben. Für den einzelnen Gläubiger ist die Gefährdung seines konkret belasteten Grundstücks festzustellen.",
     "BGH",
@@ -73,7 +74,7 @@
     "Leitsätze 1a und 1b, Rn. 12, 17–22",
   );
   add(
-    "§ 1004 Abs. 1 Satz 2 BGB · drohender Wasserzufluss",
+    "§ 1004 Abs. 1 Satz 2 BGB (drohender Wasserzufluss)",
     "BGB",
     "bgb-1004-wasserzufluss",
     "Bauen und Nachbarschaft",
@@ -164,23 +165,25 @@
     "Leitsätze 1–3, Rn. 38–47",
   );
   add(
-    "§ 305 Abs. 1 Nr. 1 InsO · Befugnis zur Schuldnerberatung",
+    "§ 305 Abs. 1 Nr. 1 InsO (Befugnis zur Schuldnerberatung)",
     "InsO",
     "inso-305-schuldnerberatung-befugnis",
-    "Insolvenz und Schuldnerberatung",
+    "Wirtschaft · Rechtsdienstleistungen",
     "Das OLG zählt einen Schuldner, der Beratung zur außergerichtlichen Schuldenbereinigung sucht, zum geschützten Personenkreis, wenn die Beratung ohne die erforderliche Befugnis erfolgt.",
-    "Die Beratungsstelle war anerkannt. Für Fehler ihres befugten Vorstands begründete diese Vorschrift deshalb keine persönliche deliktische Haftung. Für den Beratungsfehler haftete im entschiedenen Fall der Verein aus dem Beratungsverhältnis.",
+    "Die Beratungsstelle war anerkannt. Für Fehler ihres befugten Vorstands begründete diese Vorschrift deshalb keine persönliche deliktische Haftung. Für den Beratungsfehler haftete im entschiedenen Fall der Verein aus dem Beratungsverhältnis. § 305 Abs. 1 Nr. 1 InsO bestimmt, wer als geeignete Stelle befugt ist; ein Verbot unbefugter Rechtsdienstleistung enthält § 3 RDG.",
     "OLG Brandenburg",
     "2019-11-13",
     "4 U 38/19",
     "https://gerichtsentscheidungen.brandenburg.de/gerichtsentscheidung/15653",
     "Entscheidungsgründe II B 2 zum Anspruch gegen den Vereinsvorstand",
+    // Die Vorschrift richtet sich an den Schuldner und die Länder; ein Verbot enthält § 3 RDG.
+    "offen",
   );
   add(
-    "Art. 1 § 1 Abs. 1 Satz 2 Nr. 2 RBerG a. F. · Versicherungsberatung",
+    "Art. 1 § 1 Abs. 1 Satz 2 Nr. 2 RBerG a. F. (Versicherungsberatung)",
     "RBerG",
     "rberg-versicherung-beratung-alt",
-    "Versicherung und Beratung",
+    "Wirtschaft · Rechtsdienstleistungen",
     "Nach dem früheren Rechtsberatungsgesetz war die Versicherungsnehmerin vor Vermögensnachteilen durch unerlaubte geschäftsmäßige Beratung über die Änderung ihrer Lebensversicherung geschützt. Das OLG stellte die Ersatzpflicht für Schäden aus der empfohlenen Beitragsfreistellung fest.",
     "Die Änderung einer schon bestehenden Police eines fremden Versicherers gehörte für den beklagten Vermittler nicht als bloße Nebenleistung zu seinem erlaubten Geschäft. Auf Beratungen nach Außerkrafttreten des RBerG ist die seinerzeit geltende Erlaubnisregelung nicht anzuwenden.",
     "OLG Nürnberg",
