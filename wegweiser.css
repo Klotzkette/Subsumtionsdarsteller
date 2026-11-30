@@ -33,8 +33,9 @@
   font: 400 0.8rem/1.5 var(--sans, system-ui, sans-serif);
   text-align: center;
 }
-body.show-costs > .projekt-fuss,
-body.show-detail > .projekt-fuss { display: none; }
+/* The embedded cost and detail pages of the offline file fill the window on their own. */
+body.show-costs > :is(.projekt-fuss, .projekt-hinweis),
+body.show-detail > :is(.projekt-fuss, .projekt-hinweis) { display: none !important; }
 
 .start-wege { display: grid; gap: 1.4rem; }
 .start-weg h2,

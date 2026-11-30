@@ -685,7 +685,7 @@
     if (window.Relationsdialog?.isOpen()) window.Relationsdialog.close();
     if (
       document.documentElement.dataset.offline &&
-      /^#(?:kosten|detail)(?:\/|$)/.test(location.hash)
+      /^#(?:kosten(?:\/gericht(?:-[a-z]+)?)?|detail(?:\/.*)?)$/.test(location.hash)
     )
       return;
     if (renderHome()) {
@@ -760,6 +760,15 @@
       window.Fallrelation
     ) {
       pendingRelation = false;
+      // "relation=1" asks for the relation once and does not stay in the address;
+      // otherwise the dialog would come back on reload and on browser back.
+      if (viewOptions().relation === "1") {
+        const [base, query] = location.hash.split("?");
+        const rest = new URLSearchParams(query);
+        rest.delete("relation");
+        const kept = rest.toString();
+        history.replaceState(history.state, "", base + (kept ? "?" + kept : ""));
+      }
       openRelation($("show-relation"));
     }
     window.Gebuehrentabellen?.show($("fee-register"), current.law, norm);
