@@ -8,6 +8,18 @@
   let quick;
   // Number of history steps this module triggered itself and must not react to.
   let ownSteps = 0;
+  // The dialog gets a history entry of its own, so that browser back closes it.
+  // Inside a frame (offline bundle) the frame's state says nothing about the
+  // position in the joint history; there the history stays untouched.
+  const framed = (() => {
+    try {
+      return window.top !== window;
+    } catch {
+      return true;
+    }
+  })();
+  // True while the current history entry is the one added for the dialog.
+  const ownsEntry = () => !framed && Boolean(history.state?.relationsdialog);
   function finish() {
     if (!active) return;
     const old = active;
@@ -17,6 +29,7 @@
     if (old.trigger?.isConnected) old.trigger.focus({ preventScroll: true });
   }
   function mark() {
+    if (framed || ownsEntry()) return;
     try {
       history.pushState({ relationsdialog: true }, "");
     } catch {}
@@ -40,19 +53,20 @@
     document.body.append(dialog);
     title = dialog.querySelector("h2");
     content = dialog.querySelector(".rd-content");
-    dialog.querySelector("[data-close]").onclick = close;
+    dialog.querySelector("[data-close]").onclick = dismiss;
     dialog.querySelector("[data-print]").onclick = () => window.print();
     dialog.addEventListener("cancel", (event) => {
       event.preventDefault();
-      close();
+      dismiss();
     });
     dialog.addEventListener("close", () => {
       if (!dialog.open) finish();
     });
     window.addEventListener("popstate", () => {
+      if (framed) return;
       if (ownSteps) {
         ownSteps--;
-        if (!ownSteps && dialog.open && !history.state?.relationsdialog) mark();
+        if (!ownSteps && dialog.open) mark();
         return;
       }
       if (dialog.open) {
@@ -92,10 +106,17 @@
     dialog.scrollTop = 0;
     title.focus({ preventScroll: true });
   }
+  // Closing by the program precedes or follows a navigation of the caller.
+  // The history stays as it is; a step back here would undo that navigation.
   function close() {
     if (dialog?.open) dialog.close();
     finish();
-    if (history.state?.relationsdialog) {
+  }
+  // Closing by the user (button, Escape) also removes the dialog's history entry.
+  function dismiss() {
+    const wasOpen = Boolean(dialog?.open);
+    close();
+    if (wasOpen && ownsEntry()) {
       ownSteps++;
       history.back();
     }
@@ -158,5 +179,11 @@
       });
     else installShortcut();
   }
-  window.Relationsdialog = { open, close, isOpen: () => Boolean(dialog?.open) };
+  window.Relationsdialog = {
+    open,
+    close,
+    dismiss,
+    ownsEntry,
+    isOpen: () => Boolean(dialog?.open),
+  };
 })();
