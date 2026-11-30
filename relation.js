@@ -424,11 +424,11 @@
       item.append(grid);
       return item;
     }
-    function sourceList(profile) {
-      const sources = (profile.sources || []).filter((s) => safeUrl(s.url));
+    function sourceList(items, title) {
+      const sources = (items || []).filter((s) => safeUrl(s.url));
       if (!sources.length) return null;
       const group = el("div", undefined, "rel-sources");
-      group.append(el("h4", "Rechtsgrundlagen des Verfahrens"));
+      group.append(el("h4", title));
       for (const item of sources) {
         const anchor = el("a", item.label);
         anchor.href = safeUrl(item.url);
@@ -442,6 +442,7 @@
       if (
         !profile.stations?.length &&
         !profile.sources?.length &&
+        !options.schema?.sources?.length &&
         !profile.summary
       )
         return null;
@@ -465,8 +466,10 @@
         if (stage.hint) point.append(el("p", stage.hint, "rel-help"));
         group.append(point);
       }
-      const links = sourceList(profile);
+      const links = sourceList(profile.sources, "Rechtsgrundlagen des Verfahrens");
       if (links) group.append(links);
+      const ruleSources = sourceList(options.schema?.sources, "Quellen zum gewählten Prüfpfad");
+      if (ruleSources) group.append(ruleSources);
       return group;
     }
     function proofRows(result) {

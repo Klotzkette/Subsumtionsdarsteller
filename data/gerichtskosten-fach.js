@@ -488,6 +488,14 @@
               ),
             ]
           : []),
+        ...(court === "vg"
+          ? [
+              opt(
+                "asylFree",
+                "Asylrechtliche Gerichtskostenfreiheit nach § 83b AsylG festgestellt",
+              ),
+            ]
+          : []),
         opt(
           "yes",
           "Andere einschlägige gesetzliche Kostenbefreiung festgestellt",
@@ -501,6 +509,13 @@
           : "Persönliche und sachliche Befreiungen prüfen, insbesondere § 2 GKG. Bei der SGG-Pauschgebühr gilt § 2 GKG über § 184 Abs. 3 SGG entsprechend.",
     );
     if (!exempt) return pending();
+    if (exempt === "asylFree")
+      return fixed(
+        0,
+        "§ 83b AsylG",
+        "Für die bezeichnete Streitigkeit nach dem AsylG werden weder Gerichtsgebühren noch gerichtliche Auslagen erhoben. Bei Rechtsbehelfen gegen bestimmte Einreise- und Aufenthaltsverbote des Bundesamts auch § 83c AsylG prüfen. Anwaltsvergütung und Kostenerstattung sind gesondert zu prüfen. Für den anwaltlichen Gegenstandswert im gerichtlichen Asylverfahren gilt § 30 RVG.",
+        "https://www.gesetze-im-internet.de/asylvfg_1992/__83b.html",
+      );
     if (exempt === "arbFree")
       return fixed(
         0,

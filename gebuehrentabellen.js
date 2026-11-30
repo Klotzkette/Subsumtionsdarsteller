@@ -44,6 +44,24 @@
   }
   function show(container, law, norm) {
     container.replaceChildren();
+    const specimens = (norm.figures || []).filter(figure => figure.url);
+    if (specimens.length) {
+      const folder = element("details");
+      folder.className = "fee-tables";
+      folder.append(element("summary", "Amtliche Muster im Original öffnen"));
+      const list = element("ul");
+      for (const specimen of specimens) {
+        const li = element("li");
+        const link = element("a", specimen.text);
+        link.href = specimen.url;
+        link.target = "_blank";
+        link.rel = "noreferrer";
+        li.append(link);
+        list.append(li);
+      }
+      folder.append(list);
+      container.append(folder);
+    }
     if (!norm.tables?.length) return;
     const tables = norm.tables;
     const directory = element("details");

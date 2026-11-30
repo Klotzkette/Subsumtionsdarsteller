@@ -24,6 +24,18 @@
     GNotKG: "gnotkg",
     RVG: "rvg",
     KSchG: "kschg",
+    AsylG: "asylvfg_1992",
+    AufenthG: "aufenthg_2004",
+    "FreizügG/EU": "freiz_gg_eu_2004",
+    AsylbLG: "asylblg",
+    StAG: "stag",
+    "SGB XI": "sgb_11",
+    "SGB X": "sgb_10",
+    "SGB XII": "sgb_12",
+    VVG: "vvg_2008",
+    "SGB V": "sgb_5",
+    AZRG: "azrg",
+    PflBG: "pflbg",
   };
   function refs(law, ...ids) {
     return ids.map((id) => ({
@@ -1032,6 +1044,547 @@
     "Eine einzelne Zustellungs- oder Zulässigkeitsfrage wird unabhängig von der Begründetheit des Anspruchs geprüft.",
   );
 
+  const verfahrensVO = {
+    label: "Verordnung (EU) 2024/1348 · Asylverfahren",
+    url: "https://eur-lex.europa.eu/eli/reg/2024/1348/oj/deu",
+  };
+  const managementVO = {
+    label: "Verordnung (EU) 2024/1351 · Zuständigkeit und Überstellung",
+    url: "https://eur-lex.europa.eu/eli/reg/2024/1351/oj/deu",
+  };
+  const asylZeit = station(
+    "standard",
+    "Welche Fassung gilt?",
+    "Wann wurde der Antrag gestellt, registriert und eingereicht? Geht es um den Entzug eines Schutzstatus?",
+    "Die verfahrensrechtliche Überleitung richtet sich nach Art. 79 Abs. 3 der Verordnung (EU) 2024/1348 und § 87e AsylG. Für die Zuständigkeit den Zeitpunkt der Registrierung nach Art. 84 der Verordnung (EU) 2024/1351 prüfen.",
+  );
+  add(
+    "aufenthaltsbehoerde",
+    "administrative",
+    "Aufenthalt und Freizügigkeit · Verwaltungsverfahren",
+    "Die zuständige Stelle prüft Aufenthaltszweck, Rechtsstellung und die Voraussetzungen der konkreten Entscheidung. Bei Visum, Inlandsantrag und unionsrechtlicher Freizügigkeit gelten unterschiedliche Verfahrenswege.",
+    [
+      station(
+        "matter",
+        "Begehren und Zuständigkeit",
+        "Was wird bei welcher Stelle beantragt oder überprüft?",
+        "Aufenthaltsort und bisherigen Status klären. Auslandsvertretung und Ausländerbehörde haben unterschiedliche Aufgaben. Das unionsrechtliche Aufenthaltsrecht kann kraft Gesetzes bestehen.",
+      ),
+      station(
+        "record",
+        "Urkunden und Sachvortrag",
+        "Welche Tatsachen belegen Identität, zeitlichen Verlauf, Familienverhältnis oder Erwerbstätigkeit?",
+        "Dokumente, erkennbare Lücken, abweichende Angaben und besondere Mitwirkungspflichten getrennt erfassen.",
+      ),
+      investigate,
+      station(
+        "finding",
+        "Entscheidung über den Aufenthalt",
+        "Welche Rechtsfolge kommt nach den festgestellten Voraussetzungen in Betracht?",
+        "Gebundene Entscheidung, Regelvoraussetzung, Ausnahme und Ermessen auseinanderhalten. Rechtsbehelfe erst anhand der konkreten Maßnahme und des Verfahrensstands prüfen.",
+      ),
+    ],
+    [...refs("AufenthG", 5, 71, 81, 82), ...refs("FreizügG/EU", 2, 5)],
+    "Ein Familienangehöriger beantragt bei der deutschen Auslandsvertretung ein Visum zum Nachzug.",
+  );
+  add(
+    "einbuergerung",
+    "administrative",
+    "Staatsangehörigkeit · Verwaltungsverfahren",
+    "Die Staatsangehörigkeitsbehörde prüft den konkret geltend gemachten Erwerbs-, Feststellungs- oder Verlusttatbestand. Für eine Einbürgerung sind Anspruch, etwaige Ausnahmen und Ausschlussgründe einzeln zu prüfen.",
+    [
+      station(
+        "matter",
+        "Anliegen und maßgeblicher Zeitpunkt",
+        "Soll eine bestehende Staatsangehörigkeit festgestellt oder eine Einbürgerung erteilt werden?",
+        "Einen früheren Erwerb oder Verlust anhand des jeweils maßgeblichen Rechts beurteilen.",
+      ),
+      station(
+        "record",
+        "Status und Nachweise",
+        "Welche Angaben zur Person, zu Aufenthaltszeiten oder zur Abstammung sind belegt?",
+        "Widersprüche in Urkunden und noch zu prüfende Ausnahmetatbestände festhalten.",
+      ),
+      investigate,
+      authoritiesFinding,
+    ],
+    refs("StAG", 4, 8, 10, 11, 16, 30),
+    "Eine Person beantragt nach langjährigem rechtmäßigen gewöhnlichen Aufenthalt die Einbürgerung.",
+  );
+  add(
+    "asyl-behoerde",
+    "administrative",
+    "Internationaler Schutz · Asylverfahren",
+    "Das Bundesamt prüft den Schutzantrag nach dem einschlägigen Verfahrensregime. Zuständigkeit, Zulässigkeit, materielle Schutzgründe und nationale Abschiebungsverbote haben eigene Voraussetzungen.",
+    [
+      station(
+        "matter",
+        "Schutzbegehren und Verfahrensstand",
+        "Liegt ein Erst-, Folge- oder Überstellungsverfahren oder die Überprüfung eines Schutzstatus vor?",
+        "Gegenstand, zuständige Behörde, betroffene Personen und bisherige Entscheidungen erfassen.",
+      ),
+      asylZeit,
+      station(
+        "record",
+        "Anhörung und Schutzgründe",
+        "Welche individuellen Angaben, Urkunden und aktuellen Herkunftslandinformationen liegen vor?",
+        "Durchgeführte Anhörung, besondere Verfahrensbedürfnisse und ergänzenden Vortrag festhalten. Widersprüche bedürfen einer nachvollziehbaren Würdigung.",
+      ),
+      investigate,
+      authoritiesFinding,
+    ],
+    [
+      ...refs("AsylG", 5, 13, "13a", 14, 25, 31, "87e"),
+      verfahrensVO,
+      managementVO,
+    ],
+    "Eine Person beantragt internationalen Schutz und schildert individuelle Verfolgung.",
+  );
+  add(
+    "asyl-gericht",
+    "investigation",
+    "Verwaltungsgericht · asylrechtliche Hauptsache",
+    "Das Gericht prüft den tatsächlich angegriffenen Teil der Entscheidung. Für Entscheidungen nach dem AsylG entfällt das Widerspruchsverfahren. Klagefrist, Prüfungsumfang und maßgebliche Sach- und Rechtslage richten sich nach der anwendbaren Fassung.",
+    [
+      station(
+        "matter",
+        "Streitgegenstand und Rechtsschutz",
+        "Welche Regelung des Bescheids greift die Person mit welchem Antrag an?",
+        "Zustellung bzw. Bekanntgabe, Belehrung, Frist und gegebenenfalls getrennte Anträge zum vorläufigen Rechtsschutz prüfen.",
+      ),
+      asylZeit,
+      station(
+        "record",
+        "Akte und Vortrag",
+        "Was ist im Bescheid festgestellt und welche Angaben oder Umstände sind neu oder streitig?",
+        "Anhörungsniederschrift, individuelle Nachweise und aktuelle Erkenntnisquellen einordnen.",
+      ),
+      investigate,
+      authoritiesFinding,
+    ],
+    [
+      ...refs("AsylG", 11, 74, 75, 77, "83b", "87e"),
+      ...refs("VwGO", 86, 108),
+      verfahrensVO,
+      managementVO,
+    ],
+    "Ein abgelehnter Schutzantrag soll gerichtlich überprüft werden.",
+  );
+  add(
+    "asyl-eil",
+    "interim",
+    "Verwaltungsgericht · asylrechtlicher Eilrechtsschutz",
+    "Der statthafte Eilantrag und die Wirkung einer Klage richten sich nach der konkreten Entscheidung und dem anwendbaren Recht. Überstellungsentscheidung und Ablehnung des Schutzantrags gesondert einordnen.",
+    [
+      station(
+        "matter",
+        "Maßnahme und aufschiebende Wirkung",
+        "Welche Regelung ist vollziehbar und welcher vorläufige Schutz wird begehrt?",
+        "Recht zum Verbleib, aufschiebende Wirkung kraft Gesetzes, erforderlichen Antrag und seine besondere Frist getrennt prüfen.",
+      ),
+      asylZeit,
+      station(
+        "record",
+        "Eilvortrag und Akte",
+        "Welche konkreten Umstände werden gegen einen Vollzug vor der Hauptsacheentscheidung vorgebracht?",
+        "Zustellung, Vollzugsstand, drohende Folgen und verfügbare Belege erfassen.",
+      ),
+      station(
+        "investigation",
+        "Vorläufiger Prüfungsmaßstab",
+        "Welchen Prüfungsmaßstab verlangt die einschlägige Norm in dieser Entscheidungsart?",
+        "Spezialregelungen und die Verfahrensgarantien des anwendbaren Unionsrechts einbeziehen. Eine pauschale Wochenfrist oder einheitliche Interessenabwägung trägt nicht alle Fälle.",
+      ),
+      authoritiesFinding,
+    ],
+    [
+      ...refs("AsylG", "34a", 36, 74, 75, "83b", "87e"),
+      ...refs("VwGO", 80),
+      verfahrensVO,
+      managementVO,
+    ],
+    "Gegen eine unmittelbar vollziehbare Entscheidung wird gerichtlicher Schutz vor der Überstellung begehrt.",
+  );
+  add(
+    "asyl-leistungen",
+    "administrative",
+    "Asylbewerberleistungen · Leistungsbehörde",
+    "Die nach Landesrecht zuständige Stelle prüft den Zugang zu den Leistungen und den konkreten Bedarf. Streitigkeiten in Angelegenheiten des AsylbLG gehören vor die Sozialgerichte.",
+    [
+      station(
+        "matter",
+        "Beantragte Leistung",
+        "Welche Leistung ist für welchen Zeitraum und welche Person beantragt?",
+        "Aufenthaltsstatus, tatsächlichen Aufenthalt, zuständige Behörde und gegebenenfalls bisherige Leistungsentscheidung erfassen.",
+      ),
+      station(
+        "record",
+        "Bedarf, Mittel und Mitwirkung",
+        "Welche Tatsachen zu Bedarf, vorhandenen Mitteln und vorrangigen Leistungen sind belegt?",
+        "Die konkreten Verweise des § 9 AsylbLG auf das Sozialgesetzbuch beachten.",
+      ),
+      investigate,
+      authoritiesFinding,
+    ],
+    [
+      ...refs("AsylbLG", 1, 3, 4, 6, 9, 10, "10a"),
+      ...refs("SGG", 51, 78, "86b", 183),
+    ],
+    "Die Leistungsbehörde lehnt die Übernahme einer konkret benötigten Leistung ab.",
+  );
+  add(
+    "pflege-pruefung",
+    "material",
+    "Pflegegrad und Pflegeleistungen · Versicherungsweg klären",
+    "Für den Pflegegrad sind die gesundheitlich bedingten Beeinträchtigungen der Selbständigkeit oder Fähigkeiten in den gesetzlich bestimmten Bereichen maßgeblich. Für eine konkrete Leistung kommen abhängig vom Träger weitere Voraussetzungen hinzu.",
+    [
+      station(
+        "matter",
+        "Betroffene Person und Versicherungsweg",
+        "Geht es um soziale Pflegeversicherung, private Pflegepflichtversicherung oder Hilfe zur Pflege?",
+        "Versicherungsnachweis, Antrag und bisherige Leistungsentscheidung zuordnen.",
+      ),
+      station(
+        "record",
+        "Alltag und Unterstützungsbedarf",
+        "Welche konkreten Verrichtungen gelingen selbständig und wobei wird personelle Hilfe benötigt?",
+        "Dauerprognose und Auswirkungen im Alltag erfassen. Bei Kindern den gesetzlich vorgesehenen Vergleich mit altersentsprechend entwickelten Kindern beachten.",
+      ),
+      station(
+        "investigation",
+        "Begutachtung und Zuordnung",
+        "Welche gesetzlich bewerteten Einzelkriterien, gewichteten Module und Sonderregeln sind belegt?",
+        "Diagnosen, tatsächlich benötigte Hilfe und Einordnung im Begutachtungsinstrument getrennt prüfen. Ein Pflegegrad setzt eine nachvollziehbare Gesamtbewertung voraus.",
+      ),
+      station(
+        "finding",
+        "Pflegegrad oder konkrete Leistung",
+        "Ist nur die Einstufung zu prüfen oder sind bereits die Voraussetzungen der beantragten Leistung geklärt?",
+        "Stichtag, beantragte Leistungsart, Leistungsumfang und gegebenenfalls noch ungedeckten Bedarf einer anderen Leistung getrennt ausweisen.",
+      ),
+    ],
+    refs("SGB XI", 14, 15, 18, "18a", "18b", 23, 33, 36, 37, 38),
+    "Die Familie kennt die täglichen Hilfen, aber noch keinen festgestellten Pflegegrad.",
+  );
+  add(
+    "pflegekasse",
+    "administrative",
+    "Soziale Pflegeversicherung · Pflegekasse",
+    "Über den Leistungsantrag entscheidet die Pflegekasse. Das Gutachten liefert medizinisch-pflegerische Feststellungen. Die Verträge der privaten Pflegepflichtversicherung haben einen eigenen Prüfweg.",
+    [
+      station(
+        "matter",
+        "Antrag und Leistungszeitraum",
+        "Welche versicherte Person verlangt welche Leistung ab wann?",
+        "Versicherungszuordnung, Vorversicherungszeit, Antrag und gegebenenfalls Pflegegrad oder vorhandenen Bescheid festhalten.",
+      ),
+      station(
+        "record",
+        "Gutachten und Angaben im Alltag",
+        "Welche tatsächlichen Einschränkungen nennt das Gutachten und welche zusätzlichen Angaben liegen vor?",
+        "Beobachtungszeitraum und Unterschiede zwischen Eigenbericht, Angehörigenbericht und Gutachten prüfen.",
+      ),
+      investigate,
+      station(
+        "finding",
+        "Bescheid der Pflegekasse",
+        "Welche Leistung kommt ab welchem Zeitpunkt in Betracht und was muss noch geklärt werden?",
+        "Antragsbearbeitung, Verwaltungsentscheidung und Rechtsbehelfsbelehrung unterscheiden.",
+      ),
+    ],
+    [
+      ...refs("SGB XI", 14, 15, 18, "18a", "18c", 33, 46),
+      ...refs("SGB X", 20, 35, 36),
+    ],
+    "Eine gesetzlich versicherte Person beantragt Pflegegeld bei der Pflegekasse.",
+  );
+  add(
+    "pflege-privat",
+    "review",
+    "Private Pflegepflichtversicherung · Leistungsanspruch",
+    "Für den privaten Pflichtversicherungsvertrag gelten die gesetzlichen Vorgaben des SGB XI und die Versicherungsbedingungen. Leistungsverlangen und Mitteilung des Unternehmens sind privatrechtlich. Streitigkeiten über die private Pflegepflichtversicherung gehören vor die Sozialgerichte.",
+    [
+      station(
+        "matter",
+        "Versicherungsvertrag und Anspruch",
+        "Beruht das Begehren auf der privaten Pflegepflichtversicherung oder auf einem gesonderten Zusatzvertrag?",
+        "Tarif, Versicherungsnachweis, versicherte Person, Leistungsantrag und Zeitraum erfassen. Die gerichtliche Zuordnung richtet sich nach dem konkreten Vertrag.",
+      ),
+      station(
+        "record",
+        "Leistungsmitteilung und Gutachten",
+        "Was hat der Versicherer gezahlt oder abgelehnt und welche Tatsachen tragen die abweichende Einschätzung?",
+        "Eine Leistungsmitteilung des privaten Versicherers löst kein förmliches Widerspruchsverfahren gegen einen Verwaltungsakt aus.",
+      ),
+      investigate,
+      station(
+        "finding",
+        "Vertraglicher Leistungsanspruch",
+        "Welcher vertragliche Anspruch käme nach den gesetzlichen Vorgaben im geprüften Umfang in Betracht?",
+        "Für eine Klage auf Leistungen aus der Pflichtversicherung § 51 Abs. 2 Satz 2 und § 54 Abs. 5 SGG prüfen. Bei reinen Pflegezusatzversicherungen ist der Zivilrechtsweg gesondert zu prüfen.",
+      ),
+    ],
+    [
+      ...refs("SGB XI", 14, 15, 23, 110),
+      ...refs("SGG", 51, 54, 183),
+      ...refs("VVG", 192),
+    ],
+    "Ein privater Pflegepflichtversicherer lehnt nach der Begutachtung eine höhere Leistung ab.",
+  );
+  add(
+    "pflege-widerspruch",
+    "review",
+    "Pflegekasse · Widerspruch gegen den Bescheid",
+    "Das Vorverfahren betrifft den angefochtenen Verwaltungsakt der Pflegekasse. Für ein höheres Pflegegeld können Pflegegrad, Leistungsart und Zeitraum unterschiedlich streitig sein.",
+    [
+      station(
+        "matter",
+        "Widerspruchsgegenstand und Zulässigkeit",
+        "Welcher Bescheid wurde wann und mit welcher Belehrung bekannt gegeben, und welcher Teil wird angegriffen?",
+        "Form und Frist anhand der tatsächlichen Bekanntgabe prüfen. Ein Gutachten ist vom angefochtenen Bescheid zu unterscheiden.",
+      ),
+      station(
+        "record",
+        "Begründung und Akte",
+        "Welche Alltagseinschränkungen oder sonstigen Voraussetzungen wurden bei der Entscheidung übersehen?",
+        "Widerspruch, Eigenangaben, Gutachten, neue Befunde und Aussagen über den maßgeblichen Zeitraum zusammenführen.",
+      ),
+      investigate,
+      station(
+        "finding",
+        "Abhilfe oder Widerspruchsentscheidung",
+        "Welche Änderung ist nach dem geprüften Sachstand begründet?",
+        "Abhilfe, Widerspruchsbescheid und ein nachfolgendes gerichtliches Verfahren gesondert erfassen.",
+      ),
+    ],
+    [
+      ...refs("SGG", 66, 78, 83, 84, 85),
+      ...refs("SGB X", 20, 25, 36, 37),
+      ...refs("SGB XI", "18c"),
+    ],
+    "Die versicherte Person widerspricht einem Bescheid, der ihren höheren Pflegebedarf nicht anerkennt.",
+  );
+  add(
+    "hilfe-pflege",
+    "administrative",
+    "Sozialhilfe · Hilfe zur Pflege",
+    "Der zuständige Träger der Sozialhilfe prüft den pflegerischen Bedarf und welche Leistungen und Mittel zu seiner Deckung zur Verfügung stehen. Eine Leistung der Pflegeversicherung beantwortet diese zweite Frage nur für ihren Umfang.",
+    [
+      station(
+        "matter",
+        "Person, Bedarf und zuständiger Träger",
+        "Wer benötigt in welchem Zeitraum häusliche oder stationäre Pflege?",
+        "Kenntnis des Sozialhilfeträgers, Versicherungsstatus und vorhandene Leistungsentscheidungen einordnen.",
+      ),
+      station(
+        "record",
+        "Bedarf und vorrangige Leistungen",
+        "Welche Pflegeleistungen und Mittel stehen fest und welche Aufwendungen bleiben offen?",
+        "Leistungsumfang, persönliche und wirtschaftliche Voraussetzungen sowie Einkommen und Vermögen nach den einschlägigen Vorschriften prüfen.",
+      ),
+      investigate,
+      authoritiesFinding,
+    ],
+    [
+      ...refs("SGB XII", 18, 19, 61, "61a", "62a", 63, "63b", 82, 90),
+      ...refs("SGG", 51),
+    ],
+    "Nach den Leistungen der Pflegekasse verbleibt ein ungedeckter Bedarf im Pflegeheim.",
+  );
+  add(
+    "betreuung",
+    "investigation",
+    "Betreuungsgericht · rechtliche Betreuung",
+    "Das Betreuungsgericht prüft die rechtliche Betreuung für konkrete Aufgabenbereiche. Ein Pflegegrad oder der Wunsch nach Unterstützung allein beantwortet die Voraussetzungen einer Betreuung nicht.",
+    [
+      station(
+        "matter",
+        "Aufgabenbereich und Alternativen",
+        "Welche rechtliche Angelegenheit kann die volljährige Person krankheits- oder behinderungsbedingt nicht selbst besorgen?",
+        "Vorsorgevollmacht, tatsächlich verfügbare andere Hilfen und Erforderlichkeit für den einzelnen Aufgabenbereich prüfen.",
+      ),
+      station(
+        "record",
+        "Wille und persönliche Anhörung",
+        "Was äußert die betroffene Person, und wie wurde sie persönlich angehört?",
+        "Den freien Willen und die konkreten Wünsche erfassen. Die Betreuerauswahl und der Aufgabenkreis sind eigene Schritte.",
+      ),
+      station(
+        "investigation",
+        "Ermittlungen des Gerichts",
+        "Welche Feststellungen, Anhörungen und gegebenenfalls welches Gutachten sind noch erforderlich?",
+        "Die gesetzlichen Voraussetzungen und Ausnahmen für die Sachverständigenbegutachtung prüfen.",
+      ),
+      authoritiesFinding,
+    ],
+    [...refs("BGB", 1814, 1815, 1816), ...refs("FamFG", 26, 271, 278, 280)],
+    "Im Zusammenhang mit einer Pflegebedürftigkeit wird eine Betreuung für rechtliche Angelegenheiten angeregt.",
+  );
+
+  add(
+    "migrationshaft",
+    "investigation",
+    "Amtsgericht · ausländerrechtliche Freiheitsentziehung",
+    "Über eine richterliche Anordnung der Freiheitsentziehung wird nach dem FamFG entschieden. Der Haftantrag, das zugrunde liegende aufenthaltsrechtliche Verfahren und die Bedingungen des Vollzugs haben verschiedene Prüfgegenstände.",
+    [
+      station(
+        "matter",
+        "Beantragte Freiheitsentziehung",
+        "Beantragt die zuständige Behörde Sicherungshaft, Vorbereitungshaft oder Ausreisegewahrsam?",
+        "Konkrete Rechtsgrundlage, gestellten Antrag, Dauer, Tatsachen und gerichtliche Zuständigkeit bestimmen.",
+      ),
+      station(
+        "record",
+        "Behördlicher Antrag und Anhörung",
+        "Welche konkreten Tatsachen trägt die Behörde vor und was ergibt die persönliche Anhörung?",
+        "Sprachmittlung, rechtliches Gehör und anwendbare Verfahrensgarantien prüfen.",
+      ),
+      station(
+        "investigation",
+        "Erforderlichkeit und Dauer",
+        "Sind die Voraussetzungen der gewählten Maßnahme gegeben und kommt ein milderes Mittel in Betracht?",
+        "Durchführbarkeit und Dauer, zeitliche Grenzen und Änderungen des Sachverhalts berücksichtigen.",
+      ),
+      authoritiesFinding,
+    ],
+    [
+      ...refs("AufenthG", 62, "62b", "62c"),
+      ...refs("FamFG", 415, 417, 420, 426),
+    ],
+    "Die Ausländerbehörde beantragt gegenüber einer ausreisepflichtigen Person Sicherungshaft.",
+  );
+  add(
+    "auslaenderregister",
+    "administrative",
+    "Ausländerzentralregister · Daten und Betroffenenrechte",
+    "Bei einem Registervorgang ist der Datenverarbeitungsschritt zu bestimmen. Für Auskunft, Berichtigung, Löschung und Übermittlung gelten unterschiedliche gesetzliche Voraussetzungen.",
+    [
+      station(
+        "matter",
+        "Anliegen und zuständige Stelle",
+        "Welcher Eintrag, welches Auskunftsbegehren oder welche Übermittlung ist betroffen?",
+        "Registerbehörde, aktenführende Stelle und gegebenenfalls Datenempfänger zuordnen.",
+      ),
+      station(
+        "record",
+        "Daten und Herkunftsnachweise",
+        "Welche Daten sind gespeichert und was ergibt sich aus Urkunden oder Mitteilungen der übermittelnden Stelle?",
+        "Eine bestehende Zweifelhaftigkeit von einer festgestellten Unrichtigkeit unterscheiden.",
+      ),
+      investigate,
+      authoritiesFinding,
+    ],
+    refs("AZRG", 1, 3, 10, 34, 35, 36),
+    "Eine Person begehrt die Berichtigung einer unrichtigen Angabe im Register.",
+  );
+  add(
+    "pflege-privat-gericht",
+    "investigation",
+    "Sozialgericht · private Pflegepflichtversicherung",
+    "Auch für Streitigkeiten über die private Pflegepflichtversicherung ist der Sozialrechtsweg eröffnet. Das Gericht prüft das Leistungsbegehren aus dem Pflichtversicherungsvertrag und ermittelt den Sachverhalt von Amts wegen.",
+    [
+      station(
+        "matter",
+        "Klageziel und Vertrag",
+        "Welche vertragliche Leistung soll der Versicherer für welchen Zeitraum erbringen?",
+        "Vertrag der privaten Pflegepflichtversicherung und Zusatzvertrag unterscheiden. Bei einer Leistungsklage ohne vorausgehenden Verwaltungsakt § 54 Abs. 5 SGG prüfen.",
+      ),
+      station(
+        "record",
+        "Leistungsmitteilung und Versicherungsbedingungen",
+        "Welche Leistung hat der Versicherer abgelehnt oder bereits erbracht und worauf stützt sich die Forderung?",
+        "Vertrag, Akte der Begutachtung, Umfang des Begehrens und Gegenäußerung zuordnen.",
+      ),
+      investigate,
+      station(
+        "finding",
+        "Mögliche gerichtliche Entscheidung",
+        "Welche Leistung ist bei den festgestellten Anspruchsvoraussetzungen geschuldet?",
+        "Kostenprivilegierung nach Beteiligtenrolle, offene Beweisfragen und persönliche Tatsachenfeststellungen gesondert ausweisen.",
+      ),
+    ],
+    [...refs("SGG", 51, 54, 103, 128, 183), ...refs("SGB XI", 23, 110)],
+    "Die Versicherte verlangt vom privaten Pflegepflichtversicherer höhere Leistungen.",
+  );
+  add(
+    "haeusliche-krankenpflege",
+    "administrative",
+    "Krankenkasse · häusliche Krankenpflege",
+    "Die Krankenkasse prüft Leistungen der gesetzlichen Krankenversicherung. Zu unterscheiden sind die ärztliche Behandlungspflege und die Leistungen wegen Pflegebedürftigkeit nach dem SGB XI.",
+    [
+      station(
+        "matter",
+        "Konkreter Bedarf und Anspruchsgrundlage",
+        "Geht es um die Sicherung ärztlicher Behandlung oder darum, Krankenhausbehandlung zu vermeiden oder zu verkürzen?",
+        "Welche konkrete Leistung wird für welchen Zeitraum an welchem Ort beantragt? Für außerklinische Intensivpflege den eigenen Tatbestand prüfen.",
+      ),
+      station(
+        "record",
+        "Verordnung und Versorgung",
+        "Welche medizinisch-pflegerische Maßnahme ist verordnet, und welche zumutbare Hilfe im Haushalt steht tatsächlich zur Verfügung?",
+        "Verordnung, Leistungsentscheidung und tatsächliche Hilfeleistungen nach ihren jeweiligen Voraussetzungen bewerten.",
+      ),
+      investigate,
+      authoritiesFinding,
+    ],
+    [...refs("SGB V", 37, "37c"), ...refs("SGB X", 20, 35), ...refs("SGG", 51)],
+    "Für verordnete Wundversorgung wird häusliche Krankenpflege bei der Krankenkasse beantragt.",
+  );
+
+  add(
+    "pflege-beruf",
+    "administrative",
+    "Pflegeberuf · Berufszulassung und Anerkennung",
+    "Die zuständige Stelle prüft die Erlaubnis zur Führung der Berufsbezeichnung. Bei ausländischer Ausbildung richtet sich der Nachweis der Qualifikation nach dem einschlägigen Anerkennungsweg. Die Erlaubnis zur Erwerbstätigkeit ist ein eigener Prüfgegenstand.",
+    [
+      station(
+        "matter",
+        "Beantragte Berufsbezeichnung",
+        "Welche Ausbildung und welcher Qualifikationsnachweis liegen aus welchem Staat vor?",
+        "Berufsbezeichnung, bereits erfolgte Anerkennungen, Ausbildungsstaat und vorgesehenen Einsatz klären.",
+      ),
+      station(
+        "record",
+        "Ausbildungsnachweise und persönliche Voraussetzungen",
+        "Welche Urkunden, Ausgleichsmaßnahmen und Nachweise zu weiteren Erlaubnisvoraussetzungen liegen vor?",
+        "Gleichwertigkeitsprüfung und die für bestimmte Ausbildungsgänge geltenden Anerkennungsregeln auseinanderhalten.",
+      ),
+      investigate,
+      authoritiesFinding,
+    ],
+    refs("PflBG", 1, 2, 40, 41),
+    "Eine Pflegefachkraft legt ihren ausländischen Berufsabschluss für die Anerkennung in Deutschland vor.",
+  );
+  add(
+    "sozial-widerspruch",
+    "review",
+    "Sozialleistungen · Widerspruchsverfahren",
+    "Der erhobene Widerspruch richtet sich gegen einen bestimmten Verwaltungsakt. Zulässigkeit, Abhilfe und Widerspruchsentscheidung werden im Verfahrensstand der zuständigen Stelle geprüft.",
+    [
+      station(
+        "matter",
+        "Angegriffener Verwaltungsakt",
+        "Welcher Bescheid ist wann bekannt gegeben worden und welche Änderung wird verlangt?",
+        "Widerspruchsfrist, Belehrung, richtige Stelle, vorgeschriebene Form und mögliche gesetzliche Ausnahme vom Vorverfahren prüfen.",
+      ),
+      station(
+        "record",
+        "Leistungsakte und Widerspruchsbegründung",
+        "Welche Anspruchsvoraussetzungen sind streitig und welche Angaben oder Belege ergänzen die Leistungsakte?",
+        "Maßgeblichen Leistungszeitraum, tatsächlich anwendbare Mitwirkungsregeln und Umfang des Begehrens bestimmen.",
+      ),
+      investigate,
+      station(
+        "finding",
+        "Abhilfe oder Widerspruchsbescheid",
+        "Kann dem Widerspruch ganz oder teilweise abgeholfen werden?",
+        "Entscheidung über den noch streitigen Umfang und anschließenden gerichtlichen Rechtsschutz getrennt prüfen.",
+      ),
+    ],
+    [...refs("SGG", 66, 78, 83, 84, 85), ...refs("AsylbLG", 9, 10)],
+    "Eine Person widerspricht der Ablehnung von Leistungen nach dem AsylbLG.",
+  );
+
   const feeLaws = new Set([
     "GKG",
     "FamGKG",
@@ -1064,6 +1617,115 @@
     267: "straf-haupt",
   };
   const publicCourts = { VwGO: "vg", FGO: "fg", SGG: "sg" };
+  function migrationPflegeProfil(law, id, topic, procedure) {
+    if (law === "PflBG" && ["1", "2", "40", "41"].includes(id))
+      return "pflege-beruf";
+    if (
+      law === "SGG" &&
+      ["78", "83", "84", "85"].includes(id) &&
+      String(topic || "").startsWith("asylblg-")
+    )
+      return "sozial-widerspruch";
+    if (law === "AsylG") {
+      if (id === "83b") return "kosten";
+      if (["36", "75", "82"].includes(id)) return "asyl-eil";
+      if (/^(?:7[46789]|80a?|81|83[ac]?)$/.test(id)) return "asyl-gericht";
+      if (["84", "84a", "85"].includes(id)) return "straf-materiell";
+      if (id === "86") return "owi";
+      return "asyl-behoerde";
+    }
+    if (law === "AsylVfVO" || law === "AMMVO" || law === "AnerkennungsVO") {
+      if (law === "AsylVfVO" && id === "68") return "asyl-eil";
+      if (
+        (law === "AsylVfVO" && id === "67") ||
+        (law === "AMMVO" && id === "43")
+      )
+        return "asyl-gericht";
+      return "asyl-behoerde";
+    }
+    if (law === "AufenthG") {
+      if (["95", "95a", "96", "97"].includes(id)) return "straf-materiell";
+      if (id === "98") return "owi";
+      if (["62", "62b", "62c"].includes(id)) return "migrationshaft";
+      if (id === "98a") return "materiell";
+      return "aufenthaltsbehoerde";
+    }
+    if (law === "FreizügG/EU") {
+      if (id === "9") return "straf-materiell";
+      if (id === "10") return "owi";
+      return "aufenthaltsbehoerde";
+    }
+    if (law === "AsylbLG") return id === "13" ? "owi" : "asyl-leistungen";
+    if (law === "AZRG")
+      return id === "42" ? "straf-materiell" : "auslaenderregister";
+    if (law === "SGB V" && ["37", "37c"].includes(id))
+      return "haeusliche-krankenpflege";
+    if (
+      law === "SGG" &&
+      topic === "pflege-privat" &&
+      ["51", "54", "103", "128"].includes(id)
+    )
+      return "pflege-privat-gericht";
+    if (law === "StAG")
+      return id === "42" ? "straf-materiell" : "einbuergerung";
+    if (law === "AufenthV" || law === "BeschV" || law === "IntV")
+      return law === "AufenthV" && id === "77" ? "owi" : "aufenthaltsbehoerde";
+    if (law === "SGB XI") {
+      if (topic === "pflege-privat" || ["23", "110"].includes(id))
+        return "pflege-privat";
+      if (topic === "pflege-bescheid") return "pflege-widerspruch";
+      if (["18", "18a", "18b", "18c", "46"].includes(id)) return "pflegekasse";
+      if (topic === "pflege-antrag") return "pflegekasse";
+      if (
+        [
+          "14",
+          "15",
+          "33",
+          "36",
+          "37",
+          "38",
+          "39",
+          "40",
+          "41",
+          "42",
+          "42a",
+          "43",
+          "45b",
+        ].includes(id)
+      )
+        return "pflege-pruefung";
+      return "materiell";
+    }
+    if (law === "SGB XII" && /^6[1-6][a-z]?$/.test(id)) return "hilfe-pflege";
+    if (law === "SGB X" && topic === "pflege-bescheid")
+      return "pflege-widerspruch";
+    if (
+      law === "SGG" &&
+      ["78", "83", "84", "85"].includes(id) &&
+      topic === "pflege-bescheid"
+    )
+      return "pflege-widerspruch";
+    if (
+      (law === "BGB" && ["1814", "1815", "1816"].includes(id)) ||
+      (law === "FamFG" &&
+        Number.parseInt(id, 10) >= 271 &&
+        Number.parseInt(id, 10) <= 311)
+    )
+      return "betreuung";
+    if (law === "PflegeZG" || law === "FPfZG") {
+      if (law === "FPfZG" && id === "12") return "owi";
+      if (
+        procedure === "arb" &&
+        ["2", "2a", "3", "4", "5"].includes(id) &&
+        !(law === "FPfZG" && Number(id) >= 3)
+      )
+        return "arb";
+      return "materiell";
+    }
+    if (law === "WBVG") return procedure === "zivil" ? "zivil" : "materiell";
+    return null;
+  }
+
   function autoId(context) {
     const { law, procedure, topic, mode } = context;
     const id = String(context.id ?? "");
@@ -1073,6 +1735,8 @@
       (law === "BVerfGG" && id === "34")
     )
       return "kosten";
+    const fachprofil = migrationPflegeProfil(law, id, topic, procedure);
+    if (fachprofil) return fachprofil;
     if (Object.hasOwn(publicCourts, law))
       return publicCourts[law] + (interimNorms[law].includes(id) ? "-eil" : "");
     if (law === "StPO") return criminalStages[id] || "straf-verfahren";

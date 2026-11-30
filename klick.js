@@ -84,12 +84,13 @@
   };
   let semanticHome,
     courtWidget,
+    careGradeWidget,
     pendingRelation = false;
   function neutralStart() {
     return (
       !location.hash ||
       location.hash === "#start" ||
-      location.hash === "#relation"
+      ["#relation", "#migration", "#pflege"].includes(location.hash)
     );
   }
   function feeRecord(key = slot()) {
@@ -97,6 +98,28 @@
       court: null,
       answers: {},
       links: [],
+    });
+  }
+  function belongsToSelection(settings, path) {
+    return path.some((f) =>
+      settings.links?.some((link) => link.law === f.law && link.id === f.id),
+    );
+  }
+  function feeStateFor(settings, path = route) {
+    const currentTopic = /^(migration|pflege|asylg|asylblg)-/.test(
+      settings.topic || "",
+    );
+    const matched = belongsToSelection(settings, path);
+    const head = path[0];
+    if (!head || (!currentTopic && !M.domainOf(head.law))) return settings;
+    const key =
+      matched && currentTopic
+        ? "thema:" + settings.topic
+        : "norm:" + head.law + ":" + head.id;
+    return ((settings.topicFees ||= {})[key] ||= {
+      answers: {},
+      court: null,
+      open: false,
     });
   }
   const modeOptions = [
@@ -173,10 +196,11 @@
     record.topic = topic;
     record.topicLabel = topicLabel || "";
     record.feeNote = feeNote || "";
-    record.court = procedure || null;
-    record.open = mode === "both";
+    const fees = feeStateFor(record, [target]);
+    fees.court = procedure || null;
+    fees.open = mode === "both";
     store();
-    const dest = address([target]) + viewSuffix(mode, record.court);
+    const dest = address([target]) + viewSuffix(mode, fees.court);
     if (location.hash === dest) load();
     else location.hash = dest;
   }
@@ -209,20 +233,30 @@
       },
       onManual: manual,
     });
-    semanticHome?.reset?.();
+    if (["#migration", "#pflege"].includes(location.hash)) {
+      const topic = location.hash.slice(1);
+      document.title =
+        (topic === "migration" ? "Migrationsrecht" : "Pflegerecht") +
+        " · Subsumtionsdarsteller";
+      semanticHome.openTopic(topic);
+    } else semanticHome?.reset?.();
     return true;
   }
   function updateCaseModules() {
     if (!window.GerichtskostenUI) return;
     const settings = feeRecord();
     const options = viewOptions();
-    $("case-topic").textContent = settings.topicLabel || "";
-    $("case-topic").hidden = !settings.topicLabel;
-    $("case-court-note").textContent = settings.feeNote || "";
-    $("case-court-note").hidden = !settings.feeNote;
+    const fees = feeStateFor(settings);
+    const showContext = belongsToSelection(settings, route);
+    $("case-topic").textContent = showContext ? settings.topicLabel || "" : "";
+    $("case-topic").hidden = !showContext || !settings.topicLabel;
+    $("case-court-note").textContent = showContext
+      ? settings.feeNote || ""
+      : "";
+    $("case-court-note").hidden = !showContext || !settings.feeNote;
     const mode = modeOptions.some(([m]) => m === options.sicht)
       ? options.sicht
-      : settings.open
+      : fees.open
         ? "both"
         : "law";
     const visible = mode !== "law";
@@ -260,20 +294,20 @@
         const next = frame(item.law, item.id, item.variant);
         const path = M.scope(next.law) === scope ? [next] : [route[0], next];
         location.hash =
-          address(path) + viewSuffix(visible ? "both" : "law", settings.court);
+          address(path) + viewSuffix(visible ? "both" : "law", fees.court);
       };
     if (!visible) {
       courtWidget?.destroy();
       courtWidget = null;
       return;
     }
-    const court = options.gericht ?? settings.court ?? suggestedCourt();
+    const court = options.gericht ?? fees.court ?? suggestedCourt();
     courtWidget = window.GerichtskostenUI.mount($("case-court-fields"), {
       court,
-      answers: settings.answers[court] || {},
+      answers: fees.answers[court] || {},
       onCourtChange(newCourt) {
-        settings.court = newCourt;
-        settings.open = mode === "both";
+        fees.court = newCourt;
+        fees.open = mode === "both";
         history.replaceState(
           null,
           "",
@@ -281,16 +315,40 @@
         );
         courtWidget.set({
           court: newCourt,
-          answers: settings.answers[newCourt] || {},
+          answers: fees.answers[newCourt] || {},
         });
         store();
       },
       onChange(answers) {
-        settings.court = answers.court;
-        settings.answers[answers.court] = answers;
+        fees.court = answers.court;
+        fees.answers[answers.court] = answers;
         store();
       },
     });
+  }
+  function hasCareGrade(law, id) {
+    return law === "SGB XI" && (id === "15" || id === "Anlage 2");
+  }
+  function mountCareGrade(container, caseKey) {
+    return window.PflegegradHilfe.mount(container, {
+      state: data.pflegegutachten?.[caseKey] || {},
+      onChange(next) {
+        (data.pflegegutachten ||= {})[caseKey] = next;
+        store();
+        if (container !== $("care-grade-fields") && caseKey === slot())
+          careGradeWidget?.setState(next);
+      },
+    });
+  }
+  function showCareGrade() {
+    if (!window.PflegegradHilfe) return;
+    careGradeWidget?.destroy();
+    careGradeWidget = null;
+    const available = hasCareGrade(current.law, current.id);
+    $("care-grade-tool").hidden = !available;
+    if (available)
+      careGradeWidget = mountCareGrade($("care-grade-fields"), slot());
+    else $("care-grade-tool").open = false;
   }
   function guideEntry() {
     const hash = location.hash.slice(1);
@@ -313,7 +371,12 @@
     if (raw === "strafrecht") return [frame("StGB", "263")];
     if (raw === "aufsicht") return [frame("KWG", "32")];
     if (raw === "geldwaesche") return [frame("GwG", "10")];
-    const parts = raw.split("/"),
+    // Also accept a manually typed FreizügG/EU citation alongside canonical %2F links.
+    const normalized = raw.replace(
+      /Freiz(?:ü|%C3%BC)gG\/EU(?=:|%3A)/gi,
+      (value) => value.replace("/", "%2F"),
+    );
+    const parts = normalized.split("/"),
       result = [];
     for (const part of parts) {
       let plain;
@@ -505,6 +568,7 @@
     caseList();
     initGuide();
     updateCaseModules();
+    showCareGrade();
     if (
       (pendingRelation || viewOptions().relation === "1") &&
       window.Fallrelation
@@ -1306,6 +1370,23 @@
         encodeURIComponent(norm.id) +
         ".html";
     const stand = M.laws[current.law].stand;
+    const references = (schema.sources || []).filter(
+      (ref) => ref?.label && /^https:\/\//.test(ref.url),
+    );
+    const extra = references.length
+      ? "<ul>" +
+        references
+          .map(
+            (ref) =>
+              '<li><a href="' +
+              esc(ref.url) +
+              '" target="_blank" rel="noreferrer">' +
+              esc(ref.label) +
+              "</a></li>",
+          )
+          .join("") +
+        "</ul>"
+      : "";
     $("source").innerHTML =
       (norm.note
         ? '<details class="click-card" open><summary>Geltungshinweis</summary><p>' +
@@ -1318,13 +1399,18 @@
       esc(Array.isArray(stand) ? stand.join(" ") : stand) +
       '</p><a href="' +
       esc(url) +
-      '" rel="noreferrer" target="_blank">Amtliche Quelle öffnen</a></details>' +
+      '" rel="noreferrer" target="_blank">Amtliche Quelle öffnen</a>' +
+      extra +
+      "</details>" +
       (current.law === "BGB"
         ? '<a href="' +
           (document.documentElement.dataset.offline
             ? "#detail/"
             : "detail.html#") +
           encodeURIComponent(current.id) +
+          (schema.ergaenzung
+            ? "?fachpfad=" + encodeURIComponent(schema.title)
+            : "") +
           '">BGB-Detailansicht mit Fallnotizen</a>'
         : "");
   }
@@ -1458,7 +1544,7 @@
     const el = e.target.closest("button");
     if (!el) return;
     if (el.dataset.caseView) {
-      const settings = feeRecord();
+      const settings = feeStateFor(feeRecord());
       const mode = el.dataset.caseView;
       settings.open = mode === "both";
       const court = settings.court ?? suggestedCourt();
@@ -1660,6 +1746,10 @@
           scope: M.scope(last.law),
           procedure,
           topic,
+          mountCareGrade:
+            hasCareGrade(last.law, last.id) && window.PflegegradHilfe
+              ? (host) => mountCareGrade(host, slot())
+              : null,
           defenses: defenses(last.law, last.id, model),
           counterAvailable: canCounter(model, last.law, M.scope(last.law)),
           save: store,

@@ -64,6 +64,45 @@ const expected = [
   ["kosten", { law: "GvKostG", id: "9" }],
   ["materiell", { law: "unbekannt" }],
   ["materiell", {}],
+  ["aufenthaltsbehoerde", { law: "AufenthG", id: "28", procedure: "vg" }],
+  ["aufenthaltsbehoerde", { law: "FreizügG/EU", id: "2" }],
+  ["einbuergerung", { law: "StAG", id: "10" }],
+  ["auslaenderregister", { law: "AZRG", id: "35" }],
+  ["migrationshaft", { law: "AufenthG", id: "62" }],
+  ["straf-materiell", { law: "AufenthG", id: "95" }],
+  ["asyl-behoerde", { law: "AsylG", id: "5", procedure: "vg" }],
+  ["asyl-behoerde", { law: "AsylG", id: "34a" }],
+  ["asyl-gericht", { law: "AsylG", id: "74" }],
+  ["asyl-eil", { law: "AsylG", id: "36" }],
+  ["kosten", { law: "AsylG", id: "83b" }],
+  ["asyl-gericht", { law: "AsylVfVO", id: "67" }],
+  ["asyl-eil", { law: "AsylVfVO", id: "68" }],
+  ["asyl-gericht", { law: "AMMVO", id: "43" }],
+  ["asyl-leistungen", { law: "AsylbLG", id: "4", procedure: "sg" }],
+  ["pflege-pruefung", { law: "SGB XI", id: "15" }],
+  ["pflegekasse", { law: "SGB XI", id: "18c" }],
+  ["pflege-widerspruch", { law: "SGG", id: "84", topic: "pflege-bescheid" }],
+  ["pflege-widerspruch", { law: "SGB XI", id: "14", topic: "pflege-bescheid" }],
+  ["pflege-privat", { law: "SGB XI", id: "23", topic: "pflege-privat" }],
+  ["pflege-privat-gericht", { law: "SGG", id: "54", topic: "pflege-privat" }],
+  ["sg-eil", { law: "SGG", id: "86b", topic: "pflege-privat" }],
+  ["hilfe-pflege", { law: "SGB XII", id: "63" }],
+  ["haeusliche-krankenpflege", { law: "SGB V", id: "37" }],
+  ["zivil", { law: "WBVG", id: "10", procedure: "zivil" }],
+  ["arb", { law: "PflegeZG", id: "3", procedure: "arb" }],
+  ["materiell", { law: "FPfZG", id: "3", procedure: "arb" }],
+  ["betreuung", { law: "BGB", id: "1814" }],
+  ["betreuung", { law: "FamFG", id: "278" }],
+  ["sozial-widerspruch", { law: "SGG", id: "78", topic: "asylblg-bescheid" }],
+  [
+    "pflege-beruf",
+    {
+      law: "PflBG",
+      id: "40",
+      topic: "migration-pflege-qualifikation",
+      procedure: "vg",
+    },
+  ],
 ];
 for (const [id, ctx] of expected)
   assert.equal(resolve(ctx).id, id, JSON.stringify(ctx));
@@ -87,7 +126,7 @@ for (const p of list()) {
   for (const source of p.sources)
     assert.match(
       source.url,
-      /^https:\/\/(?:www\.gesetze-im-internet\.de|www\.verwaltungsvorschriften-im-internet\.de|www\.echr\.coe\.int)\//,
+      /^https:\/\/(?:www\.gesetze-im-internet\.de|www\.verwaltungsvorschriften-im-internet\.de|www\.echr\.coe\.int|eur-lex\.europa\.eu)\//,
     );
 }
 assert.equal(get("gibt-es-nicht"), undefined);

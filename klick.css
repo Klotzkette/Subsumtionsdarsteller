@@ -539,7 +539,7 @@ p.decision-note, .decision-note p { font-size: 12px; }
 .case-modes button { border: 1px solid var(--line); border-radius: .3rem; background: var(--card); color: var(--pine); padding: .48rem .8rem; cursor: pointer; }
 .case-modes button[aria-pressed=true] { background: var(--pine); color: white; }
 #case-related select { width: 100%; }
-#case-workspace.only-court :is(#subject,#checks,#counter,#fee-register,.click-status) { display: none; }
+#case-workspace.only-court :is(#subject,#checks,#counter,#fee-register,#care-grade-tool,.click-status) { display: none; }
 .click-layout.only-court .click-tree { grid-column: 2 / -1; }
 #case-court { margin-block: 1.1rem; }
 @media (max-width: 710px) { .click-layout.only-court .click-tree { grid-column: auto; } }

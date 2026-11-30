@@ -34,6 +34,14 @@ for (const court of ["arb", "fg", "vg", "vergabe", "sg"]) {
   assert.equal(model.calculate({ court }).status, "open");
 }
 
+const asyl = fee("vg", { exemption: "asylFree" }, "§ 83b AsylG", 0);
+assert.match(asyl.source, /asylvfg_1992\/__83b\.html$/);
+assert.match(asyl.note, /gerichtliche Auslagen/);
+assert.equal(
+  run("sg", { regime: "value", exemption: "asylFree" }).status,
+  "open",
+);
+assert.equal(run("vg", { exemption: "" }).status, "open");
 fee("arb", { exemption: "arbFree" }, "§ 2 Abs. 2 GKG", 0);
 fee("arb", { procedure: "first", outcome: "regular" }, "GKG KV 8210", 341);
 fee(

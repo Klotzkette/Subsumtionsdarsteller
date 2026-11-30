@@ -137,7 +137,7 @@
             label: "Zusammenhang mit der übrigen Vorschrift",
             question:
               "Trägt die gewählte Regelung die Beurteilung auch unter Berücksichtigung der einschlägigen weiteren Aussagen, Verweisungen und Ausnahmen der Vorschrift " +
-              (/^\d/.test(norm.id) ? (law === "GG" ? "Art. " : "§ ") : "") +
+              (/^\d/.test(norm.id) ? (law === "GG" || window.GESETZE?.[law]?.unit === "Art." ? "Art. " : "§ ") : "") +
               norm.id +
               " " +
               law +

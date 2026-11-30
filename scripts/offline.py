@@ -2,9 +2,14 @@
 from pathlib import Path
 import json
 import re
-import sys
+import argparse
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 root = Path(__file__).resolve().parents[1]
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("output", type=Path, help="Ausgabedatei für die Offline-Anwendung")
+parser.add_argument("--zip", type=Path, help="Zusätzliches ZIP für den öffentlichen Download")
+args = parser.parse_args()
 
 
 def inline_script(match, page):
@@ -125,4 +130,10 @@ body.show-detail > :is(header,.click-layout,#semantic-home,#offline-costs) {disp
 })();
 </script>""".replace("DETAIL_HTML", detail_page)
 html = bundle("index.html").replace('href="kosten.html"', 'href="#kosten"')
-Path(sys.argv[1]).write_text(html.replace("</body>", switcher + detail_switcher + "</body>"), encoding="utf-8")
+payload = html.replace("</body>", switcher + detail_switcher + "</body>").encode("utf-8")
+args.output.write_bytes(payload)
+if args.zip:
+    member = ZipInfo("Subsumtionsdarsteller.html")
+    member.external_attr = 0o100644 << 16
+    with ZipFile(args.zip, "w") as archive:
+        archive.writestr(member, payload, compress_type=ZIP_DEFLATED, compresslevel=9)

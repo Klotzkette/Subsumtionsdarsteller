@@ -265,7 +265,7 @@
       !schema.statutory &&
       window.Fallrelation.isClaim(schema, "BGB", frame.id);
     const profiles = window.RelationsProfile;
-    const automatic = profiles.resolve({ law: "BGB", id: frame.id });
+    const automatic = profiles.resolve({ law: "BGB", id: frame.id, profile:schema.relationsprofil });
     const familyMatter =
       Number.parseInt(frame.id, 10) >= 1297 &&
       Number.parseInt(frame.id, 10) < 1922;

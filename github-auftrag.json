@@ -9,9 +9,9 @@
   },
   "eingabe": "Verwende den bereitgestellten Projektordner oder entpacke Subsumtionsdarsteller.zip. Lege die vollständige statische Anwendung mit index.html, kosten.html, detail.html, ihren lokalen Skripten und Stylesheets, den Datenverzeichnissen, katalog, scripts, README.md und .nojekyll direkt im Repository-Stamm ab. Falls das Projekt fehlt, bitte um die ZIP-Datei.",
   "pruefbereiche": {
-    "Zivil- und Wirtschaftsrecht": ["BGB", "HGB", "GmbHG", "AktG", "InsO", "StaRUG", "ZPO", "UWG", "GWB", "GVG", "RVG", "GKG", "FamGKG", "GNotKG", "JVEG", "GvKostG", "ArbGG", "KSchG", "FamFG", "PatKostG", "PatG"],
+    "Zivil- und Wirtschaftsrecht": ["BGB", "HGB", "GmbHG", "AktG", "InsO", "StaRUG", "ZPO", "UWG", "GWB", "GVG", "RVG", "GKG", "FamGKG", "GNotKG", "JVEG", "GvKostG", "ArbGG", "KSchG", "FamFG", "PatKostG", "PatG", "WBVG", "PflegeZG", "FPfZG"],
     "Strafrecht und Strafprozess": ["StGB", "StPO", "OWiG", "StVollzG"],
-    "Öffentliches Recht und Finanzaufsicht": ["GG", "VwVfG", "VwGO", "KWG", "ZAG", "WpIG", "AO", "FGO", "SGG", "SGB VI", "BVerfGG", "UVgO"],
+    "Öffentliches Recht und Finanzaufsicht": ["GG", "VwVfG", "VwGO", "KWG", "ZAG", "WpIG", "AO", "FGO", "SGG", "SGB VI", "BVerfGG", "UVgO", "AufenthG", "AufenthV", "FreizügG/EU", "StAG", "AZRG", "BeschV", "IntV", "AsylG", "AsylbLG", "AsylVfVO", "AnerkennungsVO", "AMMVO", "SGB I", "SGB V", "SGB IX", "SGB X", "SGB XI", "SGB XII", "PflBG"],
     "Geldwäscheprävention": ["GwG"]
   },
   "schritte": [
@@ -22,6 +22,7 @@
     "Gib die bestätigte Repository-URL, die öffentliche Pages-URL, den Commit und die tatsächlich geprüften Funktionen zurück. Wenn eine Berechtigung fehlt, benenne die fehlgeschlagene Aktion und den kleinsten nötigen Freigabeschritt."
   ],
   "funktionspruefungen": [
+    "Beginne jeweils einen Fall über #migration und #pflege. Prüfe etwa den Familiennachzug, den für einen Asylantrag maßgeblichen Übergang, Pflegegrad und Rechtsweg. Der Fall zur ausländischen Pflegeausbildung muss zwischen Berufsqualifikation und Aufenthaltstitel unterscheiden. Prüfe beide Einstiege auch mit der Offline-Datei.",
     "Öffne #relation, anschließend #BGB:433?relation=1. Trenne Schlüssigkeit, Bestreiten, Erfüllungseinwand, Replik, die noch entscheidungserhebliche Beweisfrage und eine ausdrückliche Feststellung. Überprüfe die Herkunft eines Merkmalverweises, die Trennung der Fälle, die Druckansicht und die Offline-Fassung.",
     "Wechsle im Strafrecht zwischen Anfangsverdacht und Hauptverhandlung, bei der VwGO zwischen Hauptsache und Eilrechtsschutz. Prüfe auch behördliche und GwG-Stationen sowie die eigenständige Kostenrelation. Bestätigungen und Beweislastentscheidungen müssen vom Menschen kommen.",
     "Öffne den gemeinsamen Einstieg ohne Vorwahl. Prüfe beispielsweise einen Fall zur Erwerbsminderungsrente, schalte die Sozialgerichtsgebühren hinzu und wieder aus. Kontrolliere die getrennten Ergebnisse, ihre Speicherung und einen leeren neuen Fall.",

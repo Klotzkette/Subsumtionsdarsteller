@@ -35,6 +35,19 @@ PROCEDURE_LAWS = {key: key.lower() for key in ("ArbGG", "FGO", "SGG", "BVerfGG",
 PROCEDURE_LAWS["OWiG"] = "owig_1968"
 PROCEDURE_LAWS.update({"AO": "ao_1977", "SGB VI": "sgb_6", "KSchG": "kschg"})
 LAWS.update(PROCEDURE_LAWS)
+MIGRATION_LAWS = {
+    "AufenthG": "aufenthg_2004", "AufenthV": "aufenthv", "AsylG": "asylvfg_1992",
+    "AsylbLG": "asylblg", "FreizügG/EU": "freiz_gg_eu_2004", "StAG": "stag",
+    "AZRG": "azrg", "BeschV": "beschv_2013", "IntV": "intv",
+}
+CARE_LAWS = {
+    "SGB I": "sgb_1", "SGB V": "sgb_5", "SGB IX": "sgb_9_2018", "SGB X": "sgb_10",
+    "SGB XI": "sgb_11", "SGB XII": "sgb_12", "WBVG": "wbvg", "PflegeZG": "pflegezg",
+    "FPfZG": "fpfzg", "PflBG": "pflbg",
+}
+LAWS.update(MIGRATION_LAWS)
+LAWS.update(CARE_LAWS)
+
 # § 255e SGB VI. The four formula images have no alternative text in the XML.
 # Matching by content ensures an amendment cannot silently retain the old formula.
 FORMULAS = {
@@ -43,6 +56,9 @@ FORMULAS = {
     "c662c006f8afe3647d23ee3f715fab151237e6b182e1660c1747d17a7ffe753a": "ARₜ⁴⁸",
     "c587c8f0985ee2a402f001962780f0cbbb8128a12d321440ff2922f09554fe15": "vDEₜ",
     "210a12efb6e405139988795798b9bc9ef0ab501a388a81af835fd7599eec6ab6": "NQₜ^{SR}",
+    # §§ 231, 232 SGB IX use the same official quotient image.
+    "c270ee9bee3d0254985c8fbacfd8dd8ccf54847d804e70909963eb499129658a":
+        "(nach Nummer 1 errechnete Zahl / nach Nummer 2 errechnete Zahl) × 100",
 }
 BASE = "https://www.gesetze-im-internet.de/"
 UVGO_SOURCE = "https://www.verwaltungsvorschriften-im-internet.de/bsvwvbund_02022017_IB6261902.htm"
@@ -58,10 +74,20 @@ class Register(HTMLParser):
     def __init__(self):
         super().__init__()
         self.targets = set()
+        self.by_document = {}
+        self.current_document = None
 
     def handle_starttag(self, tag, attrs):
         if tag == "a":
-            self.targets.add(dict(attrs).get("href"))
+            attributes = dict(attrs)
+            name, href = attributes.get("name"), attributes.get("href")
+            if name and name.startswith("BJ"):
+                self.current_document = name
+            if href:
+                self.targets.add(href)
+                if self.current_document and href.endswith(".html"):
+                    self.by_document[self.current_document] = href
+                    self.current_document = None
 
 
 def compact(text):
@@ -174,6 +200,18 @@ def expand_tables(text, tables):
     return "\n".join(lines)
 
 
+def label_care_modules(text, tables):
+    """Name the instrument tables using the original six module headings."""
+    by_line = {table["startLine"]: table for table in tables}
+    module, number = "", 0
+    for line_num, line in enumerate(text.splitlines()):
+        if re.match(r"Modul [1-6]: ", line):
+            module, number = line, 0
+        if line_num in by_line and module:
+            number += 1
+            by_line[line_num]["label"] = f"{module} · Tabelle {number}"
+
+
 def extract(law, slug, files):
     origin = urljoin(BASE, slug + "/")
     register = Register()
@@ -205,16 +243,33 @@ def extract(law, slug, files):
                 path = " / ".join(sections[key[:i]] for i in range(3, len(key) + 1, 3))
                 continue
             identifier = md.findtext("enbez", "").strip()
-            if identifier in ("", "Inhaltsübersicht") or (identifier == "Eingangsformel" and law != "GG"):
+            if identifier in ("", "Inhaltsübersicht", "Inhaltsverzeichnis") or (identifier == "Eingangsformel" and law != "GG"):
                 continue
             number = PROVISION.fullmatch(identifier)
             refs = {e.get("ID"): e.get("FnZ", "") for e in entry.findall(".//Footnote")}
             title = " ".join(render(md.find("titel"), refs, archive).split())
-            tables = [] if law in COST_LAWS or law in PROCEDURE_LAWS else None
+            tables = [] if law in COST_LAWS or law in PROCEDURE_LAWS or law in CARE_LAWS or law in MIGRATION_LAWS else None
+            # The large graphic specimens of official documents are published with the
+            # individual annex. Preserve their positions and give a direct source for each.
+            originals = []
+            if law == "AufenthV" and identifier.startswith("Anlage "):
+                for i, image in enumerate(entry.findall("textdaten/text/Content//IMG"), 1):
+                    match = re.fullmatch(r"(bgbl\d+_\d{4})_(.+\.jpg)", image.attrib["SRC"])
+                    if not match or image.attrib["SRC"] not in archive.namelist():
+                        raise ValueError(f"Review document specimen in {law} {identifier}")
+                    url = urljoin(BASE, "normengrafiken/" + match[1] + "/" + match[2])
+                    label = f"Amtliches Muster · Abbildung {i}"
+                    originals.append({"text": label, "url": url})
+                    image.tag = "span"
+                    image.text = f"[{label}; Original in der verlinkten amtlichen Anlage]"
             text = compact(render(entry.find("textdaten/text/Content"), refs, archive, tables))
             if tables:
                 text = expand_tables(text, tables)
-            if DELETED.fullmatch(title) or DELETED.fullmatch(text):
+                if law == "SGB XI" and identifier == "Anlage 1":
+                    label_care_modules(text, tables)
+                elif law == "SGB XI" and identifier == "Anlage 2" and len(tables) == 1:
+                    tables[0].setdefault("label", title)
+            if DELETED.fullmatch(title) or DELETED.fullmatch(text) or (not text and title.endswith("(weggefallen)")):
                 continue
             if identifier.startswith("(XXXX)") and text in ("", "(Änderungsvorschriften)"):
                 continue
@@ -228,10 +283,19 @@ def extract(law, slug, files):
                 norm_id = identifier
                 target = "pr_ambel.html" if identifier == "Präambel" else "eingangsformel.html"
                 subpath = result["title"]
-            elif re.fullmatch(r"Anlage(?: \d+[a-z]*)?|Anhang(?: EV| [IVX]+)?", identifier):
+            elif re.fullmatch(r"Anlage(?: (?:\d+[a-z]*|[A-Z]+\d*[a-z]*))?|Anhang(?: EV| [IVX]+)?", identifier):
                 norm_id = identifier
                 target = identifier.lower().replace(" ", "_") + ".html"
                 subpath = "Anlagen und Anhänge"
+                if law in MIGRATION_LAWS or law in CARE_LAWS:
+                    # In BeschV and SGB XII, two entries share the designation "Anlage".
+                    # The official HTML register resolves each document id to its own page.
+                    target = register.by_document[entry.attrib["doknr"]]
+                    if law == "SGB XII" and identifier == "Anlage":
+                        relation = re.match(r"\(zu (§ \d+)\)", title)
+                        if relation is None:
+                            raise ValueError(f"Review annex in {law}: {title}")
+                        norm_id += " zu " + relation[1]
             else:
                 raise ValueError(f"Unexpected provision {law} {identifier!r}")
             if target not in register.targets:
@@ -250,6 +314,8 @@ def extract(law, slug, files):
                     {"text": render(img, refs, archive), "data": "data:image/jpeg;base64," +
                      base64.b64encode(archive.read(img.attrib["SRC"])).decode("ascii")} for img in images
                 ]
+            if originals:
+                norm["figures"] = originals
             if tables:
                 norm["tables"] = tables
             if note or footnotes:

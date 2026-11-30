@@ -17,7 +17,11 @@
   );
   const lookup = (law, id) => catalog.get(law)?.get(id);
   const normPrefix = (law, id) =>
-    /^\d/.test(id) ? (law === "GG" ? "Art. " : "§ ") : "";
+    /^\d/.test(id)
+      ? law === "GG" || laws[law]?.unit === "Art."
+        ? "Art. "
+        : "§ "
+      : "";
   const citation = (law, id) => normPrefix(law, id) + id + " " + law;
   const areas = {
     civil: {
@@ -41,8 +45,11 @@
       ],
     },
     public: {
-      heading: "Aufsicht und Rechtsschutz",
-      parties: ["Betroffene Person / Unternehmen", "Behörde"],
+      heading: "Öffentliches Recht prüfen",
+      parties: [
+        "Betroffene Person / Unternehmen",
+        "Behörde, Leistungsträger oder weitere Beteiligte",
+      ],
       roles: [
         "Ermächtigungsgrundlage",
         "Voraussetzung",
@@ -56,7 +63,40 @@
       roles: ["Pflicht", "Anwendungsbereich", "Ergänzende Norm", "Aufsicht"],
     },
   };
+  const migrationLaws = new Set([
+    "AufenthG",
+    "AufenthV",
+    "FreizügG/EU",
+    "StAG",
+    "AZRG",
+    "BeschV",
+    "IntV",
+    "AsylG",
+    "AsylbLG",
+    "AsylVfVO",
+    "AnerkennungsVO",
+    "AMMVO",
+  ]);
+  const careLaws = new Set([
+    "SGB I",
+    "SGB V",
+    "SGB IX",
+    "SGB X",
+    "SGB XI",
+    "SGB XII",
+    "PflBG",
+    "WBVG",
+    "PflegeZG",
+    "FPfZG",
+  ]);
+  const domainOf = (law) =>
+    migrationLaws.has(law) ? "migration" : careLaws.has(law) ? "pflege" : "";
   function scope(law) {
+    if (
+      migrationLaws.has(law) ||
+      (careLaws.has(law) && !["WBVG", "PflegeZG", "FPfZG"].includes(law))
+    )
+      return "public";
     if (law === "GwG") return "aml";
     if (
       [
@@ -91,7 +131,9 @@
     if (cache.has(key)) return cache.get(key);
     const n = lookup(law, id);
     if (!n) return [];
-    let authored = window.KLICK_PFADE?.[law]?.[id] || [];
+    const registered = window.KLICK_PFADE?.[law]?.[id] || [];
+    const additions = registered.filter((path) => path.ergaenzung);
+    let authored = registered.filter((path) => !path.ergaenzung);
     if (law === "BGB") {
       const base = window.BGB_SCHEMAS[id] || [];
       authored = [
@@ -125,7 +167,11 @@
     const existing = statutoryFirst(law, id)
       ? [...statutory, ...authored]
       : [...authored, ...statutory];
-    const result = [...existing, ...(window.STREITFRAGEN[law]?.[id] || [])];
+    const result = [
+      ...existing,
+      ...(window.STREITFRAGEN[law]?.[id] || []),
+      ...additions,
+    ];
     cache.set(key, result);
     return result;
   }
@@ -140,6 +186,14 @@
         0,
         paths(law, id).findIndex((v) => v.title.startsWith("Gesamtprüfung")),
       );
+    // Keep numbered links stable while opening a hand-authored path by default.
+    if (
+      window.KLICK_PFADE?.[law]?.[id]?.some((path) => path.ergaenzung) &&
+      paths(law, id)[0].statutory
+    ) {
+      const authored = paths(law, id).findIndex((path) => !path.statutory);
+      if (authored >= 0) return authored;
+    }
     return 0;
   }
   // AND: a failed necessary condition settles the branch. OR: one established
@@ -457,10 +511,94 @@
       ["Gerichtliche Entscheidung im Vollzug", "StVollzG", "109"],
     ],
   ]);
+  goals.public.push(
+    [
+      "Aufenthalt, Freizügigkeit und Staatsangehörigkeit",
+      [
+        ["Familiennachzug zu Deutschen", "AufenthG", "28"],
+        ["Ehegattennachzug", "AufenthG", "30"],
+        ["Kindernachzug", "AufenthG", "32"],
+        ["Weitere Angehörige und Härtefälle", "AufenthG", "36"],
+        ["Visum", "AufenthG", "6"],
+        ["Berufsausbildung", "AufenthG", "16a"],
+        ["Arbeit als Fachkraft", "AufenthG", "18a"],
+        ["Blaue Karte EU", "AufenthG", "18g"],
+        ["Aufenthalt verlängern", "AufenthG", "8"],
+        ["Dauerhafter Aufenthalt", "AufenthG", "9"],
+        ["Unionsfreizügigkeit", "FreizügG/EU", "2"],
+        ["Freizügigkeit für Angehörige", "FreizügG/EU", "3"],
+        ["Einbürgerung", "StAG", "10"],
+        ["Ausweisung", "AufenthG", "53"],
+        ["Abschiebung", "AufenthG", "58"],
+        ["Duldung", "AufenthG", "60a"],
+      ],
+    ],
+    [
+      "Asyl, Schutz und Existenzsicherung",
+      [
+        ["Zeitlich anwendbares Asylrecht", "AsylG", "87e"],
+        ["Asylantrag", "AsylG", "14"],
+        ["Internationaler Schutz", "AsylG", "3"],
+        ["Eilrechtsschutz", "AsylG", "36"],
+        ["Klage und Frist", "AsylG", "74"],
+        ["Leistungsberechtigung", "AsylbLG", "1"],
+        ["Behandlung bei Krankheit", "AsylbLG", "4"],
+      ],
+    ],
+    [
+      "Pflegeleistungen und Rechtsschutz",
+      [
+        ["Pflegebedürftigkeit", "SGB XI", "14"],
+        ["Pflegegrad", "SGB XI", "15"],
+        ["Begutachtung", "SGB XI", "18"],
+        ["Pflegegeld", "SGB XI", "37"],
+        ["Pflegesachleistungen", "SGB XI", "36"],
+        ["Kombinationsleistung", "SGB XI", "38"],
+        ["Verhinderungspflege", "SGB XI", "39"],
+        ["Kurzzeitpflege", "SGB XI", "42"],
+        ["Gemeinsamer Jahresbetrag", "SGB XI", "42a"],
+        ["Vollstationäre Pflege", "SGB XI", "43"],
+        ["Entlastungsbetrag", "SGB XI", "45b"],
+        ["Pflegehilfsmittel", "SGB XI", "40"],
+        ["Hilfe zur Pflege", "SGB XII", "61"],
+        ["Häusliche Krankenpflege", "SGB V", "37"],
+        ["Private Pflegepflichtversicherung", "SGB XI", "23"],
+        [
+          "Widerspruch gegen den Pflegebescheid",
+          "SGG",
+          "84",
+          "Widerspruch gegen den Pflegekassenbescheid",
+        ],
+      ],
+    ],
+    [
+      "Pflegeberuf und Anerkennung",
+      [
+        ["Erlaubnis für die Berufsbezeichnung", "PflBG", "2"],
+        ["Abschluss aus einem Drittstaat", "PflBG", "40"],
+        ["Abschluss aus EU, EWR oder Schweiz", "PflBG", "41"],
+      ],
+    ],
+  );
+  goals.civil.push([
+    "Pflege, Angehörige und Heimvertrag",
+    [
+      ["Pflegezeit im Arbeitsverhältnis", "PflegeZG", "3"],
+      ["Familienpflegezeit", "FPfZG", "2"],
+      ["Wohn- und Betreuungsvertrag", "WBVG", "1"],
+      [
+        "Betreuung bei Pflegebedarf",
+        "BGB",
+        "1814",
+        "Betreuung bei Pflegebedarf prüfen",
+      ],
+    ],
+  ]);
   window.KlickModell = {
     laws,
     lookup,
     citation,
+    domainOf,
     scope,
     paths,
     areas,

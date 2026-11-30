@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="semantikstart.css" />
     <link rel="stylesheet" href="relationsdialog.css" />
     <link rel="stylesheet" href="relation.css" />
+    <link rel="stylesheet" href="pflegegrad.css" />
   </head>
   <body class="click-app">
     <header class="masthead">
@@ -85,6 +86,10 @@
           <div id="case-court-fields"></div>
         </section>
         <div id="subject"></div>
+        <details id="care-grade-tool" class="click-card" hidden>
+          <summary>Pflegegrad aus dem Gutachten berechnen</summary>
+          <div id="care-grade-fields"></div>
+        </details>
         <div id="fee-register"></div>
         <div id="checks"></div>
         <div id="counter"></div>
@@ -108,6 +113,7 @@
     <script src="data/buch5.js"></script>
     <script src="regelpruefung.js"></script>
     <script src="data/gesetze.js"></script>
+    <script src="data/geas-gesetze.js"></script>
     <script src="data/gesellschaft.js"></script>
     <script src="data/verfahren.js"></script>
     <script src="data/strafrecht.js"></script>
@@ -119,6 +125,10 @@
     <script src="data/rechtswege.js"></script>
     <script src="data/kostenrecht.js"></script>
     <script src="data/streitfragen.js"></script>
+    <script src="data/migrationsrecht.js"></script>
+    <script src="data/asylrecht.js"></script>
+    <script src="data/pflegerecht.js"></script>
+    <script src="data/pflegeberuf.js"></script>
     <script src="klick-modell.js"></script>
     <script src="starthelfer.js"></script>
     <script src="gebuehrentabellen.js"></script>
@@ -135,6 +145,7 @@
     <script src="relation.js"></script>
     <script src="kosten-relation.js"></script>
     <script src="fallrelation.js"></script>
+    <script src="pflegegrad.js"></script>
     <script src="klick.js"></script>
   </body>
 </html>

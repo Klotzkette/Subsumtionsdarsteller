@@ -2,6 +2,8 @@
 
 Wähle einen Prüfbereich und ein Gesetz. Die Normlinks öffnen die jeweilige Vorschrift in der Klickprüfung.
 
+[Migrationsrecht als Fall öffnen](https://klotzkette.github.io/Subsumtionsdarsteller/#migration) · [Pflegerecht als Fall öffnen](https://klotzkette.github.io/Subsumtionsdarsteller/#pflege)
+
 ## Zivil- und Wirtschaftsrecht
 
 ### Bürgerliches Gesetzbuch (BGB)
@@ -34,6 +36,9 @@ Wähle einen Prüfbereich und ein Gesetz. Die Normlinks öffnen die jeweilige Vo
 - [KSchG · Kündigungsschutzgesetz](gesetz-kschg.md)
 - [PatG · Patentgesetz](gesetz-patg.md)
 - [PatKostG · Gesetz über die Kosten des Deutschen Patent- und Markenamts und des Bundespatentgerichts](gesetz-patkostg.md)
+- [WBVG · Gesetz zur Regelung von Verträgen über Wohnraum mit Pflege- oder Betreuungsleistungen](gesetz-wbvg.md)
+- [PflegeZG · Gesetz über die Pflegezeit](gesetz-pflegezg.md)
+- [FPfZG · Gesetz über die Familienpflegezeit](gesetz-fpfzg.md)
 
 ## Strafrecht und Strafprozess
 
@@ -56,6 +61,25 @@ Wähle einen Prüfbereich und ein Gesetz. Die Normlinks öffnen die jeweilige Vo
 - [UVgO · Unterschwellenvergabeordnung](gesetz-uvgo.md)
 - [AO · Abgabenordnung](gesetz-ao.md)
 - [SGB VI · Sozialgesetzbuch (SGB) Sechstes Buch (VI) - Gesetzliche Rentenversicherung - (Artikel 1 des Gesetzes v. 18. Dezember 1989, BGBl. I S. 2261, 1990 I S. 1337)](gesetz-sgb-vi.md)
+- [AufenthG · Gesetz über den Aufenthalt, die Erwerbstätigkeit und die Integration von Ausländern im Bundesgebiet](gesetz-aufenthg.md)
+- [AufenthV · Aufenthaltsverordnung](gesetz-aufenthv.md)
+- [AsylG · Asylgesetz](gesetz-asylg.md)
+- [AsylbLG · Asylbewerberleistungsgesetz](gesetz-asylblg.md)
+- [FreizügG/EU · Gesetz über die allgemeine Freizügigkeit von Unionsbürgern](gesetz-freizügg-eu.md)
+- [StAG · Staatsangehörigkeitsgesetz](gesetz-stag.md)
+- [AZRG · Gesetz über das Ausländerzentralregister](gesetz-azrg.md)
+- [BeschV · Verordnung über die Beschäftigung von Ausländerinnen und Ausländern](gesetz-beschv.md)
+- [IntV · Verordnung über die Durchführung von Integrationskursen für Ausländer und Spätaussiedler](gesetz-intv.md)
+- [AsylVfVO · Verordnung (EU) 2024/1348 über das gemeinsame Asylverfahren](gesetz-asylvfvo.md)
+- [AnerkennungsVO · Verordnung (EU) 2024/1347 über die Anerkennung internationalen Schutzes](gesetz-anerkennungsvo.md)
+- [AMMVO · Verordnung (EU) 2024/1351 über Asyl- und Migrationsmanagement](gesetz-ammvo.md)
+- [SGB I · Sozialgesetzbuch (SGB) Erstes Buch (I) - Allgemeiner Teil - (Artikel I des Gesetzes vom 11. Dezember 1975, BGBl. I S. 3015)](gesetz-sgb-i.md)
+- [SGB V · Sozialgesetzbuch (SGB) Fünftes Buch (V) - Gesetzliche Krankenversicherung - (Artikel 1 des Gesetzes v. 20. Dezember 1988, BGBl. I S. 2477)](gesetz-sgb-v.md)
+- [SGB IX · Sozialgesetzbuch Neuntes Buch – Rehabilitation und Teilhabe von Menschen mit Behinderungen – (Artikel 1 des Gesetzes v. 23. Dezember 2016, BGBl. I S. 3234)](gesetz-sgb-ix.md)
+- [SGB X · Zehntes Buch Sozialgesetzbuch - Sozialverwaltungsverfahren und Sozialdatenschutz -](gesetz-sgb-x.md)
+- [SGB XI · Sozialgesetzbuch (SGB) - Elftes Buch (XI) - Soziale Pflegeversicherung (Artikel 1 des Gesetzes vom 26. Mai 1994, BGBl. I S. 1014)](gesetz-sgb-xi.md)
+- [SGB XII · Sozialgesetzbuch (SGB) Zwölftes Buch (XII) - Sozialhilfe - (Artikel 1 des Gesetzes vom 27. Dezember 2003, BGBl. I S. 3022)](gesetz-sgb-xii.md)
+- [PflBG · Gesetz über die Pflegeberufe](gesetz-pflbg.md)
 
 ## Geldwäscheprävention
 

@@ -3,9 +3,19 @@
 (() => {
   function isClaim(schema, law, id) {
     if (
-      !["BGB", "HGB", "GmbHG", "AktG", "InsO", "UWG", "GWB", "KSchG"].includes(
-        law,
-      ) ||
+      ![
+        "BGB",
+        "HGB",
+        "GmbHG",
+        "AktG",
+        "InsO",
+        "UWG",
+        "GWB",
+        "KSchG",
+        "PflegeZG",
+        "FPfZG",
+        "WBVG",
+      ].includes(law) ||
       !schema ||
       schema.isWorksheet ||
       schema.statutory
@@ -55,17 +65,29 @@
         }
         const controls = el("div"),
           profileBox = el("div"),
-          body = el("div");
+          body = el("div"),
+          grade = el("details"),
+          gradeFields = el("div");
+        grade.className = "rd-costs";
+        grade.append(
+          el("summary", "Pflegegrad aus dem Gutachten berechnen"),
+          gradeFields,
+        );
         controls.className = profileBox.className = "rd-context";
-        container.append(controls, profileBox, body);
+        container.append(controls, profileBox, body, grade);
         let widget,
+          gradeWidget,
           chosen = entries[0].value;
         function display() {
           widget?.destroy();
           const ctx = get(chosen),
             { state, schema, law, id } = ctx;
+          gradeWidget?.destroy();
+          grade.hidden = !ctx.mountCareGrade;
+          gradeWidget = ctx.mountCareGrade?.(gradeFields);
           const profiles = window.RelationsProfile;
           const automatic = profiles.resolve({
+            profile: schema.relationsprofil,
             law,
             id,
             scope: ctx.scope,
@@ -175,7 +197,10 @@
           container.append(costs);
           window.Kostenrelation.renderGericht(target, courtAnswers);
         }
-        return () => widget?.destroy();
+        return () => {
+          widget?.destroy();
+          gradeWidget?.destroy();
+        };
       },
     });
   }

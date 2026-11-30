@@ -278,6 +278,253 @@
       "46",
       "Transaktion nach erfolgter Meldung",
     ),
+    generalPermit: right(
+      "Allgemeine Voraussetzungen für den Aufenthaltstitel",
+      "AufenthG",
+      "5",
+    ),
+    visa: right(
+      "Nationales Visum für längerfristigen Aufenthalt",
+      "AufenthG",
+      "6",
+    ),
+    afterSeparation: right(
+      "Eigenständiges Aufenthaltsrecht nach Trennung",
+      "AufenthG",
+      "31",
+    ),
+    study: right("Aufenthalt zum Studium", "AufenthG", "16b"),
+    qualification: right(
+      "Aufenthalt für eine Qualifizierungsmaßnahme zur Berufsanerkennung",
+      "AufenthG",
+      "16d",
+    ),
+    jobSearch: right("Chancenkarte zur Suche", "AufenthG", "20a"),
+    temporaryProtection: right(
+      "Vorübergehender Schutz nach EU-Aufnahmeentscheidung",
+      "AufenthG",
+      "24",
+    ),
+    integratedStay: right(
+      "Bleiberecht bei nachhaltiger Integration",
+      "AufenthG",
+      "25b",
+    ),
+    removal: right("Ausweisung im Einzelfall", "AufenthG", "53"),
+    citizenshipAtBirth: right(
+      "Staatsangehörigkeit bei Geburt in Deutschland",
+      "StAG",
+      "4",
+      "Deutsche Staatsangehörigkeit durch Geburt im Inland",
+    ),
+    joinGerman: right("Nachzug zur deutschen Bezugsperson", "AufenthG", "28"),
+    joinSpouse: right("Nachzug zum ausländischen Ehegatten", "AufenthG", "30"),
+    joinChild: right("Nachzug eines Kindes", "AufenthG", "32"),
+    joinHardship: right(
+      "Nachzug wegen außergewöhnlicher Härte",
+      "AufenthG",
+      "36",
+      "Familiennachzug bei außergewöhnlicher Härte",
+    ),
+    euMovement: right("Freizügigkeit als Erwerbstätiger", "FreizügG/EU", "2"),
+    euFamily: right(
+      "Freizügigkeit eines Familienangehörigen",
+      "FreizügG/EU",
+      "3",
+    ),
+    euPermanent: right("Daueraufenthaltsrecht", "FreizügG/EU", "4a"),
+    training: right(
+      "Aufenthalt für die betriebliche Ausbildung",
+      "AufenthG",
+      "16a",
+    ),
+    skilledTrade: right(
+      "Beschäftigung als Fachkraft mit Berufsausbildung",
+      "AufenthG",
+      "18a",
+    ),
+    academicWork: right(
+      "Beschäftigung als akademische Fachkraft",
+      "AufenthG",
+      "18b",
+    ),
+    blueCard: right("Blaue Karte EU", "AufenthG", "18g"),
+    extendStay: right("Aufenthaltserlaubnis verlängern", "AufenthG", "8"),
+    pendingStay: right(
+      "Fortgeltung des bisherigen Aufenthaltstitels",
+      "AufenthG",
+      "81",
+    ),
+    permanentStay: right("Niederlassungserlaubnis", "AufenthG", "9"),
+    leave: right("Besteht eine Ausreisepflicht?", "AufenthG", "50"),
+    tolerate: right(
+      "Vorübergehende Aussetzung der Abschiebung",
+      "AufenthG",
+      "60a",
+    ),
+    humanitarianStay: right(
+      "Aufenthalt bei festgestelltem Abschiebungsverbot",
+      "AufenthG",
+      "25",
+    ),
+    citizenship: right("Einbürgerung auf Antrag", "StAG", "10"),
+    asylumRules: process(
+      "Welches Verfahrensrecht gilt für diesen Antrag?",
+      "AsylG",
+      "87e",
+    ),
+    asylumApply: process("Antrag auf Schutz einreichen", "AsylG", "14"),
+    protection: right(
+      "Flüchtlingseigenschaft oder subsidiären Schutz prüfen",
+      "AsylG",
+      "3",
+    ),
+    refugeeStatus: right(
+      "Flüchtlingseigenschaft nach der Anerkennungsverordnung",
+      "AnerkennungsVO",
+      "13",
+    ),
+    subsidiaryStatus: right(
+      "Subsidiärer Schutz nach der Anerkennungsverordnung",
+      "AnerkennungsVO",
+      "18",
+    ),
+    domesticProtection: right(
+      "Nationales Abschiebungsverbot im Asylverfahren",
+      "AsylG",
+      "23",
+    ),
+    asylumClaim: process("Klage gegen den Asylbescheid", "AsylG", "74"),
+    asylumInterim: process(
+      "Eilantrag gegen die Vollziehung einer Ablehnung",
+      "AsylG",
+      "36",
+    ),
+    transferInterim: process(
+      "Überstellung und Eilrechtsschutz",
+      "AsylG",
+      "34a",
+    ),
+    asylumBenefits: right("Persönliche Leistungsberechtigung", "AsylbLG", "1"),
+    asylumHealth: right(
+      "Leistungen bei Krankheit, Schwangerschaft und Geburt",
+      "AsylbLG",
+      "4",
+    ),
+    asylumOther: right(
+      "Sonstige Leistungen bei besonderem Bedarf",
+      "AsylbLG",
+      "6",
+    ),
+    asylumLongStay: right(
+      "Analogleistungen nach längerem Aufenthalt",
+      "AsylbLG",
+      "2",
+    ),
+    counseling: right("Pflegeberatung und Versorgungsplan", "SGB XI", "7a"),
+    careSupportPay: right(
+      "Pflegeunterstützungsgeld bei akutem Pflegebedarf",
+      "SGB XI",
+      "44a",
+    ),
+    careHomeAllowance: right(
+      "Leistungszuschlag im Pflegeheim",
+      "SGB XI",
+      "43c",
+    ),
+    careNeed: right("Pflegebedürftigkeit", "SGB XI", "14"),
+    careGrade: right("Pflegegrad anhand des Gutachtens prüfen", "SGB XI", "15"),
+    careApplication: right("Antrag und Vorversicherungszeit", "SGB XI", "33"),
+    careAssessment: process("Begutachtung des Pflegebedarfs", "SGB XI", "18"),
+    cashCare: right("Pflegegeld für selbst beschaffte Hilfe", "SGB XI", "37"),
+    homeCare: right("Häusliche Pflegesachleistung", "SGB XI", "36"),
+    combinedCare: right(
+      "Pflegegeld und Sachleistung kombinieren",
+      "SGB XI",
+      "38",
+    ),
+    careEquipment: right("Pflegehilfsmittel", "SGB XI", "40"),
+    relief: right("Entlastungsbetrag für Aufwendungen", "SGB XI", "45b"),
+    substituteCare: right("Verhinderungspflege", "SGB XI", "39"),
+    shortCare: right("Kurzzeitpflege", "SGB XI", "42"),
+    careBudget: right("Gemeinsamen Jahresbetrag prüfen", "SGB XI", "42a"),
+    inpatientCare: right(
+      "Leistungen bei vollstationärer Pflege",
+      "SGB XI",
+      "43",
+    ),
+    medicalHomeCare: right(
+      "Häusliche Krankenpflege durch die Krankenkasse",
+      "SGB V",
+      "37",
+    ),
+    socialCare: right(
+      "Hilfe zur Pflege durch den Sozialhilfeträger",
+      "SGB XII",
+      "61",
+    ),
+    privateCare: right(
+      "Private Pflegepflichtversicherung einordnen",
+      "SGB XI",
+      "23",
+    ),
+    privateCareCourt: process(
+      "Sozialrechtsweg für die Pflegepflichtversicherung",
+      "SGG",
+      "51",
+    ),
+    privateCareClaim: {
+      ...process(
+        "Leistungsklage bei einem Anspruch ohne Verwaltungsakt",
+        "SGG",
+        "54",
+      ),
+      paragraph: "5",
+    },
+    careObjection: process(
+      "Widerspruch gegen den Pflegekassenbescheid",
+      "SGG",
+      "84",
+      "Widerspruch gegen den Pflegekassenbescheid",
+    ),
+    careContract: right("Wohn- und Betreuungsvertrag einordnen", "WBVG", "1"),
+    carePrice: right(
+      "Entgelterhöhung im Wohn- und Betreuungsvertrag",
+      "WBVG",
+      "9",
+    ),
+    acuteCareLeave: right(
+      "Kurzfristige Arbeitsverhinderung im Pflegefall",
+      "PflegeZG",
+      "2",
+    ),
+    careLeave: right("Pflegezeit für nahe Angehörige", "PflegeZG", "3"),
+    familyCareLeave: right(
+      "Familienpflegezeit durch Teilzeitarbeit",
+      "FPfZG",
+      "2",
+    ),
+    representation: right(
+      "Betreuung, Vorsorgevollmacht und andere Hilfen",
+      "BGB",
+      "1814",
+      "Betreuung bei Pflegebedarf prüfen",
+    ),
+    recognitionThird: right(
+      "Pflegeabschluss aus einem Drittstaat anerkennen",
+      "PflBG",
+      "40",
+    ),
+    recognitionEU: right(
+      "Pflegeabschluss aus EU, EWR oder Schweiz anerkennen",
+      "PflBG",
+      "41",
+    ),
+    professionalTitle: right(
+      "Erlaubnis für die Berufsbezeichnung",
+      "PflBG",
+      "2",
+    ),
     amlFine: right("Bußgeldtatbestand nach dem Geldwäschegesetz", "GwG", "56"),
   };
 
@@ -342,7 +589,346 @@
     targets: targetKeys,
     ...options,
   });
+  const topicLabels = {
+    migration: "Migration, Aufenthalt und Asyl",
+    pflege: "Pflege, Pflegegrad und Angehörige",
+  };
+  const laterVg = {
+    feeNote:
+      "Gerichtskosten betreffen ein Verfahren vor dem Verwaltungsgericht. Für den Antrag bei einer Behörde oder Auslandsvertretung können eigene Gebühren anfallen.",
+  };
+  const asylumCourt = {
+    feeNote:
+      "Im Streit nach dem Asylgesetz ist die Gerichtskostenfreiheit nach § 83b AsylG zu prüfen. Im Kostenrechner den einschlägigen Befreiungstatbestand ausdrücklich auswählen. Eigene Anwaltskosten sind gesondert zu beurteilen.",
+  };
+  const socialCourt = {
+    feeNote:
+      "Für eine gerichtliche Auseinandersetzung bestimmt sich die Kostenfreiheit nach der Stellung der Beteiligten (§§ 183, 197a SGG). Die Auswahl eines Leistungsantrags bestätigt noch kein Gerichtsverfahren.",
+  };
+  const migrationAndCareCases = [
+    {
+      topics: ["migration"],
+      label: "Aufenthalt, Familie und Freizügigkeit",
+      cases: [
+        record(
+          "migration-nachzug",
+          "Ein Ehegatte oder ein Kind möchte zur Familie nach Deutschland ziehen.",
+          "vg",
+          ["joinGerman", "joinSpouse", "joinChild", "euFamily", "requireAct"],
+          laterVg,
+        ),
+        record(
+          "migration-visum",
+          "Für einen längeren Aufenthalt muss die Einreise vorbereitet werden.",
+          "vg",
+          ["visa", "generalPermit", "requireAct"],
+          laterVg,
+        ),
+        record(
+          "migration-trennung",
+          "Eheleute haben sich getrennt. Der Aufenthalt des nachgezogenen Ehegatten ist offen.",
+          "vg",
+          ["afterSeparation", "extendStay", "pendingStay"],
+          laterVg,
+        ),
+        record(
+          "migration-freizuegigkeit",
+          "Eine Person beruft sich auf Freizügigkeit in der EU.",
+          "vg",
+          ["euMovement", "euFamily", "euPermanent"],
+          laterVg,
+        ),
+        record(
+          "migration-titel",
+          "Der Aufenthaltstitel läuft aus oder ein unbefristeter Aufenthalt wird angestrebt.",
+          "vg",
+          ["extendStay", "pendingStay", "permanentStay", "requireAct"],
+          laterVg,
+        ),
+        record(
+          "migration-einbuergerung",
+          "Es geht um Einbürgerung oder die Staatsangehörigkeit eines in Deutschland geborenen Kindes.",
+          "vg",
+          ["citizenship", "citizenshipAtBirth", "requireAct"],
+          laterVg,
+        ),
+        record(
+          "migration-ausreise",
+          "Eine Person soll ausreisen oder kann derzeit nicht abgeschoben werden.",
+          "vg",
+          [
+            "leave",
+            "removal",
+            "tolerate",
+            "humanitarianStay",
+            "stayAct",
+            "interimAct",
+          ],
+          laterVg,
+        ),
+      ],
+    },
+    {
+      topics: ["migration"],
+      label: "Ausbildung, Studium und Arbeit",
+      cases: [
+        record(
+          "migration-ausbildung",
+          "Eine betriebliche Berufsausbildung ist geplant.",
+          "vg",
+          ["training", "requireAct"],
+          laterVg,
+        ),
+        record(
+          "migration-studium",
+          "Eine Person möchte zum Studium nach Deutschland kommen.",
+          "vg",
+          ["study", "visa", "generalPermit"],
+          laterVg,
+        ),
+        record(
+          "migration-suche",
+          "Eine Person möchte in Deutschland eine qualifizierte Beschäftigung suchen.",
+          "vg",
+          ["jobSearch", "skilledTrade", "academicWork"],
+          laterVg,
+        ),
+        record(
+          "migration-fachkraft",
+          "Eine Fachkraft hat ein Arbeitsplatzangebot.",
+          "vg",
+          ["skilledTrade", "academicWork", "blueCard", "requireAct"],
+          laterVg,
+        ),
+      ],
+    },
+    {
+      topics: ["migration"],
+      label: "Asylantrag, Schutz und Rechtsschutz",
+      cases: [
+        record(
+          "migration-gruppenschutz",
+          "Eine vertriebene Person fragt nach vorübergehendem Schutz aufgrund einer EU-Aufnahmeentscheidung.",
+          "vg",
+          ["temporaryProtection", "generalPermit", "requireAct"],
+          laterVg,
+        ),
+        record(
+          "asylg-antrag",
+          "Eine Person sucht Schutz oder hat bereits einen Asylantrag gestellt.",
+          "vg",
+          ["asylumRules", "asylumApply", "protection"],
+          asylumCourt,
+        ),
+        record(
+          "asylg-schutz",
+          "Wegen Verfolgung oder ernsthaften Schadens wird internationaler Schutz benötigt.",
+          "vg",
+          [
+            "asylumRules",
+            "protection",
+            "refugeeStatus",
+            "subsidiaryStatus",
+            "domesticProtection",
+            "asylumClaim",
+          ],
+          asylumCourt,
+        ),
+        record(
+          "asylg-bescheid",
+          "Ein ablehnender Asylbescheid wurde zugestellt.",
+          "vg",
+          ["asylumRules", "asylumClaim", "asylumInterim", "protection"],
+          asylumCourt,
+        ),
+        record(
+          "asylg-ueberstellung",
+          "Die Überstellung in einen anderen Staat ist angeordnet.",
+          "vg",
+          ["asylumRules", "transferInterim", "asylumClaim"],
+          asylumCourt,
+        ),
+      ],
+    },
+    {
+      topics: ["migration"],
+      label: "Leistungen nach dem Asylbewerberleistungsgesetz",
+      cases: [
+        record(
+          "asylblg-antrag",
+          "Es geht um Unterstützung für den Lebensunterhalt oder einen besonderen Bedarf.",
+          "sg",
+          ["asylumBenefits", "asylumLongStay", "asylumOther", "socialClaim"],
+          socialCourt,
+        ),
+        record(
+          "asylblg-gesundheit",
+          "Medizinische Hilfe oder eine Leistung bei Schwangerschaft wird benötigt.",
+          "sg",
+          ["asylumHealth", "asylumOther", "asylumBenefits", "socialInterim"],
+          socialCourt,
+        ),
+        record(
+          "asylblg-bescheid",
+          "Ein Bescheid über Leistungen nach dem AsylbLG wird angegriffen.",
+          "sg",
+          ["socialPrior", "socialClaim", "socialInterim", "asylumBenefits"],
+          socialCourt,
+        ),
+      ],
+    },
+    {
+      topics: ["pflege"],
+      label: "Pflegegrad, Antrag und Bescheid",
+      cases: [
+        record(
+          "pflege-antrag",
+          "Bei der gesetzlichen Pflegekasse ist ein erster Antrag oder eine Höherstufung geplant.",
+          "sg",
+          [
+            "careNeed",
+            "careApplication",
+            "careAssessment",
+            "careGrade",
+            "counseling",
+          ],
+          socialCourt,
+        ),
+        record(
+          "pflege-bescheid",
+          "Die gesetzliche Pflegekasse hat einen Pflegegrad abgelehnt oder zu niedrig festgesetzt.",
+          "sg",
+          ["careGrade", "careObjection", "socialClaim", "socialInterim"],
+          socialCourt,
+        ),
+        record(
+          "pflege-privat",
+          "Die private Pflegepflichtversicherung lehnt eine Leistung ab.",
+          "sg",
+          ["privateCare", "privateCareCourt", "privateCareClaim"],
+          {
+            feeNote:
+              "Streit über Leistungen der privaten Pflegepflichtversicherung gehört nach § 51 Abs. 1 Nr. 2 SGG vor das Sozialgericht. Bei den Gerichtskosten die Beteiligtenstellung nach §§ 183, 197a SGG wählen. Für private Zusatzversicherungen ist der Vertrag gesondert einzuordnen.",
+          },
+        ),
+      ],
+    },
+    {
+      topics: ["pflege"],
+      label: "Pflege zu Hause, Vertretung der Pflegeperson und Heim",
+      cases: [
+        record(
+          "pflege-zuhause",
+          "Angehörige oder ein Pflegedienst übernehmen die häusliche Pflege.",
+          "sg",
+          ["cashCare", "homeCare", "combinedCare", "relief", "careEquipment"],
+          socialCourt,
+        ),
+        record(
+          "pflege-vertretung",
+          "Die Pflegeperson fällt aus oder die Versorgung zu Hause ist vorübergehend unmöglich.",
+          "sg",
+          ["substituteCare", "shortCare", "careBudget"],
+          socialCourt,
+        ),
+        record(
+          "pflege-stationaer",
+          "Die Person zieht ins Pflegeheim oder kann die ungedeckten Kosten nicht tragen.",
+          "sg",
+          ["inpatientCare", "careHomeAllowance", "socialCare", "socialClaim"],
+          socialCourt,
+        ),
+        record(
+          "pflege-krankenpflege",
+          "Zu Hause werden ärztlich verordnete Pflegeleistungen benötigt.",
+          "sg",
+          ["medicalHomeCare", "careNeed", "homeCare", "socialClaim"],
+          socialCourt,
+        ),
+      ],
+    },
+    {
+      topics: ["pflege"],
+      label: "Pflegende Angehörige, Vertretung und Heimvertrag",
+      cases: [
+        record(
+          "pflege-arbeitszeit",
+          "Ich muss die Arbeit wegen der Pflege eines Angehörigen unterbrechen oder reduzieren.",
+          "arb",
+          ["acuteCareLeave", "careLeave", "familyCareLeave", "laborCourt"],
+        ),
+        record(
+          "pflege-unterstuetzungsgeld",
+          "Wegen einer akuten Pflegesituation sind Einkünfte aus Arbeit ausgefallen.",
+          "sg",
+          ["careSupportPay", "socialClaim"],
+          socialCourt,
+        ),
+        record(
+          "pflege-heimvertrag",
+          "Das Pflegeheim ändert das Entgelt oder der Vertrag soll geprüft werden.",
+          "zivil",
+          ["careContract", "carePrice", "civilClaim"],
+        ),
+        record(
+          "pflege-betreuung",
+          "Die betroffene Person braucht Unterstützung bei rechtlichen Entscheidungen.",
+          null,
+          ["representation"],
+          {
+            feeNote:
+              "Für eine gerichtliche Betreuung ist das Betreuungsgericht zuständig. Die Gebühren richten sich nach dem GNotKG. Für diesen Fall ist kein Betreuungskostentarif hinterlegt.",
+          },
+        ),
+      ],
+    },
+    {
+      topics: ["migration", "pflege"],
+      label: "Pflege und Aufenthalt über Grenzen hinweg",
+      cases: [
+        record(
+          "migration-pflege-familie",
+          "Wegen der Pflege eines Angehörigen wird ein Nachzug in die Familie erwogen.",
+          "vg",
+          ["joinHardship", "joinGerman", "euFamily", "requireAct"],
+          laterVg,
+        ),
+        record(
+          "migration-pflege-bleiberecht",
+          "Eine langjährig geduldete Person pflegt Angehörige und möchte bleiben.",
+          "vg",
+          ["integratedStay", "tolerate", "requireAct"],
+          laterVg,
+        ),
+        record(
+          "asylblg-pflege",
+          "Bei einer nach dem AsylbLG leistungsberechtigten Person entsteht Pflegebedarf.",
+          "sg",
+          ["asylumOther", "asylumLongStay", "asylumHealth", "socialInterim"],
+          socialCourt,
+        ),
+        record(
+          "migration-pflege-qualifikation",
+          "Eine Pflegekraft möchte mit einem ausländischen Abschluss in Deutschland arbeiten.",
+          "vg",
+          [
+            "recognitionThird",
+            "recognitionEU",
+            "professionalTitle",
+            "qualification",
+            "skilledTrade",
+            "requireAct",
+          ],
+          {
+            feeNote:
+              "Berufszulassung und ein erforderlicher Aufenthaltstitel sind eigene Entscheidungen. Die Gerichtskosten beziehen sich auf das konkret angegriffene Verfahren.",
+          },
+        ),
+      ],
+    },
+  ];
   const examples = [
+    ...migrationAndCareCases,
     {
       label: "Kauf, Zahlung oder Rückzahlung",
       cases: [
@@ -650,7 +1236,7 @@
     if (!Object.hasOwn(modes, mode) || !context.targets.includes(key))
       throw new Error("Ungültiges Startziel");
     const procedure = court || context.procedure;
-    if (!Object.hasOwn(proceedings, procedure))
+    if (procedure !== null && !Object.hasOwn(proceedings, procedure))
       throw new Error("Unbekanntes Verfahren");
     return {
       ...resolve(key),
@@ -694,6 +1280,12 @@
       session.stack = [{ screen: "home" }];
       render(focus);
     }
+    function openTopic(topic, focus = false) {
+      if (!Object.hasOwn(topicLabels, topic)) return false;
+      session.stack = [{ screen: "home" }, { screen: "examples", topic }];
+      render(focus);
+      return true;
+    }
     function finish(payload) {
       reset();
       session.options.onOpen(payload);
@@ -729,6 +1321,8 @@
             show({ screen: "proceedings", mode: "costs" }),
           ),
         );
+        for (const [topic, label] of Object.entries(topicLabels))
+          list.append(button(label, () => openTopic(topic, true)));
         const further = el("details", "semantik-areas");
         further.append(
           el("summary", "", "Geführter Einstieg nach Rechtsbereich"),
@@ -753,8 +1347,17 @@
         }
         box.append(title, list, further);
       } else if (page.screen === "examples") {
-        title.textContent = "Worum geht es in Ihrem Fall?";
-        for (const group of examples)
+        title.textContent =
+          topicLabels[page.topic] || "Worum geht es in Ihrem Fall?";
+        if (!page.topic)
+          for (const [topic, label] of Object.entries(topicLabels))
+            list.append(
+              button(label, () => show({ screen: "examples", topic })),
+            );
+        const groups = page.topic
+          ? examples.filter((group) => group.topics?.includes(page.topic))
+          : examples.filter((group) => !group.topics);
+        for (const group of groups)
           list.append(
             button(group.label, () => show({ screen: "facts", group })),
           );
@@ -926,6 +1529,7 @@
     }
     session.api = {
       reset,
+      openTopic,
       resumeFrom(element) {
         const other = mounts.get(element);
         if (other) {
@@ -941,6 +1545,7 @@
     mount,
     reset: (element) => mounts.get(element)?.api.reset(true),
     proceedings,
+    topicLabels,
     examples,
     targets,
     resolve,

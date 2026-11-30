@@ -45,8 +45,292 @@
     "Verdachtsmeldung an die FIU prüfen",
   );
 
+  const familyMigration = ask(
+    "Auf welche Person in Deutschland bezieht sich der Nachzug?",
+    [
+      [
+        "Die Bezugsperson hat die deutsche Staatsangehörigkeit.",
+        target("AufenthG", "28"),
+      ],
+      [
+        "Es geht um den Ehegatten einer ausländischen Person.",
+        target("AufenthG", "30"),
+      ],
+      [
+        "Ein Kind zieht zu einem ausländischen Elternteil.",
+        target("AufenthG", "32"),
+      ],
+      [
+        "Die Familie beruft sich auf unionsrechtliche Freizügigkeit.",
+        target("FreizügG/EU", "3"),
+      ],
+      [
+        "Ein sonstiger Angehöriger wird wegen eines besonderen Pflege- oder Unterstützungsbedarfs gebraucht.",
+        target("AufenthG", "36", "Familiennachzug bei außergewöhnlicher Härte"),
+      ],
+    ],
+  );
+  const stay = ask("Wodurch ist die aufenthaltsrechtliche Frage entstanden?", [
+    ["Eine Person will zu Angehörigen in Deutschland ziehen.", familyMigration],
+    [
+      "Eine Ausbildung oder ein Arbeitsverhältnis steht an.",
+      ask("Welche Berechtigung ist zu klären?", [
+        [
+          "Ein nationales Visum für den längeren Aufenthalt wird benötigt.",
+          target("AufenthG", "6"),
+        ],
+        ["Ein Vollzeitstudium ist geplant.", target("AufenthG", "16b")],
+        [
+          "Eine betriebliche Berufsausbildung ist geplant.",
+          target("AufenthG", "16a"),
+        ],
+        [
+          "Eine Stelle mit beruflicher Fachqualifikation ist geplant.",
+          target("AufenthG", "18a"),
+        ],
+        [
+          "Eine Stelle mit akademischer Fachqualifikation ist geplant.",
+          target("AufenthG", "18b"),
+        ],
+        [
+          "Für eine hochqualifizierte Beschäftigung wird die Blaue Karte EU erwogen.",
+          target("AufenthG", "18g"),
+        ],
+        [
+          "Die Anerkennung eines Pflegeabschlusses aus einem Drittstaat ist offen.",
+          target("PflBG", "40"),
+        ],
+        [
+          "Die Anerkennung eines Pflegeabschlusses aus EU, EWR oder Schweiz ist offen.",
+          target("PflBG", "41"),
+        ],
+      ]),
+    ],
+    [
+      "Ein bestehender Aufenthalt soll verlängert oder auf Dauer gesichert werden.",
+      ask("Welche Rechtswirkung wird gebraucht?", [
+        [
+          "Nach der Trennung der Eheleute ist ein eigenständiges Aufenthaltsrecht offen.",
+          target("AufenthG", "31"),
+        ],
+        [
+          "Ein Bleiberecht wegen nachhaltiger Integration wird erwogen.",
+          target("AufenthG", "25b"),
+        ],
+        [
+          "Die bisherige Aufenthaltserlaubnis soll verlängert werden.",
+          target("AufenthG", "8"),
+        ],
+        [
+          "Es ist offen, ob der bisherige Titel während des Antragsverfahrens fortgilt.",
+          target("AufenthG", "81"),
+        ],
+        [
+          "Eine Niederlassungserlaubnis wird beantragt.",
+          target("AufenthG", "9"),
+        ],
+        [
+          "Eine unionsrechtlich freizügigkeitsberechtigte Person beruft sich auf Daueraufenthalt.",
+          target("FreizügG/EU", "4a"),
+        ],
+        ["Es geht um die Einbürgerung.", target("StAG", "10")],
+      ]),
+    ],
+    [
+      "Eine Person sucht Schutz aufgrund einer EU-Aufnahmeentscheidung.",
+      target("AufenthG", "24"),
+    ],
+    [
+      "Eine Person soll Deutschland verlassen.",
+      ask("Welche Frage ist jetzt entscheidend?", [
+        [
+          "Ob die Ausweisung nach Abwägung der Interessen trägt.",
+          target("AufenthG", "53"),
+        ],
+        ["Ob die Person ausreisepflichtig ist.", target("AufenthG", "50")],
+        [
+          "Ob die Abschiebung vorübergehend ausgesetzt werden muss.",
+          target("AufenthG", "60a"),
+        ],
+        [
+          "Ob ein festgestelltes Abschiebungsverbot eine Aufenthaltserlaubnis trägt.",
+          target("AufenthG", "25"),
+        ],
+      ]),
+    ],
+  ]);
+  const asylum = ask(
+    "Geht es um Schutz, um einen Bescheid oder um den Lebensunterhalt?",
+    [
+      [
+        "Eine Person möchte Schutz beantragen.",
+        ask("Was ist vorab zu klären?", [
+          [
+            "Das anwendbare Recht hängt vom Zeitpunkt des Antrags ab.",
+            target("AsylG", "87e"),
+          ],
+          ["Es geht um die Einreichung des Antrags.", target("AsylG", "14")],
+          [
+            "Es geht um die materiellen Voraussetzungen für internationalen Schutz.",
+            target("AsylG", "3"),
+          ],
+        ]),
+      ],
+      [
+        "Eine Entscheidung des Bundesamts liegt vor.",
+        ask("Welche Entscheidung oder Frist wird geprüft?", [
+          [
+            "Der Asylbescheid soll mit Klage angegriffen werden.",
+            target("AsylG", "74"),
+          ],
+          [
+            "Eine Ablehnung soll im Eilverfahren geprüft werden.",
+            target("AsylG", "36"),
+          ],
+          [
+            "Es geht um die Überstellung in einen anderen zuständigen Staat.",
+            target("AsylG", "34a"),
+          ],
+        ]),
+      ],
+      [
+        "Eine Person benötigt Leistungen nach dem AsylbLG.",
+        ask("Welche Leistung oder Vorfrage steht im Vordergrund?", [
+          [
+            "Die persönliche Leistungsberechtigung ist offen.",
+            target("AsylbLG", "1"),
+          ],
+          [
+            "Eine Behandlung oder Hilfe bei Schwangerschaft wird benötigt.",
+            target("AsylbLG", "4"),
+          ],
+          [
+            "Ein besonderer Bedarf im Einzelfall ist ungedeckt.",
+            target("AsylbLG", "6"),
+          ],
+          [
+            "Ein längerer Aufenthalt kann zu Analogleistungen führen.",
+            target("AsylbLG", "2"),
+          ],
+        ]),
+      ],
+    ],
+  );
+  const care = ask(
+    "An welcher Stelle der Pflegeversorgung besteht Klärungsbedarf?",
+    [
+      [
+        "Ein Pflegegrad oder der Bescheid der gesetzlichen Pflegekasse steht zur Prüfung.",
+        ask("Welche Frage soll zuerst beantwortet werden?", [
+          [
+            "Ob die Beeinträchtigungen Pflegebedürftigkeit im Rechtssinn begründen.",
+            target("SGB XI", "14"),
+          ],
+          [
+            "Wie das vorliegende Gutachten den Pflegegrad bestimmt.",
+            target("SGB XI", "15"),
+          ],
+          [
+            "Welche Begutachtung auf einen Antrag folgt.",
+            target("SGB XI", "18"),
+          ],
+          [
+            "Ob der Widerspruch gegen den Bescheid der Pflegekasse rechtzeitig ist.",
+            target("SGG", "84", "Widerspruch gegen den Pflegekassenbescheid"),
+          ],
+        ]),
+      ],
+      [
+        "Die pflegebedürftige Person wird zu Hause versorgt.",
+        ask("Welche Hilfe wird gesucht?", [
+          [
+            "Pflegegeld bei selbst sichergestellter Pflege.",
+            target("SGB XI", "37"),
+          ],
+          [
+            "Hilfe durch einen zugelassenen Pflegedienst.",
+            target("SGB XI", "36"),
+          ],
+          ["Pflegegeld und Sachleistung zusammen.", target("SGB XI", "38")],
+          [
+            "Entlastung von Angehörigen durch ein anerkanntes Angebot.",
+            target("SGB XI", "45b"),
+          ],
+          ["Ein Pflegehilfsmittel wird benötigt.", target("SGB XI", "40")],
+          [
+            "Zu Hause wird ärztlich verordnete Krankenpflege benötigt.",
+            target("SGB V", "37"),
+          ],
+        ]),
+      ],
+      [
+        "Die Pflegeperson fällt aus oder die häusliche Pflege reicht nicht mehr.",
+        ask("Welche Lösung steht im Raum?", [
+          [
+            "Eine andere Person soll vorübergehend einspringen.",
+            target("SGB XI", "39"),
+          ],
+          [
+            "Eine Einrichtung übernimmt vorübergehend die Pflege.",
+            target("SGB XI", "42"),
+          ],
+          [
+            "Der gemeinsame Jahresbetrag für die beiden Leistungen ist unklar.",
+            target("SGB XI", "42a"),
+          ],
+          [
+            "Die Person benötigt dauerhaft Pflege im Heim.",
+            target("SGB XI", "43"),
+          ],
+          [
+            "Der Bedarf kann mit Einkommen, Vermögen und vorrangigen Leistungen nicht vollständig gedeckt werden.",
+            target("SGB XII", "61"),
+          ],
+        ]),
+      ],
+      [
+        "Es geht um die Versicherung, den Antrag oder die Vorversicherungszeit.",
+        ask("Welche Voraussetzung ist offen?", [
+          [
+            "Antrag und Versicherungszeiten in der sozialen Pflegeversicherung.",
+            target("SGB XI", "33"),
+          ],
+          [
+            "Eine private Pflegepflichtversicherung ist zu prüfen.",
+            target("SGB XI", "23"),
+          ],
+        ]),
+      ],
+    ],
+  );
   const scenarios = {
     civil: ask("Was ist in Ihrem Fall passiert?", [
+      [
+        "Ein Pflegefall betrifft Arbeit, Heimvertrag oder rechtliche Vertretung.",
+        ask("Was wird konkret benötigt?", [
+          [
+            "Die Arbeit muss kurzfristig unterbrochen werden, um Pflege zu organisieren.",
+            target("PflegeZG", "2"),
+          ],
+          [
+            "Ein Angehöriger braucht eine längere Freistellung zur Pflege.",
+            target("PflegeZG", "3"),
+          ],
+          [
+            "Die Arbeitszeit soll für die Familienpflege reduziert werden.",
+            target("FPfZG", "2"),
+          ],
+          [
+            "Der Wohn- und Betreuungsvertrag ist einzuordnen.",
+            target("WBVG", "1"),
+          ],
+          ["Der Heimbetreiber erhöht das Entgelt.", target("WBVG", "9")],
+          [
+            "Die Person benötigt Unterstützung bei rechtlichen Entscheidungen.",
+            target("BGB", "1814", "Betreuung bei Pflegebedarf prüfen"),
+          ],
+        ]),
+      ],
       [
         "Es geht um einen Kauf.",
         ask("Worüber sind sich Käufer und Verkäufer uneinig?", [
@@ -249,6 +533,18 @@
       ],
     ]),
     public: ask("Was ist der Anlass für die Prüfung?", [
+      [
+        "Es geht um Einreise, Aufenthalt, Staatsangehörigkeit oder Familiennachzug.",
+        stay,
+      ],
+      [
+        "Eine Person sucht Asyl, Rechtsschutz oder Leistungen nach dem AsylbLG.",
+        asylum,
+      ],
+      [
+        "Eine Person braucht Pflege oder streitet mit einem Leistungsträger.",
+        care,
+      ],
       [
         "Ein Unternehmen möchte Finanzgeschäfte anbieten.",
         ask("Welche Tätigkeit ist konkret geplant?", [

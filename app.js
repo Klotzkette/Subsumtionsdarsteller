@@ -56,7 +56,8 @@
         parts.filter((v) => v.isWorksheet),
       );
       // Existing hash URLs and saved answers refer to the original numeric positions.
-      schemaCache.set(norm.id, [...legacy, ...extra, ...statutory]);
+      const care = window.KLICK_PFADE?.BGB?.[norm.id] || [];
+      schemaCache.set(norm.id, [...legacy, ...extra, ...statutory, ...care]);
     }
     return schemaCache.get(norm.id);
   }
@@ -117,8 +118,9 @@
       return;
     }
     const previous = route;
-    const next = location.hash
-      .slice(1)
+    const [fragment, query] = location.hash.slice(1).split("?");
+    const requestedPath = new URLSearchParams(query).get("fachpfad");
+    const next = fragment
       .split("/")
       .map((piece) => {
         const [id, v, from] = piece.split("~");
@@ -129,6 +131,11 @@
         };
       });
     route = next.every((r) => byId.has(r.id)) ? next : topPath("433");
+    if (requestedPath && next.every(r => byId.has(r.id))) {
+      const index = getSchemas().findIndex(path => path.title === requestedPath);
+      if (index !== -1) frame().v = index;
+      history.replaceState(null, "", href(route));
+    }
     if (!getSchemas()[frame().v]) frame().v = 0;
     expanded = new Set();
     if (

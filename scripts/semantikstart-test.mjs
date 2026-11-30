@@ -77,7 +77,8 @@ function checkOpened(context, mode, key, court = context.procedure) {
   assert.equal(opened.mode, mode);
   assert.equal(opened.procedure, court);
   assert.ok(
-    knownCourts.has(court),
+    knownCourts.has(court) ||
+      (court === null && context.id === "pflege-betreuung"),
     "Unbekannter Gerichtskostenbereich " + court,
   );
   assert.equal(opened.topic, context.id);
@@ -112,6 +113,7 @@ for (const group of guide.examples) {
       const length = mode === "costs" ? 1 : context.targets.length;
       for (let i = 0; i < length; i++) {
         click("Ich kenne den Sachverhalt");
+        if (group.topics?.length) click(guide.topicLabels[group.topics[0]]);
         click(group.label);
         click(context.label);
         assert.equal(opened, null);
@@ -136,6 +138,56 @@ for (const [court, entry] of Object.entries(guide.proceedings)) {
     0,
   );
 }
+// The shared and deep-linked topic entries use the same facts and never assume a court decision.
+const themes = [
+  [
+    "migration",
+    "Migration, Aufenthalt und Asyl",
+    "asylg-bescheid",
+    "asylumClaim",
+  ],
+  [
+    "pflege",
+    "Pflege, Pflegegrad und Angehörige",
+    "pflege-bescheid",
+    "careObjection",
+  ],
+];
+for (const [topic, label, caseId, targetKey] of themes) {
+  const group = guide.examples.find((g) =>
+    g.cases.some((c) => c.id === caseId),
+  );
+  const scenario = group.cases.find((c) => c.id === caseId);
+  assert.ok(group.topics.includes(topic));
+  assert.equal(control.openTopic(topic), true);
+  assert.ok(
+    !buttons().some(
+      (button) => button.textContent === "Kauf, Zahlung oder Rückzahlung",
+    ),
+  );
+  click("Zurück");
+  click(label);
+  click(group.label);
+  click(scenario.label);
+  chooseTarget(scenario, "both", scenario.targets.indexOf(targetKey));
+}
+assert.equal(control.openTopic("unbekannt"), false);
+const privateInsurance = guide.examples
+  .flatMap((group) => group.cases)
+  .find((c) => c.id === "pflege-privat");
+assert.equal(privateInsurance.procedure, "sg");
+assert.ok(!privateInsurance.targets.includes("socialPrior"));
+const careFamily = guide.examples.find(
+  (group) =>
+    group.topics?.includes("migration") && group.topics?.includes("pflege"),
+);
+assert.ok(
+  careFamily.cases.some(
+    (c) =>
+      c.targets.includes("recognitionThird") &&
+      c.targets.includes("skilledTrade"),
+  ),
+);
 // Uncertain factual context never silently selects an administrative court.
 const aml = guide.examples
   .flatMap((g) => g.cases)
