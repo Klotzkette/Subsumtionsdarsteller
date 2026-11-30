@@ -82,9 +82,15 @@
     public: ["KWG", "32"],
     aml: ["GwG", "10"],
   };
-  let semanticHome, courtWidget;
+  let semanticHome,
+    courtWidget,
+    pendingRelation = false;
   function neutralStart() {
-    return !location.hash || location.hash === "#start";
+    return (
+      !location.hash ||
+      location.hash === "#start" ||
+      location.hash === "#relation"
+    );
   }
   function feeRecord(key = slot()) {
     return ((data.caseModules ||= {})[key] ||= {
@@ -145,6 +151,35 @@
     }
     return defaultCourt[current.law] || "";
   }
+  function openSelection({
+    law,
+    id,
+    variant,
+    procedure,
+    mode,
+    companions = [],
+    topic,
+    topicLabel,
+    feeNote,
+  }) {
+    const target = frame(law, id, variant);
+    const area = M.scope(law);
+    const record = feeRecord(area + "-" + (data.activeCases?.[area] || 1));
+    record.links = [
+      { law, id, variant: target.v, label: models(law, id)[target.v].title },
+      ...companions,
+    ];
+    record.relationProcedure = procedure || null;
+    record.topic = topic;
+    record.topicLabel = topicLabel || "";
+    record.feeNote = feeNote || "";
+    record.court = procedure || null;
+    record.open = mode === "both";
+    store();
+    const dest = address([target]) + viewSuffix(mode, record.court);
+    if (location.hash === dest) load();
+    else location.hash = dest;
+  }
   function renderHome() {
     if (!window.SemantikStart) return false;
     const active = neutralStart();
@@ -159,32 +194,6 @@
       $(area).setAttribute("aria-current", "false");
       $(area).href = "#start-" + area;
     }
-    const openSelection = ({
-      law,
-      id,
-      variant,
-      procedure,
-      mode,
-      companions = [],
-      topic,
-      topicLabel,
-      feeNote,
-    }) => {
-      const target = frame(law, id, variant);
-      const area = M.scope(law);
-      const record = feeRecord(area + "-" + (data.activeCases?.[area] || 1));
-      record.links = [
-        { law, id, variant: target.v, label: models(law, id)[target.v].title },
-        ...companions,
-      ];
-      record.topic = topic;
-      record.topicLabel = topicLabel || "";
-      record.feeNote = feeNote || "";
-      record.court = procedure || null;
-      record.open = mode === "both";
-      store();
-      location.hash = address([target]) + viewSuffix(mode, record.court);
-    };
     const manual = (area) => {
       const [law, id] = startingCases[area];
       go([frame(law, id)]);
@@ -288,11 +297,15 @@
     const area = hash.startsWith("start-") && hash.slice(6);
     return Object.hasOwn(startingCases, area) ? area : null;
   }
-  function parse() {
-    const opening = guideEntry();
+  function parse(hash = location.hash) {
+    const opening = hash === location.hash && guideEntry();
     if (opening) return [frame(...startingCases[opening])];
-    const raw = location.hash.slice(1).split("?")[0];
-    if (/^\d+[a-z]*~/.test(raw) && !document.documentElement.dataset.offline) {
+    const raw = hash.slice(1).split("?")[0];
+    if (
+      hash === location.hash &&
+      /^\d+[a-z]*~/.test(raw) &&
+      !document.documentElement.dataset.offline
+    ) {
       location.replace("detail.html#" + raw);
       return null;
     }
@@ -419,10 +432,12 @@
         showGuide(mode === "facts");
       },
       onManual() {
+        if (window.Relationsdialog?.isOpen()) window.Relationsdialog.close();
         showGuide(false);
         $("goal").focus();
       },
       onOpen({ law, id, variant, answers }) {
+        if (window.Relationsdialog?.isOpen()) pendingRelation = true;
         const next = [frame(law, id, variant)];
         const target = record(next);
         for (const [key, value] of Object.entries(answers)) {
@@ -448,12 +463,16 @@
     });
   }
   function load() {
+    if (window.Relationsdialog?.isOpen()) window.Relationsdialog.close();
     if (
       document.documentElement.dataset.offline &&
-      /^#kosten(?:\/|$)/.test(location.hash)
+      /^#(?:kosten|detail)(?:\/|$)/.test(location.hash)
     )
       return;
-    if (renderHome()) return;
+    if (renderHome()) {
+      if (location.hash === "#relation") openRelation($("show-relation"));
+      return;
+    }
     const previous = route;
     const next = parse();
     if (next === null) return;
@@ -486,6 +505,13 @@
     caseList();
     initGuide();
     updateCaseModules();
+    if (
+      (pendingRelation || viewOptions().relation === "1") &&
+      window.Fallrelation
+    ) {
+      pendingRelation = false;
+      openRelation($("show-relation"));
+    }
     window.Gebuehrentabellen?.show($("fee-register"), current.law, norm);
     if (
       previous.length > route.length &&
@@ -557,6 +583,72 @@
       return null;
     return frame(law, id, v);
   }
+  // Fold positions are presentation state. Keep them separate for each exam
+  // and view, including temporarily inactive branches.
+  const foldPositions = new WeakMap();
+  const renderedGroups = new Map();
+  let captureTreePositions = () => {};
+  function selectedLabels(node, key) {
+    if (node.branches) {
+      const selected = M.chosenBranch(node, key, state.answers);
+      if (!selected) return [];
+      const nested = (selected.branch.checks || []).flatMap((child, i) =>
+        selectedLabels(child, selected.prefix + i),
+      );
+      return [selected.branch.label, ...nested];
+    }
+    return (node.any || node.all || []).flatMap((child, i) =>
+      selectedLabels(child, key + "." + i),
+    );
+  }
+  function groupContext(node, key) {
+    const choices = selectedLabels(node, key);
+    if (node.branches) return choices.join(" · ") || "Noch kein Zweig gewählt";
+    const children = node.any || node.all;
+    const values = children.map((child, i) =>
+      M.nodeStatus(child, key + "." + i, state.answers),
+    );
+    const answered = values.filter((value) => value !== "unknown").length;
+    const decisive = node.any ? "yes" : "no";
+    const matches = children
+      .filter((_, i) => values[i] === decisive)
+      .map((child) => child.label);
+    const progress = matches.length
+      ? (node.any ? "Erfüllt durch " : "Verneint bei ") + matches.join(" · ")
+      : answered + " von " + children.length + " bewertet";
+    return [progress, ...choices].join(" · ");
+  }
+  function groupStart(node, key, caption, css) {
+    renderedGroups.set(key, node);
+    const isOpen =
+      foldPositions.get(state)?.get((data.view || "steps") + ":" + key) !==
+      false;
+    const status = M.nodeStatus(node, key, state.answers);
+    return (
+      '<details class="tree-fold ' +
+      css +
+      '" id="merkmal-' +
+      key +
+      '" data-tree-group="' +
+      key +
+      '"' +
+      (isOpen ? " open" : "") +
+      ">" +
+      '<summary><span class="tree-summary"><span class="tree-caption">' +
+      esc(caption) +
+      "</span>" +
+      "<strong>" +
+      esc(node.label) +
+      '</strong><span class="tree-status" data-state="' +
+      status +
+      '">' +
+      esc(statusLabels[status]) +
+      "</span>" +
+      '<span class="tree-context">' +
+      esc(groupContext(node, key)) +
+      "</span></span></summary>"
+    );
+  }
   function decision(node, key, origin) {
     const selected = M.chosenBranch(node, key, state.answers);
     const index = state.answers[key + "-choice"];
@@ -606,13 +698,8 @@
         "</a></p>"
       : "";
     return (
-      '<details class="decision-fold" id="merkmal-' +
-      key +
-      '" open><summary>' +
-      esc(node.kind || "Fallweiche") +
-      " · " +
-      esc(node.label) +
-      "</summary><p>" +
+      groupStart(node, key, node.kind || "Fallweiche", "decision-fold") +
+      '<p class="tree-question">' +
       esc(node.question) +
       "</p>" +
       picker +
@@ -664,40 +751,50 @@
           h.match.length >= 5 &&
           label.includes(h.match.toLocaleLowerCase("de")),
       );
+    const stepQuestion =
+      data.view !== "menus" && node.question && node.question !== node.label;
+    const voice = localVoice();
     const help =
-      '<details class="help"><summary>Merkmal erklären</summary>' +
-      (hint ? "<p>" + esc(hint.text) + "</p>" : "") +
-      "<p>" +
-      esc(node.question || node.label) +
-      "</p>" +
-      (localVoice()
-        ? '<button type="button" data-speak>Erklärung vorlesen</button>'
-        : "") +
-      "</details>";
+      !stepQuestion || hint || voice
+        ? '<details class="help"><summary>Merkmal erklären</summary>' +
+          (hint ? "<p>" + esc(hint.text) + "</p>" : "") +
+          (!stepQuestion || !hint
+            ? "<p>" + esc(node.question || node.label) + "</p>"
+            : "") +
+          (voice
+            ? '<button type="button" data-speak>Erklärung vorlesen</button>'
+            : "") +
+          "</details>"
+        : "";
+    const question = stepQuestion
+      ? '<p class="tree-question">' + esc(node.question) + "</p>"
+      : "";
     if (list)
       return (
-        '<fieldset class="click-group" id="merkmal-' +
-        key +
-        '"><legend>' +
-        esc(node.label) +
-        '</legend><div class="click-legend">' +
-        (node.any
-          ? "Eine Alternative genügt"
-          : "Alle Voraussetzungen erforderlich") +
-        "</div>" +
+        groupStart(
+          node,
+          key,
+          node.any
+            ? "Eine Alternative genügt"
+            : "Alle Voraussetzungen erforderlich",
+          "click-group",
+        ) +
+        question +
         help +
         '<div class="step-links">' +
         links +
         "</div>" +
         list.map((c, i) => row(c, key + "." + i, origin)).join("") +
-        "</fieldset>"
+        "</details>"
       );
     return (
       '<section class="click-row" id="merkmal-' +
       key +
       '"><div class="click-label"><strong>' +
       esc(node.label) +
-      "</strong></div>" +
+      "</strong>" +
+      question +
+      "</div>" +
       controls(node, key) +
       help +
       (links ? '<div class="step-links">' + links + "</div>" : "") +
@@ -853,7 +950,78 @@
     renderChecks();
     if (focus) $("step-title")?.focus({ preventScroll: true });
   }
+  function bindTreeGroups(menus) {
+    const groups = [
+      ...document.querySelectorAll(
+        "#checks [data-tree-group], #counter [data-tree-group]",
+      ),
+    ];
+    const toggle = menus ? $("tree-fold-all") : null;
+    const view = data.view || "steps";
+    if (!foldPositions.has(state)) foldPositions.set(state, new Map());
+    const positions = foldPositions.get(state);
+    captureTreePositions = () => {
+      // Native toggle events may still be queued when a branch choice
+      // immediately rebuilds the panel. Read its current open attributes.
+      for (const el of groups)
+        positions.set(view + ":" + el.dataset.treeGroup, el.open);
+    };
+    const updateToggle = () => {
+      if (!toggle) return;
+      toggle.hidden = !groups.length;
+      toggle.textContent = groups.every((el) => el.open)
+        ? "Alle einklappen"
+        : "Alle öffnen";
+    };
+    for (const el of groups) {
+      el.ontoggle = () => {
+        if (!el.isConnected) return;
+        positions.set(view + ":" + el.dataset.treeGroup, el.open);
+        updateToggle();
+      };
+    }
+    if (toggle) {
+      updateToggle();
+      toggle.onclick = () => {
+        const open = groups.some((el) => !el.open);
+        for (const el of groups) {
+          el.open = open;
+          positions.set(view + ":" + el.dataset.treeGroup, open);
+        }
+        updateToggle();
+      };
+    }
+    // The shared change handler writes the answer after the panel event.
+    // Update the ancestors still on screen if the step did not advance.
+    const updateAncestors = (event) => {
+      if (!event.target.dataset.answer) return;
+      const parent = event.target.closest("[data-tree-group]");
+      Promise.resolve().then(() => {
+        for (
+          let el = parent;
+          el?.isConnected;
+          el = el.parentElement.closest("[data-tree-group]")
+        ) {
+          const key = el.dataset.treeGroup,
+            node = renderedGroups.get(key);
+          const summary = el.firstElementChild;
+          const status = M.nodeStatus(node, key, state.answers);
+          const badge = summary.querySelector(".tree-status");
+          badge.dataset.state = status;
+          badge.textContent = statusLabels[status];
+          summary.querySelector(".tree-context").textContent = groupContext(
+            node,
+            key,
+          );
+        }
+      });
+    };
+    $("checks").onchange = updateAncestors;
+    $("counter").onchange = updateAncestors;
+  }
   function renderChecks() {
+    captureTreePositions();
+    renderedGroups.clear();
     const menus = data.view === "menus";
     const toggle =
       '<div class="view-switch" aria-label="Ansicht">' +
@@ -892,7 +1060,7 @@
     $("checks").innerHTML =
       toggle +
       (menus
-        ? "<h2>Voraussetzungen</h2>"
+        ? '<div class="tree-heading"><h2>Voraussetzungen</h2><button type="button" id="tree-fold-all" title="Alle Merkmalsgruppen öffnen oder einklappen" hidden></button></div>'
         : '<div class="stepper">' +
           back +
           '<span class="step-count" id="step-title" tabindex="-1">Prüfpunkt ' +
@@ -908,10 +1076,11 @@
     if (menus || !main) renderCounter();
     if (menus || step === last)
       $("counter").insertAdjacentHTML("beforeend", companion());
+    bindTreeGroups(menus);
   }
-  function canCounter() {
+  function canCounter(model = schema, law = current.law, area = scope) {
     if (
-      scope !== "civil" ||
+      area !== "civil" ||
       [
         "ZPO",
         "GVG",
@@ -924,21 +1093,15 @@
         "ArbGG",
         "FamFG",
         "PatKostG",
-      ].includes(current.law)
+      ].includes(law)
     )
       return false;
     return /anspruch|verlangen|fordern|ersatz|erstatt|herausgabe|forderung|zahlung|nacherfüllung|nachlieferung/i.test(
-      schema.obersatz + " " + schema.title,
+      model.obersatz + " " + model.title,
     );
   }
-  function defenses() {
-    return bgbDefenses.filter(
-      (d) =>
-        !d.scope ||
-        (d.scope === "zahlung" &&
-          current.law === "BGB" &&
-          /^67[56]/.test(current.id)),
-    );
+  function defenses(law = current.law, id = current.id, model = schema) {
+    return window.gegenrechteFuer(law, id, model);
   }
   function renderCounter() {
     if (!canCounter()) {
@@ -947,6 +1110,9 @@
     }
     const list = defenses();
     const selected = list.filter((d) => state.defenses.includes(d.id));
+    const earlier = state.defenses.filter(
+      (id) => !list.some((d) => d.id === id),
+    );
     $("counter").innerHTML =
       '<section class="click-card"><h2>Einwendungen und Einreden</h2><label for="counter-mode">Gegenrecht geltend gemacht?</label><select id="counter-mode">' +
       option("", "Unbekannt") +
@@ -966,6 +1132,18 @@
                 esc(d.title) +
                 "</label>",
             )
+            .join("") +
+          earlier
+            .map((id) => {
+              const saved = bgbDefenses.find((d) => d.id === id);
+              return (
+                '<label><input type="checkbox" checked data-defense="' +
+                esc(id) +
+                '">Frühere Zuordnung · ' +
+                esc(saved?.title || id) +
+                " · Zuordnung zum Anspruch offen</label>"
+              );
+            })
             .join("") +
           "</fieldset>" +
           selected
@@ -1032,6 +1210,12 @@
           value: M.groupStatus(d.checks, "d" + d.id + "-", state.answers),
           d,
         }));
+      if (clauses.length !== new Set(state.defenses).size)
+        return [
+          "unknown",
+          "Ergebnis liegt noch nicht vor.",
+          "Die Zuordnung eines früher erfassten Gegenrechts zur aktuellen Anspruchsgrundlage ist offen.",
+        ];
       if (clauses.some((c) => c.value === "unknown"))
         return [
           "unknown",
@@ -1135,8 +1319,11 @@
       '</p><a href="' +
       esc(url) +
       '" rel="noreferrer" target="_blank">Amtliche Quelle öffnen</a></details>' +
-      (current.law === "BGB" && !document.documentElement.dataset.offline
-        ? '<a href="detail.html#' +
+      (current.law === "BGB"
+        ? '<a href="' +
+          (document.documentElement.dataset.offline
+            ? "#detail/"
+            : "detail.html#") +
           encodeURIComponent(current.id) +
           '">BGB-Detailansicht mit Fallnotizen</a>'
         : "");
@@ -1342,6 +1529,169 @@
       window.speechSynthesis.speak(spoken);
     }
   });
+  function openRelation(trigger) {
+    if (neutralStart()) {
+      window.Relationsdialog.open({
+        title: "Fall für die Relation auswählen",
+        trigger,
+        render(host) {
+          const chooser = window.SemantikStart.mount(host, {
+            onOpen(selection) {
+              pendingRelation = true;
+              openSelection(selection);
+            },
+            onGuide(area) {
+              pendingRelation = true;
+              location.hash = "#start-" + area;
+            },
+          });
+          chooser.resumeFrom($("semantic-home"));
+          return () => {
+            if (neutralStart()) semanticHome?.resumeFrom(host);
+          };
+        },
+      });
+      return;
+    }
+    if ($("case-workspace").classList.contains("guiding")) {
+      const guide = $("fact-start"),
+        parent = guide.parentNode,
+        next = guide.nextSibling;
+      window.Relationsdialog.open({
+        title: "Sachverhalt für die Relation auswählen",
+        trigger,
+        render(host) {
+          host.append(guide);
+          return () => parent.insertBefore(guide, next);
+        },
+      });
+      return;
+    }
+    const settings = feeRecord(),
+      paths = new Map();
+    function include(path, role) {
+      if (!path?.length || M.scope(path[0].law) !== scope) return;
+      const value = address(path);
+      if (paths.has(value)) return;
+      const last = path.at(-1),
+        title = models(last.law, last.id)[last.v].title;
+      paths.set(value, {
+        path,
+        value,
+        label: role + " · " + M.citation(last.law, last.id) + " · " + title,
+      });
+    }
+    include(route, "Aktuelle Prüfung");
+    for (let i = route.length - 1; i > 0; i--)
+      include(route.slice(0, i), "Übergeordnete Prüfung");
+    for (const item of bookmarks())
+      include(parse(item.url), item.role || "Prüfkette");
+    for (const item of settings.links || []) {
+      if (
+        !M.lookup(item.law, item.id) ||
+        !models(item.law, item.id)[item.variant]
+      )
+        continue;
+      const f = frame(item.law, item.id, item.variant);
+      include(
+        M.scope(f.law) === scope ? [f] : [route[0], f],
+        "Weitere Rechtsfrage",
+      );
+    }
+    function relationHref(value, law, id, key, refVariant) {
+      if (!M.lookup(law, id)) return;
+      const path = paths.get(value).path;
+      const variant =
+        Number.isInteger(refVariant) && models(law, id)[refVariant]
+          ? refVariant
+          : M.defaultIndex(law, id);
+      const prev = path.findIndex(
+        (f) => f.law === law && f.id === id && f.v === variant,
+      );
+      const from = /^[pd][a-z0-9.-]+$/i.test(key || "") ? key : "";
+      const next =
+        prev >= 0
+          ? path.slice(0, prev + 1)
+          : [...path, frame(law, id, variant, from)];
+      const suffix = courtWidget
+        ? viewSuffix("both", courtWidget.getState().court)
+        : "";
+      return address(next) + suffix;
+    }
+
+    window.Fallrelation.open({
+      trigger,
+      entries: [...paths.values()],
+      parties: names(),
+      caseLabel: "Fall " + fileIndex(),
+      mode: $("case-workspace").classList.contains("only-court")
+        ? "costs"
+        : $("case-court").hidden
+          ? "law"
+          : "both",
+      courtAnswers: courtWidget?.getState() || {},
+      get(value) {
+        const path = paths.get(value).path,
+          last = path.at(-1);
+        const model = models(last.law, last.id)[last.v];
+        const matches = settings.links?.some(
+          (item) =>
+            item.law === last.law &&
+            item.id === last.id &&
+            item.variant === last.v,
+        );
+        const topic = matches ? settings.topic : null;
+        // Earlier cases stored the semantic topic but had no separate procedure field.
+        const oldContext =
+          topic &&
+          window.SemantikStart.examples
+            .flatMap((group) => group.cases)
+            .find((item) => item.id === topic);
+        const procedure =
+          topic &&
+          (settings.relationProcedure ??
+            oldContext?.procedure ??
+            (topic.startsWith("verfahren-") ? topic.slice(10) : null));
+        return {
+          state: record(path),
+          schema: model,
+          law: last.law,
+          id: last.id,
+          scope: M.scope(last.law),
+          procedure,
+          topic,
+          defenses: defenses(last.law, last.id, model),
+          counterAvailable: canCounter(model, last.law, M.scope(last.law)),
+          save: store,
+          refresh() {
+            store();
+            if (value === address(route)) {
+              renderChecks();
+              outcome();
+            }
+          },
+        };
+      },
+      normHref(...args) {
+        const address = relationHref(...args);
+        return (
+          address &&
+          address + (address.includes("?") ? "&" : "?") + "relation=1"
+        );
+      },
+      onNorm(...args) {
+        const dest = relationHref(...args);
+        if (!dest) return;
+        pendingRelation = true;
+        if (location.hash === dest) load();
+        else location.hash = dest;
+      },
+    });
+  }
+  if (window.Fallrelation) {
+    for (const id of ["show-relation", "result-relation"])
+      $(id).onclick = () => openRelation($(id));
+  }
   window.addEventListener("hashchange", load);
   load();
 })();

@@ -7,6 +7,7 @@
   <title>Prozesskostenrechner · Subsumtionsdarsteller</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="kosten.css">
+  <link rel="stylesheet" href="relationsdialog.css">
 </head>
 <body class="costs">
 <a class="skip-link" href="#parameters">Zu den Eingaben</a>
@@ -25,7 +26,7 @@
     <p id="print-client" class="print-only" hidden></p>
     <h1>Prozesskostenrechner</h1>
     <p>Berechnen Sie die gesetzlichen Gebühren und Ihren Kostenanteil für den gewählten Verfahrensverlauf.</p>
-    <div class="cost-actions"><a class="result-anchor" href="#cost-results">Zum Ergebnis ↓</a><button type="button" class="secondary" id="new-calculation">Neue Berechnung</button></div>
+    <div class="cost-actions"><a class="result-anchor" href="#cost-results">Zum Ergebnis ↓</a><button type="button" class="secondary" id="process-relation">Als Relation anzeigen</button><button type="button" class="secondary" id="new-calculation">Neue Berechnung</button></div>
   </header>
   <noscript>Aktivieren Sie JavaScript, um die Kosten zu berechnen.</noscript>
   <div class="cost-layout">
@@ -70,7 +71,7 @@
         <dl id="summary-totals"></dl>
       </section>
       <p id="result-error" class="cost-error" role="alert" hidden></p>
-      <details class="cost-panel economics-panel"><summary>Teilerfolg und Vergleich berechnen</summary><div id="cost-economics"></div></details>
+      <details class="cost-panel economics-panel"><summary>Teilerfolg und Vergleich berechnen</summary><div id="cost-economics"></div><button type="button" class="secondary" id="comparison-relation">Als Relation anzeigen</button></details>
       <section class="cost-panel" aria-labelledby="breakdown-title">
         <h2 id="breakdown-title">Gebühren im Einzelnen</h2>
         <div id="breakdown"></div>
@@ -89,6 +90,7 @@
       <div class="eyebrow">Verfahren und Rechtszug</div>
       <h1 id="court-title">Gerichtskostenrechner</h1>
       <p>Wählen Sie die Gerichtsbarkeit und den Verfahrensverlauf. Die Berechnung weist die Gerichtsgebühr mit ihrer gesetzlichen Grundlage aus. Gerichtsauslagen werden gesondert festgesetzt.</p>
+      <div class="cost-actions"><button type="button" class="secondary" id="court-relation">Als Relation anzeigen</button></div>
     </header>
     <div id="court-widget"></div>
   </section>
@@ -96,6 +98,8 @@
 <script src="data/kostentarife.js"></script>
 <script src="kosten-modell.js"></script>
 <script src="kostenerfolg.js"></script>
+<script src="relationsdialog.js"></script>
+<script src="kosten-relation.js"></script>
 <script src="kosten.js"></script>
 <script src="data/gerichtskosten-fach.js"></script>
 <script src="data/gerichtskosten-ordentlich.js"></script>

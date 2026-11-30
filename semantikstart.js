@@ -873,7 +873,7 @@
           "semantik-open",
         );
         open.disabled = true;
-        lawSelect.addEventListener("change", () => {
+        function showNorms() {
           const entry = model().laws[lawSelect.value];
           normSelect.replaceChildren(option("", "Vorschrift auswählen"));
           normSelect.disabled = !entry;
@@ -888,10 +888,22 @@
                 option(n.id, model().citation(lawSelect.value, n.id) + name),
               );
             }
+        }
+        lawSelect.addEventListener("change", () => {
+          page.lawSelection = lawSelect.value;
+          page.normSelection = "";
+          showNorms();
         });
         normSelect.addEventListener("change", () => {
+          page.normSelection = normSelect.value;
           open.disabled = !normSelect.value;
         });
+        if (page.lawSelection) {
+          lawSelect.value = page.lawSelection;
+          showNorms();
+          normSelect.value = page.normSelection || "";
+          open.disabled = !normSelect.value;
+        }
         list.append(lawLabel, normLabel, open);
       }
       if (page.screen !== "home") {
@@ -912,7 +924,16 @@
       container.replaceChildren(box);
       if (focus) title.focus({ preventScroll: true });
     }
-    session.api = { reset };
+    session.api = {
+      reset,
+      resumeFrom(element) {
+        const other = mounts.get(element);
+        if (other) {
+          session.stack = other.stack.map((page) => ({ ...page }));
+          render();
+        }
+      },
+    };
     reset();
     return session.api;
   }

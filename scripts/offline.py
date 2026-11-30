@@ -1,4 +1,4 @@
-"""Bundle the click assessment and its fee calculator into one offline HTML file."""
+"""Bundle click assessment, detailed BGB assessment, and costs into one offline HTML."""
 from pathlib import Path
 import json
 import re
@@ -7,8 +7,14 @@ import sys
 root = Path(__file__).resolve().parents[1]
 
 
-def inline_script(match):
+def inline_script(match, page):
     content = (root / match[1]).read_text(encoding="utf-8")
+    if page == "detail.html" and match[1] == "app.js":
+        bridge = (root / "scripts" / "offline-detail.js").read_text(encoding="utf-8")
+        # The regular application uses fragment routing and localStorage. Provide the
+        # same interfaces backed by the outer file without changing its online code.
+        content = (bridge + '\n(() => { "use strict"; const location = window.OfflineDetailRoute; '
+                   "const history = location, localStorage = location;\n" + content + "\n})();")
     return "<script>" + re.sub(r"</script", r"<\\/script", content, flags=re.I) + "</script>"
 
 
@@ -17,7 +23,7 @@ def bundle(name):
     html = html.replace('<html lang="de">', '<html lang="de" data-offline="true">')
     html = re.sub(r'<link\s+rel="stylesheet"\s+href="([^"]+)"\s*/?>',
                   lambda match: "<style>" + (root / match[1]).read_text(encoding="utf-8") + "</style>", html)
-    return re.sub(r'<script src="([^"]+)"></script>', inline_script, html)
+    return re.sub(r'<script src="([^"]+)"></script>', lambda match: inline_script(match, name), html)
 
 
 fee_page = bundle("kosten.html").replace("</body>", r"""
@@ -75,5 +81,48 @@ document.addEventListener("click", event => {
 window.addEventListener("hashchange", displayFeePage);
 displayFeePage();
 </script>""".replace("EMBEDDED_HTML", embedded)
+detail_page = json.dumps(bundle("detail.html"), ensure_ascii=False).replace("<", "\\u003c")
+detail_switcher = r"""
+<style>
+body.show-detail > :is(header,.click-layout,#semantic-home,#offline-costs) {display:none!important}
+#offline-detail {display:block;width:100%;height:100vh;height:100dvh;border:0}
+#offline-detail[hidden] {display:none}
+</style>
+<iframe id="offline-detail" title="BGB-Detailprüfung" hidden></iframe>
+<script>
+(() => {
+  const detail = document.getElementById("offline-detail");
+  window.offlineDetailReturn = "#start";
+  let previousHash = location.hash;
+  let loaded = false;
+  function displayDetailPage() {
+    const hash = location.hash;
+    const active = /^#detail(?:\/|$)/.test(hash);
+    const wasActive = !detail.hidden;
+    if (active && !wasActive && previousHash && !/^#(?:detail|kosten)(?:\/|$)/.test(previousHash))
+      window.offlineDetailReturn = previousHash;
+    previousHash = hash;
+    detail.hidden = !active;
+    document.body.classList.toggle("show-detail", active);
+    if (!active) {
+      if (wasActive && loaded) detail.contentWindow.Relationsdialog?.close();
+      return;
+    }
+    if (!detail.hasAttribute("srcdoc")) {
+      detail.addEventListener("load", () => {
+        loaded = true;
+        if (!detail.hidden) document.title = detail.contentDocument.title;
+      }, {once:true});
+      detail.srcdoc = DETAIL_HTML;
+    } else if (loaded) {
+      detail.contentWindow.dispatchEvent(new Event("hashchange"));
+      document.title = detail.contentDocument.title;
+    }
+    if (!wasActive) detail.focus();
+  }
+  window.addEventListener("hashchange", displayDetailPage);
+  displayDetailPage();
+})();
+</script>""".replace("DETAIL_HTML", detail_page)
 html = bundle("index.html").replace('href="kosten.html"', 'href="#kosten"')
-Path(sys.argv[1]).write_text(html.replace("</body>", switcher + "</body>"), encoding="utf-8")
+Path(sys.argv[1]).write_text(html.replace("</body>", switcher + detail_switcher + "</body>"), encoding="utf-8")

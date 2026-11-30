@@ -23,7 +23,6 @@
   ];
   const norms = window.BGB_NORMS;
   const byId = new Map(norms.map((norm) => [norm.id, norm]));
-  const defenses = window.BGB_DEFENSES;
   let cases = {};
   let stored = true;
   try {
@@ -66,9 +65,10 @@
   const schema = () => getSchemas()[frame().v] || getSchemas()[0];
   const caseKey = (path) =>
     path.map((r) => [r.id, r.v, r.from].join(":")).join("/");
+  const emptyCase = () => ({ answers: {}, defenses: [], mode: "", custom: [] });
   const state = () => {
     const key = caseKey(route);
-    return (cases[key] ||= { answers: {}, defenses: [], mode: "", custom: [] });
+    return (cases[key] ||= emptyCase());
   };
   function save() {
     try {
@@ -106,6 +106,7 @@
     return [{ id, v: defaultVariant(id), from: "" }];
   }
   function readRoute() {
+    if (window.Relationsdialog?.isOpen()) window.Relationsdialog.close();
     if (["#bibliothek", "#pruefung"].includes(location.hash)) {
       const target = location.hash.slice(1);
       if (!route.length) route = topPath("433");
@@ -250,10 +251,10 @@
     if (vals.includes(any ? "yes" : "no")) return any ? "yes" : "no";
     return vals.includes("open") ? "open" : any ? "no" : "yes";
   }
-  function checks() {
+  function checks(currentSchema = schema(), record = state()) {
     return [
-      ...schema().checks,
-      ...state().custom.map((group) =>
+      ...currentSchema.checks,
+      ...record.custom.map((group) =>
         group.length === 1
           ? {
               label: group[0],
@@ -271,9 +272,9 @@
   }
   const groupStatus = (list, prefix) =>
     combine(list.map((c, i) => status(c, prefix + i)));
-  const applicableDefs = () => [
-    ...defenses.filter((d) => !d.scope || topics[d.scope][1](getNorm())),
-    ...(state().ownDefenses || []),
+  const applicableDefs = (norm = getNorm(), record = state(), model = schema()) => [
+    ...window.gegenrechteFuer("BGB", norm.id, model),
+    ...(record.ownDefenses || []),
   ];
   const selectedDefs = () =>
     applicableDefs().filter((d) => state().defenses.includes(d.id));
@@ -319,6 +320,12 @@
         "offen",
         "Ergebnis liegt noch nicht vor.",
         "Der Ausgangsvortrag trägt die geprüfte Rechtsfolge. Die Erheblichkeitsprüfung ist noch offen.",
+      ];
+    if (withDefs() && s.defenses.some((id) => !defs.some((d) => d.id === id)))
+      return [
+        "offen",
+        "Ergebnis liegt noch nicht vor.",
+        "Die Zuordnung eines früher ausgewählten Gegenrechts zu diesem Anspruch ist offen.",
       ];
     const ds = withDefs()
       ? defs.map((d) => groupStatus(d.checks, "d" + d.id + "-"))
@@ -577,7 +584,55 @@
       (tab === "tree") +
       '">Prüfbaum</button><button data-tab="law" aria-pressed="' +
       (tab === "law") +
-      '">Gesetzestext</button></div>';
+      '">Gesetzestext</button><button type="button" data-action="relation" aria-haspopup="dialog">Als Relation anzeigen</button></div>';
+  }
+  function openRelation(trigger) {
+    const frames = route.map((entry, index) => {
+      const path = route.slice(0, index + 1);
+      const record = cases[caseKey(path)] || emptyCase();
+      const norm = byId.get(entry.id);
+      const currentSchema = variants(norm)[entry.v] || variants(norm)[0];
+      return {
+        ...entry,
+        href: href(path),
+        record,
+        schema: { ...currentSchema, checks: checks(currentSchema, record) },
+        defenses: applicableDefs(norm, record, currentSchema),
+      };
+    });
+    function normHref(law, id, from, variant) {
+      if (law !== "BGB" || !byId.has(id))
+        return "index.html#" + encodeURIComponent(law + ":" + id);
+      const v = variant ?? defaultVariant(id);
+      return href(id === frame().id && v === frame().v ? route : [...route, { id, v, from }]);
+    }
+    window.DetailRelation.open({
+      trigger, frames, save, normHref,
+      quickForm: $("quick-form"),
+      refreshCounter() {
+        const panel = $("counter-panel");
+        if (panel) {
+          const custom = $("def-form")?.parentElement;
+          panel.innerHTML = counterPanel(state(), selectedDefs());
+          if (custom && $("def-form"))
+            $("def-form").parentElement.replaceWith(custom);
+        }
+        renderContext();
+      },
+      openNorm(law, id, from, variant) {
+        window.Relationsdialog.close();
+        const target = normHref(law, id, from, variant);
+        if (target.startsWith("#")) {
+          location.hash = target;
+          return;
+        }
+        const link = document.createElement("a");
+        link.href = target;
+        document.body.append(link);
+        link.click();
+        link.remove();
+      },
+    });
   }
   function variantGroups() {
     const entries = getSchemas().map((v, i) => ({ v, i }));
@@ -644,7 +699,12 @@
       list.map((c, i) => node(c, "p" + i, i)).join("") +
       "</div>" +
       '<details class="add-check"><summary>Eigenes Tatbestandsmerkmal ergänzen</summary><form id="add-form"><label>Merkmal oder alternative Voraussetzungen <input name="labels" required placeholder="Alternativen mit | trennen"></label><button class="secondary">Hinzufügen</button></form></details>' +
-      '<div class="section-title"><div class="eyebrow">Erheblichkeitsprüfung</div><h2>Gegenvortrag</h2></div><section class="panel"><label for="mode">Wie tritt die Gegenseite dem Vortrag entgegen?</label><select id="mode">' +
+      '<div id="counter-panel">' + counterPanel(s, defs) + '</div>';
+  }
+  function counterPanel(s, defs) {
+    const offered = applicableDefs();
+    const earlier = s.defenses.filter((id) => !offered.some((d) => d.id === id));
+    return '<div class="section-title"><div class="eyebrow">Erheblichkeitsprüfung</div><h2>Gegenvortrag</h2></div><section class="panel"><label for="mode">Wie tritt die Gegenseite dem Vortrag entgegen?</label><select id="mode">' +
       [
         ["", "Prüfung offen"],
         ["none", "Kein erheblicher Gegenvortrag vorgebracht"],
@@ -660,7 +720,7 @@
         : "") +
       (withDefs()
         ? "<fieldset><legend>Geltend gemachte Gegenrechte</legend>" +
-          applicableDefs()
+          offered
             .map(
               (d) =>
                 '<label class="defense-choice"><input type="checkbox" data-defense="' +
@@ -672,6 +732,12 @@
                 "</label>",
             )
             .join("") +
+          earlier.map((id) => {
+            const saved = window.BGB_DEFENSES.find((d) => d.id === id);
+            return '<label class="defense-choice"><input type="checkbox" checked data-defense="' +
+              esc(id) + '">Frühere Zuordnung · ' + esc(saved?.title || id) +
+              ' · Zuordnung zum Anspruch offen</label>';
+          }).join("") +
           '</fieldset><details><summary>Weiteres Gegenrecht ergänzen</summary><form id="def-form"><label>Bezeichnung mit Rechtsgrundlage<input name="title" required></label><label>Welche Voraussetzungen müssen vorliegen? <textarea name="conditions" required placeholder="Ein Merkmal pro Zeile"></textarea></label><label>Rechtsfolge für den geltend gemachten Anspruch<textarea name="effect" required></textarea></label><button class="secondary">Gegenprüfung anlegen</button></form></details>'
         : "") +
       "</section>" +
@@ -720,6 +786,10 @@
   document.addEventListener("click", (e) => {
     const button = e.target.closest("button");
     if (!button) return;
+    if (button.dataset.action === "relation") {
+      openRelation(button);
+      return;
+    }
     if (button.dataset.tab) {
       tab = button.dataset.tab;
       renderHead();
@@ -811,7 +881,7 @@
     }
   }
   document.addEventListener("input", (e) => {
-    if (e.target.matches("textarea[data-key]")) updateAnswer(e.target);
+    if (e.target.matches("#content textarea[data-key][data-field]")) updateAnswer(e.target);
     if (e.target.id === "legal-effect") {
       state().legalEffect = e.target.value;
       save();
@@ -833,12 +903,14 @@
       navigate([...route.slice(0, -1), { ...frame(), v: Number(el.value) }]);
       return;
     }
-    if (el.dataset.key) {
+    if (el.matches("#content [data-key][data-field]")) {
       updateAnswer(el);
       return;
     }
-    if (el.id === "mode") state().mode = el.value;
-    else if (el.dataset.defense) {
+    if (el.id === "mode") {
+      state().mode = el.value;
+      delete state().relationCounterOpen;
+    } else if (el.dataset.defense) {
       const id = el.dataset.defense;
       state().defenses = el.checked
         ? [...state().defenses, id]
@@ -891,6 +963,7 @@
       if (paymentResponse === "denial") {
         (answer.answers.p2 ||= {}).opponent = objection;
         answer.mode = withDefs() ? "both" : "denial";
+        delete answer.relationCounterOpen;
         expanded.add("p2");
       }
       if (focus) {
@@ -905,8 +978,10 @@
       if (
         values.get("undisputed") &&
         !["defenses", "denial", "both"].includes(answer.mode)
-      )
+      ) {
         answer.mode = "none";
+        delete answer.relationCounterOpen;
+      }
       save();
       renderBody();
       renderContext();

@@ -114,18 +114,18 @@ window.BGB_DEFENSES = (() => {
     {
       id: "986",
       title: "Recht zum Besitz (§ 986 BGB)",
-      obersatz: "Ein gegenüber dem Eigentümer wirksames Recht zum Besitz könnte dem Herausgabeverlangen entgegenstehen.",
+      obersatz: "Ein gegenüber dem Herausgabegläubiger wirksames Recht zum Besitz könnte dem Herausgabeverlangen entgegenstehen.",
       conclusion: "Das vorgetragene Besitzrecht berechtigt im geprüften Umfang zur Verweigerung der Herausgabe. Bei einer unbefugten Überlassung richtet sich das Herausgabeziel nach § 986 Abs. 1 Satz 2 BGB.",
       checks: [
-        merkmal("Eigenes oder abgeleitetes Besitzrecht", "Welches eigene Recht hat der Besitzer gegenüber diesem Eigentümer oder welches Recht leitet er von einem gegenüber dem Eigentümer berechtigten mittelbaren Besitzer ab?", "986"),
+        merkmal("Eigenes oder abgeleitetes Besitzrecht", "Welches eigene oder vom mittelbaren Besitzer abgeleitete Recht besteht gegenüber dem Eigentümer? Bei entsprechender Anwendung ist der jeweils anspruchsberechtigte Rechtsinhaber maßgeblich.", "986"),
         merkmal("Fortbestand und Umfang", "Besteht die Besitzberechtigung für die betroffene Sache im maßgeblichen Zeitpunkt fort? Bei abgeleitetem Besitzrecht ist die Reichweite der Überlassungsbefugnis zu berücksichtigen.", "986")
       ]
     },
     {
       id: "1004",
       title: "Duldungspflicht (§ 1004 Abs. 2 BGB)",
-      obersatz: "Eine Duldungspflicht des Eigentümers könnte den Anspruch auf Beseitigung oder Unterlassung ausschließen.",
-      conclusion: "Der Abwehranspruch ist in dem Umfang ausgeschlossen, in dem der Eigentümer die Beeinträchtigung dulden muss.",
+      obersatz: "Eine Duldungspflicht des betroffenen Rechtsinhabers könnte den Anspruch auf Beseitigung oder Unterlassung ausschließen.",
+      conclusion: "Der Abwehranspruch ist in dem Umfang ausgeschlossen, in dem der Rechtsinhaber die Beeinträchtigung dulden muss.",
       checks: [
         merkmal("Grund der Duldung", "Auf welche Vorschrift, welches wirksame dingliche oder schuldrechtliche Recht oder welche sonstige Verpflichtung stützt der Störer die Duldung?", "1004"),
         merkmal("Konkrete Beeinträchtigung erfasst", "Weshalb deckt die fortbestehende Duldungspflicht genau Art, Intensität, Ort und Dauer der angegriffenen Beeinträchtigung?", "1004")
@@ -168,4 +168,44 @@ window.BGB_DEFENSES = (() => {
       ]
     }
   ];
+})();
+
+// Die Auswahl bestimmt nur, welche Gegenprüfung zum bezeichneten Begehren passt.
+window.gegenrechteFuer = (() => {
+  const herausgabe = new Set(["985", "986", "1007"]);
+  const abwehr = new Set(["1004", "1027"]);
+  const bereicherung = new Set(["812", "813", "816", "817", "818", "822", "988", "2021"]);
+  return function gegenrechteFuer(law, id, schema = {}) {
+    const norm = String(id);
+    const bgb = law === "BGB";
+    const titel = schema?.title || "";
+    const obersatz = schema?.obersatz || "";
+    // Verweise in einem untergeordneten Merkmal können einen bloßen Nebenpunkt
+    // betreffen. Eine Verweisung auf Ebene des Begehrens ist aussagekräftiger.
+    const begehren = titel + " " + obersatz;
+    const bgbBezug = bgb || /\bBGB\b/.test(begehren);
+    const herausgabeAusEigentum = /herausgabe|herausverlangen/i.test(begehren)
+      && /§{1,2}\s*985\b/.test(begehren);
+    const abwehrNach1004 = /unterlassung|beseitigung|abwehr/i.test(begehren)
+      && /§{1,2}\s*(?:\d+[a-z]?(?:\s+(?:Abs\.?|Satz|S\.|Nr\.?)\s*\d+)*\s*,\s*)*1004\b/i.test(begehren);
+    const kondiktion = /leistungs?kondiktion|nichtleistungskondiktion|eingriffskondiktion|bereicherungsrechtlich.{0,22}(?:herausgabe|rückforder|rückzahl|ausgleich|ersatz)/i.test(begehren)
+      || (/(?:herausgabe|herausverlangen|rückforder|zurückverlangen|rückzahl|wertersatz|vergütung)/i.test(begehren)
+        && /(?:§{1,2}\s*(?:812|818)\b|nach (?:den )?(?:vorschriften (?:über|der) (?:die )?(?:herausgabe einer )?(?:ungerechtfertigten )?bereicherung|bereicherungsrecht))/i.test(begehren));
+    const nachEigentumsrecht = bgb && ["1065", "1227"].includes(norm);
+    // Diese Normen verweisen nur für bestimmte Rechtsfolgen auf das
+    // Bereicherungsrecht. Beim Widerruf allein (§ 531 I) greift § 818 III nicht.
+    const verwieseneRueckgewaehr = bgb && ["527", "528", "531", "684", "852", "951"].includes(norm)
+      && /(?:herausgabe|herausverlangen|herauszugeben|rückgewähr|rückforder|zurückforder|rückzahl|vergütung|ersatz des erlangten)/i.test(begehren);
+    const zahlungsdienst = bgb && /^(?:675[c-z]|676[a-c]?)$/.test(norm);
+    return window.BGB_DEFENSES.filter(defense => {
+      switch (defense.id) {
+        case "986": return (bgb && herausgabe.has(norm)) || (bgbBezug && herausgabeAusEigentum)
+          || (nachEigentumsrecht && /herausgabe|herausverlangen/i.test(begehren));
+        case "1004": return (bgb && abwehr.has(norm)) || (bgbBezug && abwehrNach1004)
+          || (nachEigentumsrecht && /unterlassung|beseitigung/i.test(begehren));
+        case "818": return (bgb && bereicherung.has(norm)) || (bgbBezug && kondiktion) || verwieseneRueckgewaehr;
+        default: return defense.scope === "zahlung" ? zahlungsdienst : !defense.scope;
+      }
+    });
+  };
 })();

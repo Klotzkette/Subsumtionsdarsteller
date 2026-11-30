@@ -334,6 +334,7 @@
       inputs = nextInputs;
       const summary = rule ? rule.calculate(valid) : { status: "open" };
       showResult(summary || { status: "open" });
+      options.onResult?.(readState(), summary || { status: "open" });
     }
 
     function changeField(event) {
@@ -391,7 +392,15 @@
     providers().flatMap((rule) => rule.courts.map((item) => item.value)),
   );
 
+  let currentAnswers, currentResult;
+  window.Kostenrelation?.bind(document.getElementById("court-relation"), "Relation zu den Gerichtsgebühren",
+    target => window.Kostenrelation.renderGericht(target, currentAnswers, currentResult), "gerichtskosten-aktualisiert");
   const ui = mount(container, {
+    onResult(answers, result) {
+      currentAnswers = answers;
+      currentResult = result;
+      window.dispatchEvent(new Event("gerichtskosten-aktualisiert"));
+    },
     onCourtChange(id) {
       const target = id ? "#gericht-" + id : "#gericht";
       try {

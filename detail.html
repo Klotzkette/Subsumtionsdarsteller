@@ -6,6 +6,17 @@
     <meta name="theme-color" content="#153f35" />
     <title>Subsumtionsdarsteller · BGB</title>
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="relation.css" />
+    <link rel="stylesheet" href="relationsdialog.css" />
+    <style>
+      .detail-relation-context { overflow-wrap: anywhere; }
+      .detail-relation-context ol { padding-inline-start: 1.4rem; }
+      .detail-relation-context li + li { margin-top: .65rem; }
+      .detail-relation-context summary { cursor: pointer; }
+      .detail-relation-context dt { font-weight: 600; font-size: .8rem; }
+      .detail-relation-context dd { margin: .15rem 0 .6rem; white-space: pre-wrap; }
+      .detail-relation-context h3 { font-size: .95rem; }
+    </style>
   </head>
   <body>
     <header class="masthead">
@@ -81,6 +92,12 @@
     <script src="data/buch5.js"></script>
     <script src="regelpruefung.js"></script>
     <script src="normalfall.js"></script>
+    <script src="data/relationsprofile.js"></script>
+    <script src="relation-modell.js"></script>
+    <script src="relation.js"></script>
+    <script src="relationsdialog.js"></script>
+    <script src="fallrelation.js"></script>
+    <script src="detail-relation.js"></script>
     <script src="app.js"></script>
   </body>
 </html>

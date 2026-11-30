@@ -9,6 +9,8 @@
     <link rel="stylesheet" href="klick.css" />
     <link rel="stylesheet" href="starthelfer.css" />
     <link rel="stylesheet" href="semantikstart.css" />
+    <link rel="stylesheet" href="relationsdialog.css" />
+    <link rel="stylesheet" href="relation.css" />
   </head>
   <body class="click-app">
     <header class="masthead">
@@ -22,6 +24,7 @@
         <a id="public" href="#KWG:32">Öffentliches Recht</a>
         <a id="aml" href="#GwG:10">Geldwäscheprävention</a>
       </nav>
+      <button id="show-relation" class="relation-launch" type="button" aria-haspopup="dialog">Als Relation anzeigen</button>
     </header>
     <main id="semantic-home" tabindex="-1" hidden></main>
     <div class="click-layout" id="case-workspace">
@@ -88,6 +91,7 @@
       </main>
       <aside class="click-status" aria-label="Ergebnis">
         <div id="outcome" aria-live="polite"></div>
+        <button id="result-relation" class="relation-launch" type="button" aria-haspopup="dialog">Als Relation anzeigen</button>
         <div id="source"></div>
       </aside>
     </div>
@@ -125,6 +129,12 @@
     <script src="data/gerichtskosten-ordentlich.js"></script>
     <script src="data/gerichtskosten-patent.js"></script>
     <script src="gerichtskosten.js"></script>
+    <script src="data/relationsprofile.js"></script>
+    <script src="relation-modell.js"></script>
+    <script src="relationsdialog.js"></script>
+    <script src="relation.js"></script>
+    <script src="kosten-relation.js"></script>
+    <script src="fallrelation.js"></script>
     <script src="klick.js"></script>
   </body>
 </html>

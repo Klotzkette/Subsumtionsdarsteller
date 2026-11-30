@@ -22,6 +22,7 @@
     ["2013", "1. August 2013 bis 31. Dezember 2020"],
     ["2004", "1. Juli 2004 bis 31. Juli 2013"],
   ];
+  let relationSnapshot;
   const sources = [
     [
       "RVG § 13 · Wertgebühren",
@@ -129,6 +130,19 @@
     container.append(box);
     return input;
   }
+  function publishRelation(input, result, error = "") {
+    relationSnapshot = {input, result, error, sources, partyName: $("client-name").value.trim()};
+    window.dispatchEvent(new Event("prozesskosten-aktualisiert"));
+    window.dispatchEvent(new Event("vergleichskosten-aktualisiert"));
+  }
+  window.Kostenrelation.bind($("process-relation"), "Relation zur Prozesskostenberechnung",
+    container => window.Kostenrelation.renderProcess(container, relationSnapshot), "prozesskosten-aktualisiert");
+
+  window.Kostenrelation.bind($("comparison-relation"), "Relation zu Teilerfolg und Vergleich",
+    container => window.Kostenrelation.renderComparison(container, relationSnapshot, $("cost-economics")), "vergleichskosten-aktualisiert");
+  $("cost-economics").addEventListener("input", () => queueMicrotask(() =>
+    window.dispatchEvent(new Event("vergleichskosten-aktualisiert"))));
+
   function initialize() {
     const initial = model.defaults();
     $("amount").value = initial.value;
@@ -648,11 +662,13 @@
       $("result-error").hidden = true;
       $("amount-error").hidden = true;
       render(result, input);
+      publishRelation(input, result);
     } catch (error) {
       showError(error.message || "Die Eingaben lassen sich nicht berechnen.");
     }
   }
   function showError(message) {
+    publishRelation(model ? collect() : null, null, message);
     window.Kostenerfolg?.clear();
     $("print").disabled = true;
     $("net-result").textContent = "–";

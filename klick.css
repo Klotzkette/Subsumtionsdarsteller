@@ -391,6 +391,78 @@ fieldset.click-legend label:has(input:checked) { color: var(--pine); background:
 .decision-fold select, .branch-picks select { width: 100%; max-width: 100%; padding-block: 6px; font-size: 13px; text-overflow: ellipsis; }
 .decision-fold p { margin-block: 5px; font-size: 14px; }
 .decision-fold .step-links { margin-top: 7px; }
+.tree-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+}
+.tree-heading button {
+  padding: 6px 10px;
+  color: var(--pine);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font: 500 13px/1.45 var(--sans);
+  cursor: pointer;
+}
+details.tree-fold {
+  min-width: 0;
+  margin-block: 8px;
+  padding: 0 clamp(8px, 1.3vw, 16px);
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid #a9bda2;
+  border-radius: 5px;
+  background: var(--card);
+  overflow-wrap: anywhere;
+}
+details.tree-fold[open] { padding-bottom: 8px; }
+details.tree-fold > summary {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+  padding: 9px 0;
+  color: var(--pine);
+  list-style: none;
+  cursor: pointer;
+}
+.tree-fold > summary::-webkit-details-marker { display: none; }
+.tree-fold > summary::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-top: 5px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+}
+.tree-fold[open] > summary::before { transform: rotate(45deg); }
+.tree-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 2px 8px;
+}
+.tree-caption, .tree-context { grid-column: 1 / -1; color: var(--muted); font: 400 12px/1.4 var(--sans); }
+.tree-summary > strong { font: 600 15px/1.4 var(--sans); }
+.tree-status {
+  padding: 1px 6px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  color: #606454;
+  font: 500 11px/1.45 var(--sans);
+}
+.tree-status[data-state=yes] { color: #2e6645; }
+.tree-status[data-state=no] { color: #8b3632; }
+.tree-status[data-state=disputed] { color: #815310; }
+.tree-fold > .tree-question { margin: 2px 0 8px; font: 400 14px/1.5 var(--sans); }
+.click-label > .tree-question { margin: 4px 0 0; color: var(--ink); font: 400 14px/1.45 var(--sans); }
+@media (max-width: 420px) {
+  .tree-fold .tree-fold { padding-inline: 6px; margin-inline: 0; }
+  .tree-summary { column-gap: 4px; }
+}
 .stepper {
   justify-content: space-between;
   padding: 9px 0;

@@ -1,0 +1,183 @@
+// Connect one case and its saved paths to the shared, editable relation.
+"use strict";
+(() => {
+  function isClaim(schema, law, id) {
+    if (
+      !["BGB", "HGB", "GmbHG", "AktG", "InsO", "UWG", "GWB", "KSchG"].includes(
+        law,
+      ) ||
+      !schema ||
+      schema.isWorksheet ||
+      schema.statutory
+    )
+      return false;
+    const premise = schema.obersatz || "";
+    return /(?:verlangen|beanspruchen|fordern|in Anspruch nehmen)\b|(?:einen|ein|der) Anspruch (?:auf|gegen)|zur Zahlung .{0,30}verpflichtet/i.test(
+      premise,
+    );
+  }
+  function el(tag, label) {
+    const item = document.createElement(tag);
+    if (label) item.textContent = label;
+    return item;
+  }
+  function menu(caption, values, selected, change) {
+    const label = el("label", caption),
+      select = el("select");
+    for (const [value, text] of values) {
+      const option = el("option", text);
+      option.value = value;
+      select.append(option);
+    }
+    select.value = selected;
+    select.onchange = () => change(select.value);
+    label.append(select);
+    return label;
+  }
+  function open({
+    trigger,
+    entries,
+    get,
+    parties,
+    caseLabel,
+    mode,
+    courtAnswers,
+    onNorm,
+    normHref,
+  }) {
+    window.Relationsdialog.open({
+      title: "Relation · " + caseLabel,
+      trigger,
+      render(container) {
+        if (mode === "costs") {
+          window.Kostenrelation.renderGericht(container, courtAnswers);
+          return;
+        }
+        const controls = el("div"),
+          profileBox = el("div"),
+          body = el("div");
+        controls.className = profileBox.className = "rd-context";
+        container.append(controls, profileBox, body);
+        let widget,
+          chosen = entries[0].value;
+        function display() {
+          widget?.destroy();
+          const ctx = get(chosen),
+            { state, schema, law, id } = ctx;
+          const profiles = window.RelationsProfile;
+          const automatic = profiles.resolve({
+            law,
+            id,
+            scope: ctx.scope,
+            topic: ctx.topic,
+            procedure: ctx.procedure,
+          });
+          const claim = isClaim(schema, law, id);
+          const family =
+            law === "BGB" &&
+            Number.parseInt(id, 10) >= 1297 &&
+            Number.parseInt(id, 10) < 1922;
+          const fallback =
+            claim && automatic.id === "materiell" && !family
+              ? profiles.get("zivil")
+              : automatic;
+          const profile = profiles.get(state.relationProfile || "") || fallback;
+          const choices = [
+            [
+              "",
+              (fallback.kernel === "civil"
+                ? "Klagemodell · "
+                : "Automatisch · ") + fallback.label,
+            ],
+            ...profiles.list().map((p) => [p.id, p.label]),
+          ];
+          profileBox.replaceChildren(
+            menu(
+              "Verfahrensrahmen",
+              choices,
+              state.relationProfile || "",
+              (value) => {
+                state.relationProfile = value;
+                ctx.save();
+                display();
+                profileBox.querySelector("select").focus();
+              },
+            ),
+          );
+          if (profile.kernel === "civil" && !claim) {
+            const typeChoice = menu(
+              "Rolle dieser Prüfung",
+              [
+                ["", "Einzelne Vorschrift oder Vorfrage"],
+                ["claim", "Geltend gemachter Anspruch"],
+              ],
+              state.relationRole || "",
+              (value) => {
+                state.relationRole = value;
+                ctx.save();
+                display();
+                profileBox.querySelector("label:last-child select").focus();
+              },
+            );
+            profileBox.append(typeChoice);
+          }
+          widget = window.Relationsansicht.mount(body, {
+            schema,
+            state,
+            law,
+            id,
+            profile,
+            profileId: profile.id,
+            mode,
+            parties,
+            civilClaim:
+              profile.kernel === "civil" &&
+              (claim || state.relationRole === "claim"),
+            defenses: ctx.defenses,
+            counterAvailable: ctx.counterAvailable,
+            onChange(next) {
+              state.relation = next;
+              ctx.save();
+            },
+            onChoice(key, value) {
+              if (value < 0) delete state.answers[key + "-choice"];
+              else state.answers[key + "-choice"] = value;
+              ctx.refresh();
+            },
+            onCounter(value, ids) {
+              state.counter = value;
+              state.defenses = [...ids];
+              ctx.refresh();
+            },
+            normHref: (law, id, key, variant) =>
+              normHref(chosen, law, id, key, variant),
+            onOpenNorm: (law, id, key, refVariant) =>
+              onNorm(chosen, law, id, key, refVariant),
+          });
+        }
+        controls.append(
+          menu(
+            "Prüfung im Fall",
+            entries.map((p) => [p.value, p.label]),
+            chosen,
+            (value) => {
+              chosen = value;
+              display();
+            },
+          ),
+        );
+        display();
+        if (mode === "both") {
+          const costs = el("details"),
+            target = el("div");
+          costs.className = "rd-costs";
+          costs.append(el("summary", "Gerichtskosten im selben Fall"), target);
+          container.append(costs);
+          window.Kostenrelation.renderGericht(target, courtAnswers);
+        }
+        return () => widget?.destroy();
+      },
+    });
+  }
+  window.Fallrelation = { open, isClaim };
+})();
