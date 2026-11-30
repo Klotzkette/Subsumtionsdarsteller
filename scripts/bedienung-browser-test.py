@@ -157,6 +157,25 @@ def phone_checks(page, base):
     )
     assert small == 0, small
     assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth")
+    # With the dispute status shown, four answers fit without a break inside a word.
+    page.goto(base + "#ehegattenbuergschaft")
+    page.locator("#show-disputed").check()
+    page.locator('.stepper button[data-step="next"]').click()
+    wrapped = page.evaluate(
+        """() => [...document.querySelectorAll('.click-row .choices span')].filter((el) => {
+            if (!el.getBoundingClientRect().width) return false;
+            const range = document.createRange();
+            range.selectNodeContents(el);
+            return new Set([...range.getClientRects()].filter((r) => r.width > 1).map((r) => Math.round(r.top))).size > 1;
+        }).map((el) => el.textContent.trim())"""
+    )
+    assert not wrapped, wrapped
+    page.locator('[data-view="menus"]').click()
+    heights = page.evaluate(
+        """() => [...document.querySelectorAll('#checks select[data-answer], #checks select[data-branch]')]
+            .map((el) => el.getBoundingClientRect().height).filter((h) => h > 0)"""
+    )
+    assert heights and min(heights) >= 43.5, heights
 
 
 if __name__ == "__main__":
