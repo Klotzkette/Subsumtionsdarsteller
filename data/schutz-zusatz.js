@@ -1,0 +1,192 @@
+// Gerichtliche Nachweise zum betroffenen Personenkreis und zum Schutzzweck.
+(() => {
+  const catalogue = (window.SCHUTZNORMEN ||= []);
+  const rii = (id) =>
+    "https://www.rechtsprechung-im-internet.de/jportal/?quelle=jlink&docid=" +
+    id +
+    "&psml=bsjrsprod.psml&doc.part=L";
+  function add(
+    norm,
+    law,
+    id,
+    bereich,
+    schutz,
+    grenze,
+    gericht,
+    datum,
+    az,
+    url,
+    fundstelle,
+  ) {
+    catalogue.push({
+      norm,
+      law,
+      id,
+      bereich,
+      schutz,
+      grenze,
+      gericht,
+      datum,
+      az,
+      url,
+      fundstelle,
+      status: "anerkannt",
+    });
+  }
+  add(
+    "§ 1134 Abs. 1 i. V. m. § 1192 Abs. 1 BGB",
+    "BGB",
+    "bgb-1134-gefaehrdung",
+    "Grundpfandrechte",
+    "Der Grundschuldgläubiger ist gegen Verschlechterungen des belasteten Grundstücks geschützt, die die Sicherheit seines Rechts gefährden. Das Verbot erfasst auch Dritte, die das Grundstück im Auftrag des Eigentümers abbauen oder umgestalten.",
+    "Der Eigentümer kann den Eingriff nicht für den Grundpfandgläubiger erlauben. Für den einzelnen Gläubiger ist die Gefährdung seines konkret belasteten Grundstücks festzustellen.",
+    "BGH",
+    "1975-10-28",
+    "VI ZR 24/74",
+    "https://www.anwalt24.de/urteile/bgh/1975-10-28/vi-zr-24_74",
+    "Rn. 13–17 (insbesondere § 1134 BGB und Zustimmung des Gläubigers)",
+  );
+  add(
+    "§ 26 Abs. 1 Hessisches Nachbarrechtsgesetz",
+    "NachbG HE",
+    "he-nrg-traufwasser",
+    "Bauen und Nachbarschaft",
+    "Der Nachbar ist vor Niederschlagswasser geschützt, das durch die Bauweise oder Unterhaltung einer Anlage auf sein Grundstück abgeleitet wird. Gegenstand war Wasser von einem Nachbardach.",
+    "Die konkrete Ursache muss festgestellt werden. Der BGH verwies zurück, weil widersprüchliche Feststellungen offenließen, ob der Wassereintritt auf dem Zustand des Wandabschlussblechs beruhte.",
+    "BGH",
+    "2011-07-15",
+    "V ZR 277/10",
+    rii("KORE306202011"),
+    "Rn. 10–13",
+  );
+  add(
+    "Art. 6 Abs. 1 BayBO",
+    "BayBO",
+    "baybo-art6-abstandsflaeche",
+    "Bauen und Nachbarschaft",
+    "Die bayerischen Vorschriften über Abstandsflächen schützen den unmittelbar betroffenen Grundstücksnachbarn. Ihre Verletzung kann über §§ 1004 Abs. 1 analog, 823 Abs. 2 BGB einen zivilrechtlichen Abwehranspruch eröffnen.",
+    "Eine wirksame, bestandskräftige Genehmigung bindet, soweit ihr vorgeschriebenes Prüfprogramm den Abstand erfasste. Ein Anspruch gegen konkrete Immissionen ist gesondert zu prüfen.",
+    "BGH",
+    "2022-01-28",
+    "V ZR 99/21",
+    rii("KORE301272022"),
+    "Leitsätze 1a und 1b, Rn. 12, 17–22",
+  );
+  add(
+    "§ 1004 Abs. 1 Satz 2 BGB · drohender Wasserzufluss",
+    "BGB",
+    "bgb-1004-wasserzufluss",
+    "Bauen und Nachbarschaft",
+    "Der Grundstückseigentümer kann bei vorhersehbarer Gefahr durch einen Straßendurchlass Ersatz wegen unterlassener Gefahrenbeseitigung beanspruchen. Der BGH zieht § 1004 Abs. 1 Satz 2 als Schutzgesetz für das Eigentum des Nachbarn heran.",
+    "Erforderlich sind unter anderem ein gegenüber dem natürlichen Ablauf nachteiliger Wasserzufluss, eine zurechenbare Störung, zumutbare Schutzmaßnahmen und Verschulden. Der BGH verlangte weitere Feststellungen zur konkreten Gefahrenlage.",
+    "BGH",
+    "2026-11-05",
+    "III ZR 199/25",
+    rii("KORE300962026"),
+    "Rn. 13–23, 44",
+  );
+  add(
+    "§ 22 Sätze 3 und 4 i. V. m. § 23 KUG",
+    "KUG",
+    "kug-postmortales-bildnis",
+    "Persönlichkeitsrecht",
+    "Bis zehn Jahre nach dem Tod nehmen die im Gesetz bestimmten Angehörigen das Einwilligungsrecht für das Bildnis des Verstorbenen wahr. Sie können eine rechtswidrige Veröffentlichung abwehren.",
+    "Für das zeitgeschichtliche Bild des verstorbenen Lebensgefährten in einer Berichterstattung über seine Partnerin überwog im entschiedenen Fall das Informationsinteresse. Das Gericht wies die Unterlassungsklage ab.",
+    "LG Köln",
+    "2024-07-24",
+    "28 O 124/24",
+    "https://nrwe.justiz.nrw.de/lgs/koeln/lg_koeln/j2024/28_O_124_24_Urteil_20240724.html",
+    "Rn. 30–34, 40–44",
+  );
+  add(
+    "§ 27 Abs. 1 BJagdG i. V. m. einer hinreichend bestimmten Anordnung",
+    "BJagdG",
+    "bjagdg-wildbestand-anordnung",
+    "Landnutzung und Nachbarschutz",
+    "Eine nach Art und Umfang konkretisierte Verpflichtung zur Verringerung eines Wildbestands kann dem Nutzungsberechtigten der geschädigten landwirtschaftlichen Fläche individuellen Schutz vermitteln.",
+    "Im Wildtaubenfall fehlte die nötige Konkretisierung der Maßnahmen. Die allgemeinen Hege- und Abschussgrundsätze der §§ 1, 21 BJagdG genügten nicht.",
+    "BGH",
+    "1974-04-22",
+    "III ZR 21/72",
+    "https://www.anwalt24.de/urteile/bgh/1974-04-22/iii-zr-21_72",
+    "BGHZ 62, 265, Entscheidungsgründe zu § 27 Abs. 1 BJG",
+  );
+  add(
+    "§ 1 Abs. 1 Nds. BauO a. F. i. V. m. einer Lärmschutzauflage",
+    "NBauO",
+    "nbauo-ballettschule-alt",
+    "Bauen und Nachbarschaft",
+    "Die in einer bestandskräftigen Baugenehmigung konkretisierte Lärmschutzpflicht der damaligen niedersächsischen Bauordnung schützte auch die Nießbraucherin des Nachbargrundstücks.",
+    "Der Senat ließ offen, ob die Generalklausel allein genügt. Im Fall regelte eine konkrete Auflage den zeitlichen Betrieb einer Ballettschule.",
+    "BGH",
+    "1993-02-26",
+    "V ZR 74/92",
+    "https://www.anwalt24.de/urteile/bgh/1993-02-26/v-zr-74_92",
+    "BGHZ 122, 1, Entscheidungsgründe II 1 und II 2",
+  );
+  add(
+    "§ 45 Abs. 3 Reichsgaragenordnung a. F.",
+    "RGaO",
+    "rgao-stoerungsschutzgebiet-alt",
+    "Bauen und Nachbarschaft",
+    "Das im entschiedenen Altfall geltende Verbot des Abstellens bestimmter schwerer Fahrzeuge in Störungsschutzgebieten schützte den konkret betroffenen Nachbarn.",
+    "Die Entscheidung betrifft die historische Reichsgaragenordnung und das Gebiet, für das das Verbot galt. Für heutige Vorhaben sind die anwendbaren Bau- und Immissionsschutzvorschriften zu bestimmen.",
+    "BGH",
+    "1963-11-27",
+    "V ZR 201/61",
+    "https://www.prinz.law/urteile/bgh/V_ZR_201-61",
+    "Amtlicher Leitsatz und Entscheidungsgründe II zu § 45 Abs. 3 RGaO (BGHZ 40, 306)",
+  );
+  add(
+    "§ 115 Abs. 1 LWG NW a. F.",
+    "LWG NRW",
+    "lwg-nrw-wasserablauf-2002",
+    "Bauen und Nachbarschaft",
+    "Das für den Unfallzeitpunkt geltende Verbot künstlich nachteiliger Veränderungen des Abflusses von Niederschlagswasser schützte den tieferliegenden Nachbarn, auch den Pächter.",
+    "Entscheidend sind die konkrete Abflussveränderung und ihre Ursächlichkeit. Über bloße natürliche Wassertrübung hinausgehende Bodenablagerungen bedürfen einer gesonderten Prüfung. Heute ist das zeitlich maßgebliche Wasserrecht festzustellen.",
+    "OLG Köln",
+    "2006-04-25",
+    "24 U 156/05",
+    "https://nrwe.justiz.nrw.de/olgs/koeln/j2006/24_U_156_05urteil20060425.html",
+    "Rn. 24–31, 35 ff.",
+  );
+  add(
+    "§ 12 Abs. 1 Satz 2 BauO LSA",
+    "BauO LSA",
+    "lsa-bauo-standsicherheit",
+    "Bauen und Nachbarschaft",
+    "Der Eigentümer des Nachbargrundstücks kann Sicherungsmaßnahmen verlangen, wenn ein Bauvorhaben die Standsicherheit seiner Gebäude oder die Tragfähigkeit seines Baugrunds gefährdet. Nach der für 2013 maßgeblichen Fassung erfasste das auch den Abriss des Nachbargebäudes.",
+    "Ein Anspruch setzt eine konkrete, auf das Vorhaben zurückzuführende Gefährdung voraus. Das OLG verwies zurück, weil die erste Instanz den angebotenen Sachverständigenbeweis übergangen hatte.",
+    "OLG Naumburg",
+    "2024-01-29",
+    "12 U 75/23",
+    "https://www.ra-kotz.de/gebaeudeabriss-auf-nachbargrundstueck-nachbaranspruch-auf-sicherungsmassnahmen.htm",
+    "Leitsätze 1–3, Rn. 38–47",
+  );
+  add(
+    "§ 305 Abs. 1 Nr. 1 InsO · Befugnis zur Schuldnerberatung",
+    "InsO",
+    "inso-305-schuldnerberatung-befugnis",
+    "Insolvenz und Schuldnerberatung",
+    "Das OLG zählt einen Schuldner, der Beratung zur außergerichtlichen Schuldenbereinigung sucht, zum geschützten Personenkreis, wenn die Beratung ohne die erforderliche Befugnis erfolgt.",
+    "Die Beratungsstelle war anerkannt. Für Fehler ihres befugten Vorstands begründete diese Vorschrift deshalb keine persönliche deliktische Haftung. Für den Beratungsfehler haftete im entschiedenen Fall der Verein aus dem Beratungsverhältnis.",
+    "OLG Brandenburg",
+    "2019-11-13",
+    "4 U 38/19",
+    "https://gerichtsentscheidungen.brandenburg.de/gerichtsentscheidung/15653",
+    "Entscheidungsgründe II B 2 zum Anspruch gegen den Vereinsvorstand",
+  );
+  add(
+    "Art. 1 § 1 Abs. 1 Satz 2 Nr. 2 RBerG a. F. · Versicherungsberatung",
+    "RBerG",
+    "rberg-versicherung-beratung-alt",
+    "Versicherung und Beratung",
+    "Nach dem früheren Rechtsberatungsgesetz war die Versicherungsnehmerin vor Vermögensnachteilen durch unerlaubte geschäftsmäßige Beratung über die Änderung ihrer Lebensversicherung geschützt. Das OLG stellte die Ersatzpflicht für Schäden aus der empfohlenen Beitragsfreistellung fest.",
+    "Die Änderung einer schon bestehenden Police eines fremden Versicherers gehörte für den beklagten Vermittler nicht als bloße Nebenleistung zu seinem erlaubten Geschäft. Auf Beratungen nach Außerkrafttreten des RBerG ist die seinerzeit geltende Erlaubnisregelung nicht anzuwenden.",
+    "OLG Nürnberg",
+    "2004-02-02",
+    "8 U 110/03",
+    "https://www.judicialis.de/Oberlandesgericht-N%C3%BCrnberg_8-U-110-03_Urteil_02.02.2004.html",
+    "Entscheidungsgründe II 1–3",
+  );
+})();

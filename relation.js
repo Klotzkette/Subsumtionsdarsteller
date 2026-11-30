@@ -93,11 +93,12 @@
     function setBranch(choice, value) {
       const key = choice.key + "-choice";
       const answers = { ...state.answers };
-      if (value === "" || value === "-1") delete answers[key];
-      else answers[key] = Number(value);
+      const selected = choice.options.find((option) => String(option.value) === value);
+      if (!selected || value === "-1") delete answers[key];
+      else answers[key] = selected.value;
       state = { ...state, answers };
       render();
-      options.onChoice?.(choice.key, value === "" ? -1 : Number(value));
+      options.onChoice?.(choice.key, answers[key] ?? -1);
     }
     function setCounter(mode, ids) {
       state = { ...state, counter: mode, defenses: [...ids] };

@@ -4,6 +4,7 @@
   const M = window.KlickModell;
   const domains = {
     bgb: ["BGB · Ansprüche", "Anspruchsgrundlage"],
+    normalfaelle: ["Normalfälle nach Rechtsgebiet", "Normalfall"],
     wirtschaft: ["Wirtschaftsrecht", "Anspruchsgrundlage oder Normfrage"],
     weg: [
       "Wohnungseigentumsrecht (WEG)",
@@ -83,9 +84,36 @@
     };
   }
   function selectGroups(domain) {
-    if (domain === "bgb") return window.GRUNDLAGEN_BGB || [];
-    if (domain === "wirtschaft") return window.GRUNDLAGEN_WIRTSCHAFT || [];
-    if (domain === "straf") return window.GRUNDLAGEN_STRAF || [];
+    const normalfaelle = [
+      ...(window.NORMALFAELLE_VERTRAG || []),
+      ...(window.NORMALFAELLE_ZIVIL || []),
+      ...(window.NORMALFAELLE_FACHRECHT || []),
+    ];
+    if (window.SCHUTZNORMEN?.length) {
+      const items = [{
+        law: "BGB", id: "823", path: "Schutzgesetz auswählen",
+        label: "Schadensersatz wegen Verletzung eines Schutzgesetzes",
+        basis: "§ 823 Abs. 2 BGB", claim: true,
+      }];
+      if (window.Schutzzweck) {
+        items.push({
+          law: "BGB", id: "823", path: window.Schutzzweck.titel,
+          label: "Individualschutz einer weiteren Vorschrift selbst prüfen",
+          basis: "§ 823 Abs. 2 BGB", claim: false,
+        });
+      }
+      normalfaelle.push({ label: "Deliktsrecht", items });
+    }
+    if (domain === "normalfaelle") return normalfaelle;
+    const neueGruppen = normalfaelle.map((group) => ({
+      label: group.label,
+      items: group.items.filter((item) =>
+        domain === "zivilfragen" ? item.law === "BGB" && item.claim === false :
+        domainFor(item.law) === domain && (domain !== "bgb" || item.claim !== false)),
+    })).filter((group) => group.items.length);
+    if (domain === "bgb") return [...(window.GRUNDLAGEN_BGB || []), ...neueGruppen];
+    if (domain === "wirtschaft") return [...(window.GRUNDLAGEN_WIRTSCHAFT || []), ...neueGruppen];
+    if (domain === "straf") return [...(window.GRUNDLAGEN_STRAF || []), ...neueGruppen];
     const curated = {
       weg: window.GRUNDLAGEN_WEG,
       agg: window.GRUNDLAGEN_AGG,
@@ -98,11 +126,13 @@
       );
       return [
         ...curated,
+        ...neueGruppen,
         ...laws.map((law) => remainingProvisions(law, curated)),
       ];
     }
     if (domain === "zivilfragen")
       return [
+        ...neueGruppen,
         fromChoices("Erklärung und Vertrag", [
           ["Geschäftsunfähigkeit", "BGB", "104"],
           ["Angebot", "BGB", "145"],
@@ -130,7 +160,7 @@
           ["Zurückbehaltungsrecht", "BGB", "273"],
         ]),
       ];
-    return Object.values(M.goals)
+    return [...neueGruppen, ...Object.values(M.goals)
       .flat()
       .map(([label, list]) =>
         fromChoices(
@@ -142,7 +172,7 @@
           ),
         ),
       )
-      .filter((group) => group.items.length);
+      .filter((group) => group.items.length)];
   }
   function list(domain) {
     if (!groups.has(domain)) {
@@ -173,6 +203,7 @@
     // A procedure specific to an AGG claim also belongs to the substantive menu.
     if (law === "ArbGG" && id === "61b") candidates.unshift("agg");
     if (law === "AsylG" && id === "87e") candidates.unshift("geas");
+    candidates.push("normalfaelle");
     for (const domain of candidates) {
       for (const group of list(domain)) {
         const item = group.items.find(
@@ -185,6 +216,14 @@
   }
   function alias(fragment) {
     const targets = {
+      dreiecksbereicherung: ["normalfaelle", "BGB", "812", "Anweisung – Rückforderung"],
+      ehegattenbuergschaft: ["normalfaelle", "BGB", "138", "Ehegattenbürgschaft"],
+      kreditsicherheiten: ["normalfaelle", "BGB", "311", "Welche Sicherheit"],
+      tankbetrug: ["normalfaelle", "StGB", "263", "Normalfall · Unbezahlte Tankfüllung"],
+      drittanfechtung: ["normalfaelle", "VwGO", "42", "Normalfall · Eigene Rechte"],
+      einlagengeschaeft: ["normalfaelle", "KWG", "32", "Normalfall · Gelder"],
+      schutzzweck: ["normalfaelle", "BGB", "823", "Individualschutz einer weiteren"],
+      schutzgesetze: ["normalfaelle", "BGB", "823", "Schutzgesetz auswählen"],
       kaufpreis: ["bgb", "BGB", "433", "Kaufpreiszahlung"],
       vorsatzanfechtung: [
         "wirtschaft",

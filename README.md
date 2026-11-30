@@ -7,6 +7,19 @@
 
 Auf der Startseite wählen Sie einen Rechtsbereich und die Anspruchsgrundlage, den Grundtatbestand oder die Normfrage. **Prüfung öffnen** führt zum Obersatz und zu den einzelnen Voraussetzungen. Sie beantworten die Fragen per Klick oder Auswahlmenü. Die Anwendung wertet Ihre Angaben anhand des hinterlegten Prüfbaums im Browser aus. [Anwendung öffnen](https://klotzkette.github.io/Subsumtionsdarsteller/)
 
+**Normalfälle aufblättern** führt von der Anspruchsgrundlage, Strafnorm oder öffentlich-rechtlichen Frage direkt in den Prüfbaum. **Normalfall auf einen Blick** zeigt den Wortlaut und die Prüfstruktur. Ein Klick auf ein Merkmal öffnet die zugehörige Frage. Bei erschlossenen Rechtsprechungsmerkmalen stehen Gericht, Datum, Aktenzeichen und Fundstelle am Merkmal. [Normalfälle öffnen](https://klotzkette.github.io/Subsumtionsdarsteller/#normalfaelle)
+
+| Normalfall | Welche Entscheidung steht an? |
+| --- | --- |
+| [Dreiecksbereicherung](https://klotzkette.github.io/Subsumtionsdarsteller/#dreiecksbereicherung) | Wer hat in welchem Verhältnis geleistet? Deckungs- und Valutaverhältnis, fehlende Autorisierung und unmittelbarer Rückgriff haben eigene Prüfpfade. |
+| [Ehegattenbürgschaft](https://klotzkette.github.io/Subsumtionsdarsteller/#ehegattenbuergschaft) | Welche Belastung war bei Vertragsschluss absehbar? Welche Bedeutung haben persönliche Nähe, Eigeninteresse und das Verhalten des Gläubigers? |
+| [Kreditsicherheiten](https://klotzkette.github.io/Subsumtionsdarsteller/#kreditsicherheiten) | Wie hängt die Sicherheit von der gesicherten Forderung ab? Bei einer Sicherungsgrundschuld ist auch die Sicherungsabrede zu prüfen. |
+| [Tankbetrug](https://klotzkette.github.io/Subsumtionsdarsteller/#tankbetrug) | Hat das Personal den Vorgang wahrgenommen? Die Antwort führt zur Prüfung des vollendeten Betrugs oder des Versuchs. |
+| [Drittanfechtung](https://klotzkette.github.io/Subsumtionsdarsteller/#drittanfechtung) | Welche Vorschrift könnte ein eigenes Recht des Klägers schützen? |
+| [Bankerlaubnis](https://klotzkette.github.io/Subsumtionsdarsteller/#einlagengeschaeft) | Wann ist die Entgegennahme rückzahlbarer Gelder ein erlaubnispflichtiges Einlagengeschäft? |
+
+Der **Schutzgesetzprüfer** verbindet § 823 Abs. 2 BGB mit der ausgewählten Vorschrift. Jede Fallgruppe erläutert, wen die Norm in welcher Situation schützt und wo das Gericht eine Grenze gezogen oder eine Frage offengelassen hat. Die Auswahl eines Urteils lässt sämtliche tatsächlichen Voraussetzungen offen. Die freie Schutzzweckprüfung führt für jede Vorschrift des lokalen Katalogs durch Normzweck, Haftungssystem und persönlichen sowie sachlichen Schutzbereich. Die dort eingegebene rechtliche Einordnung stammt vom Nutzer. [Schutzgesetzprüfer](https://klotzkette.github.io/Subsumtionsdarsteller/#schutzgesetze) · [Schutzzweck selbst prüfen](https://klotzkette.github.io/Subsumtionsdarsteller/#schutzzweck)
+
 | Womit möchten Sie beginnen? | Was der Prüfbaum klärt |
 | --- | --- |
 | [Anspruchsgrundlage im BGB auswählen](https://klotzkette.github.io/Subsumtionsdarsteller/#anspruch) | Wer kann von wem was verlangen? Wählen Sie etwa Kaufpreiszahlung, Rückzahlung eines Entgelts aus einer unwirksamen AGB-Klausel oder Erstattung einer nicht autorisierten Zahlung. Zu jedem Eintrag stehen die Anspruchsnorm und gegebenenfalls die ergänzenden Vorschriften. |

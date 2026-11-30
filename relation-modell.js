@@ -146,23 +146,25 @@
     function item(node, key, trail) {
       const nested = [...trail, node.label || key];
       if (Array.isArray(node.branches)) {
-        const index = state.answers?.[key + "-choice"];
-        const selected =
-          Number.isInteger(index) && node.branches[index] ? index : -1;
+        const value = state.answers?.[key + "-choice"];
+        const index = typeof value === "string"
+          ? node.branches.findIndex((branch) => branch.id === value)
+          : Number.isInteger(value) ? value : -1;
+        const branch = node.branches[index];
+        const selected = branch ? branch.id ?? index : -1;
         const choice = {
           key,
           label: node.label,
           question: node.question,
           kind: node.kind || "Alternative",
           selected,
-          options: node.branches.map((b, i) => ({ value: i, label: b.label })),
+          options: node.branches.map((b, i) => ({ value: b.id ?? i, label: b.label })),
           trail,
           ...group,
         };
         selections.push(choice);
-        if (selected < 0)
+        if (!branch)
           return { type: "choice", choice, premise: !!node.premise };
-        const branch = node.branches[selected];
         const child = branch.outcome
           ? {
               type: "constant",

@@ -231,9 +231,12 @@
     return any ? "no" : "yes";
   }
   function chosenBranch(node, key, answers) {
-    const index = answers[key + "-choice"];
-    if (!Number.isInteger(index) || !node.branches[index]) return null;
-    return { branch: node.branches[index], prefix: key + ".b" + index + "." };
+    const value = answers[key + "-choice"];
+    const branch = typeof value === "string"
+      ? node.branches.find((item) => item.id === value)
+      : Number.isInteger(value) ? node.branches[value] : null;
+    if (!branch) return null;
+    return { branch, prefix: key + ".b" + (branch.id ?? value) + "." };
   }
   function nodeStatus(node, key, answers) {
     if (node.branches) {

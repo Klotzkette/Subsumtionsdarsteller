@@ -64,6 +64,19 @@
   const getSchemas = () => variants(getNorm());
   const frame = () => route.at(-1);
   const schema = () => getSchemas()[frame().v] || getSchemas()[0];
+  function usesClickTree() {
+    const current = schema();
+    const hasChoice = (node) => node.branches?.length || (node.all || node.any || []).some(hasChoice);
+    return current.checks.some(hasChoice) || (
+      current.ergaenzung && window.NORMALFAELLE_ZIVIL?.some((group) =>
+        group.items.some((item) => item.id === frame().id && item.path === current.title))
+    );
+  }
+  function clickTreeLink(label, relation = false) {
+    const href = "index.html#" + encodeURIComponent("BGB:" + frame().id) +
+      "?fachpfad=" + encodeURIComponent(schema().title) + (relation ? "&relation=1" : "");
+    return '<a class="reference-link" aria-label="' + esc(label) + '" href="' + esc(href) + '">' + esc(label) + '</a>';
+  }
   const caseKey = (path) =>
     path.map((r) => [r.id, r.v, r.from].join(":")).join("/");
   const emptyCase = () => ({ answers: {}, defenses: [], mode: "", custom: [] });
@@ -384,6 +397,11 @@
       : !!ans(k).opponent?.trim();
   }
   function renderContext() {
+    if (usesClickTree()) {
+      $("context").innerHTML = '<h2>Prüfstand</h2><section class="panel"><p>Die Klickprüfung zeigt das Ergebnis des gewählten Fachpfads aus Ihren Angaben.</p>' +
+        clickTreeLink("Zum Fachpfad") + "</section>";
+      return;
+    }
     const list = checks(),
       done = list.filter((c, i) => status(c, "p" + i) !== "open").length;
     const [tone, title, description] = result();
@@ -589,9 +607,11 @@
       esc(books[n.book]) +
       '</div><div class="hero-art" aria-hidden="true"></div></header><div class="toolbar segmented" aria-label="Ansicht"><button data-tab="tree" aria-pressed="' +
       (tab === "tree") +
-      '">Prüfbaum</button><button data-tab="law" aria-pressed="' +
+      '">' + (usesClickTree() ? "Normnotizen" : "Prüfbaum") + '</button><button data-tab="law" aria-pressed="' +
       (tab === "law") +
-      '">Gesetzestext</button><button type="button" data-action="relation" aria-haspopup="dialog">Als Relation anzeigen</button></div>';
+      '">Gesetzestext</button>' +
+      (usesClickTree() ? clickTreeLink("Als Relation anzeigen", true) :
+        '<button type="button" data-action="relation" aria-haspopup="dialog">Als Relation anzeigen</button>') + '</div>';
   }
   function openRelation(trigger) {
     const frames = route.map((entry, index) => {
@@ -679,10 +699,18 @@
         '.html" target="_blank" rel="noreferrer">Amtliche Fassung öffnen</a></section>';
       return;
     }
-    $("content").innerHTML =
-      '<div class="scope"><label for="variant">Prüfungsgegenstand</label><select id="variant">' +
-      variantGroups() +
-      '</select></div><section class="panel obersatz"><div class="eyebrow">Obersatz</div><p>' +
+    const variantPicker = '<div class="scope"><label for="variant">Prüfungsgegenstand</label><select id="variant">' +
+      variantGroups() + '</select></div>';
+    if (usesClickTree()) {
+      $("content").innerHTML = variantPicker +
+        '<section class="panel obersatz"><div class="eyebrow">Obersatz</div><p>' + esc(sc.obersatz) +
+        "</p>" + clickTreeLink("Fachpfad in der Klickprüfung öffnen") + '</section>' +
+        '<section class="panel"><label for="fachpfad-notiz">Eigene Normnotiz zu diesem Fachpfad</label>' +
+        '<textarea id="fachpfad-notiz" rows="4">' + esc(s.pathNote) + '</textarea></section>';
+      return;
+    }
+    $("content").innerHTML = variantPicker +
+      '<section class="panel obersatz"><div class="eyebrow">Obersatz</div><p>' +
       esc(sc.obersatz) +
       "</p></section>" +
       window.normalfallForm(list, s.answers, esc, n.id, sc) +
@@ -888,6 +916,11 @@
     }
   }
   document.addEventListener("input", (e) => {
+    if (e.target.id === "fachpfad-notiz") {
+      state().pathNote = e.target.value;
+      save();
+      return;
+    }
     if (e.target.matches("#content textarea[data-key][data-field]")) updateAnswer(e.target);
     if (e.target.id === "legal-effect") {
       state().legalEffect = e.target.value;

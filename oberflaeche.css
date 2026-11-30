@@ -333,3 +333,20 @@
   .hero-art { display: none; }
   .click-result, .rel-status, .cost-summary { break-inside: avoid; }
 }
+
+#normalfall-uebersicht { margin: .7rem 0; }
+.normalfall-inhalt { padding: .15rem .3rem .45rem; }
+.normalfall-wortlaut { margin: .5rem 0 1rem; }
+.normalfall-wortlaut summary { font-weight: 500; }
+.normalfall-liste, .normalfall-liste ul { padding-inline-start: 1.25rem; }
+.normalfall-liste li { padding-block: .2rem; overflow-wrap: anywhere; }
+.normalfall-liste > li > ul { margin: .25rem 0 .55rem; }
+.normalfall-liste small { display: block; color: #4b5969; }
+.normalfall-liste button { padding: .27rem .5rem; font-size: .84rem; }
+.norm-beleg { grid-column: 1 / -1; margin: .25rem 0 .4rem; font-size: .85rem; overflow-wrap: anywhere; }
+.norm-beleg span { color: #4b5969; }
+
+.norm-massstab { display: block; margin-top: .15rem; }
+
+.schutz-filter { display: grid; gap: .25rem; margin-block: .5rem .6rem; font-weight: 600; }
+.norm-einordnung { font-weight: 650; margin-bottom: .2rem; }

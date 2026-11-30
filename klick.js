@@ -92,6 +92,7 @@
     ["#anspruch", "bgb"],
     ["#grundlagen", "bgb"],
     ["#strafnorm", "straf"],
+    ["#normalfaelle", "normalfaelle"],
     ["#wirtschaft", "wirtschaft"],
     ["#weg", "weg"],
     ["#agg", "agg"],
@@ -170,8 +171,8 @@
     ["costs", "Gerichtskosten"],
     ["both", "Beides"],
   ];
-  function viewOptions() {
-    const query = location.hash.split("?")[1];
+  function viewOptions(hash = location.hash) {
+    const query = hash.split("?")[1];
     return query ? Object.fromEntries(new URLSearchParams(query)) : {};
   }
   function viewSuffix(mode, court) {
@@ -278,6 +279,10 @@
       $("semantic-home").replaceChildren(
         $("grundlagen-vorlage").content.cloneNode(true),
       );
+      if (location.hash === "#normalfaelle") {
+        $("grundlagen-title").textContent = "Normalfall aufblättern";
+        document.title = "Normalfälle · Subsumtionsdarsteller";
+      }
       homeRules = window.GrundlagenWahl.mount($("grundlagen-form"), {
         prefix: "grundlagen",
         domain: directHomes.get(location.hash),
@@ -450,6 +455,7 @@
       /Freiz(?:ü|%C3%BC)gG\/EU(?=:|%3A)/gi,
       (value) => value.replace("/", "%2F"),
     );
+    const requestedPath = viewOptions(hash).fachpfad;
     const parts = normalized.split("/"),
       result = [];
     for (const part of parts) {
@@ -463,7 +469,9 @@
       const [law, id] = name.includes(":") ? name.split(":") : ["BGB", name];
       if (!M.lookup(law, id) || (from && !/^[pd][a-z\d.-]+$/i.test(from)))
         return [];
-      const i = index === undefined ? M.defaultIndex(law, id) : Number(index);
+      const exact = requestedPath && parts.length === 1
+        ? models(law, id).findIndex((path) => path.title === requestedPath) : -1;
+      const i = exact >= 0 ? exact : index === undefined ? M.defaultIndex(law, id) : Number(index);
       if (!Number.isInteger(i) || !models(law, id)[i]) return [];
       result.push(frame(law, id, i, from));
     }
@@ -634,6 +642,18 @@
     schema = models(current.law, current.id)[current.v];
     lawName = M.citation(current.law, current.id);
     state = record(route);
+    const options = viewOptions();
+    const entry = schema.schutzzweck && options.gesetz && options.norm
+      ? window.Schutzzweck.auswahl(options.gesetz, options.norm) : null;
+    const cited = options.fall && schema.checks[0]?.branches?.find((b) =>
+      b.schutzstatus && b.id === options.fall);
+    if (entry || cited) {
+      Object.assign(state.answers, entry || { "p0-choice": cited.id });
+      store();
+      const remaining = new URLSearchParams(options);
+      for (const key of ["gesetz", "norm", "fall"]) remaining.delete(key);
+      history.replaceState(null, "", address(route) + (remaining.size ? "?" + remaining : ""));
+    }
     if (
       previous.length > route.length &&
       address(previous.slice(0, route.length)) === address(route)
@@ -815,44 +835,53 @@
       "</span></span></summary>"
     );
   }
+  const schutzFilter = new WeakMap();
+  const schutzStatus = {
+    anerkannt: "Im bezeichneten Umfang anerkannt",
+    verneint: "Für die Fallgruppe verneint",
+    offen: "Schutzgesetzfrage offen",
+    eigenstaendig: "Eigenständige Rechtsgrundlage",
+  };
   function decision(node, key, origin) {
     const selected = M.chosenBranch(node, key, state.answers);
-    const index = state.answers[key + "-choice"];
-    const choice = (value, text) =>
-      '<option value="' +
-      value +
-      '" ' +
-      (index === value ? "selected" : "") +
-      ">" +
-      esc(text) +
-      "</option>";
-    const picker =
-      data.view === "menus"
-        ? '<select data-branch="' +
-          key +
-          '" aria-label="' +
-          esc(node.label) +
-          '">' +
-          choice(-1, "Offenlassen") +
-          node.branches.map((b, i) => choice(i, b.label)).join("") +
-          "</select>"
-        : '<div class="branch-picks">' +
-          [...node.branches.map((b, i) => [i, b.label]), [-1, "Offenlassen"]]
-            .map(
-              ([v, label]) =>
-                '<button type="button" data-branch="' +
-                key +
-                '" value="' +
-                v +
-                '" aria-pressed="' +
-                ((index ?? -1) === v) +
-                '">' +
-                esc(label) +
-                "</button>",
-            )
-            .join("") +
-          "</div>";
+    const value = state.answers[key + "-choice"] ?? -1;
+    const choice = (v, text) =>
+      '<option value="' + esc(v) + '"' + (value === v ? " selected" : "") +
+      ">" + esc(text) + "</option>";
+    const menu = data.view === "menus" || node.menue || node.branches.some((b) => b.group);
+    let picker;
+    const isCatalog = node.branches.some((b) => b.schutzstatus);
+    const filter = isCatalog ? schutzFilter.get(state) || "" : "";
+    if (menu) {
+      const groups = new Map();
+      node.branches.forEach((b, i) => {
+        const active = (b.id ?? i) === value;
+        if (filter && b.schutzstatus !== filter && !active) return;
+        const name = filter && b.schutzstatus !== filter ? "Aktuelle Auswahl" : b.group || "";
+        if (!groups.has(name)) groups.set(name, []);
+        const title = b.normVerweis ? M.lookup(...b.normVerweis.split(":"))?.title : "";
+        const label = title && !b.label.includes(title) ? b.label + " · " + title : b.label;
+        groups.get(name).push(choice(b.id ?? i, label));
+      });
+      const options = [...groups].map(([name, entries]) =>
+        name ? '<optgroup label="' + esc(name) + '">' + entries.join("") + "</optgroup>" : entries.join(""));
+      picker = '<select data-branch="' + key + '" aria-label="' + esc(node.label) + '">' +
+        choice(-1, "Offenlassen") + options.join("") + "</select>";
+    } else {
+      const options = [...node.branches.map((b, i) => [b.id ?? i, b.label]), [-1, "Offenlassen"]];
+      picker = '<div class="branch-picks">' + options.map(([v, label]) =>
+        '<button type="button" data-branch="' + key + '" value="' + esc(v) +
+        '" aria-pressed="' + (value === v) + '">' + esc(label) + "</button>").join("") + "</div>";
+    }
+    if (isCatalog) {
+      const filterOptions = Object.entries(schutzStatus).map(([v, name]) =>
+        '<option value="' + v + '"' + (filter === v ? " selected" : "") + ">" + esc(name) + "</option>");
+      picker = '<label class="schutz-filter">Einordnung eingrenzen<select data-schutz-filter="' + key +
+        '"><option value="">Alle Einordnungen</option>' + filterOptions.join("") + "</select></label>" + picker;
+    }
     const branch = selected?.branch;
+    const einordnung = branch?.schutzstatus
+      ? '<p class="norm-einordnung">' + esc(schutzStatus[branch.schutzstatus]) + '</p>' : "";
     const note = branch?.note
       ? '<p class="decision-note">' + esc(branch.note) + "</p>"
       : "";
@@ -868,7 +897,9 @@
       '<p class="tree-question">' +
       esc(node.question) +
       "</p>" +
+      caseCitation(node) +
       picker +
+      einordnung +
       note +
       source +
       (branch?.checks || [])
@@ -961,6 +992,7 @@
           "click-group",
         ) +
         question +
+        caseCitation(node) +
         help +
         '<div class="step-links">' +
         links +
@@ -981,6 +1013,7 @@
         : "<strong>" + esc(node.label) + "</strong>" + question) +
       "</div>" +
       controls(node, key) +
+      caseCitation(node) +
       help +
       (links ? '<div class="step-links">' + links + "</div>" : "") +
       "</section>"
@@ -1121,6 +1154,67 @@
       "</ol></details>"
     );
   }
+  function caseCitation(node) {
+    const r = node.rechtsprechung;
+    if (!r || !/^https:\/\//.test(r.url)) return "";
+    const date = /^\d{4}-\d\d-\d\d$/.test(r.datum)
+      ? r.datum.split("-").reverse().join(".") : r.datum;
+    const cite = [r.gericht, date, r.az, r.fundstelle].filter(Boolean).join(" · ");
+    const quelle = r.herkunft === "richterrecht" ? "Ungeschriebenes Merkmal · Rechtsprechung" : "Rechtsprechung";
+    return '<p class="norm-beleg"><span>' + quelle + '</span> <a target="_blank" rel="noreferrer" href="' +
+      esc(r.url) + '">' + esc(cite) + '</a>' +
+      (r.aussage ? '<span class="norm-massstab">' + esc(r.aussage) + '</span>' : "") + '</p>';
+  }
+  function overviewNode(node, key, step) {
+    let sub = "";
+    if (node.branches) {
+      const selected = M.chosenBranch(node, key, state.answers);
+      if (selected) {
+        const { branch, prefix } = selected;
+        const source = branch.source;
+        sub = "<p>" + esc(branch.label) + "</p>" +
+          (source && /^https:\/\//.test(source[1]) ? '<a href="' + esc(source[1]) +
+            '" target="_blank" rel="noreferrer">' + esc(source[0]) + '</a>' : "") +
+          (branch.checks ? '<ul>' + branch.checks.map((n, i) => overviewNode(n, prefix + i)).join("") + '</ul>' : "");
+      } else {
+        sub = '<small>' + (node.branches.length > 8 ? node.branches.length + " Fallgruppen zur Auswahl" :
+          node.branches.map((b) => esc(b.label)).join(" · ")) + '</small>';
+      }
+    } else if (node.any || node.all) {
+      sub = '<small>' + (node.any ? "Eine Alternative genügt" : "Alle Voraussetzungen erforderlich") +
+        '</small><ul>' + (node.any || node.all).map((n, i) => overviewNode(n, key + "." + i)).join("") + '</ul>';
+    }
+    const label = step === undefined ? '<span>' + esc(node.label) + '</span>' :
+      '<button type="button" data-pruefpunkt="' + step + '" aria-label="Prüfpunkt ' +
+      (step + 1) + ' öffnen · ' + esc(node.label) + '">' + esc(node.label) + '</button>';
+    return '<li>' + label + caseCitation(node) + sub + '</li>';
+  }
+  function schutzLinks() {
+    if (schema.schutzzweck) return "";
+    const law = current.law, id = current.id;
+    const link = "#schutzzweck?gesetz=" + encodeURIComponent(law) + "&amp;norm=" + encodeURIComponent(id);
+    if (law === "BGB" && id === "823")
+      return schema.schutzkatalog ? "" : '<p><a href="#schutzzweck">Individualschutz einer weiteren Vorschrift selbst prüfen</a></p>';
+    const entries = (window.SCHUTZNORMEN || []).filter((e) =>
+      e.law === law && (e.normId || e.norm.match(/^(?:§+|Art\.)\s*(\d+[a-z]*)/)?.[1]) === id);
+    const hits = entries.map((e) => '<li><a href="#schutzgesetze?fall=' + encodeURIComponent(e.id) +
+      '">' + esc(e.norm) + '</a> · ' + esc(schutzStatus[e.status]) + '</li>');
+    return '<details class="normalfall-schutz"><summary>Individualschutz nach § 823 Abs. 2 BGB</summary>' +
+      (hits.length ? '<ul>' + hits.join("") + '</ul>' : "") +
+      '<p><a href="' + link + '">Schutzzweck von ' + esc(lawName) + ' selbst prüfen</a></p></details>';
+  }
+  function fillOverview() {
+    const fold = $("normalfall-uebersicht");
+    if (!fold?.open) return;
+    const target = fold.querySelector(".normalfall-inhalt");
+    const previous = target.querySelector(".normalfall-wortlaut")?.open;
+    const checks = schema.checks.map((node, i) => overviewNode(node, "p" + i, i));
+    target.innerHTML = '<details class="normalfall-wortlaut"' + (previous ? ' open' : '') +
+      '><summary>Gesetzeswortlaut · ' + esc(schema.sourceLabel || lawName) + '</summary><p class="law-text">' +
+      esc(schema.sourceText || norm.text) + '</p></details><h3>' +
+      (schema.statutory ? 'Prüffragen zum Wortlaut' : 'Merkmale und Fallvarianten') +
+      '</h3><ol class="normalfall-liste">' + checks.join("") + '</ol>' + schutzLinks();
+  }
   function body() {
     const path =
       route.length > 1
@@ -1157,6 +1251,13 @@
           "</summary><p>" +
           esc(schema.obersatz) +
           "</p></details>");
+    if (schema.schutzkatalog || schema.schutzzweck) {
+      const other = schema.schutzkatalog ? '<a href="#schutzzweck">Weitere Vorschrift selbst prüfen</a>' :
+        '<a href="#schutzgesetze">Fallgruppe mit Fundstelle auswählen</a>';
+      $("subject").insertAdjacentHTML("beforeend", '<p class="step-links">' + other + '</p>');
+    }
+    $("subject").insertAdjacentHTML("beforeend", '<details id="normalfall-uebersicht" class="click-card"><summary>Normalfall auf einen Blick</summary><div class="normalfall-inhalt"></div></details>');
+    $("normalfall-uebersicht").ontoggle = fillOverview;
     $("variant").value = current.v;
     renderChecks();
   }
@@ -1242,6 +1343,7 @@
     $("counter").onchange = updateAncestors;
   }
   function renderChecks() {
+    fillOverview();
     captureTreePositions();
     renderedGroups.clear();
     const menus = data.view === "menus";
@@ -1316,6 +1418,7 @@
     area = scope,
     id = current.id,
   ) {
+    if (model.schutzzweck) return false;
     if (law === "WEG" || law === "AGG")
       return !!window.Fallrelation?.isClaim(model, law, id);
     if (
@@ -1602,7 +1705,7 @@
             ? "#detail/"
             : "detail.html#") +
           encodeURIComponent(current.id) +
-          (schema.ergaenzung
+          (schema.ergaenzung && !schema.schutzzweck
             ? "?fachpfad=" + encodeURIComponent(schema.title)
             : "") +
           '">BGB-Detailansicht mit Fallnotizen</a>'
@@ -1707,6 +1810,10 @@
       store();
       renderChecks();
       $("show-disputed")?.focus({ preventScroll: true });
+    } else if (el.dataset.schutzFilter) {
+      schutzFilter.set(state, el.value);
+      renderChecks();
+      $("checks").querySelector("[data-schutz-filter]")?.focus({ preventScroll: true });
     } else if (el.dataset.branch) {
       setBranch(el);
     } else if (el.dataset.answer) {
@@ -1752,7 +1859,9 @@
     }
   });
   function setBranch(el) {
-    state.answers[el.dataset.branch + "-choice"] = Number(el.value);
+    const node = renderedGroups.get(el.dataset.branch);
+    const selected = node?.branches.find((branch) => branch.id === el.value);
+    state.answers[el.dataset.branch + "-choice"] = selected?.id ?? Number(el.value);
     store();
     renderChecks();
     outcome();
@@ -1772,7 +1881,16 @@
     }
     const el = e.target.closest("button");
     if (!el) return;
-    if (el.dataset.caseView) {
+    if (el.dataset.pruefpunkt !== undefined) {
+      const index = Number(el.dataset.pruefpunkt);
+      if (data.view !== "menus") selectStep(index);
+      const target = $("merkmal-p" + index);
+      if (target) {
+        if (target.matches("details")) target.open = true;
+        target.tabIndex = -1;
+        target.focus();
+      }
+    } else if (el.dataset.caseView) {
       const settings = feeStateFor(feeRecord());
       const mode = el.dataset.caseView;
       settings.open = mode === "both";

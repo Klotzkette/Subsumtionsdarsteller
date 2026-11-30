@@ -9,6 +9,12 @@
   },
   "eingabe": "Verwende den bereitgestellten Projektordner oder entpacke Subsumtionsdarsteller.zip. Lege die vollständige statische Anwendung mit index.html, kosten.html, detail.html, ihren lokalen Skripten und Stylesheets, den Datenverzeichnissen, katalog, scripts, README.md und .nojekyll direkt im Repository-Stamm ab. Falls das Projekt fehlt, bitte um die ZIP-Datei.",
   "direkteinstiege": {
+    "normalfaelle": "https://klotzkette.github.io/Subsumtionsdarsteller/#normalfaelle",
+    "schutzgesetze": "https://klotzkette.github.io/Subsumtionsdarsteller/#schutzgesetze",
+    "schutzzweck": "https://klotzkette.github.io/Subsumtionsdarsteller/#schutzzweck",
+    "dreiecksbereicherung": "https://klotzkette.github.io/Subsumtionsdarsteller/#dreiecksbereicherung",
+    "ehegattenbuergschaft": "https://klotzkette.github.io/Subsumtionsdarsteller/#ehegattenbuergschaft",
+    "kreditsicherheiten": "https://klotzkette.github.io/Subsumtionsdarsteller/#kreditsicherheiten",
     "bgb_anspruchsgrundlagen": "https://klotzkette.github.io/Subsumtionsdarsteller/#anspruch",
     "wohnungseigentum": "https://klotzkette.github.io/Subsumtionsdarsteller/#weg",
     "ki_verordnung": "https://klotzkette.github.io/Subsumtionsdarsteller/#ai-act",

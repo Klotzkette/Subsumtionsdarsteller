@@ -3,6 +3,9 @@
 (() => {
   function isClaim(schema, law, id) {
     if (!schema || schema.statutory || schema.isWorksheet) return false;
+    const explicit = window.GrundlagenWahl?.match(law, id,
+      window.KlickModell.paths(law, id).indexOf(schema));
+    if (typeof explicit?.claim === "boolean") return explicit.claim;
     if (law === "WEG" || law === "AGG") {
       const groups =
         law === "WEG" ? window.GRUNDLAGEN_WEG : window.GRUNDLAGEN_AGG;
