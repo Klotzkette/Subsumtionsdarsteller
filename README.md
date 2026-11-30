@@ -1,33 +1,27 @@
 # Subsumtionsdarsteller
 
-Ein deutschsprachiger Arbeitsraum für die zivilrechtliche Fallprüfung. Der Normkatalog erschließt alle fünf Bücher des BGB. In der Anwendung lassen sich Tatsachen einzelnen Tatbestandsmerkmalen zuordnen, Unterprüfungen öffnen und Einwendungen oder Einreden prüfen.
+Die Klickprüfung führt von einem Prüfziel zu einer Rechtsgrundlage und ihren Voraussetzungen. Im Zivilrecht stehen BGB, HGB, GmbHG, AktG, InsO, StaRUG und ZPO zur Auswahl. Strafrecht und Strafprozess bilden einen gemeinsamen Bereich für StGB und StPO.
 
-[Normkatalog im GitHub-Dateibetrachter](katalog/README.md) · [Interaktive Anwendung über GitHub Pages](https://klotzkette.github.io/Subsumtionsdarsteller/)
+[Zivilrecht öffnen](https://klotzkette.github.io/Subsumtionsdarsteller/#433) · [Strafrecht und Strafprozess öffnen](https://klotzkette.github.io/Subsumtionsdarsteller/#StGB:263)
 
 ## Einen Fall prüfen
 
-1. Eine Vorschrift nach Nummer oder Begriff suchen oder unter „Direkt zur Prüfung“ einen Anspruch auswählen. Bei § 433 BGB stehen unter anderem Kaufpreiszahlung sowie Übergabe und Übereignung zur Wahl.
-2. Im Normalfall unstreitige Tatsachen gesammelt eintragen. Bei einer mangelhaften Kaufsache lassen sich Vertrag und Zugang gemeinsam bestätigen. Den Fehler bei Gefahrübergang eintragen und Nachbesserung oder Ersatzlieferung wählen. Die [AGB-Kontrolle beim Verbraucherkauf](https://klotzkette.github.io/Subsumtionsdarsteller/#307) führt vom Klauselwortlaut direkt zum Kontrollmaßstab. Bei einer [bestrittenen Kontobelastung](https://klotzkette.github.io/Subsumtionsdarsteller/#675u) werden der Vortrag des Zahlers und eine von der Bank behauptete Freigabe am selben Merkmal gegenübergestellt.
-3. Obersatz lesen und die Merkmale im Baum öffnen. Zu jedem Merkmal den konkreten Vortrag erfassen und rechtlich bewerten. Bei Alternativen genügt ein tragender Zweig. Über Normverweise lassen sich etwa Stellvertretung, Duldungsvollmacht und Anscheinsvollmacht prüfen. Der Prüfpfad führt zum Ausgangsmerkmal zurück.
-4. Unter „Gegenvortrag“ Bestreiten, Einwendungen oder Einreden erfassen. Die Schlüssigkeitsprüfung unterstellt den Ausgangsvortrag als wahr. Die Erheblichkeitsprüfung fragt, ob der Gegenvortrag die Beurteilung ändern würde. Bleibt eine entscheidungserhebliche Tatsache streitig, weist die Anwendung den Klärungsbedarf aus.
-5. Der Prüfstand zeigt „Ergebnis liegt noch nicht vor“, solange die entscheidungserheblichen Bewertungen fehlen. „Subsumtion lesen“ fasst die erfassten Tatsachen und Bewertungen zusammen. Das Ergebnis beruht auf den eigenen rechtlichen Bewertungen.
+1. Ein Ziel wählen, etwa „Zahlung verlangen“, und den Grund auswählen, etwa „Kaufpreis“. Über die Gesetzesauswahl sind auch einzelne Vorschriften und Absätze erreichbar.
+2. Die Merkmale mit **Erfüllt**, **Verneint**, **Unbekannt** oder **Streitig** bewerten. Im Kaufpreisfall lässt sich ein unstreitiger persönlicher Vertragsschluss gemeinsam bestätigen. Nur die Namen der Beteiligten sind als optionale Texteingaben vorgesehen.
+3. Über „Merkmal erklären“ eine Hilfsfrage und, soweit hinterlegt, eine Begriffsdefinition öffnen. Unterstützte Browser können sie vorlesen. Normverweise führen zu Unterprüfungen und wieder zurück zum ausgewählten Merkmal.
+4. Gegebenenfalls Einwendungen oder Einreden auswählen und deren Voraussetzungen bewerten. Der Prüfstand berücksichtigt kumulative Merkmale und Alternativen. Entscheidungserhebliche Lücken halten das Ergebnis offen.
+5. Vorschriften mit ihrer Funktion zur Prüfkette hinzufügen. Jeder Prüfpfad behält sein eigenes Ergebnis. Fallwechsel und weitere Fälle sind ohne Eingabe eines Namens möglich.
 
-## Umfang und Quellenstand
+**Beispiele:** [AGB-Kontrolle](https://klotzkette.github.io/Subsumtionsdarsteller/#307) · [Nicht autorisierte Zahlung](https://klotzkette.github.io/Subsumtionsdarsteller/#675u) · [Mängelrüge beim Handelskauf](https://klotzkette.github.io/Subsumtionsdarsteller/#HGB:377) · [Anfangsverdacht](https://klotzkette.github.io/Subsumtionsdarsteller/#StPO:152)
 
-Alle 2.484 enthaltenen Vorschriften haben Prüfpfade zu konkreten Gesetzespassagen. Die textgestützte Aufbereitung umfasst 6.693 Passagen. Sie erhält Aufzählungen im Zusammenhang. Ergänzend gibt es 4.948 Absatzprüfungen für eigene Merkmale und Rechtsfolgen. Für 397 Normen sind 512 fachliche Prüfpfade einzeln ausgearbeitet. [Datenstand und amtliche Quelle](data/README.md)
+## Normbestand und Prüfpfade
 
-| Rechtsgebiet | Eigene Einstiege |
-| --- | --- |
-| AGB-Recht, §§ 305–310 | Gesamtprüfung einer Klausel unter § 307, Einbeziehung, Individualabrede, überraschende Klausel, alle 26 Nummern der §§ 308 und 309 sowie Folgen nach § 306 |
-| Zahlungsdiensterecht, §§ 675c–676c | 57 fachliche Prüfpfade für 28 Normen, darunter Erstattung, Nachweis der Autorisierung, Zahlerhaftung, Ausführungsfehler und Anzeige |
-| Sachen-, Familien- und Erbrecht | Unter anderem Besitzerwerb und Grundpfandrechte, Scheidung und Sorge, Ausschlagung und Pflichtteil |
+Alle enthaltenen Normtexte lassen sich passagenweise prüfen. Fachlich ausgearbeitete Prüfpfade stehen bei ausgewählten Normen vor den Wortlautprüfungen. Der BGB-Bestand umfasst 2.484 Vorschriften, darunter 512 fachliche Prüfpfade zu 397 Normen. Bei den weiteren acht Gesetzen sind insgesamt 3.906 Vorschriften und Anlagen enthalten. Die Gesetzesansicht nennt die amtliche Quelle und den jeweiligen Bearbeitungsstand.
 
-Im Zahlungsfall lassen sich der Ausschluss nach § 676b und die erklärte Aufrechnung mit einem Ersatzanspruch nach § 675v getrennt als Gegenrechte prüfen.
+[BGB-Quellenstand](data/README.md) · [BGB-Normkatalog im GitHub-Dateibetrachter](katalog/README.md) · [Import der weiteren Gesetze](scripts/import_gesetze.py)
 
-## Betrieb
+## Detailprüfung und Betrieb
 
-Zum lokalen Start die Projektdateien entpacken und `index.html` im Browser öffnen. Die Anwendung benötigt weder einen Build noch einen Server. Fallangaben bleiben im lokalen Browserspeicher. Je nach Browser können für lokal geöffnete Dateien andere Speicherregeln gelten.
+Die [BGB-Detailansicht](https://klotzkette.github.io/Subsumtionsdarsteller/detail.html) bietet die bisherigen ausführlichen Fallnotizen. Bereits dort gespeicherte Angaben und Links zu konkreten Unterprüfungen bleiben zugänglich. Die Klickprüfung speichert ihre Bewertungen gesondert im Browser.
 
-Für GitHub Pages in den Repository-Einstellungen unter **Pages → Build and deployment** die Quelle **Deploy from a branch**, Branch **main** und Ordner **/ (root)** auswählen. Der Pages-Link oben wird mit erfolgreicher Veröffentlichung erreichbar. GitHubs Dateibetrachter zeigt den verlinkten Markdown-Katalog.
-
-Der [JSON-Auftrag für die Veröffentlichung](github-auftrag.json) ist für ein Werkzeug mit authentifiziertem GitHub-Zugriff vorbereitet. Mit `node scripts/check.mjs` lassen sich Normabdeckung, Schemadaten und interne Verweise prüfen.
+GitHub Pages liefert die Anwendung von `main` aus dem Projektstamm aus. Lokal genügt das Öffnen von `index.html`. Für eine eigenständige HTML-Datei mit der Klickprüfung führt man `python3 scripts/offline.py Subsumtionsdarsteller.html` aus. Mit `node scripts/check.mjs` lassen sich Gesetzesbestand, Pfadstrukturen und Normverweise kontrollieren.

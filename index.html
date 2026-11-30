@@ -2,71 +2,62 @@
 <html lang="de">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#153f35" />
-    <title>Subsumtionsdarsteller · BGB</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#173d33" />
+    <title>Subsumtionsdarsteller · Klickprüfung</title>
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="klick.css" />
   </head>
-  <body>
+  <body class="click-app">
     <header class="masthead">
       <a class="brand" href="#433"
         ><span class="brand-mark" aria-hidden="true">§</span>
         Subsumtionsdarsteller</a
       >
-      <nav aria-label="Bereiche">
-        <a href="#bibliothek">Normbibliothek</a
-        ><a href="#pruefung">Fallprüfung</a>
+      <nav class="scope-switch" aria-label="Prüfbereich">
+        <a id="civil" href="#433">Zivilrecht</a
+        ><a id="criminal" href="#StGB:263">Strafrecht &amp; Strafprozess</a>
       </nav>
-      <span class="status">Bürgerliches Gesetzbuch</span>
     </header>
-    <div class="workspace">
-      <aside class="library" id="bibliothek">
-        <div class="eyebrow">Gesetzessammlung</div>
-        <h2>Normbibliothek</h2>
-        <label class="search"
-          ><span aria-hidden="true">⌕</span
-          ><input
-            id="search"
-            type="search"
-            aria-label="Norm suchen"
-            placeholder="Norm oder Begriff suchen"
-        /></label>
-        <label for="book" class="field-label">Buch auswählen</label
-        ><select id="book"></select>
-        <label for="entry" class="field-label">Direkt zur Prüfung</label
-        ><select id="entry">
-          <option value="">Prüfungsgegenstand wählen</option>
-          <optgroup label="Normalfälle und Schwerpunkte">
-            <option value="439">Kaufmangel · Nacherfüllung</option>
-            <option value="307">AGB · Inhaltskontrolle</option>
-            <option value="308">AGB · Klauselverbote mit Wertung</option>
-            <option value="309">AGB · Klauselverbote ohne Wertung</option>
-            <option value="675u">
-              Zahlungsdienst · nicht autorisierte Zahlung
-            </option>
-            <option value="675w">
-              Zahlungsdienst · Nachweis der Autorisierung
-            </option>
-            <option value="675y">
-              Zahlungsdienst · fehlerhafte Ausführung
-            </option>
-          </optgroup>
-          <option value="433">Kaufvertrag · § 433</option>
-          <option value="164">Stellvertretung · § 164</option>
-          <option value="280">Pflichtverletzung · § 280</option>
-          <option value="812">Ungerechtfertigte Bereicherung · § 812</option>
-          <option value="985">Eigentumsherausgabe · § 985</option>
-          <option value="1601">Verwandtenunterhalt · § 1601</option>
-          <option value="2303">Pflichtteil · § 2303</option>
-        </select>
-        <div class="list-heading"><span id="list-count"></span></div>
-        <div id="norm-list" class="norm-list"></div>
+    <div class="click-layout">
+      <aside class="click-picker" aria-label="Auswahl">
+        <div class="eyebrow">Fallauswahl</div>
+        <h2 id="picker-heading">Anspruch aufbauen</h2>
+        <label for="goal">Was soll geprüft werden?</label
+        ><select id="goal"></select>
+        <div id="basis-field">
+          <label for="basis">Aus welchem Grund?</label
+          ><select id="basis"></select>
+        </div>
+        <details id="library-picker">
+          <summary>Direkt über das Gesetz wählen</summary>
+          <label for="law">Gesetz</label
+          ><select id="law"></select
+          ><label for="section">Abschnitt</label
+          ><select id="section"></select
+          ><label for="norm">Vorschrift</label
+          ><select id="norm"></select>
+        </details>
+        <details class="party-fields">
+          <summary>Beteiligte benennen (optional)</summary>
+          <label id="party-a-label" for="party-a">Partei A</label
+          ><input id="party-a" maxlength="100" autocomplete="off" /><label
+            id="party-b-label"
+            for="party-b"
+            >Partei B</label
+          ><input id="party-b" maxlength="100" autocomplete="off" />
+        </details>
+        <div id="case-list"></div>
       </aside>
-      <main class="reader" id="pruefung" tabindex="-1">
-        <div id="heading"></div>
-        <div id="content"></div>
+      <main class="click-tree" id="tree" tabindex="-1">
+        <div id="subject"></div>
+        <div id="checks"></div>
+        <div id="counter"></div>
       </main>
-      <aside class="context" id="context" aria-label="Prüfstand"></aside>
+      <aside class="click-status" aria-label="Ergebnis">
+        <div id="outcome" aria-live="polite"></div>
+        <div id="source"></div>
+      </aside>
     </div>
     <script src="data/norms.js"></script>
     <script src="data/schemas.js"></script>
@@ -80,7 +71,12 @@
     <script src="data/buch4.js"></script>
     <script src="data/buch5.js"></script>
     <script src="regelpruefung.js"></script>
-    <script src="normalfall.js"></script>
-    <script src="app.js"></script>
+    <script src="data/gesetze.js"></script>
+    <script src="data/gesellschaft.js"></script>
+    <script src="data/verfahren.js"></script>
+    <script src="data/strafrecht.js"></script>
+    <script src="data/merkmalswissen.js"></script>
+    <script src="klick-modell.js"></script>
+    <script src="klick.js"></script>
   </body>
 </html>

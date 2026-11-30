@@ -266,6 +266,7 @@
     };
   }
 
+  window.normParagraphs = paragraphs;
   window.genericSchema = norm => {
     const sources = paragraphs(String(norm.text || "").trim());
     const authored = Object.hasOwn(studies, norm.id) ? studies[norm.id] : [];

@@ -12,8 +12,8 @@
     "Prüfe das angemeldete Konto und ob KlotzKette/Subsumtionsdarsteller bereits existiert. Lege ein fehlendes Repository öffentlich an, zum Beispiel mit gh repo create KlotzKette/Subsumtionsdarsteller --public.",
     "Prüfe vorhandene Inhalte vor dem Zusammenführen. Lade ausschließlich die gelieferten Projektquellen einschließlich .nojekyll und katalog hoch. Erhalte bestehende Historie und fremde Änderungen. Verwende keinen Force-Push.",
     "Aktiviere GitHub Pages für main und / (root). Warte auf die erfolgreiche Bereitstellung und ermittle die tatsächliche Pages-Adresse über GitHub.",
-    "Öffne die Pages-Adresse. Prüfe im Browser den Normalfall Kaufmangel, die AGB-Kontrolle, eine nicht autorisierte Zahlung sowie mindestens je eine Norm aus Sachenrecht, Familienrecht und Erbrecht. Prüfe außerdem den Normkatalog im GitHub-Dateibetrachter.",
+    "Öffne die Pages-Adresse. Prüfe die Klickauswahl vom Ziel zur Anspruchsgrundlage, die Zustände erfüllt, verneint, unbekannt und streitig sowie einen Wechsel zwischen StGB und StPO im selben Fall. Prüfe außerdem die BGB-Detailansicht und den Normkatalog im GitHub-Dateibetrachter.",
     "Gib die bestätigte Repository-URL, die öffentliche Pages-URL, den Commit und die tatsächlich überprüften Funktionen zurück. Wenn die Berechtigung fehlt, benenne die konkrete fehlgeschlagene Aktion und den kleinsten nötigen Freigabeschritt."
   ],
-  "fachlicher_umfang": "Alle fünf Bücher des BGB, einschließlich Schuldrecht AT und BT. Die Anwendung trennt Schlüssigkeit, erhebliches Bestreiten und Gegenrechte. Unstreitige Tatsachen können im Normalfall zügig erfasst werden. Fehlende Tatsachen bleiben offen. Falldaten sind lokale Eingaben und gehören nicht ins Repository."
+  "fachlicher_umfang": "Zivilrecht mit BGB, HGB, GmbHG, AktG, InsO, StaRUG und ZPO sowie ein gemeinsamer Strafrechtsbereich für StGB und StPO. Die Klickprüfung funktioniert ohne freie Texteingabe. Namen sind optional. Falldaten werden im jeweiligen Browser gespeichert."
 }

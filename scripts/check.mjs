@@ -11,7 +11,7 @@ const context = vm.createContext({});
 context.window = context;
 for (const file of scripts) {
   const script = new vm.Script(read(file), { filename: file });
-  if (file !== "app.js") script.runInContext(context);
+  if (file !== "klick.js") script.runInContext(context);
 }
 const {
   BGB_NORMS: norms,
@@ -92,3 +92,61 @@ defenses.forEach((d) => d.checks.forEach(checkNode));
 JSON.parse(read("github-auftrag.json"));
 console.table(counts);
 console.log(totals);
+
+// Validate every picker target and every new statute-specific path.
+const engine = context.KlickModell;
+let additional = 0,
+  editorial = 0;
+for (const [law, catalog] of Object.entries(context.GESETZE)) {
+  assert.ok(catalog.source && catalog.stand && catalog.norms.length);
+  assert.equal(
+    new Set(catalog.norms.map((n) => n.id)).size,
+    catalog.norms.length,
+  );
+  additional += catalog.norms.length;
+  for (const norm of catalog.norms) {
+    assert.ok(
+      norm.text && norm.url && engine.paths(law, norm.id).length,
+      law + ":" + norm.id,
+    );
+  }
+}
+function inspectClick(node, law) {
+  assert.ok(node.label && (node.question || node.any || node.all));
+  for (const ref of [node.ref, ...(node.refs || [])].filter(Boolean)) {
+    const [l, id] = String(ref).includes(":")
+      ? String(ref).split(":")
+      : [law, String(ref)];
+    assert.ok(engine.lookup(l, id), "Unbekannter Verweis " + l + " " + id);
+  }
+  (node.all || node.any || []).forEach((n) => inspectClick(n, law));
+}
+for (const [law, book] of Object.entries(context.KLICK_PFADE)) {
+  for (const [id, variants] of Object.entries(book)) {
+    assert.ok(engine.lookup(law, id));
+    editorial += variants.length;
+    for (const path of variants) {
+      assert.ok(
+        path.title && path.obersatz && path.conclusion && path.checks.length,
+      );
+      path.checks.forEach((n) => inspectClick(n, law));
+    }
+  }
+}
+for (const groups of Object.values(engine.goals))
+  for (const [, choices] of groups) {
+    for (const [, law, id, title] of choices) {
+      assert.ok(engine.lookup(law, id), "Ungültige Auswahl " + law + " " + id);
+      if (title)
+        assert.ok(
+          engine.paths(law, id).some((s) => s.title.startsWith(title)),
+          law + " " + id + " Variante " + title,
+        );
+    }
+  }
+assert.equal(engine.combine(["unknown", "yes"], true), "yes");
+assert.equal(engine.combine(["unknown", "no"]), "no");
+assert.equal(engine.combine(["disputed", "yes"]), "disputed");
+assert.equal(engine.combine(["unknown", "yes"]), "unknown");
+assert.equal(engine.combine(["disputed", "no"], true), "disputed");
+console.log("Weitere Normen und Anlagen:", additional, "Fachpfade:", editorial);

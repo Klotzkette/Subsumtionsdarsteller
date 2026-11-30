@@ -101,7 +101,7 @@
       ...new Set([...text.matchAll(/§{1,2}\s*(\d+[a-z]*)/g)].map((m) => m[1])),
     ].filter((n) => n !== id && knownIds.has(n));
   }
-  window.statutorySchemas = (norm, worksheets) => {
+  window.statutorySchemas = (norm, worksheets, law = "BGB") => {
     const output = [];
     for (const sheet of worksheets) {
       const sentences = propositions(sheet.sourceText);
@@ -138,12 +138,12 @@
             question:
               "Trägt die gewählte Regelung die Beurteilung auch unter Berücksichtigung der einschlägigen weiteren Aussagen, Verweisungen und Ausnahmen des § " +
               norm.id +
-              " BGB? Benennen Sie deren Bedeutung für den Fall.",
+              " " + law + "? Welche Bedeutung haben sie für den Fall?",
           });
-        const links = references(source, norm.id);
+        const links = law === "BGB" ? references(source, norm.id) : [];
         checks[0].refs = links;
         const label =
-          loc.replace(" BGB", "") +
+          loc.replace(" " + law, "") +
           (sentences.length > 1 ? " · Passage " + (index + 1) : "");
         output.push({
           title:

@@ -5,8 +5,9 @@ import sys
 
 root = Path(__file__).resolve().parents[1]
 html = (root / 'index.html').read_text(encoding='utf-8')
-html = re.sub(r'<link\s+rel="stylesheet"\s+href="style.css"\s*/?>',
-              lambda _: '<style>' + (root / 'style.css').read_text(encoding='utf-8') + '</style>', html)
+html = html.replace('<html lang="de">', '<html lang="de" data-offline="true">')
+html = re.sub(r'<link\s+rel="stylesheet"\s+href="([^"]+)"\s*/?>',
+              lambda match: '<style>' + (root / match[1]).read_text(encoding='utf-8') + '</style>', html)
 
 
 def inline_script(match):

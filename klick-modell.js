@@ -1,0 +1,239 @@
+(() => {
+  "use strict";
+  const laws = {
+    BGB: {
+      title: "Bürgerliches Gesetzbuch",
+      norms: window.BGB_NORMS,
+      stand: window.BGB_SOURCE.stand,
+      source: "https://www.gesetze-im-internet.de/bgb/",
+    },
+    ...window.GESETZE,
+  };
+  const catalog = new Map(
+    Object.entries(laws).map(([name, law]) => [
+      name,
+      new Map(law.norms.map((n) => [n.id, n])),
+    ]),
+  );
+  const lookup = (law, id) => catalog.get(law)?.get(id);
+  const citation = (law, id) => (/^\d/.test(id) ? "§ " : "") + id + " " + law;
+  const scope = (law) =>
+    ["StGB", "StPO"].includes(law) ? "criminal" : "civil";
+  const cache = new Map();
+  function paths(law, id) {
+    const key = law + ":" + id;
+    if (cache.has(key)) return cache.get(key);
+    const n = lookup(law, id);
+    if (!n) return [];
+    let authored = window.KLICK_PFADE?.[law]?.[id] || [];
+    if (law === "BGB") {
+      const base = window.BGB_SCHEMAS[id] || [];
+      authored = [
+        ...base,
+        ...window
+          .genericSchema(n)
+          .filter(
+            (s) => !s.isWorksheet && !base.some((b) => b.title === s.title),
+          ),
+        ...Object.values(window.BGB_BOOKS).flatMap((b) => b[id] || []),
+      ];
+    }
+    const passages = window.normParagraphs(n.text).map((p) => ({
+      sourceLabel:
+        (/^\d/.test(id) ? "§ " : "") +
+        id +
+        (p.number ? " Abs. " + p.number : "") +
+        " " +
+        law,
+      sourceText: p.text,
+    }));
+    const statutory = window.statutorySchemas(n, passages, law);
+    if (n.note)
+      for (const path of statutory)
+        path.checks.push({
+          label: "Geltung der ausgewählten Regelung",
+          question:
+            "Ist die konkret geprüfte Regelung trotz der amtlichen Einschränkung auf diesen Fall anwendbar? " +
+            n.note,
+        });
+    const result = [...authored, ...statutory];
+    cache.set(key, result);
+    return result;
+  }
+  function defaultIndex(law, id) {
+    if (law === "BGB" && id === "307")
+      return Math.max(
+        0,
+        paths(law, id).findIndex((v) => v.title.startsWith("Gesamtprüfung")),
+      );
+    return 0;
+  }
+  // AND: a failed necessary condition settles the branch. OR: one established
+  // alternative suffices. An undecided alternative can still change the outcome.
+  function combine(values, any = false) {
+    if (!values.length) return "unknown";
+    const decisive = any ? "yes" : "no";
+    if (values.includes(decisive)) return decisive;
+    if (values.includes("unknown")) return "unknown";
+    if (values.includes("disputed")) return "disputed";
+    return any ? "no" : "yes";
+  }
+  function nodeStatus(node, key, answers) {
+    const group = node.any || node.all;
+    if (group)
+      return combine(
+        group.map((child, i) => nodeStatus(child, key + "." + i, answers)),
+        !!node.any,
+      );
+    const value = answers[key];
+    return ["yes", "no", "disputed"].includes(value) ? value : "unknown";
+  }
+  function groupStatus(nodes, prefix, answers) {
+    return combine(nodes.map((n, i) => nodeStatus(n, prefix + i, answers)));
+  }
+  // Each choice names a legal question and its actual basis. The rule chooses
+  // a variant where one paragraph supports different legal consequences.
+  const goals = {
+    civil: [
+      [
+        "Zahlung verlangen",
+        [
+          ["Kaufpreis", "BGB", "433", "Kaufpreis"],
+          ["Miete", "BGB", "535", "Mietzahlung"],
+          ["Werklohn", "BGB", "631"],
+          ["Nicht autorisierte Zahlung erstatten", "BGB", "675u", "Erstattung"],
+          ["Provision des Handelsvertreters", "HGB", "87"],
+          ["Gewinnanteil einer GmbH", "GmbHG", "29"],
+        ],
+      ],
+      [
+        "Lieferung, Nacherfüllung oder Herausgabe",
+        [
+          ["Kaufsache übergeben und übereignen", "BGB", "433", "Übergabe"],
+          ["Mangelhafte Kaufsache", "BGB", "439"],
+          ["Eigentümer verlangt Herausgabe", "BGB", "985"],
+          ["Ohne Rechtsgrund geleistet", "BGB", "812"],
+          ["Aussonderung in der Insolvenz", "InsO", "47"],
+        ],
+      ],
+      [
+        "Schadensersatz prüfen",
+        [
+          ["Pflichtverletzung im Schuldverhältnis", "BGB", "280"],
+          ["Verletzung eines geschützten Rechts", "BGB", "823"],
+          ["Haftung der GmbH-Geschäftsführung", "GmbHG", "43"],
+          ["Haftung des AG-Vorstands", "AktG", "93"],
+        ],
+      ],
+      [
+        "Klausel oder Gegenrecht prüfen",
+        [
+          ["AGB im Vertrag", "BGB", "307", "Gesamtprüfung"],
+          ["Klauselverbot mit Wertungsmöglichkeit", "BGB", "308"],
+          ["Klauselverbot ohne Wertungsmöglichkeit", "BGB", "309"],
+          ["Handelskauf und Mängelrüge", "HGB", "377"],
+          ["Verjährungseinrede", "BGB", "214"],
+          ["Aufrechnung", "BGB", "387"],
+        ],
+      ],
+      [
+        "Vertretung und Gesellschaft",
+        [
+          ["Vertretung beim Vertragsschluss", "BGB", "164"],
+          ["Prokura", "HGB", "48"],
+          ["Vertretung einer GmbH", "GmbHG", "35"],
+          ["Vertretung einer AG", "AktG", "78"],
+        ],
+      ],
+      [
+        "Insolvenzverfahren",
+        [
+          ["Zahlungsunfähigkeit", "InsO", "17"],
+          ["Überschuldung", "InsO", "19"],
+          ["Antragspflicht", "InsO", "15a"],
+          ["Forderung anmelden", "InsO", "174"],
+        ],
+      ],
+      [
+        "Restrukturierung",
+        [
+          ["Krisenfrüherkennung", "StaRUG", "1"],
+          ["Gestaltbare Rechtsverhältnisse", "StaRUG", "2"],
+          ["Planmehrheit", "StaRUG", "25"],
+          ["Stabilisierungsanordnung", "StaRUG", "49"],
+        ],
+      ],
+      [
+        "Zivilprozess und Vollstreckung",
+        [
+          ["Klage erheben", "ZPO", "253"],
+          ["Feststellungsklage", "ZPO", "256"],
+          ["Berufung", "ZPO", "511"],
+          ["Zwangsvollstreckung", "ZPO", "750"],
+        ],
+      ],
+      [
+        "Familie und Erbfolge",
+        [
+          ["Verwandtenunterhalt", "BGB", "1601"],
+          ["Kindeswohl", "BGB", "1666"],
+          ["Gesetzliche Erbfolge", "BGB", "1924"],
+          ["Pflichtteil", "BGB", "2303"],
+        ],
+      ],
+    ],
+    criminal: [
+      [
+        "Straftat prüfen",
+        [
+          ["Betrug", "StGB", "263"],
+          ["Diebstahl", "StGB", "242"],
+          ["Körperverletzung", "StGB", "223"],
+          ["Sachbeschädigung", "StGB", "303"],
+          ["Untreue", "StGB", "266"],
+        ],
+      ],
+      [
+        "Allgemeine Voraussetzungen",
+        [
+          ["Vorsatz und Fahrlässigkeit", "StGB", "15"],
+          ["Tatbestandsirrtum", "StGB", "16"],
+          ["Versuch", "StGB", "22"],
+          ["Notwehr", "StGB", "32"],
+          ["Entschuldigender Notstand", "StGB", "35"],
+        ],
+      ],
+      [
+        "Vom Verdacht zum Verfahren",
+        [
+          ["Anfangsverdacht", "StPO", "152"],
+          ["Ermittlungen", "StPO", "160"],
+          ["Anklage oder Einstellung", "StPO", "170"],
+          ["Eröffnung des Hauptverfahrens", "StPO", "203"],
+        ],
+      ],
+      [
+        "Beweise und Rechtsmittel",
+        [
+          ["Zeugnisverweigerung", "StPO", "52"],
+          ["Beweisaufnahme", "StPO", "244"],
+          ["Beweiswürdigung", "StPO", "261"],
+          ["Berufung", "StPO", "312"],
+          ["Revision", "StPO", "333"],
+        ],
+      ],
+    ],
+  };
+  window.KlickModell = {
+    laws,
+    lookup,
+    citation,
+    scope,
+    paths,
+    defaultIndex,
+    goals,
+    nodeStatus,
+    groupStatus,
+    combine,
+  };
+})();
