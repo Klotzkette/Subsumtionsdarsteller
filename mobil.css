@@ -29,9 +29,11 @@
 /* Tippziele von mindestens 44 px und lesbare Schrift. */
 @media screen and (max-width: 710px) {
   .click-row .choices span { min-height: 44px; font-size: 14px; }
-  .click-row .choices label { flex-basis: 5.7rem; }
+  .click-row .choices label { flex-basis: 6.4rem; }
   .stepper button, .view-switch button, .branch-picks button { min-height: 44px; font-size: 14px; }
   .relation-launch, .rd-actions button { min-height: 44px; }
+  #checks select:is([data-answer], [data-branch]) { min-height: 44px; font-size: 14px; }
+  .rel-switch button { min-height: 44px; font-size: 14px; }
   .step-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; }
   .click-result p { font-size: 14px; }
   .wegweiser-weg a { display: inline-flex; align-items: center; min-height: 44px; }
