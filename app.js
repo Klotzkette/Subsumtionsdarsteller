@@ -820,6 +820,15 @@
   });
   document.addEventListener("change", (e) => {
     const el = e.target;
+    if (el.name === "payment-response") {
+      const disputed = el.value === "denial";
+      const label = $("payment-objection");
+      const field = label.querySelector("textarea");
+      label.hidden = !disputed;
+      field.disabled = !disputed;
+      field.required = disputed;
+      return;
+    }
     if (el.id === "variant") {
       navigate([...route.slice(0, -1), { ...frame(), v: Number(el.value) }]);
       return;
@@ -859,6 +868,15 @@
           "q-p2.1",
           "Der Käufer verlangt vom Verkäufer die Lieferung einer mangelfreien Sache.",
         );
+      const paymentResponse = values.get("payment-response");
+      if (paymentResponse === "none") values.set("undisputed", "on");
+      const objection = values.get("payment-objection")?.trim();
+      if (paymentResponse === "denial" && !objection) {
+        const field = e.target.elements.namedItem("payment-objection");
+        field.value = "";
+        field.reportValidity();
+        return;
+      }
       const focus = values.get("focus");
       for (const [name, value] of values.entries()) {
         if (!/^q-p\d+(?:\.\d+)*$/.test(name) || !value.trim()) continue;
@@ -869,6 +887,11 @@
         )
           continue;
         answer.answers[key] = { fact: value.trim(), vote: "yes" };
+      }
+      if (paymentResponse === "denial") {
+        (answer.answers.p2 ||= {}).opponent = objection;
+        answer.mode = withDefs() ? "both" : "denial";
+        expanded.add("p2");
       }
       if (focus) {
         const pending = values.get("q-" + focus)?.trim();
