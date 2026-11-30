@@ -156,7 +156,7 @@ python3 scripts/grundlagen-browser-test.py --offline Subsumtionsdarsteller.html
 
 ## Stand und Grenzen
 
-Der Schutzgesetzprüfer enthält 209 Fallgruppen zu § 823 Abs. 2 BGB. In 162 davon ist der Individualschutz im beschriebenen Umfang durch eine hinterlegte Gerichtsentscheidung bejaht; darunter sind Entscheidungen von Instanzgerichten. Ein Bestand von 500 verschiedenen anerkannten Schutzgesetzen ist nicht belegt. Randnummern und Fundstellen sind nicht durchgehend am Volltext nachgeprüft.
+Der Schutzgesetzprüfer enthält 209 Fallgruppen zu § 823 Abs. 2 BGB. In 159 davon ist der Individualschutz im beschriebenen Umfang durch eine hinterlegte Gerichtsentscheidung bejaht; darunter sind Entscheidungen von Instanzgerichten. 38 Fallgruppen sind gerichtlich verneint oder abgegrenzt, sechs offen und sechs betreffen eigenständige Haftungsregeln. Ein Bestand von 500 verschiedenen anerkannten Schutzgesetzen ist nicht belegt. Randnummern und Fundstellen sind nicht durchgehend am Volltext nachgeprüft.
 
 Markengesetz, Designgesetz, Makler- und Bauträgerverordnung, HOAI, Betriebskostenverordnung und Heizkostenverordnung sind noch nicht eingebunden. Der Import setzt den Abruf der amtlichen XML-Fassungen von gesetze-im-internet.de voraus. Den Arbeitsstand und die nächsten Schritte beschreibt die [Übergabe](UEBERGABE.md).
 

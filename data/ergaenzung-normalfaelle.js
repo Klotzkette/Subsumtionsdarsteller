@@ -93,7 +93,7 @@
         "StGB:249",
       ),
       fact(
-        "Nötigung als Mittel der Wegnahme",
+        "Nötigung als Mittel zum Gewahrsamswechsel",
         "Diente das Nötigungsmittel nach der Vorstellung der Person dazu, die Wegnahme zu ermöglichen, und bestand zwischen beiden ein enger zeitlicher und örtlicher Zusammenhang?",
       ),
       fact(
@@ -102,8 +102,12 @@
         "StGB:15",
       ),
       fact(
-        "Absicht rechtswidriger Zueignung",
-        "Wollte die Person die Sache sich oder einem Dritten zueignen, ohne dass ein fälliger, einredefreier Anspruch darauf bestand, und war ihr das bewusst?",
+        "Zueignungsabsicht",
+        "Wollte die Person die Sache oder den in ihr verkörperten Wert sich oder einem Dritten wenigstens vorübergehend aneignen und nahm sie dabei zumindest in Kauf, den Eigentümer dauerhaft aus seiner Position zu verdrängen?",
+      ),
+      fact(
+        "Rechtswidrige Zueignung",
+        "War die erstrebte Zueignung rechtswidrig, insbesondere mangels fälligen, einredefreien Anspruchs auf Übereignung gerade dieser Sache, und war dies vom Vorsatz umfasst?",
       ),
     );
   const guilt = () =>
@@ -111,10 +115,19 @@
       "Rechtswidrigkeit und Schuld",
       "Handelte die Person rechtswidrig und schuldhaft, greift also weder ein Rechtfertigungsgrund noch ein Schuldausschließungs- oder Entschuldigungsgrund ein?",
     );
+  // § 250 Abs. 2 StGB wird als besonders schwerer Raub bezeichnet.
   const heavy = (variant) =>
-    "Die Angaben tragen einen schweren Raub nach § 249 Abs. 1, § 250 " +
+    "Die Angaben tragen einen " +
+    (variant.startsWith("Abs. 2") ? "besonders schweren" : "schweren") +
+    " Raub nach § 249 Abs. 1, § 250 " +
     variant +
     " StGB. Ob ein minder schwerer Fall nach § 250 Abs. 3 StGB vorliegt, ist eine Frage der Strafzumessung.";
+  const otherVariant =
+    "Der geprüfte Umstand des § 250 StGB liegt nach den Angaben nicht vor. Kommt ein anderer Umstand des § 250 StGB in Betracht, ist er über die Auswahl „Erschwerender Umstand“ gesondert zu prüfen.";
+  const variant = (label, cite, ...checks) => ({
+    ...way(label, heavy(cite), ...checks),
+    negativeConclusion: otherVariant,
+  });
   add(
     "StGB",
     "250",
@@ -125,13 +138,13 @@
       robbery(),
       choose(
         "Erschwerender Umstand",
-        "Welcher Umstand des § 250 StGB kommt nach dem Sachverhalt in Betracht? Bei mehreren Umständen zuerst den schwersten prüfen.",
-        way(
+        "Welcher Umstand des § 250 StGB kommt nach dem Sachverhalt in Betracht? Die Umstände des Absatzes 2 (Freiheitsstrafe nicht unter fünf Jahren) wiegen schwerer als die des Absatzes 1 (nicht unter drei Jahren). Bei mehreren Umständen zuerst einen Umstand des Absatzes 2 prüfen.",
+        variant(
           "Waffe oder gefährliches Werkzeug verwendet · Abs. 2 Nr. 1",
-          heavy("Abs. 2 Nr. 1"),
+          "Abs. 2 Nr. 1",
           fact(
             "Waffe oder anderes gefährliches Werkzeug",
-            "Handelte es sich um eine Waffe oder um einen Gegenstand, der nach seiner Beschaffenheit und der Art seines Einsatzes erhebliche Verletzungen herbeiführen kann? Eine bloße Scheinwaffe genügt hier nicht.",
+            "Handelte es sich um eine Waffe – eine bei der Tat ungeladene Schusswaffe zählt nicht dazu – oder um einen Gegenstand, der nach seiner Beschaffenheit und der Art seines Einsatzes erhebliche Verletzungen herbeiführen kann? Eine bloße Scheinwaffe genügt hier nicht; für sie kommt nur Abs. 1 Nr. 1 Buchst. b in Betracht.",
           ),
           fact(
             "Bei der Tat verwendet",
@@ -143,12 +156,12 @@
             "StGB:15",
           ),
         ),
-        way(
+        variant(
           "Waffe oder gefährliches Werkzeug bei sich geführt · Abs. 1 Nr. 1 Buchst. a",
-          heavy("Abs. 1 Nr. 1 Buchst. a"),
+          "Abs. 1 Nr. 1 Buchst. a",
           fact(
             "Waffe oder anderes gefährliches Werkzeug",
-            "Handelte es sich um eine Waffe oder um einen Gegenstand, der nach seiner objektiven Beschaffenheit geeignet ist, erhebliche Verletzungen herbeizuführen?",
+            "Handelte es sich um eine Waffe oder um einen Gegenstand, der nach seiner objektiven Beschaffenheit geeignet ist, erhebliche Verletzungen herbeizuführen? Scheinwaffen und ungeladene Schusswaffen, zu denen auch keine Munition mitgeführt wird, fallen nur unter Buchst. b.",
           ),
           fact(
             "Bei sich geführt",
@@ -160,9 +173,9 @@
             "StGB:15",
           ),
         ),
-        way(
+        variant(
           "Sonstiges Werkzeug oder Mittel in Verwendungsabsicht · Abs. 1 Nr. 1 Buchst. b",
-          heavy("Abs. 1 Nr. 1 Buchst. b"),
+          "Abs. 1 Nr. 1 Buchst. b",
           fact(
             "Werkzeug oder Mittel bei sich geführt",
             "Führte der Täter oder ein anderer Beteiligter ein sonstiges Werkzeug oder Mittel bei sich, etwa ein Fesselungsmittel oder eine ungeladene Schusswaffe? Gegenstände, die schon nach ihrem äußeren Erscheinungsbild offensichtlich ungefährlich sind, scheiden aus.",
@@ -172,9 +185,9 @@
             "Sollte der Gegenstand dazu dienen, den Widerstand einer anderen Person durch Gewalt oder Drohung mit Gewalt zu verhindern oder zu überwinden?",
           ),
         ),
-        way(
+        variant(
           "Gefahr einer schweren Gesundheitsschädigung · Abs. 1 Nr. 1 Buchst. c",
-          heavy("Abs. 1 Nr. 1 Buchst. c"),
+          "Abs. 1 Nr. 1 Buchst. c",
           fact(
             "Konkrete Gefahr durch die Tat",
             "Hat der Täter oder ein anderer Beteiligter eine andere Person durch die Tat in die konkrete Gefahr einer schweren Gesundheitsschädigung gebracht?",
@@ -185,9 +198,9 @@
             "StGB:15",
           ),
         ),
-        way(
+        variant(
           "Bandenraub · Abs. 1 Nr. 2",
-          heavy("Abs. 1 Nr. 2"),
+          "Abs. 1 Nr. 2",
           fact(
             "Bande",
             "Haben sich mindestens drei Personen für eine gewisse Dauer zur fortgesetzten Begehung von Raub oder Diebstahl verbunden?",
@@ -204,23 +217,28 @@
             "StGB:15",
           ),
         ),
-        way(
+        variant(
           "Bandenraub mit Waffe · Abs. 2 Nr. 2",
-          heavy("Abs. 2 Nr. 2"),
+          "Abs. 2 Nr. 2",
           fact(
             "Bandenraub nach Abs. 1 Nr. 2",
-            "Hat die Person den Raub als Mitglied einer Bande von mindestens drei Personen unter Mitwirkung eines anderen Bandenmitglieds begangen?",
+            "Hat die Person den Raub als Mitglied einer Bande, in der sich mindestens drei Personen für eine gewisse Dauer zur fortgesetzten Begehung von Raub oder Diebstahl verbunden haben, unter Mitwirkung eines anderen Bandenmitglieds begangen?",
             null,
             band,
           ),
           fact(
             "Waffe bei sich geführt",
-            "Führte der Täter oder ein anderer Beteiligter dabei eine Waffe bei sich? Ein anderes gefährliches Werkzeug genügt für diese Nummer nicht.",
+            "Führte der Täter oder ein anderer Beteiligter dabei eine Waffe bei sich? Eine Scheinwaffe, eine ungeladene Schusswaffe ohne mitgeführte Munition oder ein anderes gefährliches Werkzeug genügt für diese Nummer nicht.",
+          ),
+          fact(
+            "Vorsatz zu Bande und Waffe",
+            "Umfasste der Vorsatz der Person die Bandenabrede, die Mitwirkung des anderen Bandenmitglieds und den Umstand, dass der Täter oder ein anderer Beteiligter eine Waffe bei sich führte?",
+            "StGB:15",
           ),
         ),
-        way(
+        variant(
           "Schwere körperliche Misshandlung · Abs. 2 Nr. 3 Buchst. a",
-          heavy("Abs. 2 Nr. 3 Buchst. a"),
+          "Abs. 2 Nr. 3 Buchst. a",
           fact(
             "Schwere Misshandlung bei der Tat",
             "Hat der Täter oder ein anderer Beteiligter eine andere Person bei der Tat körperlich schwer misshandelt, also ihre körperliche Unversehrtheit mit erheblichen Folgen oder erheblichen Schmerzen beeinträchtigt?",
@@ -231,9 +249,9 @@
             "StGB:15",
           ),
         ),
-        way(
+        variant(
           "Gefahr des Todes · Abs. 2 Nr. 3 Buchst. b",
-          heavy("Abs. 2 Nr. 3 Buchst. b"),
+          "Abs. 2 Nr. 3 Buchst. b",
           fact(
             "Konkrete Todesgefahr durch die Tat",
             "Hat der Täter oder ein anderer Beteiligter eine andere Person durch die Tat in die konkrete Gefahr des Todes gebracht?",
@@ -246,7 +264,7 @@
         ),
         barred(
           "Keiner dieser Umstände",
-          "Ein erschwerender Umstand des § 250 StGB liegt nach den Angaben nicht vor. Zu prüfen bleibt der Raub nach § 249 Abs. 1 StGB.",
+          "Ein erschwerender Umstand des § 250 StGB liegt nach den Angaben nicht vor. Sind die übrigen Prüfpunkte bejaht, bleibt es beim Raub nach § 249 Abs. 1 StGB.",
         ),
       ),
       guilt(),
@@ -263,7 +281,7 @@
         "Vorsätzliche Körperverletzung als Grunddelikt (§§ 223 bis 226a StGB)",
         fact(
           "Körperliche Misshandlung oder Gesundheitsschädigung",
-          "Hat die Person einen anderen Menschen körperlich misshandelt oder an der Gesundheit geschädigt?",
+          "Hat die Person einen anderen Menschen körperlich misshandelt oder an der Gesundheit geschädigt? Blieb die Körperverletzung im Versuch stecken und führte schon die Verletzungshandlung zum Tod, kommt eine versuchte Körperverletzung mit Todesfolge (§§ 227, 22, 23 StGB) in Betracht; dieser Pfad prüft nur die vollendete Tat.",
           "StGB:223",
         ),
         fact(

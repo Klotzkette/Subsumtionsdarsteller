@@ -103,7 +103,7 @@
               {
                 label: "Ja, die Fallgruppe trifft zu",
                 outcome: "no",
-                negativeConclusion: "Für diese Fallgruppe lässt sich der geltend gemachte Ersatzanspruch aus § 823 Abs. 2 BGB nicht auf " + entry.norm + " stützen. " + entry.grenze,
+                negativeConclusion: "Für diese Fallgruppe lässt sich der geltend gemachte Ersatzanspruch aus § 823 Abs. 2 BGB nicht auf " + entry.norm.split(" · ")[0] + " stützen. " + entry.grenze,
               },
               {
                 label: "Nein, der Fall liegt anders",
