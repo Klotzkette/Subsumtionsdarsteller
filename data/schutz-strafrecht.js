@@ -333,7 +333,7 @@
     datum: "2024-10-31",
     az: "23 KLs 10/24",
     url: "https://nrwe.justiz.nrw.de/lgs/bonn/lg_bonn/j2024/23_KLs_10_24_Urteil_20241031.html",
-    fundstelle: "Rn. 262 zum einheitlichen Schmerzensgeld wegen Körperverletzung und Bedrohung",
+    fundstelle: "Rn. 262 zum einheitlichen Schmerzensgeld wegen Körperverletzung und Bedrohung; BGH, Beschluss vom 20.05.2025 – 2 StR 138/25, Tenor (Zinsen ab 20.09.2023, Revision im Übrigen verworfen)",
     status: "anerkannt",
   },
   {

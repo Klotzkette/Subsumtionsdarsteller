@@ -174,6 +174,41 @@ def deadline_checks(page, base):
     expect(note).to_contain_text("31.12.2026")
     note.get_by_role("button", name="Zuordnung lösen").click()
     expect(note.locator("summary")).to_have_text("Frist aus dem Einstieg")
+    # The seller's limitation defence keeps the calculated date separate from
+    # whether suspension, a new start or other facts change the legal answer.
+    page.goto(base + "#wegweiser=1.1.0.0")
+    page.locator("#wegweiser-datum").fill("2025-10-06")
+    page.locator("#wegweiser-oeffnen").click()
+    page.locator("#counter-mode").select_option("yes")
+    page.locator('input[data-defense="214"]').check()
+    defense = page.locator("#merkmal-d214-2")
+    defense.locator(".frist-am-merkmal summary").click()
+    defense.get_by_role("button", name="Frist für dieses Merkmal übernehmen").click()
+    expect(defense).to_contain_text("06.10.2027")
+    expect(defense.locator("select[data-answer]")).to_have_value("unknown")
+
+
+def new_case_checks(page, base):
+    page.goto(base + "#start")
+    page.get_by_text("Eine Sache, eine Reparatur oder eine andere Leistung bekommen", exact=True).click()
+    page.get_by_text("Eine Marke, eine geschäftliche Bezeichnung oder ein Design schützen", exact=True).click()
+    page.get_by_text("Die Verwendung meiner Marke unterbinden", exact=True).click()
+    page.locator("#wegweiser-oeffnen").click()
+    expect(page.locator("#subject h1")).to_contain_text("Markenverletzung unterbinden")
+    expect(page.locator("#outcome")).to_contain_text("Ergebnis liegt noch nicht vor")
+    page.locator("#show-relation").click()
+    expect(page.locator("#relations-dialog")).to_contain_text("Markenverletzung unterbinden")
+    page.go_back()
+    expect(page.locator("#relations-dialog")).to_be_hidden()
+    page.goto(base + "#BGB:632a")
+    page.locator('[data-view="menus"]').click()
+    node = page.locator("#checks details.decision-fold").filter(has_text="Art des Vertrags").first
+    if not node.evaluate("n => n.open"):
+        node.locator(":scope > summary").click()
+    node.get_by_role("link", name="§ 3 MaBV prüfen", exact=True).click()
+    expect(page.locator("#subject h1")).to_contain_text("Bauträgerrate")
+    page.go_back()
+    expect(node).to_be_visible()
 
 
 def phone_checks(page, base):
@@ -243,7 +278,7 @@ if __name__ == "__main__":
             opts = {"executable_path": pw.webkit.executable_path}
         with getattr(pw, args.engine).launch(**opts) as browser:
             for size, mobile, parts in (
-                ({"width": 1366, "height": 900}, False, (click_checks, relation_checks, None, fee_dialog_back, deadline_checks)),
+                ({"width": 1366, "height": 900}, False, (click_checks, relation_checks, None, fee_dialog_back, deadline_checks, new_case_checks)),
                 ({"width": 360, "height": 740}, True, (phone_checks,)),
             ):
                 context = browser.new_context(viewport=size, is_mobile=mobile, has_touch=mobile, locale="de-DE")

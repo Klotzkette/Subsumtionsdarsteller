@@ -159,7 +159,7 @@ python3 scripts/bedienung-browser-test.py file:///absoluter/Pfad/Subsumtionsdars
 
 ## Stand und Grenzen
 
-Der Schutzgesetzprüfer enthält 209 Fallgruppen zu § 823 Abs. 2 BGB. In 158 davon ist der Individualschutz im beschriebenen Umfang durch eine hinterlegte Gerichtsentscheidung bejaht; darunter sind Entscheidungen von Instanzgerichten. 38 Fallgruppen sind gerichtlich verneint oder abgegrenzt, sieben offen und sechs betreffen eigenständige Haftungsregeln. Ein Bestand von 500 verschiedenen anerkannten Schutzgesetzen ist nicht belegt. Randnummern und Fundstellen sind nicht durchgehend am Volltext nachgeprüft.
+Der Schutzgesetzprüfer enthält 210 Fallgruppen zu § 823 Abs. 2 BGB. In 156 Fallgruppen bejaht die hinterlegte Rechtsprechung den Individualschutz für die bezeichnete Person und das konkrete Interesse. 39 Fallgruppen zeigen gerichtliche Grenzen, neun bleiben offen und sechs betreffen eigenständige Haftungsregeln. Vorschrift, Fassung und Verfahrensausgang gehören jeweils zusammen. Bei Instanzurteilen ist der dokumentierte Rechtsmittelstand angegeben, soweit er ermittelt werden konnte. Das Ziel von 500 verschiedenen gerichtlich anerkannten Schutzgesetzen bleibt offen.
 
 Im Marken- und Designrecht führen eigene Prüfbäume von der behaupteten Verletzung zu Unterlassung, Auskunft oder Schadensersatz. Schutzvoraussetzungen, Benutzung und Nichtigkeit lassen sich getrennt aufrufen. [Marken- und Designrecht](https://klotzkette.github.io/Subsumtionsdarsteller/#markendesign)
 
