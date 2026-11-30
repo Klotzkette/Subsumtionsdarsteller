@@ -89,8 +89,13 @@
     "PflegeZG",
     "FPfZG",
   ]);
-  const domainOf = (law) =>
-    migrationLaws.has(law) ? "migration" : careLaws.has(law) ? "pflege" : "";
+  function domainOf(law) {
+    if (migrationLaws.has(law)) return "migration";
+    if (careLaws.has(law)) return "pflege";
+    if (law === "WEG") return "weg";
+    if (law === "AGG") return "agg";
+    return "";
+  }
   function scope(law) {
     if (
       migrationLaws.has(law) ||
@@ -628,6 +633,17 @@
       ],
     ],
   ]);
+  for (const catalog of [window.GRUNDLAGEN_WEG, window.GRUNDLAGEN_AGG]) {
+    for (const group of catalog || []) {
+      const choices = group.items.map(({ label, law, id, path }) => [
+        label,
+        law,
+        id,
+        path,
+      ]);
+      goals.civil.push([group.label, choices]);
+    }
+  }
   window.KlickModell = {
     laws,
     lookup,

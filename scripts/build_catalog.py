@@ -72,7 +72,7 @@ def law_registers(bgb_registers):
     eu_json = eu_source.split("Object.assign(window.GESETZE,", 1)[1].strip().removesuffix(");")
     laws.update(json.loads(eu_json))
     scopes = {
-        "Zivil- und Wirtschaftsrecht": ("HGB", "GmbHG", "AktG", "InsO", "StaRUG", "ZPO", "UWG", "GWB",
+        "Zivil- und Wirtschaftsrecht": ("WEG", "AGG", "HGB", "GmbHG", "AktG", "InsO", "StaRUG", "ZPO", "UWG", "GWB",
                                        "RVG", "GVG", "GKG", "FamGKG", "GNotKG", "JVEG", "GvKostG", "ArbGG", "FamFG", "KSchG",
                                        "PatG", "PatKostG", "WBVG", "PflegeZG", "FPfZG"),
         "Strafrecht und Strafprozess": ("StGB", "StPO", "OWiG", "StVollzG"),
@@ -87,6 +87,7 @@ def law_registers(bgb_registers):
         raise ValueError("Jedes Gesetz muss einem Prüfbereich zugeordnet sein.")
     contents = ["# Normkatalog", "", "Wähle einen Prüfbereich und ein Gesetz. "
                 "Die Normlinks öffnen die jeweilige Vorschrift in der Klickprüfung.", "",
+                f"[Wohnungseigentumsrecht als Fall öffnen]({APP}#weg) · [Gleichbehandlungsrecht als Fall öffnen]({APP}#agg)", "",
                 f"[Migrationsrecht als Fall öffnen]({APP}#migration) · [Pflegerecht als Fall öffnen]({APP}#pflege)", ""]
     for scope, keys in scopes.items():
         contents.extend(["## " + scope, ""])

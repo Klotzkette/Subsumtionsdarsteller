@@ -10,7 +10,7 @@ vm.runInNewContext(
   ),
   context,
 );
-const { get, list, resolve } = context.window.RelationsProfile;
+const { get, list, resolve, caseCosts } = context.window.RelationsProfile;
 const expected = [
   ["materiell", { law: "BGB", id: "433" }],
   ["zivil", { law: "BGB", id: 433, procedure: "zivil" }],
@@ -19,6 +19,16 @@ const expected = [
     { law: "BGB", id: "164", procedure: "zivil", profile: "materiell" },
   ],
   ["arb", { law: "BGB", id: "611a", procedure: "arb" }],
+  ["weg-beschluss", { law: "WEG", id: 44, procedure: "zivil" }],
+  ["weg-beschluss", { law: "WEG", id: 45 }],
+  ["zivil", { law: "WEG", id: 28, procedure: "zivil" }],
+  ["agg-arbeit", { law: "AGG", id: 15, procedure: "arb" }],
+  ["agg-dienst", { law: "AGG", id: 15, procedure: "vg" }],
+  ["agg-dienst", { law: "AGG", id: 24, procedure: "arb" }],
+  ["agg-zivil", { law: "AGG", id: 21 }],
+  ["materiell", { law: "AGG", id: 22, procedure: "arb" }],
+  ["materiell", { law: "AGG", id: 15 }],
+  ["prozessfrage", { law: "ArbGG", id: "61b", procedure: "arb" }],
   ["arb-beschluss", { law: "ArbGG", id: "83", procedure: "arb" }],
   [
     "familie-streit",
@@ -111,7 +121,7 @@ for (const p of list()) {
   assert.equal(resolve({ profile: p.id }), get(p.id));
   assert.equal(
     p.kernel,
-    ["zivil", "arb", "familie-streit"].includes(p.id) ? "civil" : "neutral",
+    ["zivil", "arb", "familie-streit", "agg-arbeit", "agg-zivil"].includes(p.id) ? "civil" : "neutral",
   );
   assert.ok(
     p.stations.length >= 3 &&
@@ -130,6 +140,16 @@ for (const p of list()) {
     );
 }
 assert.equal(get("gibt-es-nicht"), undefined);
+assert.equal(caseCosts({ law: "WEG", id: 44 }).court, "zivil");
+assert.match(caseCosts({ law: "WEG", id: 44 }).note, /Siebeneinhalbfache.+Verkehrswert/);
+assert.equal(caseCosts({ law: "WEG", id: 7 }).court, "");
+assert.equal(caseCosts({ law: "AGG", id: 15 }).court, "");
+assert.equal(caseCosts({ law: "AGG", id: 15, profile: "agg-arbeit" }).court, "arb");
+assert.match(caseCosts({ law: "ArbGG", id: "61b" }).note, /12a Abs. 1 ArbGG/);
+assert.equal(caseCosts({ law: "AGG", id: 21 }).court, "zivil");
+assert.equal(caseCosts({ law: "AGG", id: 24 }).court, "");
+assert.equal(caseCosts({ law: "AGG", id: 24, procedure: "vg" }).court, "vg");
+assert.equal(caseCosts({ law: "BGB", id: 433 }), null);
 console.log(
   list().length +
     " Relationsprofile und " +

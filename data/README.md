@@ -26,6 +26,17 @@ python3 scripts/import_bgb.py /tmp/bgb.xml.zip
 In `norms.js` dokumentiert `window.BGB_SOURCE` den Änderungsnachweis, die Anzahl und den SHA-256-Prüfwert der verwendeten XML-Datei. Bei Aktualisierungen sind auch Stand und Zählung dieser Dokumentation sowie betroffene Prüfschemata zu überprüfen.
 
 
+## Wohnungseigentumsrecht und Gleichbehandlungsrecht
+
+Die Fassungen wurden am 30. November 2026 aus den XML-Archiven von Gesetze im Internet abgerufen. Beide amtlichen Verzeichnisse wurden mit den Einzelnorm-Links abgeglichen. Der Katalog enthält alle Paragraphen, ihre Überschriften und ihre Gliederung. In `gesetze.js` stehen die Normtexte und der SHA-256-Prüfwert der jeweiligen XML-Datei.
+
+| Gesetz | Paragraphen | Letzte im XML ausgewiesene Änderung | XML-Datum | Quelle |
+| --- | ---: | --- | --- | --- |
+| Wohnungseigentumsgesetz (WEG) | 52 | Art. 1 G vom 10.10.2024, BGBl. 2024 I Nr. 306 | 06.05.2026 | [Amtliches Verzeichnis](https://www.gesetze-im-internet.de/woeigg/) |
+| Allgemeines Gleichbehandlungsgesetz (AGG) | 42 | Art. 15 G vom 22.12.2023, BGBl. 2023 I Nr. 414 | 06.05.2026 | [Amtliches Verzeichnis](https://www.gesetze-im-internet.de/agg/) |
+
+Mit `python3 scripts/import_gesetze.py --only WEG AGG` lassen sich die beiden Gesetze gezielt aktualisieren. `python3 scripts/build_catalog.py` erneuert die Register. [WEG-Register](../katalog/gesetz-weg.md) · [AGG-Register](../katalog/gesetz-agg.md)
+
 ## Bundesrecht für Migration und Pflege
 
 Am 30. November 2026 wurden die nachstehenden konsolidierten XML-Archive und die zugehörigen amtlichen HTML-Verzeichnisse abgerufen. Die Einträge in `gesetze.js` enthalten die amtliche Einzelnorm-URL, den gelieferten Änderungsnachweis, das XML-Erstellungsdatum und den SHA-256-Wert der XML-Datei des jeweiligen Gesetzes. Der Rechtsstand einer Vorschrift ergibt sich aus ihrem Änderungs- und Geltungsnachweis. [Amtliches Bundesrecht](https://www.gesetze-im-internet.de/)

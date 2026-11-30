@@ -172,6 +172,20 @@ for (const [topic, label, caseId, targetKey] of themes) {
   chooseTarget(scenario, "both", scenario.targets.indexOf(targetKey));
 }
 assert.equal(control.openTopic("unbekannt"), false);
+// A private-employer application and a refused consumer contract go to different courts.
+const allCases = guide.examples.flatMap((group) => group.cases);
+for (const [id, procedure, law, norm] of [
+  ["weg-beschluss", "zivil", "WEG", "44"],
+  ["weg-einsicht", "zivil", "WEG", "18"],
+  ["weg-ladestation", "zivil", "WEG", "20"],
+  ["agg-bewerbung", "arb", "AGG", "15"],
+  ["agg-zugang", "zivil", "AGG", "21"],
+  ["agg-hotel", "zivil", "AGG", "21"],
+]) {
+  const example = allCases.find((c) => c.id === id);
+  const openedCase = guide.result(example, "both", example.targets[0]);
+  assert.deepEqual([openedCase.procedure, openedCase.law, openedCase.id], [procedure, law, norm]);
+}
 const privateInsurance = guide.examples
   .flatMap((group) => group.cases)
   .find((c) => c.id === "pflege-privat");

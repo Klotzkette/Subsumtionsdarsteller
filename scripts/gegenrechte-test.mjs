@@ -7,6 +7,9 @@ run.window = run;
 for (const file of [
   "data/defenses.js",
   "data/schemas.js",
+  "data/weg.js",
+  "data/agg.js",
+  "fallrelation.js",
   "relation-modell.js",
 ])
   vm.runInContext(
@@ -63,6 +66,22 @@ for (const id of ["675c", "675u", "675z", "676", "676b", "676c"])
 for (const id of ["675", "675a", "675b", "676d"]) check("BGB", id, {});
 check("HGB", "812", {});
 check("StPO", "986", { title: "Herausgabe aus § 985 StPO" });
+for (const group of [...run.GRUNDLAGEN_WEG, ...run.GRUNDLAGEN_AGG]) {
+  for (const item of group.items) {
+    const schema = run.KLICK_PFADE[item.law][item.id].find((s) => s.title === item.path);
+    assert.ok(schema, item.path);
+    assert.equal(run.Fallrelation.isClaim(schema, item.law, item.id), item.claim, item.path);
+    const offered = Array.from(defenses(item.law, item.id, schema), (d) => d.id);
+    if (item.law === "WEG" || item.law === "AGG") {
+      for (const inappropriate of ["142", "275", "323", "320", "986", "818"])
+        assert.ok(!offered.includes(inappropriate), item.path);
+      if (!item.claim || (item.law === "AGG" && /^Unterlassung/.test(item.path)))
+        assert.deepEqual(offered, [], item.path);
+      if ((item.law === "WEG" && item.id === "28") || (item.law === "AGG" && item.id === "15"))
+        assert.ok(offered.includes("362") && offered.includes("214"), item.path);
+    }
+  }
+}
 
 const saved = {
   counter: "yes",

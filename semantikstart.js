@@ -47,6 +47,90 @@
       "Zulässigkeit der Leistungsklage",
     ),
     civilCourt: process("Ist das Amtsgericht zuständig?", "GVG", "23"),
+    wegInspection: right(
+      "Einsicht in Rechnungen und Verträge der Gemeinschaft",
+      "WEG",
+      "18",
+      "Einsicht in die Verwaltungsunterlagen verlangen",
+    ),
+    wegAlteration: right(
+      "Gestattung des Einbaus einer Ladestation",
+      "WEG",
+      "20",
+      "Privilegierte bauliche Veränderung verlangen",
+    ),
+    wegChallenge: process(
+      "Beschluss durch Urteil für ungültig erklären lassen",
+      "WEG",
+      "44",
+      "Wohnungseigentümerbeschluss anfechten",
+    ),
+    wegReplacement: process(
+      "Fehlenden notwendigen Beschluss durch Urteil ersetzen lassen",
+      "WEG",
+      "44",
+      "Notwendigen Wohnungseigentümerbeschluss gerichtlich ersetzen",
+    ),
+    wegCourt: process(
+      "Zuständiges Amtsgericht für die Beschlussklage",
+      "WEG",
+      "43",
+      "Zuständiges Gericht für die Beschlussklage bestimmen",
+    ),
+    aggJobProhibition: right(
+      "Fällt die Ablehnung unter das Benachteiligungsverbot bei der Beschäftigung?",
+      "AGG",
+      "7",
+      "Benachteiligungsverbot im Arbeitsverhältnis",
+    ),
+    aggCivilProhibition: right(
+      "Fällt der Vertrag unter das zivilrechtliche Benachteiligungsverbot?",
+      "AGG",
+      "19",
+      "Benachteiligungsverbot im Zivilrechtsverkehr",
+    ),
+    aggJobCompensation: right(
+      "Entschädigung für eine Benachteiligung bei der Bewerbung",
+      "AGG",
+      "15",
+      "Entschädigung wegen Benachteiligung im Arbeitsleben",
+    ),
+    aggJobDamages: right(
+      "Ersatz eines Vermögensschadens bei der Bewerbung",
+      "AGG",
+      "15",
+      "Schadensersatz wegen Benachteiligung im Arbeitsleben",
+    ),
+    aggJobActionTime: process(
+      "Klagefrist für die Entschädigung vor dem Arbeitsgericht",
+      "ArbGG",
+      "61b",
+      "Klagefrist für die arbeitsrechtliche Entschädigung",
+    ),
+    aggRemoval: right(
+      "Fortdauernde Benachteiligung beseitigen",
+      "AGG",
+      "21",
+      "Beseitigung einer Benachteiligung im Zivilrechtsverkehr",
+    ),
+    aggInjunction: right(
+      "Wiederholung einer Benachteiligung verhindern",
+      "AGG",
+      "21",
+      "Unterlassung einer Benachteiligung im Zivilrechtsverkehr",
+    ),
+    aggCivilDamages: right(
+      "Ersatz zusätzlicher Kosten verlangen",
+      "AGG",
+      "21",
+      "Schadensersatz wegen Benachteiligung im Zivilrechtsverkehr",
+    ),
+    aggCivilCompensation: right(
+      "Entschädigung für den immateriellen Schaden verlangen",
+      "AGG",
+      "21",
+      "Entschädigung wegen Benachteiligung im Zivilrechtsverkehr",
+    ),
     termination: right(
       "Soziale Rechtfertigung der Kündigung",
       "KSchG",
@@ -929,6 +1013,68 @@
   ];
   const examples = [
     ...migrationAndCareCases,
+    {
+      label: "Wohnungseigentum und Eigentümergemeinschaft",
+      cases: [
+        record(
+          "weg-beschluss",
+          "Die Gemeinschaft hat eine Sanierung beschlossen. Ich halte die Einladung zur Versammlung für fehlerhaft.",
+          "zivil",
+          ["wegChallenge", "wegCourt"],
+        ),
+        record(
+          "weg-einsicht",
+          "Als Wohnungseigentümer möchte ich Rechnungen und Verträge der Gemeinschaft einsehen. Die Verwaltung lehnt ab.",
+          "zivil",
+          ["wegInspection", "civilClaim"],
+          {
+            feeNote:
+              "Über die Klage eines Wohnungseigentümers gegen die Gemeinschaft auf Einsicht entscheidet das Amtsgericht am Ort des Grundstücks (§ 43 Abs. 2 Nr. 2 WEG, § 23 Nr. 2 Buchst. c GVG).",
+          },
+        ),
+        record(
+          "weg-ladestation",
+          "Ich möchte an meinem Stellplatz eine Ladestation anbringen. Die Gemeinschaft verweigert den beantragten Beschluss.",
+          "zivil",
+          ["wegAlteration", "wegReplacement", "wegCourt"],
+        ),
+      ],
+    },
+    {
+      label: "Benachteiligung bei Bewerbung, Einkauf oder Dienstleistung",
+      cases: [
+        record(
+          "agg-bewerbung",
+          "Ein privates Unternehmen hat meine Bewerbung abgelehnt. Die Absage nimmt auf mein Alter Bezug.",
+          "arb",
+          [
+            "aggJobCompensation",
+            "aggJobDamages",
+            "aggJobProhibition",
+            "laborCourt",
+            "aggJobActionTime",
+          ],
+        ),
+        record(
+          "agg-zugang",
+          "Ein Fitnessstudio lehnt meine Mitgliedschaft ab. Ich vermute einen Zusammenhang mit meiner Behinderung.",
+          "zivil",
+          [
+            "aggRemoval",
+            "aggInjunction",
+            "aggCivilCompensation",
+            "aggCivilProhibition",
+            "civilClaim",
+          ],
+        ),
+        record(
+          "agg-hotel",
+          "Ein Hotel verweigert mir wegen meiner ethnischen Herkunft ein Zimmer. Die Ersatzbuchung kostet mehr.",
+          "zivil",
+          ["aggCivilDamages", "aggCivilCompensation", "aggCivilProhibition", "civilClaim"],
+        ),
+      ],
+    },
     {
       label: "Kauf, Zahlung oder Rückzahlung",
       cases: [

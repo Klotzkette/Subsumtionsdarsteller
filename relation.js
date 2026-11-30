@@ -274,6 +274,16 @@
         ),
       );
       if (current !== "yes" && !oldIds.length) return block;
+      if (current === "yes" && !available.length) {
+        block.append(
+          el(
+            "p",
+            "Der Einwand ist im Fall vermerkt. Für dieses Begehren ist kein Gegenrecht als eigener Prüfpfad hinterlegt. Seine Wirkung bleibt offen.",
+            "rel-help",
+          ),
+        );
+        if (!oldIds.length) return block;
+      }
       const choices = el("fieldset", undefined, "rel-picks");
       choices.append(
         el(
@@ -466,9 +476,15 @@
         if (stage.hint) point.append(el("p", stage.hint, "rel-help"));
         group.append(point);
       }
-      const links = sourceList(profile.sources, "Rechtsgrundlagen des Verfahrens");
+      const links = sourceList(
+        profile.sources,
+        "Rechtsgrundlagen des Verfahrens",
+      );
       if (links) group.append(links);
-      const ruleSources = sourceList(options.schema?.sources, "Quellen zum gewählten Prüfpfad");
+      const ruleSources = sourceList(
+        options.schema?.sources,
+        "Quellen zum gewählten Prüfpfad",
+      );
       if (ruleSources) group.append(ruleSources);
       return group;
     }

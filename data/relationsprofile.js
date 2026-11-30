@@ -6,6 +6,11 @@
     BGB: "bgb",
     ZPO: "zpo",
     ArbGG: "arbgg",
+    AGG: "agg",
+    WEG: "woeigg",
+    GVG: "gvg",
+    BBG: "bbg_2009",
+    BeamtStG: "beamtstg",
     FamFG: "famfg",
     StPO: "stpo",
     StGB: "stgb",
@@ -132,6 +137,54 @@
     "Weitere Aufklärung",
     "Welche entscheidungserheblichen Tatsachen sind weiter aufzuklären?",
     "Konkrete Informationslücken, erreichbare Beweismittel und Mitwirkungsmöglichkeiten festhalten. Für erwiesen dürfen nur entsprechend festgestellte Tatsachen eingesetzt werden.",
+  );
+  const wegKosten =
+    "Für eine Beschlussklage nach § 44 Abs. 1 WEG zählt nach § 49 GKG das Interesse aller Wohnungseigentümer. Der Streitwert ist auf das Siebeneinhalbfache des Interesses des Klägers und seiner Streithelfer sowie auf den Verkehrswert ihres Wohnungseigentums begrenzt. Den niedrigsten dieser drei Werte im Kostenrechner einsetzen.";
+  const aggArbeitskosten =
+    "Im arbeitsgerichtlichen Urteilsverfahren erster Instanz trägt jede Partei die Kosten ihres eigenen Prozessbevollmächtigten selbst (§ 12a Abs. 1 ArbGG). Die Gerichtsgebühren sind gesondert zu berechnen.";
+  add(
+    "weg-beschluss",
+    "review",
+    "Amtsgericht · WEG-Beschlussklage",
+    "Ein Wohnungseigentümer klagt gegen die Gemeinschaft. Der Antrag bestimmt, ob das Gericht einen Beschluss für ungültig erklärt, seine Nichtigkeit feststellt oder einen unterbliebenen Beschluss ersetzt.",
+    [
+      station("matter", "Klageart und Antrag", "Welcher Beschluss wird angegriffen oder welche notwendige Beschlussfassung ist unterblieben?", "Beschluss und Rechtsschutzziel bestimmen. Für die Klage ist das Amtsgericht am Ort des Grundstücks ausschließlich zuständig (§ 43 Abs. 2 Nr. 4 WEG, § 23 Nr. 2 Buchst. c GVG)."),
+      station("record", "Vortrag und Erwiderung", "Welche Tatsachen tragen den geltend gemachten Beschlussmangel oder den Bedarf an einer gerichtlichen Ersetzung?", "Bei Anfechtung die Klagefrist von einem Monat und die Begründungsfrist von zwei Monaten ab Beschlussfassung prüfen (§ 45 WEG). Diese Fristen gelten nur für die Anfechtung. Bei Ersetzung insbesondere eine erforderliche Vorbefassung prüfen."),
+      station("proof", "Streitige Tatsachen", "Welche konkreten Angaben sind bestritten und für den Antrag erheblich?", "Einladung, Tagesordnung, Protokoll, Zeugenaussagen und weitere Beweismittel der jeweiligen Behauptung zuordnen. § 286 ZPO regelt die freie Beweiswürdigung."),
+      station("finding", "Entscheidung über den Beschluss", "Welche Entscheidung entspricht dem Antrag und den festgestellten Tatsachen?", "Die Anfechtung führt zur gerichtlichen Ungültigerklärung, die Nichtigkeitsklage zur Feststellung und die Beschlussersetzung zur gerichtlichen Beschlussfassung. Das Urteil wirkt für und gegen alle Wohnungseigentümer (§ 44 Abs. 3 WEG)."),
+    ],
+    [...refs("WEG", 23, 43, 44, 45), ...refs("GVG", 23), ...refs("ZPO", 286), ...refs("GKG", 49)],
+    "Ein Eigentümer rügt, dass die Einladung zur Versammlung den Gegenstand des gefassten Beschlusses unzureichend bezeichnete.",
+  );
+  const aggProof = station(
+    "proof", "Beweisstation · Indizien nach § 22 AGG",
+    "Sind Tatsachen bewiesen, die eine Benachteiligung wegen eines Grundes nach § 1 AGG vermuten lassen?",
+    "Erst dann trägt die Gegenseite die Beweislast dafür, dass kein Verstoß gegen die Bestimmungen zum Schutz vor Benachteiligung vorlag. Die übrigen Anspruchsvoraussetzungen gesondert prüfen.",
+  );
+  const aggStations = [pleading, response, reply, aggProof, civilFinding];
+  add(
+    "agg-arbeit", "civil", "Arbeitsgericht · Benachteiligung im Arbeitsverhältnis",
+    "Für privatrechtliche Arbeitsverhältnisse einschließlich der Bewerbung die Ansprüche auf Schadensersatz und Entschädigung nach § 15 Abs. 1 und 2 AGG getrennt prüfen. Neben der schriftlichen Geltendmachung nach § 15 Abs. 4 AGG gilt für die Entschädigungsklage die Klagefrist des § 61b Abs. 1 ArbGG.",
+    aggStations, [...refs("AGG", 6, 7, 15, 22), ...refs("ArbGG", 2, "12a", 46, "61b"), ...civilSources],
+    "Eine Bewerberin verlangt eine Entschädigung. Sie legt eine Absage vor, in der ihr Alter angesprochen wird.",
+  );
+  add(
+    "agg-zivil", "civil", "Zivilgericht · Benachteiligung im Zivilrechtsverkehr",
+    "Bei einem vom Benachteiligungsverbot erfassten zivilrechtlichen Schuldverhältnis sind Beseitigung, Unterlassung, Schadensersatz und Geldentschädigung nach § 21 AGG gesondert zu prüfen. Für die Geltendmachung gilt § 21 Abs. 5 AGG.",
+    aggStations, [...refs("AGG", 19, 20, 21, 22), ...refs("GVG", 13), ...civilSources],
+    "Ein Hotel lehnt eine Buchung ab. Der Gast verlangt Ersatz der Mehrkosten für ein anderes Zimmer.",
+  );
+  add(
+    "agg-dienst", "review", "AGG · öffentlich-rechtliches Dienstverhältnis",
+    "§ 24 AGG ordnet die entsprechende Anwendung des AGG unter Berücksichtigung der besonderen Rechtsstellung an. Rechtsweg und Klageart richten sich nach Dienstverhältnis und Begehren.",
+    [
+      station("matter", "Dienstverhältnis und Begehren", "Geht es um ein Beamtenverhältnis, ein Richterverhältnis oder den in § 24 Nr. 3 AGG genannten Personenkreis?", "Bei beamtenrechtlichen Ansprüchen den Verwaltungsrechtsweg nach § 54 BeamtStG oder § 126 BBG prüfen. Für Richter und den Zivildienst den Rechtsweg nach dem jeweiligen Fachrecht bestimmen."),
+      station("record", "Sachverhalt und Stellungnahme", "Welche Auswahlentscheidung oder sonstige dienstliche Maßnahme wird beanstandet?", "Dienstherrn, geltend gemachten Benachteiligungsgrund und Rechtsschutzziel festhalten. Besonderheiten der Rechtsstellung und des erforderlichen Vorverfahrens prüfen."),
+      aggProof,
+      station("finding", "Ergebnis im Dienstverhältnis", "Welche Rechtsfolge ergibt sich aus der entsprechend anzuwendenden Vorschrift?", "Eine Entschädigung und die Überprüfung der dienstlichen Maßnahme haben unterschiedliche Voraussetzungen."),
+    ],
+    [...refs("AGG", 15, 22, 24), ...refs("BeamtStG", 54), ...refs("BBG", 126), ...refs("VwGO", 40)],
+    "Ein Landesbeamter verlangt nach einer Beförderungsauswahl eine Entschädigung wegen Altersbenachteiligung.",
   );
   const authoritiesFinding = station(
     "finding",
@@ -1737,6 +1790,15 @@
       return "kosten";
     const fachprofil = migrationPflegeProfil(law, id, topic, procedure);
     if (fachprofil) return fachprofil;
+    if (law === "WEG" && ["44", "45"].includes(id)) return "weg-beschluss";
+    if (law === "AGG") {
+      if (id === "24") return "agg-dienst";
+      if (id === "21") return "agg-zivil";
+      if (id === "15" && procedure === "arb") return "agg-arbeit";
+      if (id === "15" && procedure === "vg") return "agg-dienst";
+      return "materiell";
+    }
+    if (law === "ArbGG" && id === "61b") return "prozessfrage";
     if (Object.hasOwn(publicCourts, law))
       return publicCourts[law] + (interimNorms[law].includes(id) ? "-eil" : "");
     if (law === "StPO") return criminalStages[id] || "straf-verfahren";
@@ -1830,8 +1892,31 @@
         : context.profile;
     return profiles.get(chosen) || profiles.get(autoId(context));
   }
+  function caseCosts(context) {
+    const { law } = context;
+    const id = String(context.id);
+    if (law === "WEG") {
+      if (["44", "45"].includes(id) || context.topic === "weg-ladestation" || resolve(context).id === "weg-beschluss")
+        return { court: "zivil", note: wegKosten };
+      return {
+        court: ["16", "18", "20", "21", "24", "26", "28", "43"].includes(id) ? "zivil" : "",
+        note: "Für Streitigkeiten nach § 43 Abs. 2 WEG ist das Amtsgericht am Ort des Grundstücks ausschließlich zuständig. § 49 GKG regelt den Streitwert für Beschlussklagen nach § 44 Abs. 1 WEG.",
+      };
+    }
+    if (law === "ArbGG" && id === "61b") return { court: "arb", note: aggArbeitskosten };
+    if (law !== "AGG") return null;
+    const profile = resolve(context).id;
+    if (profile === "agg-arbeit") return { court: "arb", note: aggArbeitskosten };
+    if (profile === "agg-zivil") return { court: "zivil", note: "Für Ansprüche aus einer Benachteiligung im Zivilrechtsverkehr (§ 21 AGG) gelten die zivilgerichtlichen Kostenregeln. Den Streitwert nach dem geltend gemachten Begehren bestimmen." };
+    if (profile === "agg-dienst") return {
+      court: context.procedure === "vg" ? "vg" : "",
+      note: "Für beamtenrechtliche Ansprüche den Verwaltungsrechtsweg nach § 54 BeamtStG oder § 126 BBG prüfen. Bei den weiteren Dienstverhältnissen des § 24 AGG hängen Rechtsweg und Kosten von der besonderen Stellung und dem Rechtsschutzziel ab.",
+    };
+    return { court: "", note: "Die Kosten hängen vom Rechtsverhältnis ab. Für ein privatrechtliches Arbeitsverhältnis, ein zivilrechtliches Geschäft oder eine öffentlich-rechtliche Dienstsache den jeweiligen Rechtsweg wählen." };
+  }
   window.RelationsProfile = {
     resolve,
+    caseCosts,
     get: (id) => profiles.get(id),
     list: () => Array.from(profiles.values()),
   };

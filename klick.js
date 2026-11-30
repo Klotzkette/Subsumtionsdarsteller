@@ -93,6 +93,8 @@
     ["#grundlagen", "bgb"],
     ["#strafnorm", "straf"],
     ["#wirtschaft", "wirtschaft"],
+    ["#weg", "weg"],
+    ["#agg", "agg"],
     ["#normfrage", "oeffentlich"],
     ["#geldwaesche-normen", "gwg"],
   ]);
@@ -143,7 +145,7 @@
     );
   }
   function feeStateFor(settings, path = route) {
-    const currentTopic = /^(migration|pflege|asylg|asylblg)-/.test(
+    const currentTopic = /^(migration|pflege|asylg|asylblg|weg|agg)-/.test(
       settings.topic || "",
     );
     const matched = belongsToSelection(settings, path);
@@ -199,7 +201,19 @@
     PatG: "patent",
     ZPO: "zivil",
   };
+  function specialCaseCosts(settings = feeRecord()) {
+    const linked = belongsToSelection(settings, route);
+    return window.RelationsProfile?.caseCosts?.({
+      law: current.law,
+      id: current.id,
+      profile: schema?.relationsprofil,
+      procedure: linked ? settings.relationProcedure : null,
+      topic: linked ? settings.topic : null,
+    });
+  }
   function suggestedCourt() {
+    const guidance = specialCaseCosts();
+    if (guidance) return guidance.court;
     if (current.law === "GWB")
       return Number.parseInt(current.id, 10) >= 97 &&
         Number.parseInt(current.id, 10) <= 184
@@ -302,10 +316,12 @@
     const showContext = belongsToSelection(settings, route);
     $("case-topic").textContent = showContext ? settings.topicLabel || "" : "";
     $("case-topic").hidden = !showContext || !settings.topicLabel;
-    $("case-court-note").textContent = showContext
-      ? settings.feeNote || ""
-      : "";
-    $("case-court-note").hidden = !showContext || !settings.feeNote;
+    const feeNote =
+      (showContext && settings.feeNote) ||
+      specialCaseCosts(settings)?.note ||
+      "";
+    $("case-court-note").textContent = feeNote;
+    $("case-court-note").hidden = !feeNote;
     const mode = modeOptions.some(([m]) => m === options.sicht)
       ? options.sicht
       : fees.open
@@ -1296,6 +1312,8 @@
     area = scope,
     id = current.id,
   ) {
+    if (law === "WEG" || law === "AGG")
+      return !!window.Fallrelation?.isClaim(model, law, id);
     if (
       area !== "civil" ||
       [
@@ -1339,7 +1357,10 @@
       option("none", "Nein") +
       option("yes", "Ja") +
       "</select>" +
-      (state.counter === "yes"
+      (state.counter === "yes" && !list.length
+        ? "<p>Der Einwand ist im Fall vermerkt. Für dieses Begehren ist kein Gegenrecht als eigener Prüfpfad hinterlegt. Seine Wirkung bleibt offen.</p>"
+        : "") +
+      (state.counter === "yes" && (list.length || earlier.length)
         ? '<fieldset class="click-legend"><legend>Gegenrechte auswählen</legend>' +
           list
             .map(
@@ -1615,8 +1636,20 @@
       caseOptions +
       '</select><button type="button" class="secondary" id="new-case">Neuen Fall beginnen</button></details>';
     $("case-number").value = fileIndex();
-    if ($("chain-role") && ["StPO", "ZPO", "VwVfG"].includes(current.law))
-      $("chain-role").value = "Verfahren";
+    const chainRole = $("chain-role");
+    if (!chainRole) return;
+    if (["StPO", "ZPO", "VwVfG"].includes(current.law))
+      chainRole.value = "Verfahren";
+    if (
+      scope === "civil" &&
+      ["weg", "agg"].includes(activeRule?.domain) &&
+      !activeRule.claim
+    ) {
+      const procedural =
+        (current.law === "WEG" && ["43", "44", "45"].includes(current.id)) ||
+        schema.relationsprofil === "prozessfrage";
+      chainRole.value = procedural ? "Verfahren" : "Ergänzende Norm";
+    }
   }
   // Arrow keys explore a native radio group. A pointer selection or Space can
   // still advance immediately once a primary step has been decided.

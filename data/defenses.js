@@ -180,6 +180,18 @@ window.gegenrechteFuer = (() => {
     const bgb = law === "BGB";
     const titel = schema?.title || "";
     const obersatz = schema?.obersatz || "";
+    if (law === "WEG" || law === "AGG") {
+      if (!window.Fallrelation?.isClaim(schema, law, norm)) return [];
+      // § 49 GKG and the WEG challenge periods concern the proceedings. A BGB
+      // defense fits only the performance actually sought by the chosen path.
+      let ids = [];
+      if (law === "WEG" && norm === "28") ids = ["362", "397", "214"];
+      if (law === "WEG" && norm === "18" && /Einsicht|Berichtigung/.test(titel)) ids = ["362"];
+      if (law === "AGG" && (norm === "15" || /Schadensersatz|Entschädigung/.test(titel)))
+        ids = ["362", "387", "397", "214"];
+      if (law === "AGG" && norm === "21" && /^Beseitigung/.test(titel)) ids = ["362"];
+      return window.BGB_DEFENSES.filter(defense => ids.includes(defense.id));
+    }
     // Verweise in einem untergeordneten Merkmal können einen bloßen Nebenpunkt
     // betreffen. Eine Verweisung auf Ebene des Begehrens ist aussagekräftiger.
     const begehren = titel + " " + obersatz;

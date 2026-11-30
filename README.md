@@ -5,6 +5,8 @@ Auf der Startseite wählen Sie einen Rechtsbereich und die Anspruchsgrundlage, d
 | Womit möchten Sie beginnen? | Was der Prüfbaum klärt |
 | --- | --- |
 | [Anspruchsgrundlage im BGB auswählen](https://klotzkette.github.io/Subsumtionsdarsteller/#anspruch) | Wer kann von wem was verlangen? Wählen Sie etwa Kaufpreiszahlung, Rückzahlung eines Entgelts aus einer unwirksamen AGB-Klausel oder Erstattung einer nicht autorisierten Zahlung. Zu jedem Eintrag stehen die Anspruchsnorm und gegebenenfalls die ergänzenden Vorschriften. |
+| [Wohnungseigentum prüfen](https://klotzkette.github.io/Subsumtionsdarsteller/#weg) | Öffnen Sie etwa Einsicht in Verwaltungsunterlagen, die Gestattung einer Ladestation oder eine Beschlussklage. |
+| [Benachteiligung prüfen](https://klotzkette.github.io/Subsumtionsdarsteller/#agg) | Wählen Sie zwischen einer Benachteiligung im Arbeitsleben und im Zivilrechtsverkehr. Entschädigung und Ersatz eines Vermögensschadens haben eigene Prüfpfade. |
 | [Diebstahl mit möglichem Einbruch prüfen](https://klotzkette.github.io/Subsumtionsdarsteller/#einbruch) | Der Baum beginnt mit § 242 StGB. Nach den bestätigten Tatsachen führt er zum Grundtatbestand, zu einem Regelbeispiel nach § 243 StGB oder zu einer Qualifikation nach § 244 StGB. Bei einer Wohnung fragt er auch, ob sie dauerhaft privat genutzt wurde. |
 | [Rückgewähr nach Vorsatzanfechtung prüfen](https://klotzkette.github.io/Subsumtionsdarsteller/#vorsatzanfechtung) | Das Begehren ist die Rückgewähr zur Insolvenzmasse nach § 143 Abs. 1 InsO. Der Baum verbindet die Gläubigerbenachteiligung nach § 129 InsO mit dem einschlägigen Tatbestand des § 133 InsO und fragt nach Empfänger und Umfang der Rückgewähr. |
 
@@ -12,10 +14,18 @@ Auf der Startseite wählen Sie einen Rechtsbereich und die Anspruchsgrundlage, d
 
 | Bereich | Enthaltene Gesetze | Einstieg |
 | --- | --- | --- |
-| Zivil- und Wirtschaftsrecht | BGB, HGB, GmbHG, AktG, InsO, StaRUG, ZPO, UWG, GWB, GVG, RVG, GKG, FamGKG, GNotKG, JVEG, GvKostG, ArbGG, KSchG, FamFG, PatG, PatKostG, WBVG, PflegeZG, FPfZG | [Kaufpreis](https://klotzkette.github.io/Subsumtionsdarsteller/#433) · [Unterlassung nach UWG](https://klotzkette.github.io/Subsumtionsdarsteller/#UWG:8) · [Kartellschadensersatz](https://klotzkette.github.io/Subsumtionsdarsteller/#GWB:33a) |
+| Zivil- und Wirtschaftsrecht | BGB, WEG, AGG, HGB, GmbHG, AktG, InsO, StaRUG, ZPO, UWG, GWB, GVG, RVG, GKG, FamGKG, GNotKG, JVEG, GvKostG, ArbGG, KSchG, FamFG, PatG, PatKostG, WBVG, PflegeZG, FPfZG | [Kaufpreis](https://klotzkette.github.io/Subsumtionsdarsteller/#433) · [Unterlassung nach UWG](https://klotzkette.github.io/Subsumtionsdarsteller/#UWG:8) · [Kartellschadensersatz](https://klotzkette.github.io/Subsumtionsdarsteller/#GWB:33a) |
 | Strafrecht und Strafprozess | StGB, StPO, OWiG, StVollzG | [Betrug](https://klotzkette.github.io/Subsumtionsdarsteller/#StGB:263) · [Anfangsverdacht](https://klotzkette.github.io/Subsumtionsdarsteller/#StPO:152) |
 | Öffentliches Recht einschließlich Migration, Sozialrecht und Finanzaufsicht | GG, VwVfG, VwGO, KWG, ZAG, WpIG, AO, FGO, SGG, BVerfGG, UVgO, AufenthG, AufenthV, AsylG, AsylbLG, FreizügG/EU, StAG, AZRG, BeschV, IntV, Asylverfahrens-, Anerkennungs- und Asylmanagement-Verordnung der EU, SGB I, V, VI, IX, X, XI und XII, PflBG | [Bankerlaubnis](https://klotzkette.github.io/Subsumtionsdarsteller/#KWG:32) · [Zahlungsdiensteerlaubnis](https://klotzkette.github.io/Subsumtionsdarsteller/#ZAG:10) · [Verwaltungsgerichtlicher Eilrechtsschutz](https://klotzkette.github.io/Subsumtionsdarsteller/#VwGO:80) |
 | Geldwäscheprävention | GwG | [Verpflichtete](https://klotzkette.github.io/Subsumtionsdarsteller/#GwG:2) · [Allgemeine Sorgfaltspflichten](https://klotzkette.github.io/Subsumtionsdarsteller/#GwG:10) · [Meldepflicht](https://klotzkette.github.io/Subsumtionsdarsteller/#GwG:43) · [Strafrechtliche Prüfung der Geldwäsche](https://klotzkette.github.io/Subsumtionsdarsteller/#StGB:261) |
+
+## Wohnungseigentum und Gleichbehandlung
+
+Über den Sachverhaltseinstieg können Sie eine fehlerhafte Einladung zur Eigentümerversammlung, verweigerte Einsicht in Rechnungen oder den Einbau einer Ladestation wählen. Für eine Anfechtungsklage nach § 44 Abs. 1 WEG hat der Eigentümer ab Beschlussfassung grundsätzlich einen Monat Zeit. Die Begründung muss innerhalb von zwei Monaten ab Beschlussfassung vorliegen (§ 45 WEG). Die Beschlussklage richtet sich gegen die Gemeinschaft der Wohnungseigentümer und gehört vor das Amtsgericht am Ort des Grundstücks. [Sachverhalt wählen](https://klotzkette.github.io/Subsumtionsdarsteller/#sachverhalt) · [WEG-Auswahl](https://klotzkette.github.io/Subsumtionsdarsteller/#weg)
+
+Bei der Absage eines privaten Arbeitgebers führt die Auswahl zu § 15 AGG und zum Arbeitsgericht. Für die schriftliche Geltendmachung gelten grundsätzlich zwei Monate ab Zugang der Ablehnung. Erfährt die Person erst später von den Tatsachen, die auf eine Benachteiligung schließen lassen, berücksichtigt der Prüfpfad diesen späteren Fristbeginn. Für die Entschädigungsklage läuft ab schriftlicher Geltendmachung eine eigene Dreimonatsfrist (§ 61b Abs. 1 ArbGG). Bei der verweigerten Mitgliedschaft im Fitnessstudio oder einer abgesagten Hotelbuchung stehen Ansprüche nach §§ 19–21 AGG und der Zivilrechtsweg zur Wahl. [AGG-Auswahl](https://klotzkette.github.io/Subsumtionsdarsteller/#agg) · [§ 61b ArbGG](https://klotzkette.github.io/Subsumtionsdarsteller/#ArbGG:61b)
+
+Die Auswahllisten erschließen alle 52 WEG- und 42 AGG-Vorschriften. Für typische Fälle gibt es 19 WEG-Prüfpfade und zwölf zum AGG einschließlich der Klagefrist aus § 61b ArbGG. Weitere Vorschriften lassen sich direkt am Wortlaut prüfen. Beide amtlichen XML-Fassungen tragen das Erstellungsdatum 6. Mai 2026. [WEG-Register](katalog/gesetz-weg.md) · [AGG-Register](katalog/gesetz-agg.md) · [Amtliches WEG](https://www.gesetze-im-internet.de/woeigg/) · [Amtliches AGG](https://www.gesetze-im-internet.de/agg/)
 
 ## Migrationsrecht und Pflegerecht
 
@@ -72,7 +82,7 @@ Die Tarife beginnen im Juli 2004, August 2013, Januar 2021 und Juni 2025. Für d
 
 ## Gesetzesbestand und Quellen
 
-Die Anwendung enthält alle fünf Bücher des BGB mit 2.484 Vorschriften sowie 11.111 Vorschriften, Artikel und Anlagen aus 59 weiteren Regelwerken. Zu den europäischen Gesetzestexten führt die angegebene konsolidierte Fassung auf EUR-Lex. Alle eingebundenen Texte lassen sich am Wortlaut prüfen. Ausgewählte Normen haben zusätzlich fachlich ausgearbeitete Prüfpfade mit eigenen Tatbestandsmerkmalen, etwa für die Rückerstattung einer nicht autorisierten Zahlung, den Handelskauf oder die AGB-Kontrolle. „Gesetzestext und Quelle“ zeigt den eingebundenen Wortlaut, den Stand der jeweiligen Quelle und den Link zur amtlichen Quelle. [BGB-Quellenstand](data/README.md) · [Normkatalog aller vier Bereiche im GitHub-Dateibetrachter](katalog/README.md) · [Import der weiteren Gesetze](scripts/import_gesetze.py)
+Die Anwendung enthält alle fünf Bücher des BGB mit 2.484 Vorschriften sowie 11.205 Vorschriften, Artikel und Anlagen aus 61 weiteren Regelwerken. Zu den europäischen Gesetzestexten führt die angegebene konsolidierte Fassung auf EUR-Lex. Alle eingebundenen Texte lassen sich am Wortlaut prüfen. Ausgewählte Normen haben zusätzlich fachlich ausgearbeitete Prüfpfade mit eigenen Tatbestandsmerkmalen, etwa für die Rückerstattung einer nicht autorisierten Zahlung, den Handelskauf oder die AGB-Kontrolle. „Gesetzestext und Quelle“ zeigt den eingebundenen Wortlaut, den Stand der jeweiligen Quelle und den Link zur amtlichen Quelle. [BGB-Quellenstand](data/README.md) · [Normkatalog aller vier Bereiche im GitHub-Dateibetrachter](katalog/README.md) · [Import der weiteren Gesetze](scripts/import_gesetze.py)
 
 ## Betrieb und Falldaten
 
@@ -89,6 +99,8 @@ Die Fachtests prüfen die BGB-Auswahl, die wirtschaftsrechtlichen Normketten und
 ```sh
 node scripts/grundlagen-bgb-test.mjs
 node scripts/grundlagen-wirtschaft-test.mjs
+node scripts/weg-test.mjs
+node scripts/agg-test.mjs
 node scripts/strafgrundlagen-test.mjs
 python3 scripts/grundlagen-browser-test.py --offline Subsumtionsdarsteller.html
 ```

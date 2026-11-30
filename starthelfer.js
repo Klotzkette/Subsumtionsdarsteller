@@ -414,6 +414,48 @@
         ]),
       ],
       [
+        "Es geht um eine Wohnungseigentümergemeinschaft.",
+        ask("Was ist in der Gemeinschaft zu klären?", [
+          [
+            "Ein Eigentümer möchte einen Beschluss anfechten.",
+            target("WEG", "44", "Wohnungseigentümerbeschluss anfechten"),
+          ],
+          [
+            "Die Verwaltung verweigert die Einsicht in Unterlagen.",
+            target(
+              "WEG",
+              "18",
+              "Einsicht in die Verwaltungsunterlagen verlangen",
+            ),
+          ],
+          [
+            "Ein Eigentümer möchte eine Ladestation einbauen lassen.",
+            target("WEG", "20", "Privilegierte bauliche Veränderung verlangen"),
+          ],
+        ]),
+      ],
+      [
+        "Eine Person sieht sich benachteiligt.",
+        ask("In welcher Situation wird Schutz gesucht?", [
+          [
+            "Nach einer abgelehnten Bewerbung wird eine Entschädigung verlangt.",
+            target(
+              "AGG",
+              "15",
+              "Entschädigung wegen Benachteiligung im Arbeitsleben",
+            ),
+          ],
+          [
+            "Ein Beschäftigter möchte sich bei der zuständigen Stelle im Betrieb beschweren.",
+            target("AGG", "13"),
+          ],
+          [
+            "Beim Zugang zu einer Dienstleistung wird eine Benachteiligung geltend gemacht.",
+            target("AGG", "19", "Benachteiligungsverbot im Zivilrechtsverkehr"),
+          ],
+        ]),
+      ],
+      [
         "Ein Zivilverfahren steht an oder eine Kostenrechnung liegt vor.",
         ask("Was möchten Sie anhand der Unterlagen klären?", [
           [

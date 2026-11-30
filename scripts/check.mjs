@@ -169,7 +169,7 @@ for (const registry of [context.KLICK_PFADE, context.STREITFRAGEN]) {
   }
 }
 const scopes = {
-  civil: ["WBVG", "PflegeZG", "FPfZG", "BGB", "HGB", "GmbHG", "AktG", "InsO", "ZPO", "StaRUG", "UWG", "GWB", "GVG", "RVG", "GKG", "FamGKG", "GNotKG", "GvKostG", "JVEG", "ArbGG", "KSchG", "FamFG", "PatKostG", "PatG"],
+  civil: ["WEG", "AGG", "WBVG", "PflegeZG", "FPfZG", "BGB", "HGB", "GmbHG", "AktG", "InsO", "ZPO", "StaRUG", "UWG", "GWB", "GVG", "RVG", "GKG", "FamGKG", "GNotKG", "GvKostG", "JVEG", "ArbGG", "KSchG", "FamFG", "PatKostG", "PatG"],
   criminal: ["StGB", "StPO", "StVollzG", "OWiG"],
   public: ["AufenthG", "AufenthV", "AsylG", "AsylbLG", "FreizügG/EU", "StAG", "AZRG", "BeschV", "IntV", "AsylVfVO", "AnerkennungsVO", "AMMVO", "SGB I", "SGB V", "SGB IX", "SGB X", "SGB XI", "SGB XII", "PflBG", "KWG", "ZAG", "WpIG", "GG", "VwVfG", "VwGO", "FGO", "AO", "SGG", "SGB VI", "BVerfGG", "UVgO"],
   aml: ["GwG"],
@@ -201,6 +201,14 @@ assert.equal(engine.citation("GG", "19"), "Art. 19 GG");
 assert.equal(engine.citation("GG", "20a"), "Art. 20a GG");
 assert.equal(engine.citation("GG", "Präambel"), "Präambel GG");
 assert.equal(engine.citation("VwGO", "80a"), "§ 80a VwGO");
+for (const law of ["WEG", "AGG"]) {
+  const domain = context.GrundlagenWahl.domainFor(law);
+  const entries = context.GrundlagenWahl.list(domain).flatMap(group => group.items);
+  for (const norm of engine.laws[law].norms) {
+    assert.ok(entries.some(item => item.law === law && item.id === norm.id),
+      "Vorschrift in der Direktwahl nicht erreichbar: " + law + " " + norm.id);
+  }
+}
 assert.equal(engine.combine(["unknown", "yes"], true), "yes");
 assert.equal(engine.combine(["unknown", "no"]), "no");
 assert.equal(engine.combine(["disputed", "yes"]), "disputed");

@@ -5,6 +5,11 @@
   const domains = {
     bgb: ["BGB · Ansprüche", "Anspruchsgrundlage"],
     wirtschaft: ["Wirtschaftsrecht", "Anspruchsgrundlage oder Normfrage"],
+    weg: [
+      "Wohnungseigentumsrecht (WEG)",
+      "Anspruchsgrundlage oder Beschlussfrage",
+    ],
+    agg: ["Gleichbehandlungsrecht (AGG)", "Anspruchsgrundlage oder Normfrage"],
     straf: ["Strafrecht", "Grundtatbestand"],
     zivilfragen: ["BGB · Wirksamkeit und Gegenrechte", "Normfrage"],
     verfahren: ["Verfahrens- und Kostenrecht", "Verfahrensfrage"],
@@ -55,10 +60,32 @@
       (M.scope(law) === "public" ? "oeffentlich" : "wirtschaft")
     );
   }
+  function lawMenu(law, curated) {
+    const selected = new Set(
+      curated.flatMap((group) =>
+        group.items.filter((item) => item.law === law).map((item) => item.id),
+      ),
+    );
+    const others = M.laws[law].norms.filter((norm) => !selected.has(norm.id));
+    return [
+      ...curated,
+      {
+        label: "Weitere Vorschriften des " + law,
+        items: others.map((norm) => ({
+          label: norm.title,
+          basis: M.citation(law, norm.id),
+          law,
+          id: norm.id,
+        })),
+      },
+    ];
+  }
   function selectGroups(domain) {
     if (domain === "bgb") return window.GRUNDLAGEN_BGB || [];
     if (domain === "wirtschaft") return window.GRUNDLAGEN_WIRTSCHAFT || [];
     if (domain === "straf") return window.GRUNDLAGEN_STRAF || [];
+    if (domain === "weg") return lawMenu("WEG", window.GRUNDLAGEN_WEG);
+    if (domain === "agg") return lawMenu("AGG", window.GRUNDLAGEN_AGG);
     if (domain === "zivilfragen")
       return [
         fromChoices("Erklärung und Vertrag", [
@@ -124,6 +151,8 @@
   function match(law, id, variant) {
     const main = domainFor(law);
     const candidates = law === "BGB" ? [main, "zivilfragen"] : [main];
+    // A procedure specific to an AGG claim also belongs to the substantive menu.
+    if (law === "ArbGG" && id === "61b") candidates.unshift("agg");
     for (const domain of candidates) {
       for (const group of list(domain)) {
         const item = group.items.find(

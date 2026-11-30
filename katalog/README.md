@@ -2,6 +2,8 @@
 
 Wähle einen Prüfbereich und ein Gesetz. Die Normlinks öffnen die jeweilige Vorschrift in der Klickprüfung.
 
+[Wohnungseigentumsrecht als Fall öffnen](https://klotzkette.github.io/Subsumtionsdarsteller/#weg) · [Gleichbehandlungsrecht als Fall öffnen](https://klotzkette.github.io/Subsumtionsdarsteller/#agg)
+
 [Migrationsrecht als Fall öffnen](https://klotzkette.github.io/Subsumtionsdarsteller/#migration) · [Pflegerecht als Fall öffnen](https://klotzkette.github.io/Subsumtionsdarsteller/#pflege)
 
 ## Zivil- und Wirtschaftsrecht
@@ -16,6 +18,8 @@ Wähle einen Prüfbereich und ein Gesetz. Die Normlinks öffnen die jeweilige Vo
 
 ### Weitere Gesetze
 
+- [WEG · Gesetz über das Wohnungseigentum und das Dauerwohnrecht](gesetz-weg.md)
+- [AGG · Allgemeines Gleichbehandlungsgesetz](gesetz-agg.md)
 - [HGB · Handelsgesetzbuch](gesetz-hgb.md)
 - [GmbHG · Gesetz betreffend die Gesellschaften mit beschränkter Haftung](gesetz-gmbhg.md)
 - [AktG · Aktiengesetz](gesetz-aktg.md)

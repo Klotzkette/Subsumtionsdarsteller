@@ -3,6 +3,21 @@
 (() => {
   function isClaim(schema, law, id) {
     if (!schema || schema.statutory || schema.isWorksheet) return false;
+    if (law === "WEG" || law === "AGG") {
+      const groups =
+        law === "WEG" ? window.GRUNDLAGEN_WEG : window.GRUNDLAGEN_AGG;
+      return (
+        groups?.some((group) =>
+          group.items.some(
+            (item) =>
+              item.law === law &&
+              item.id === id &&
+              item.path === schema.title &&
+              item.claim === true,
+          ),
+        ) || false
+      );
+    }
     const catalog =
       law === "BGB" ? window.GRUNDLAGEN_BGB : window.GRUNDLAGEN_WIRTSCHAFT;
     if (
