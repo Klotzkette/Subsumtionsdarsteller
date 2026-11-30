@@ -1220,7 +1220,9 @@
         ],
         [
           "Jemand wurde mit einer Straftat bedroht",
-          Z("StGB", "241", "", "Sie wollen die Strafbarkeit wegen Bedrohung prüfen."),
+          Z("StGB", "241", "", "Sie wollen die Strafbarkeit wegen Bedrohung prüfen.", {
+            auch: [also("Drohung mit einem Verbrechen, etwa einer Tötung", "StGB", "241", "§ 241 Abs. 2")],
+          }),
         ],
         [
           "Jemand wurde beleidigt",
@@ -1303,7 +1305,7 @@
           text: "Die zweijährige Verjährungsfrist beginnt mit der Ablieferung und endet rechnerisch mit Ablauf des {ende}.",
           norm: "§ 438 Abs. 1 Nr. 3, Abs. 2, §§ 187 Abs. 1, 188 Abs. 2 BGB",
           vorbehalt:
-            "Nicht berücksichtigt sind Hemmung und Neubeginn (§§ 203 ff., 212 BGB), die Fünfjahresfrist bei Bauwerken und Baustoffen (§ 438 Abs. 1 Nr. 2 BGB), arglistiges Verschweigen (§ 438 Abs. 3 BGB), eine vereinbarte Verkürzung und § 193 BGB.",
+            "Nicht berücksichtigt sind Hemmung und Neubeginn (§§ 203 ff., 212 BGB), die Fünfjahresfrist bei Bauwerken und Baustoffen (§ 438 Abs. 1 Nr. 2 BGB), arglistiges Verschweigen (§ 438 Abs. 3 BGB) und eine vereinbarte Verkürzung.",
         },
         {
           wenn: "verbraucher",
