@@ -169,9 +169,9 @@ for (const registry of [context.KLICK_PFADE, context.STREITFRAGEN]) {
   }
 }
 const scopes = {
-  civil: ["BGB", "HGB", "GmbHG", "AktG", "InsO", "ZPO", "StaRUG", "UWG", "GWB", "GVG", "RVG", "GKG", "FamGKG", "GNotKG", "GvKostG", "JVEG"],
-  criminal: ["StGB", "StPO"],
-  public: ["KWG", "ZAG", "WpIG", "GG", "VwVfG", "VwGO"],
+  civil: ["BGB", "HGB", "GmbHG", "AktG", "InsO", "ZPO", "StaRUG", "UWG", "GWB", "GVG", "RVG", "GKG", "FamGKG", "GNotKG", "GvKostG", "JVEG", "ArbGG", "KSchG", "FamFG", "PatKostG", "PatG"],
+  criminal: ["StGB", "StPO", "StVollzG", "OWiG"],
+  public: ["KWG", "ZAG", "WpIG", "GG", "VwVfG", "VwGO", "FGO", "AO", "SGG", "SGB VI", "BVerfGG", "UVgO"],
   aml: ["GwG"],
 };
 assert.deepEqual(Object.keys(engine.areas).sort(), Object.keys(scopes).sort());

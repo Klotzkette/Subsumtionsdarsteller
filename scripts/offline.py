@@ -24,6 +24,11 @@ fee_page = bundle("kosten.html").replace("</body>", r"""
 <script>
 document.addEventListener("click", event => {
   const href = event.target.closest("a")?.getAttribute("href");
+  if (href && /^#(?:gericht(?:-[a-z]+)?|prozesskosten)$/.test(href)) {
+    event.preventDefault();
+    parent.location.hash = href === "#prozesskosten" ? "#kosten" : "#kosten/" + href.slice(1);
+    return;
+  }
   if (href && /^([.]\/)?index[.]html(#.*)?$/.test(href)) {
     event.preventDefault();
     parent.location.hash = href.includes("#") ? href.slice(href.indexOf("#")) : "#start";
@@ -32,9 +37,9 @@ document.addEventListener("click", event => {
 </script></body>""")
 # Keep the calculator's document, styles, form and event handlers isolated.
 embedded = json.dumps(fee_page, ensure_ascii=False).replace("<", "\\u003c")
-switcher = """
+switcher = r"""
 <style>
-body.show-costs > :is(header,.click-layout) { display: none; }
+body.show-costs > :is(header,.click-layout,#semantic-home) { display: none; }
 #offline-costs { border: 0; width: 100%; height: 100vh; height: 100dvh; display: block; }
 #offline-costs[hidden] { display: none; }
 </style>
@@ -42,19 +47,29 @@ body.show-costs > :is(header,.click-layout) { display: none; }
 <script>
 const feeFrame = document.getElementById("offline-costs");
 function displayFeePage() {
-  const show = location.hash === "#kosten";
+  const page = location.hash.match(/^#kosten(?:\/(gericht(?:-[a-z]+)?))?$/);
+  const show = Boolean(page);
   document.body.classList.toggle("show-costs", show);
   feeFrame.hidden = !show;
   if (show) {
-    if (!feeFrame.hasAttribute("srcdoc")) feeFrame.srcdoc = EMBEDDED_HTML;
-    document.title = "Prozesskostenrechner · Subsumtionsdarsteller";
+    const view = page[1] || "prozesskosten";
+    const update = () => feeFrame.contentWindow.dispatchEvent(new CustomEvent("offline-kostenansicht", {detail:view}));
+    if (!feeFrame.hasAttribute("srcdoc")) {
+      feeFrame.addEventListener("load", () => {
+        if (document.body.classList.contains("show-costs")) displayFeePage();
+      }, {once:true});
+      feeFrame.srcdoc = EMBEDDED_HTML;
+    } else update();
+    document.title = (page[1] ? "Gerichtskostenrechner" : "Prozesskostenrechner") + " · Subsumtionsdarsteller";
     feeFrame.focus();
   }
 }
 document.addEventListener("click", event => {
-  if (event.target.closest('a[href="kosten.html"]')) {
+  const link = event.target.closest("a")?.getAttribute("href");
+  const cost = link?.match(/^kosten[.]html(?:#(gericht(?:-[a-z]+)?))?$/);
+  if (cost) {
     event.preventDefault();
-    location.hash = "#kosten";
+    location.hash = "#kosten" + (cost[1] ? "/" + cost[1] : "");
   }
 });
 window.addEventListener("hashchange", displayFeePage);

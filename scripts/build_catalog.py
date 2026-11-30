@@ -70,9 +70,11 @@ def law_registers(bgb_registers):
     laws = json.loads(source.split("window.GESETZE = ", 1)[1].removesuffix(";\n"))
     scopes = {
         "Zivil- und Wirtschaftsrecht": ("HGB", "GmbHG", "AktG", "InsO", "StaRUG", "ZPO", "UWG", "GWB",
-                                       "RVG", "GVG", "GKG", "FamGKG", "GNotKG", "JVEG", "GvKostG"),
-        "Strafrecht und Strafprozess": ("StGB", "StPO"),
-        "Öffentliches Recht und Finanzaufsicht": ("GG", "VwVfG", "VwGO", "KWG", "ZAG", "WpIG"),
+                                       "RVG", "GVG", "GKG", "FamGKG", "GNotKG", "JVEG", "GvKostG", "ArbGG", "FamFG", "KSchG",
+                                       "PatG", "PatKostG"),
+        "Strafrecht und Strafprozess": ("StGB", "StPO", "OWiG", "StVollzG"),
+        "Öffentliches Recht und Finanzaufsicht": ("GG", "VwVfG", "VwGO", "KWG", "ZAG", "WpIG",
+                                                 "FGO", "SGG", "BVerfGG", "UVgO", "AO", "SGB VI"),
         "Geldwäscheprävention": ("GwG",),
     }
     if sorted(key for keys in scopes.values() for key in keys) != sorted(laws):
@@ -86,14 +88,14 @@ def law_registers(bgb_registers):
                              "### Weitere Gesetze", ""])
         for key in keys:
             law = laws[key]
-            page = f"gesetz-{key.lower()}.md"
+            page = f"gesetz-{key.lower().replace(' ', '-')}.md"
             contents.append(f"- [{key} · {law['title']}]({page})")
             rows = [f"# {key} · {law['title']}", "", f"[Zum Normkatalog](README.md) · {scope}", "",
                     "Ein Klick auf eine Vorschrift öffnet die zugehörige Prüfung.", ""]
             if any(n["title"] == "Ohne amtliche Überschrift" for n in law["norms"]):
                 rows.extend(["Bei Vorschriften ohne amtliche Überschrift steht der Anfang des "
                              "Normtexts in Anführungszeichen.", ""])
-            rows.extend([f"{law['stand']}. [Amtlicher Datenbestand]({law['source']})", ""])
+            rows.extend([f"{law['stand'].rstrip('.')}. [Amtlicher Datenbestand]({law['source']})", ""])
             for chapter, entries in groupby(law["norms"], key=lambda n: n["path"]):
                 rows.extend(["## " + flatten(chapter), ""])
                 for norm in entries:
@@ -106,7 +108,7 @@ def law_registers(bgb_registers):
                             excerpt = excerpt[:86].rsplit(" ", 1)[0] + " …"
                         title = f"„{excerpt}“"
                     title = re.sub(r"([\\*\[\]_`])", r"\\\1", title)
-                    jump = f"{APP}#{key}:{quote(number, safe='')}"
+                    jump = f"{APP}#{quote(key, safe='')}:{quote(number, safe='')}"
                     rows.append(f"- [{prefix}{number} · {title}]({jump}) · [Normtext]({norm['url']})")
                 rows.append("")
             rows.append("[Zum Normkatalog](README.md)")

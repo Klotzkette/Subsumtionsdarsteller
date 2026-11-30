@@ -15,6 +15,11 @@
   <nav aria-label="Seitennavigation"><a href="index.html">Zur Fallprüfung</a></nav>
 </header>
 <main class="cost-main">
+  <nav class="cost-modes" aria-label="Kostenrechner auswählen">
+    <a id="mode-process" href="#prozesskosten">Zivilprozess mit Anwaltskosten</a>
+    <a id="mode-court" href="#gericht">Nur Gerichtsgebühren</a>
+  </nav>
+  <div id="process-panel">
   <header class="cost-intro">
     <div class="eyebrow">Zivilverfahren</div>
     <p id="print-client" class="print-only" hidden></p>
@@ -78,10 +83,23 @@
     <div id="model-notes"></div>
     <ul id="source-links"></ul>
   </details>
+  </div>
+  <section id="court-panel" hidden aria-labelledby="court-title">
+    <header class="cost-intro">
+      <div class="eyebrow">Verfahren und Rechtszug</div>
+      <h1 id="court-title">Gerichtskostenrechner</h1>
+      <p>Wählen Sie die Gerichtsbarkeit und den Verfahrensverlauf. Die Berechnung weist die Gerichtsgebühr mit ihrer gesetzlichen Grundlage aus. Gerichtsauslagen werden gesondert festgesetzt.</p>
+    </header>
+    <div id="court-widget"></div>
+  </section>
 </main>
 <script src="data/kostentarife.js"></script>
 <script src="kosten-modell.js"></script>
 <script src="kostenerfolg.js"></script>
 <script src="kosten.js"></script>
+<script src="data/gerichtskosten-fach.js"></script>
+<script src="data/gerichtskosten-ordentlich.js"></script>
+<script src="data/gerichtskosten-patent.js"></script>
+<script src="gerichtskosten.js"></script>
 </body>
 </html>

@@ -58,12 +58,34 @@
   };
   function scope(law) {
     if (law === "GwG") return "aml";
-    if (["GG", "VwVfG", "VwGO", "KWG", "ZAG", "WpIG"].includes(law))
+    if (
+      [
+        "GG",
+        "VwVfG",
+        "VwGO",
+        "KWG",
+        "ZAG",
+        "WpIG",
+        "FGO",
+        "SGG",
+        "BVerfGG",
+        "UVgO",
+        "AO",
+        "SGB VI",
+      ].includes(law)
+    )
       return "public";
-    if (["StGB", "StPO"].includes(law)) return "criminal";
+    if (["StGB", "StPO", "OWiG", "StVollzG"].includes(law)) return "criminal";
     return "civil";
   }
   const cache = new Map();
+  function statutoryFirst(law, id) {
+    // Preserve the numeric targets already present in published case URLs.
+    return (
+      (law === "StGB" && id === "261") ||
+      (law === "GWB" && ["106", "160", "171"].includes(id))
+    );
+  }
   function paths(law, id) {
     const key = law + ":" + id;
     if (cache.has(key)) return cache.get(key);
@@ -100,17 +122,15 @@
             "Ist die konkret geprüfte Regelung trotz der amtlichen Einschränkung auf diesen Fall anwendbar? " +
             n.note,
         });
-    // Published numeric links for § 261 StGB originally pointed to statutory passages.
-    const existing =
-      law === "StGB" && id === "261"
-        ? [...statutory, ...authored]
-        : [...authored, ...statutory];
+    const existing = statutoryFirst(law, id)
+      ? [...statutory, ...authored]
+      : [...authored, ...statutory];
     const result = [...existing, ...(window.STREITFRAGEN[law]?.[id] || [])];
     cache.set(key, result);
     return result;
   }
   function defaultIndex(law, id) {
-    if (law === "StGB" && id === "261")
+    if (statutoryFirst(law, id))
       return Math.max(
         0,
         paths(law, id).findIndex((v) => !v.statutory),
@@ -397,6 +417,46 @@
       ],
     ],
   };
+  goals.civil.push([
+    "Arbeits- und Familiensachen",
+    [
+      ["Rechtsweg zum Arbeitsgericht", "ArbGG", "2"],
+      ["Arbeitsgerichtliches Urteilsverfahren", "ArbGG", "46"],
+      ["Soziale Rechtfertigung einer Kündigung", "KSchG", "1"],
+      ["Verfahrenseinleitender Antrag", "FamFG", "23"],
+      ["Erbscheinsantrag", "FamFG", "352"],
+    ],
+  ]);
+  goals.public.push(
+    [
+      "Steuer-, Sozial- und Verfassungsrecht",
+      [
+        ["Steuererstattung", "AO", "37"],
+        ["Klage vor dem Finanzgericht", "FGO", "40"],
+        ["Aussetzung der Vollziehung", "FGO", "69"],
+        ["Erwerbsminderungsrente", "SGB VI", "43"],
+        ["Klage vor dem Sozialgericht", "SGG", "54"],
+        ["Sozialgerichtlicher Eilrechtsschutz", "SGG", "86b"],
+        ["Verfassungsbeschwerde", "BVerfGG", "90"],
+        ["Gebühren des Bundesverfassungsgerichts", "BVerfGG", "34"],
+      ],
+    ],
+    [
+      "Unterschwellenvergabe",
+      [
+        ["Anwendungsbereich", "UVgO", "1"],
+        ["Verfahrensart", "UVgO", "8"],
+      ],
+    ],
+  );
+  goals.criminal.push([
+    "Bußgeld und Strafvollzug",
+    [
+      ["Einspruch gegen den Bußgeldbescheid", "OWiG", "67"],
+      ["Hauptverhandlung", "OWiG", "71"],
+      ["Gerichtliche Entscheidung im Vollzug", "StVollzG", "109"],
+    ],
+  ]);
   window.KlickModell = {
     laws,
     lookup,

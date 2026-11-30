@@ -82,16 +82,216 @@
     public: ["KWG", "32"],
     aml: ["GwG", "10"],
   };
+  let semanticHome, courtWidget;
+  function neutralStart() {
+    return !location.hash || location.hash === "#start";
+  }
+  function feeRecord(key = slot()) {
+    return ((data.caseModules ||= {})[key] ||= {
+      court: null,
+      answers: {},
+      links: [],
+    });
+  }
+  const modeOptions = [
+    ["law", "Rechtsprüfung"],
+    ["costs", "Gerichtskosten"],
+    ["both", "Beides"],
+  ];
+  function viewOptions() {
+    const query = location.hash.split("?")[1];
+    return query ? Object.fromEntries(new URLSearchParams(query)) : {};
+  }
+  function viewSuffix(mode, court) {
+    return mode === "law"
+      ? ""
+      : "?sicht=" +
+          mode +
+          (court != null ? "&gericht=" + encodeURIComponent(court) : "");
+  }
+  const defaultCourt = {
+    ArbGG: "arb",
+    KSchG: "arb",
+    FGO: "fg",
+    AO: "fg",
+    SGG: "sg",
+    "SGB VI": "sg",
+    BVerfGG: "bverfg",
+    VwGO: "vg",
+    VwVfG: "vg",
+    KWG: "vg",
+    ZAG: "vg",
+    WpIG: "vg",
+    FamFG: "familie",
+    FamGKG: "familie",
+    OWiG: "owi",
+    StGB: "straf",
+    StPO: "straf",
+    UVgO: "vergabe",
+    StVollzG: "vollzug",
+    PatKostG: "patent",
+    PatG: "patent",
+    ZPO: "zivil",
+  };
+  function suggestedCourt() {
+    if (current.law === "GWB")
+      return Number.parseInt(current.id, 10) >= 97 &&
+        Number.parseInt(current.id, 10) <= 184
+        ? "vergabe"
+        : "";
+    if (current.law === "BGB") {
+      if (["611a", "623"].includes(current.id)) return "arb";
+      return Number.parseInt(current.id, 10) < 1297 ? "zivil" : "";
+    }
+    return defaultCourt[current.law] || "";
+  }
+  function renderHome() {
+    if (!window.SemantikStart) return false;
+    const active = neutralStart();
+    $("case-workspace").hidden = active;
+    $("semantic-home").hidden = !active;
+    document.body.classList.toggle("at-home", active);
+    if (!active) return false;
+    route = [];
+    scope = "";
+    document.title = "Fall beginnen · Subsumtionsdarsteller";
+    for (const area of Object.keys(M.areas)) {
+      $(area).setAttribute("aria-current", "false");
+      $(area).href = "#start-" + area;
+    }
+    const openSelection = ({
+      law,
+      id,
+      variant,
+      procedure,
+      mode,
+      companions = [],
+      topic,
+      topicLabel,
+      feeNote,
+    }) => {
+      const target = frame(law, id, variant);
+      const area = M.scope(law);
+      const record = feeRecord(area + "-" + (data.activeCases?.[area] || 1));
+      record.links = [
+        { law, id, variant: target.v, label: models(law, id)[target.v].title },
+        ...companions,
+      ];
+      record.topic = topic;
+      record.topicLabel = topicLabel || "";
+      record.feeNote = feeNote || "";
+      record.court = procedure || null;
+      record.open = mode === "both";
+      store();
+      location.hash = address([target]) + viewSuffix(mode, record.court);
+    };
+    const manual = (area) => {
+      const [law, id] = startingCases[area];
+      go([frame(law, id)]);
+      requestAnimationFrame(() => {
+        $("library-picker").open = true;
+        $("law").focus();
+      });
+    };
+    semanticHome = window.SemantikStart.mount($("semantic-home"), {
+      onOpen: openSelection,
+      onGuide: (area) => {
+        location.hash = "#start-" + area;
+      },
+      onManual: manual,
+    });
+    semanticHome?.reset?.();
+    return true;
+  }
+  function updateCaseModules() {
+    if (!window.GerichtskostenUI) return;
+    const settings = feeRecord();
+    const options = viewOptions();
+    $("case-topic").textContent = settings.topicLabel || "";
+    $("case-topic").hidden = !settings.topicLabel;
+    $("case-court-note").textContent = settings.feeNote || "";
+    $("case-court-note").hidden = !settings.feeNote;
+    const mode = modeOptions.some(([m]) => m === options.sicht)
+      ? options.sicht
+      : settings.open
+        ? "both"
+        : "law";
+    const visible = mode !== "law";
+    $("case-workspace").classList.toggle("only-court", mode === "costs");
+    $("case-court").hidden = !visible;
+    for (const button of document.querySelectorAll("[data-case-view]")) {
+      button.setAttribute(
+        "aria-pressed",
+        String(button.dataset.caseView === mode),
+      );
+    }
+    const related = (settings.links || []).filter(
+      (item) =>
+        M.lookup(item.law, item.id) &&
+        models(item.law, item.id)[item.variant] &&
+        !(
+          item.law === current.law &&
+          item.id === current.id &&
+          item.variant === current.v
+        ),
+    );
+    const menu = $("case-related");
+    menu.innerHTML = related.length
+      ? '<label for="related-rule">Weitere Rechtsfrage im selben Fall</label><select id="related-rule">' +
+        option("", "Prüfung auswählen") +
+        related
+          .map((r, i) => option(i, r.label + " · " + M.citation(r.law, r.id)))
+          .join("") +
+        "</select>"
+      : "";
+    if (related.length)
+      $("related-rule").onchange = (event) => {
+        if (event.target.value === "") return;
+        const item = related[Number(event.target.value)];
+        const next = frame(item.law, item.id, item.variant);
+        const path = M.scope(next.law) === scope ? [next] : [route[0], next];
+        location.hash =
+          address(path) + viewSuffix(visible ? "both" : "law", settings.court);
+      };
+    if (!visible) {
+      courtWidget?.destroy();
+      courtWidget = null;
+      return;
+    }
+    const court = options.gericht ?? settings.court ?? suggestedCourt();
+    courtWidget = window.GerichtskostenUI.mount($("case-court-fields"), {
+      court,
+      answers: settings.answers[court] || {},
+      onCourtChange(newCourt) {
+        settings.court = newCourt;
+        settings.open = mode === "both";
+        history.replaceState(
+          null,
+          "",
+          address(route) + viewSuffix(mode, newCourt),
+        );
+        courtWidget.set({
+          court: newCourt,
+          answers: settings.answers[newCourt] || {},
+        });
+        store();
+      },
+      onChange(answers) {
+        settings.court = answers.court;
+        settings.answers[answers.court] = answers;
+        store();
+      },
+    });
+  }
   function guideEntry() {
     const hash = location.hash.slice(1);
-    if (!hash || hash === "start") return "civil";
     const area = hash.startsWith("start-") && hash.slice(6);
     return Object.hasOwn(startingCases, area) ? area : null;
   }
   function parse() {
     const opening = guideEntry();
     if (opening) return [frame(...startingCases[opening])];
-    const raw = location.hash.slice(1);
+    const raw = location.hash.slice(1).split("?")[0];
     if (/^\d+[a-z]*~/.test(raw) && !document.documentElement.dataset.offline) {
       location.replace("detail.html#" + raw);
       return null;
@@ -248,8 +448,12 @@
     });
   }
   function load() {
-    if (document.documentElement.dataset.offline && location.hash === "#kosten")
+    if (
+      document.documentElement.dataset.offline &&
+      /^#kosten(?:\/|$)/.test(location.hash)
+    )
       return;
+    if (renderHome()) return;
     const previous = route;
     const next = parse();
     if (next === null) return;
@@ -281,6 +485,7 @@
     sources();
     caseList();
     initGuide();
+    updateCaseModules();
     window.Gebuehrentabellen?.show($("fee-register"), current.law, norm);
     if (
       previous.length > route.length &&
@@ -716,6 +921,9 @@
         "GNotKG",
         "JVEG",
         "GvKostG",
+        "ArbGG",
+        "FamFG",
+        "PatKostG",
       ].includes(current.law)
     )
       return false;
@@ -1062,7 +1270,16 @@
     }
     const el = e.target.closest("button");
     if (!el) return;
-    if (el.dataset.view) {
+    if (el.dataset.caseView) {
+      const settings = feeRecord();
+      const mode = el.dataset.caseView;
+      settings.open = mode === "both";
+      const court = settings.court ?? suggestedCourt();
+      store();
+      history.replaceState(null, "", address(route) + viewSuffix(mode, court));
+      updateCaseModules();
+      if (mode !== "law") $("case-court").scrollIntoView({ block: "nearest" });
+    } else if (el.dataset.view) {
       data.view = el.dataset.view;
       store();
       renderChecks();

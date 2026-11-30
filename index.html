@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="klick.css" />
     <link rel="stylesheet" href="starthelfer.css" />
+    <link rel="stylesheet" href="semantikstart.css" />
   </head>
   <body class="click-app">
     <header class="masthead">
@@ -22,6 +23,7 @@
         <a id="aml" href="#GwG:10">Geldwäscheprävention</a>
       </nav>
     </header>
+    <main id="semantic-home" tabindex="-1" hidden></main>
     <div class="click-layout" id="case-workspace">
       <aside class="click-picker" aria-label="Auswahl">
         <div class="eyebrow">Fallauswahl</div>
@@ -58,8 +60,27 @@
             <summary>Geführten Einstieg öffnen</summary>
             <div id="fact-start"></div>
           </details>
+          <a class="to-home" href="#start">Zur gemeinsamen Fallauswahl</a>
           <a id="cost-entry" href="kosten.html">Prozesskosten berechnen</a>
         </div>
+        <section
+          class="case-modules"
+          id="case-modules"
+          aria-label="Prüfungen in diesem Fall"
+        >
+          <p id="case-topic" hidden></p>
+          <div class="case-modes" aria-label="Fallansicht">
+            <button type="button" data-case-view="law">Rechtsprüfung</button>
+            <button type="button" data-case-view="costs">Gerichtskosten</button>
+            <button type="button" data-case-view="both">Beides</button>
+          </div>
+          <div id="case-related"></div>
+        </section>
+        <section id="case-court" aria-labelledby="case-court-heading" hidden>
+          <h2 id="case-court-heading">Gerichtskosten im Fall</h2>
+          <p id="case-court-note" hidden></p>
+          <div id="case-court-fields"></div>
+        </section>
         <div id="subject"></div>
         <div id="fee-register"></div>
         <div id="checks"></div>
@@ -91,11 +112,19 @@
     <script src="data/verwaltungsrecht.js"></script>
     <script src="data/geldwaesche.js"></script>
     <script src="data/wettbewerb.js"></script>
+    <script src="data/rechtswege.js"></script>
     <script src="data/kostenrecht.js"></script>
     <script src="data/streitfragen.js"></script>
     <script src="klick-modell.js"></script>
     <script src="starthelfer.js"></script>
     <script src="gebuehrentabellen.js"></script>
+    <script src="semantikstart.js"></script>
+    <script src="data/kostentarife.js"></script>
+    <script src="kosten-modell.js"></script>
+    <script src="data/gerichtskosten-fach.js"></script>
+    <script src="data/gerichtskosten-ordentlich.js"></script>
+    <script src="data/gerichtskosten-patent.js"></script>
+    <script src="gerichtskosten.js"></script>
     <script src="klick.js"></script>
   </body>
 </html>

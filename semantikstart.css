@@ -1,0 +1,98 @@
+.semantikstart {
+  max-width: 54rem;
+  margin: 0 auto;
+}
+.semantikstart .semantik-title {
+  margin: 0 0 1.2rem;
+  color: var(--ink);
+  font: 500 clamp(1.7rem, 3.5vw, 2.75rem) / 1.12 var(--serif);
+  letter-spacing: -0.025em;
+}
+.semantik-context {
+  margin: 0 0 0.55rem;
+  color: var(--muted);
+  font: 600 0.86rem/1.4 var(--sans);
+}
+.semantik-note {
+  max-width: 61ch;
+  margin: 0 0 1rem;
+}
+.semantik-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 0.65rem;
+}
+.semantikstart button {
+  font-family: var(--sans);
+}
+.semantik-choice,
+.semantik-open {
+  min-height: 3rem;
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 1px solid #a7b8ab;
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--pine);
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.36;
+  text-align: left;
+}
+.semantik-choice:hover {
+  border-color: var(--pine);
+  background: var(--pine-light);
+}
+.semantik-targets {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  align-self: start;
+}
+.semantik-targets .semantik-subhead {
+  font: 600 0.92rem/1.4 var(--sans);
+  margin: 0.1rem 0 0.35rem;
+  letter-spacing: 0;
+}
+.semantik-areas {
+  margin-top: 1.25rem;
+}
+.semantik-areas summary,
+.semantik-back {
+  color: var(--pine);
+  font: 600 0.89rem/1.45 var(--sans);
+}
+.semantik-link {
+  display: block;
+  width: fit-content;
+  padding: 0.38rem 0;
+}
+.semantik-back {
+  margin-top: 0.9rem;
+  min-height: 2.6rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  padding: 0.4rem 0;
+}
+.semantik-field {
+  display: grid;
+  gap: 0.35rem;
+  color: var(--muted);
+  font-weight: 600;
+  min-width: 0;
+}
+.semantik-field select {
+  width: 100%;
+  font-size: 0.95rem;
+  min-height: 2.7rem;
+}
+.semantik-open {
+  width: fit-content;
+  align-self: end;
+  color: #fff;
+  background: var(--pine);
+}
+.semantikstart :focus-visible {
+  outline: 3px solid #976322;
+  outline-offset: 3px;
+}

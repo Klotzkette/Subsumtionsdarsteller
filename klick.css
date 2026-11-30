@@ -458,3 +458,19 @@ p.decision-note, .decision-note p { font-size: 12px; }
 .fee-table-scroll caption { text-align: left; font-weight: 600; padding-block: .5rem; }
 .fee-table-scroll :is(th,td) { vertical-align: top; border: 1px solid var(--line); padding: .45rem; white-space: pre-line; }
 .fee-table-scroll [aria-current=true] { background: #e1eddd; color: #173d33; }
+
+#semantic-home[hidden], #case-workspace[hidden], #case-court[hidden] { display: none; }
+#semantic-home { max-width: 53rem; padding: clamp(1rem,5vw,3rem); margin: 0 auto; }
+.at-home .scope-switch { display: none; }
+.case-modules { padding-block: .7rem 1rem; margin-bottom: 1rem; border-bottom: 1px solid var(--line); }
+.case-modes { display: flex; flex-wrap: wrap; gap: .35rem; }
+.case-modes button { border: 1px solid var(--line); border-radius: .3rem; background: var(--card); color: var(--pine); padding: .48rem .8rem; cursor: pointer; }
+.case-modes button[aria-pressed=true] { background: var(--pine); color: white; }
+#case-related select { width: 100%; }
+#case-workspace.only-court :is(#subject,#checks,#counter,#fee-register,.click-status) { display: none; }
+.click-layout.only-court .click-tree { grid-column: 2 / -1; }
+#case-court { margin-block: 1.1rem; }
+@media (max-width: 710px) { .click-layout.only-court .click-tree { grid-column: auto; } }
+#case-topic { font: 500 clamp(1.05rem,2vw,1.35rem)/1.4 var(--serif); margin: 0 0 .7rem; }
+#case-court-note { padding-inline-start: .8rem; border-inline-start: 2px solid var(--pine); }
+.only-court .click-picker > :not(.party-fields):not(#case-list) { display: none; }

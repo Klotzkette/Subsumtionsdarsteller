@@ -9,9 +9,9 @@
   },
   "eingabe": "Verwende den bereitgestellten Projektordner oder entpacke Subsumtionsdarsteller.zip. Lege die vollständige statische Anwendung mit index.html, kosten.html, detail.html, ihren lokalen Skripten und Stylesheets, den Datenverzeichnissen, katalog, scripts, README.md und .nojekyll direkt im Repository-Stamm ab. Falls das Projekt fehlt, bitte um die ZIP-Datei.",
   "pruefbereiche": {
-    "Zivil- und Wirtschaftsrecht": ["BGB", "HGB", "GmbHG", "AktG", "InsO", "StaRUG", "ZPO", "UWG", "GWB", "GVG", "RVG", "GKG", "FamGKG", "GNotKG", "JVEG", "GvKostG"],
-    "Strafrecht und Strafprozess": ["StGB", "StPO"],
-    "Öffentliches Recht und Finanzaufsicht": ["GG", "VwVfG", "VwGO", "KWG", "ZAG", "WpIG"],
+    "Zivil- und Wirtschaftsrecht": ["BGB", "HGB", "GmbHG", "AktG", "InsO", "StaRUG", "ZPO", "UWG", "GWB", "GVG", "RVG", "GKG", "FamGKG", "GNotKG", "JVEG", "GvKostG", "ArbGG", "KSchG", "FamFG", "PatKostG", "PatG"],
+    "Strafrecht und Strafprozess": ["StGB", "StPO", "OWiG", "StVollzG"],
+    "Öffentliches Recht und Finanzaufsicht": ["GG", "VwVfG", "VwGO", "KWG", "ZAG", "WpIG", "AO", "FGO", "SGG", "SGB VI", "BVerfGG", "UVgO"],
     "Geldwäscheprävention": ["GwG"]
   },
   "schritte": [
@@ -22,6 +22,8 @@
     "Gib die bestätigte Repository-URL, die öffentliche Pages-URL, den Commit und die tatsächlich geprüften Funktionen zurück. Wenn eine Berechtigung fehlt, benenne die fehlgeschlagene Aktion und den kleinsten nötigen Freigabeschritt."
   ],
   "funktionspruefungen": [
+    "Öffne den gemeinsamen Einstieg ohne Vorwahl. Prüfe beispielsweise einen Fall zur Erwerbsminderungsrente, schalte die Sozialgerichtsgebühren hinzu und wieder aus. Kontrolliere die getrennten Ergebnisse, ihre Speicherung und einen leeren neuen Fall.",
+    "Öffne die eigenständigen Gerichtskosten für alle eingebundenen Rechtswege. Prüfe offene Angaben, Wertgebühr, Festgebühr, Gebührenfreiheit und einen Sonderfall zur Einzelprüfung.",
     "Prüfe den Einstieg nach Sachverhalt, den direkten Einstieg nach Norm, offene Sachverhaltsangaben und die ausdrückliche Bestätigung eines Normalfalls.",
     "Springe im Vergütungsverzeichnis zu Nr. 3100 und öffne den Kostenrechner. Prüfe beim Gebührenstand Juni 2025 mit 5.000 Euro Streitwert, zwei Anwälten, Termin und streitigem Urteil in erster Instanz den Betrag 2.668,38 Euro sowie die Kostendeckung von rund 34,80 Prozent.",
     "Öffne alle vier Prüfbereiche. Rufe beispielhaft § 8 UWG, § 33a GWB, § 263 StGB, § 152 StPO, § 32 KWG, § 10 ZAG, § 15 WpIG, § 80 VwGO, Art. 12 GG und § 10 GwG auf. Prüfe Obersatz, Normtext, Quellenstand und Navigation.",

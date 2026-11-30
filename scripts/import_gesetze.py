@@ -5,7 +5,9 @@ Run python3 scripts/import_gesetze.py to download the current sources.
 For offline builds, --sources expects gesetz-hgb.zip, gesetz-hgb.html, etc.
 """
 import argparse
+import base64
 import hashlib
+import html.entities
 import json
 import re
 import subprocess
@@ -14,7 +16,7 @@ import xml.etree.ElementTree as ET
 from datetime import datetime
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urljoin
+from urllib.parse import quote, urljoin
 from urllib.request import Request, urlopen
 from zipfile import ZipFile
 
@@ -27,9 +29,25 @@ LAWS = {
 }
 LAWS.update({"KWG": "kredwg", "ZAG": "zag_2018", "GwG": "gwg_2017", "UWG": "uwg_2004"})
 COST_LAWS = {"RVG": "rvg", "GVG": "gvg", "GKG": "gkg_2004", "FamGKG": "famgkg",
-             "GNotKG": "gnotkg", "JVEG": "jveg", "GvKostG": "gvkostg"}
+             "GNotKG": "gnotkg", "JVEG": "jveg", "GvKostG": "gvkostg", "PatKostG": "patkostg", "PatG": "patg"}
 LAWS.update(COST_LAWS)
+PROCEDURE_LAWS = {key: key.lower() for key in ("ArbGG", "FGO", "SGG", "BVerfGG", "StVollzG", "FamFG")}
+PROCEDURE_LAWS["OWiG"] = "owig_1968"
+PROCEDURE_LAWS.update({"AO": "ao_1977", "SGB VI": "sgb_6", "KSchG": "kschg"})
+LAWS.update(PROCEDURE_LAWS)
+# § 255e SGB VI. The four formula images have no alternative text in the XML.
+# Matching by content ensures an amendment cannot silently retain the old formula.
+FORMULAS = {
+    "f23cfbb2d1e5ada8634e52394b87263bd1dd0dfe1018232efbfc8f1995c6ce8f":
+        "ARₜ⁴⁸ = (0,48 × vDEₜ) / (NQₜ^{SR} × 45 × 12)",
+    "c662c006f8afe3647d23ee3f715fab151237e6b182e1660c1747d17a7ffe753a": "ARₜ⁴⁸",
+    "c587c8f0985ee2a402f001962780f0cbbb8128a12d321440ff2922f09554fe15": "vDEₜ",
+    "210a12efb6e405139988795798b9bc9ef0ab501a388a81af835fd7599eec6ab6": "NQₜ^{SR}",
+}
 BASE = "https://www.gesetze-im-internet.de/"
+UVGO_SOURCE = "https://www.verwaltungsvorschriften-im-internet.de/bsvwvbund_02022017_IB6261902.htm"
+UVGO_FEDERAL = ("https://www.bundesanzeiger.de/pub/publication/B6gZFxRfXU5eOardtHx/content/"
+                "B6gZFxRfXU5eOardtHx/BAnz%20AT%2018.06.2026%20B3.pdf")
 # These sections are displayed with their former wording in the consolidated text.
 VOID = {("StGB", "217"): "BVerfGE v. 26.2.2020 I 525"}
 PROVISION = re.compile(r"(§|Art)\s+(\d+[a-z]*)")
@@ -58,6 +76,9 @@ def render(element, footnotes, archive, tables=None):
         index = len(tables)
         tables.append(table)
         return f"\n{{{{TABLE-{index}}}}}\n"
+    if element.tag == "IMG":
+        digest = hashlib.sha256(archive.read(element.attrib["SRC"])).hexdigest()
+        return FORMULAS[digest]
     if element.tag == "FILE":
         filename = element.attrib["SRC"]
         if not filename.lower().endswith(".pdf"):
@@ -189,7 +210,7 @@ def extract(law, slug, files):
             number = PROVISION.fullmatch(identifier)
             refs = {e.get("ID"): e.get("FnZ", "") for e in entry.findall(".//Footnote")}
             title = " ".join(render(md.find("titel"), refs, archive).split())
-            tables = [] if law in COST_LAWS else None
+            tables = [] if law in COST_LAWS or law in PROCEDURE_LAWS else None
             text = compact(render(entry.find("textdaten/text/Content"), refs, archive, tables))
             if tables:
                 text = expand_tables(text, tables)
@@ -207,7 +228,7 @@ def extract(law, slug, files):
                 norm_id = identifier
                 target = "pr_ambel.html" if identifier == "Präambel" else "eingangsformel.html"
                 subpath = result["title"]
-            elif re.fullmatch(r"Anlage(?: \d+)?|Anhang(?: EV| [IVX]+)?", identifier):
+            elif re.fullmatch(r"Anlage(?: \d+[a-z]*)?|Anhang(?: EV| [IVX]+)?", identifier):
                 norm_id = identifier
                 target = identifier.lower().replace(" ", "_") + ".html"
                 subpath = "Anlagen und Anhänge"
@@ -223,6 +244,12 @@ def extract(law, slug, files):
             footnotes = compact(render(entry.find("textdaten/text/Footnotes"), refs, archive))
             norm = {"id": norm_id, "title": title or "Ohne amtliche Überschrift",
                     "text": text, "url": urljoin(origin, target), "path": subpath or result["title"]}
+            images = entry.findall("textdaten/text/Content//IMG")
+            if images:
+                norm["figures"] = [
+                    {"text": render(img, refs, archive), "data": "data:image/jpeg;base64," +
+                     base64.b64encode(archive.read(img.attrib["SRC"])).decode("ascii")} for img in images
+                ]
             if tables:
                 norm["tables"] = tables
             if note or footnotes:
@@ -232,6 +259,73 @@ def extract(law, slug, files):
         if not ids or len(ids) != len(set(ids)):
             raise ValueError(f"Empty catalog or duplicate IDs in {law}")
         return result
+
+
+def read_uvgo(path):
+    # The federal publisher combines the text, a TOC and a separate explanatory
+    # notice in one XHTML document. Centered headings distinguish operative §§.
+    raw = path.read_bytes()
+    xhtml = re.sub(r"&([A-Za-z][A-Za-z0-9]*);",
+                   lambda m: f"&#{html.entities.name2codepoint[m[1]]};", raw.decode("latin1"))
+    document = ET.fromstring(xhtml)
+    for node in document.iter():
+        node.tag = node.tag.rsplit("}", 1)[-1]
+    body = document.find(".//div[@lang='de']")
+
+    def body_text(node):
+        value = node.text or ""
+        for child in node:
+            if child.tag in ("br", "dt", "dl"):
+                value += "\n"
+            value += body_text(child)
+            if child.tag == "dt":
+                value += " "
+            value += child.tail or ""
+        return value
+
+    sections, norms = [], []
+    current = None
+    for element in body:
+        content = compact(body_text(element))
+        label = " ".join(content.split())
+        if not label:
+            continue
+        centered = "text-align:center" in element.get("style", "")
+        if centered and label.startswith("Bekanntmachung der Erläuterungen"):
+            break
+        if centered and re.match(r"^(?:Unterabschnitt|Abschnitt) \d+ ", label):
+            sections = [label] if label.startswith("Abschnitt") else sections[:1] + [label]
+            current = None
+            continue
+        heading = re.fullmatch(r"§ (\d+) (.+)", label) if centered else None
+        if heading:
+            current = dict(id=heading[1], title=heading[2], text="", path=" / ".join(sections))
+            norms.append(current)
+        elif current is not None:
+            current["text"] += ("\n" if current["text"] else "") + content
+    publication = "BAnz AT 07.02.2017 B1, ber. BAnz AT 08.02.2017 B1"
+    if publication not in " ".join(" ".join(body.itertext()).split()):
+        raise ValueError("UVgO publication changed; review the current legal source.")
+    if [n["id"] for n in norms] != list(map(str, range(1, 55))):
+        raise ValueError("Review UVgO numbering or amendments before importing.")
+    for norm in norms:
+        if not norm["path"] or not norm["text"]:
+            raise ValueError(f"Incomplete UVgO § {norm['id']}")
+        first_words = " ".join(norm["text"].splitlines()[0].split()[:15])
+        norm["url"] = UVGO_SOURCE + "#:~:text=" + quote(first_words, safe="")
+        if norm["id"] in ("8", "12"):
+            norm["note"] = ("Für Bundesvergaben und die in Ziffer II erfassten Zuwendungsempfänger "
+                            "sind die Abweichenden Verwaltungsvorschriften zur Nutzung von "
+                            "Verhandlungsvergaben auf Bundesebene zu berücksichtigen "
+                            "(BAnz AT 18.06.2026 B3). " + UVGO_FEDERAL)
+        if norm["id"] == "14":
+            norm["note"] = ("Die Wertgrenze richtet sich nach den einschlägigen haushaltsrechtlichen "
+                            "Bestimmungen für Bund oder Land. Für Direktaufträge des Bundes ist "
+                            "§ 55 BHO in seiner jeweils geltenden Fassung maßgeblich.")
+    return {"title": "Unterschwellenvergabeordnung", "source": UVGO_SOURCE,
+            "stand": "Ausgabe 2017 (" + publication + "). Maßgeblich sind der haushaltsrechtliche "
+                     "Anwendungsbefehl und Abweichungen des jeweiligen Bundes- oder Landesrechts.",
+            "sha256Html": hashlib.sha256(raw).hexdigest(), "norms": norms}
 
 
 def download(slug, directory):
@@ -254,10 +348,16 @@ def main():
                 download(slug, files)
             laws[law] = extract(law, slug, files)
             print(f"{law}: {len(laws[law]['norms'])}")
+        uvgo_file = files / "gesetz-uvgo.html"
+        if not args.sources:
+            with urlopen(UVGO_SOURCE, timeout=90) as response:
+                uvgo_file.write_bytes(response.read())
+        laws["UVgO"] = read_uvgo(uvgo_file)
+        print(f"UVgO: {len(laws['UVgO']['norms'])}")
     # One provision per line keeps new revisions reviewable in git.
     def dump(obj):
         return json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
-    lines = ["// Generated by scripts/import_gesetze.py from Gesetze im Internet.", "window.GESETZE = {"]
+    lines = ["// Generated by scripts/import_gesetze.py from official German federal sources.", "window.GESETZE = {"]
     for idx, (law, record) in enumerate(laws.items()):
         norms = record.pop("norms")
         lines.append(dump(law) + ":" + dump(record)[:-1] + ',"norms":[')
