@@ -6,6 +6,8 @@
     active,
     printDetails = [];
   let quick;
+  // Number of history steps this module triggered itself and must not react to.
+  let ownSteps = 0;
   function finish() {
     if (!active) return;
     const old = active;
@@ -13,6 +15,11 @@
     old.cleanup?.();
     old.onClose?.();
     if (old.trigger?.isConnected) old.trigger.focus({ preventScroll: true });
+  }
+  function mark() {
+    try {
+      history.pushState({ relationsdialog: true }, "");
+    } catch {}
   }
   function preparePrint() {
     if (!dialog?.open) return;
@@ -43,6 +50,11 @@
       if (!dialog.open) finish();
     });
     window.addEventListener("popstate", () => {
+      if (ownSteps) {
+        ownSteps--;
+        if (!ownSteps && dialog.open && !history.state?.relationsdialog) mark();
+        return;
+      }
       if (dialog.open) {
         dialog.close();
         finish();
@@ -71,10 +83,9 @@
     content.replaceChildren();
     if (!dialog.open) {
       dialog.showModal();
-      // Browser back closes the relation instead of leaving the check.
-      try {
-        history.pushState({ relationsdialog: true }, "");
-      } catch {}
+      // Browser back closes the relation instead of leaving the check. While a
+      // step back of our own is still pending, the entry is added once it has arrived.
+      if (!ownSteps) mark();
     }
     const cleanup = render(content);
     if (typeof cleanup === "function") active.cleanup = cleanup;
@@ -84,7 +95,10 @@
   function close() {
     if (dialog?.open) dialog.close();
     finish();
-    if (history.state?.relationsdialog) history.back();
+    if (history.state?.relationsdialog) {
+      ownSteps++;
+      history.back();
+    }
   }
   // Keep the relation within reach when the original controls are scrolled away.
   function installShortcut() {

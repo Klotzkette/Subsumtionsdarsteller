@@ -133,7 +133,8 @@
   let homeRules,
     caseRules,
     activeRule,
-    focusRule = false;
+    focusRule = false,
+    loadedOnce = false;
   // The guided question-and-answer entry keeps its path in the fragment.
   const wizardRoute = () => window.Wegweiser?.parse(location.hash) ?? null;
   function neutralStart() {
@@ -679,6 +680,8 @@
     });
   }
   function load() {
+    const firstLoad = !loadedOnce;
+    loadedOnce = true;
     if (window.Relationsdialog?.isOpen()) window.Relationsdialog.close();
     if (
       document.documentElement.dataset.offline &&
@@ -741,7 +744,11 @@
     showCareGrade();
     // A newly opened check or sub-check starts at its title; on a phone the check
     // comes before the selection column, so the title has to be scrolled into view.
-    if (focusRule || !previous.length || route.length > previous.length) {
+    // The first load of a page keeps the browser's own focus and scroll position.
+    if (
+      focusRule ||
+      (!firstLoad && (!previous.length || route.length > previous.length))
+    ) {
       focusRule = false;
       $("subject").querySelector("h1")?.focus({ preventScroll: true });
       $("subject").scrollIntoView({
