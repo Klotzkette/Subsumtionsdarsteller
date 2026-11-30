@@ -87,7 +87,7 @@
             },
             {
               label: "Schaden und Folgezusammenhang",
-              question: "Ist aus dieser Beeinträchtigung ein zurechenbarer, nach §§ 249 ff. BGB ersatzfähiger Schaden entstanden? Bei einem immateriellen Schaden ist die gesetzliche Grundlage für Geldentschädigung zu prüfen. Ein Mitverschulden der geschädigten Person mindert den Anspruch nach § 254 BGB und ist gesondert zu prüfen.",
+              question: "Ist aus dieser Beeinträchtigung ein zurechenbarer, nach §§ 249 ff. BGB ersatzfähiger Schaden entstanden? Bei einem immateriellen Schaden ist die gesetzliche Grundlage für Geldentschädigung zu prüfen. Ein Mitverschulden der geschädigten Person kann den Anspruch nach § 254 BGB mindern oder ausschließen und ist gesondert zu prüfen.",
               ref: "BGB:249",
               refs: ["BGB:253", "BGB:254"],
             },

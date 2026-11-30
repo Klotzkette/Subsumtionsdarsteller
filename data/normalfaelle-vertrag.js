@@ -26,7 +26,7 @@
   const zahlung = bgh("2016-01-26", "XI ZR 91/14", "KORE303252016", "Leitsätze a bis c, zur damaligen Fassung des § 675w BGB",
     "Bei einem bestrittenen Zahlungsvorgang unterscheidet der BGH die technische Aufzeichnung von der Zustimmung des Zahlers. Für einen Anscheinsbeweis verlangte er Feststellungen zur Sicherheit, Anwendung und Funktion des Verfahrens im Einzelfall.");
   const items = [];
-  function attach(id, title, basis, claim, rules) {
+  function attach(id, title, basis, claim, rules, label = title) {
     const schema = M.paths("BGB", id).find((s) => s.title === title);
     if (!schema) return;
     function visit(node) {
@@ -34,16 +34,16 @@
       for (const child of node.any || node.all || []) visit(child);
     }
     schema.checks.forEach(visit);
-    items.push({ law: "BGB", id, path: title, label: title, basis, claim });
+    items.push({ law: "BGB", id, path: title, label, basis, claim });
   }
   attach("164", "Duldungsvollmacht", "§ 164 BGB · Duldungsvollmacht", false, { "Kenntnis und Dulden": duldung });
   attach("164", "Anscheinsvollmacht", "§ 164 BGB · Anscheinsvollmacht", false,
     { "Erkennbarkeit und Vermeidbarkeit": anschein });
   attach("305c", "Überraschende Klausel", "§ 305c Abs. 1 BGB", false, { Überrumpelung: agb });
   attach("812", "Bankentgelt nach unwirksamer Zustimmungsfiktion zurückverlangen",
-    "§ 812 Abs. 1 Satz 1 Alt. 1, §§ 307, 675g BGB", true,
+    "§ 812 Abs. 1 Satz 1 Alt. 1 i. V. m. §§ 675g, 307 Abs. 1, 306 BGB", true,
     { "Klausel unwirksam": gebuehr, "Keine anderweitige Preisvereinbarung": zustimmung, "Kein anderer Rechtsgrund": dreijahr });
-  attach("675u", "Erstattung einer nicht autorisierten Zahlung", "§§ 675j, 675u, 675w BGB", true,
-    { "Fehlende Autorisierung": zahlung });
+  attach("675u", "Erstattung einer nicht autorisierten Zahlung", "§ 675u Satz 2 BGB", true,
+    { "Fehlende Autorisierung": zahlung }, "Nicht autorisierte Zahlung erstatten");
   window.NORMALFAELLE_VERTRAG = [{ label: "Vertretung, AGB und Zahlungsdienste", items }];
 })();

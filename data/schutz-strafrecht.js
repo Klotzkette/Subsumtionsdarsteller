@@ -594,7 +594,7 @@
     id: "stgb-284",
     bereich: "Strafrecht",
     schutz: "Der Senat bejahte einen Schutz des Vermögens des Spielers bei vorsätzlich unerlaubt veranstaltetem öffentlichem Online-Glücksspiel.",
-    grenze: "Gegenstand waren Verluste im Online-Casino vom 1. August 2018 bis 30. Juni 2021. Die gesonderte Qualifikation von § 4 Abs. 4 GlüStV 2012 ließ der Senat offen. Die Schutzgesetzqualität von § 284 StGB zugunsten des Spielers ist unter den Instanzgerichten umstritten und höchstrichterlich noch nicht geklärt (Stand der Recherche: September 2026).",
+    grenze: "Gegenstand waren Verluste im Online-Casino vom 1. August 2018 bis 30. Juni 2021. Die gesonderte Qualifikation von § 4 Abs. 4 GlüStV 2012 ließ der Senat offen. Die Schutzgesetzqualität von § 284 StGB zugunsten des Spielers ist unter den Instanzgerichten umstritten und höchstrichterlich noch nicht geklärt (Stand der Recherche: November 2026).",
     gericht: "OLG Karlsruhe",
     datum: "2026-06-16",
     az: "19 U 106/23",

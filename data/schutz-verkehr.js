@@ -510,7 +510,7 @@
     id: "gluestv-online-alt",
     bereich: "Glücksspielrecht",
     schutz: "Das OLG Köln ordnete die damaligen Verbotstatbestände auch dem Schutz des einzelnen Spielers zu und erfasste im entschiedenen Fall dessen Verluste beim unerlaubten Online-Glücksspiel.",
-    grenze: "Der Fall betrifft die vor dem 1. Juli 2021 geltende Rechtslage. Spielart, Spielort, Zeitraum und konkrete Berechtigung des Anbieters bestimmen die Reichweite des Verbots. Ob § 4 Abs. 4 GlüStV 2012 ein Schutzgesetz zugunsten des Spielers ist, ist in der Instanzrechtsprechung umstritten und höchstrichterlich nicht entschieden. Der BGH hat das Verfahren I ZR 216/25 zum Leitentscheidungsverfahren bestimmt (Stand der Recherche: September 2026).",
+    grenze: "Der Fall betrifft die vor dem 1. Juli 2021 geltende Rechtslage. Spielart, Spielort, Zeitraum und konkrete Berechtigung des Anbieters bestimmen die Reichweite des Verbots. Ob § 4 Abs. 4 GlüStV 2012 ein Schutzgesetz zugunsten des Spielers ist, ist in der Instanzrechtsprechung umstritten und höchstrichterlich nicht entschieden. Der BGH hat das Verfahren I ZR 216/25 zum Leitentscheidungsverfahren bestimmt (Stand der Recherche: November 2026).",
     gericht: "OLG Köln",
     datum: "2022-10-31",
     az: "19 U 51/22",
