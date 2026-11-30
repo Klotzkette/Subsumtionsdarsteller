@@ -90,6 +90,16 @@ def relation_checks(page, base):
     pleading.select_option("yes")
     dialog.locator("[data-close]").click()
     expect(page.locator(f'#checks select[data-answer="{key}"]')).to_have_value("yes")
+    # "relation=1" opens the relation once; it does not come back on reload.
+    page.goto(base + "#wegweiser=2.0")
+    page.locator("#wegweiser-relation").click()
+    expect(dialog).to_be_visible()
+    assert "relation=1" not in fragment(page), fragment(page)
+    page.keyboard.press("Escape")
+    expect(dialog).to_be_hidden()
+    page.reload(timeout=90000)
+    expect(page.locator("#subject h1")).to_be_visible()
+    expect(dialog).to_be_hidden()
     # The question page stays in place after the chooser dialog was closed.
     page.goto(base + "#wegweiser=4")
     page.locator("#show-relation").click()

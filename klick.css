@@ -534,6 +534,8 @@ p.decision-note, .decision-note p { font-size: 12px; }
 #semantic-home[hidden], #case-workspace[hidden], #case-court[hidden] { display: none; }
 #semantic-home { max-width: 53rem; padding: clamp(1rem,5vw,3rem); margin: 0 auto; }
 .at-home .scope-switch { display: none; }
+/* Until the scripts have started, the start page shows no empty case layout. */
+.click-app.at-home > #case-workspace { display: none; }
 .case-modules { padding-block: .7rem 1rem; margin-bottom: 1rem; border-bottom: 1px solid var(--line); }
 .case-modes { display: flex; flex-wrap: wrap; gap: .35rem; }
 .case-modes button { border: 1px solid var(--line); border-radius: .3rem; background: var(--card); color: var(--pine); padding: .48rem .8rem; cursor: pointer; }
