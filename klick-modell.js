@@ -176,6 +176,12 @@
     return result;
   }
   function defaultIndex(law, id) {
+    const registered = window.KLICK_PFADE?.[law]?.[id];
+    const preferred = registered?.find((path) => path.standardpfad === true);
+    if (preferred) {
+      const index = paths(law, id).indexOf(preferred);
+      if (index >= 0) return index;
+    }
     if (statutoryFirst(law, id))
       return Math.max(
         0,
@@ -188,7 +194,7 @@
       );
     // Keep numbered links stable while opening a hand-authored path by default.
     if (
-      window.KLICK_PFADE?.[law]?.[id]?.some((path) => path.ergaenzung) &&
+      registered?.some((path) => path.ergaenzung) &&
       paths(law, id)[0].statutory
     ) {
       const authored = paths(law, id).findIndex((path) => !path.statutory);
@@ -237,6 +243,34 @@
       if (applicability !== "yes") return applicability;
     }
     return combine(values);
+  }
+  // A more specific legal consequence only comes from a satisfied, active branch.
+  function conclusionFor(schema, answers = {}) {
+    function specific(node, key) {
+      if (nodeStatus(node, key, answers) !== "yes") return [];
+      if (node.branches) {
+        const { branch, prefix } = chosenBranch(node, key, answers);
+        const nested = (branch.checks || []).flatMap((child, index) =>
+          specific(child, prefix + index),
+        );
+        return nested.length
+          ? nested
+          : branch.conclusion
+            ? [branch.conclusion]
+            : [];
+      }
+      return (node.any || node.all || []).flatMap((child, index) =>
+        specific(child, key + "." + index),
+      );
+    }
+    if (!schema || groupStatus(schema.checks, "p", answers) !== "yes")
+      return schema?.conclusion || "";
+    const statements = schema.checks.flatMap((node, index) =>
+      specific(node, "p" + index),
+    );
+    return statements.length
+      ? [...new Set(statements)].join(" ")
+      : schema.conclusion;
   }
   // Each choice names a legal question and its actual basis. The rule chooses
   // a variant where one paragraph supports different legal consequences.
@@ -603,6 +637,7 @@
     paths,
     areas,
     chosenBranch,
+    conclusionFor,
     defaultIndex,
     goals,
     nodeStatus,

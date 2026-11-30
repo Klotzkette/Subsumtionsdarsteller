@@ -1,0 +1,248 @@
+// Direct entry into a substantive rule or an independent legal issue.
+(() => {
+  "use strict";
+  const M = window.KlickModell;
+  const domains = {
+    bgb: ["BGB · Ansprüche", "Anspruchsgrundlage"],
+    wirtschaft: ["Wirtschaftsrecht", "Anspruchsgrundlage oder Normfrage"],
+    straf: ["Strafrecht", "Grundtatbestand"],
+    zivilfragen: ["BGB · Wirksamkeit und Gegenrechte", "Normfrage"],
+    verfahren: ["Verfahrens- und Kostenrecht", "Verfahrensfrage"],
+    oeffentlich: ["Öffentliches Recht und Aufsicht", "Normfrage"],
+    migration: ["Migrationsrecht", "Anspruchsgrundlage oder Normfrage"],
+    pflege: ["Pflegerecht", "Anspruchsgrundlage oder Normfrage"],
+    gwg: ["Geldwäscheprävention", "Normfrage"],
+  };
+  const procedureLaws = new Set([
+    "ZPO",
+    "GVG",
+    "RVG",
+    "GKG",
+    "FamGKG",
+    "GvKostG",
+    "GNotKG",
+    "JVEG",
+    "ArbGG",
+    "FamFG",
+    "StPO",
+    "StVollzG",
+    "VwGO",
+    "FGO",
+    "SGG",
+    "BVerfGG",
+    "PatKostG",
+  ]);
+  const groups = new Map();
+  function fromChoices(label, choices) {
+    return {
+      label,
+      items: choices.map(([name, law, id, path]) => ({
+        label: name,
+        law,
+        id,
+        path,
+        basis: M.citation(law, id),
+      })),
+    };
+  }
+  function domainFor(law) {
+    if (law === "BGB") return "bgb";
+    if (law === "StGB" || law === "OWiG") return "straf";
+    if (procedureLaws.has(law)) return "verfahren";
+    if (law === "GwG") return "gwg";
+    return (
+      M.domainOf(law) ||
+      (M.scope(law) === "public" ? "oeffentlich" : "wirtschaft")
+    );
+  }
+  function selectGroups(domain) {
+    if (domain === "bgb") return window.GRUNDLAGEN_BGB || [];
+    if (domain === "wirtschaft") return window.GRUNDLAGEN_WIRTSCHAFT || [];
+    if (domain === "straf") return window.GRUNDLAGEN_STRAF || [];
+    if (domain === "zivilfragen")
+      return [
+        fromChoices("Erklärung und Vertrag", [
+          ["Geschäftsunfähigkeit", "BGB", "104"],
+          ["Angebot", "BGB", "145"],
+          ["Wirksamwerden durch Zugang", "BGB", "130"],
+          ["Stellvertretung und Vertretungsmacht", "BGB", "164"],
+          ["Vollmacht", "BGB", "167"],
+          ["Vertrag ohne Vertretungsmacht", "BGB", "177"],
+          ["Formmangel", "BGB", "125"],
+          ["Irrtumsanfechtung", "BGB", "119"],
+          ["Täuschung oder Drohung", "BGB", "123"],
+        ]),
+        fromChoices("Allgemeine Geschäftsbedingungen", [
+          ["Einbeziehung", "BGB", "305"],
+          ["Überraschende oder mehrdeutige Klauseln", "BGB", "305c"],
+          ["Inhaltskontrolle", "BGB", "307", "Gesamtprüfung"],
+          ["Klauselverbote mit Wertungsmöglichkeit", "BGB", "308"],
+          ["Klauselverbote ohne Wertungsmöglichkeit", "BGB", "309"],
+          ["Folgen der Unwirksamkeit", "BGB", "306"],
+        ]),
+        fromChoices("Einwendungen und Einreden", [
+          ["Erfüllung", "BGB", "362"],
+          ["Aufrechnung", "BGB", "387"],
+          ["Leistungsverweigerung wegen Verjährung", "BGB", "214"],
+          ["Einrede des nicht erfüllten Vertrags", "BGB", "320"],
+          ["Zurückbehaltungsrecht", "BGB", "273"],
+        ]),
+      ];
+    return Object.values(M.goals)
+      .flat()
+      .map(([label, list]) =>
+        fromChoices(
+          label,
+          list.filter(([, law]) => domainFor(law) === domain),
+        ),
+      )
+      .filter((group) => group.items.length);
+  }
+  function list(domain) {
+    if (!groups.has(domain)) {
+      const seen = new Set();
+      const resolved = selectGroups(domain)
+        .map((group) => ({
+          label: group.label,
+          items: group.items.flatMap((item) => {
+            const paths = M.paths(item.law, item.id);
+            const variant = item.path
+              ? paths.findIndex((schema) => schema.title.startsWith(item.path))
+              : M.defaultIndex(item.law, item.id);
+            if (variant < 0 || !paths[variant]) return [];
+            const key = item.law + ":" + item.id + "~" + variant;
+            if (seen.has(key)) return [];
+            seen.add(key);
+            return [{ ...item, key, variant, domain }];
+          }),
+        }))
+        .filter((group) => group.items.length);
+      groups.set(domain, resolved);
+    }
+    return groups.get(domain);
+  }
+  function match(law, id, variant) {
+    const main = domainFor(law);
+    const candidates = law === "BGB" ? [main, "zivilfragen"] : [main];
+    for (const domain of candidates) {
+      for (const group of list(domain)) {
+        const item = group.items.find(
+          (it) => it.law === law && it.id === id && it.variant === variant,
+        );
+        if (item) return item;
+      }
+    }
+    return null;
+  }
+  function alias(fragment) {
+    const targets = {
+      kaufpreis: ["bgb", "BGB", "433", "Kaufpreiszahlung"],
+      vorsatzanfechtung: [
+        "wirtschaft",
+        "InsO",
+        "143",
+        "Rückgewähr nach Vorsatzanfechtung",
+      ],
+      diebstahl: ["straf", "StGB", "242", "Diebstahl nach Tatsituation"],
+      einbruch: ["straf", "StGB", "242", "Diebstahl nach Tatsituation"],
+      koerperverletzung: [
+        "straf",
+        "StGB",
+        "223",
+        "Körperverletzung nach Tatbegehung",
+      ],
+    };
+    const target = targets[fragment];
+    if (!target) return null;
+    const [domain, law, id, path] = target;
+    return list(domain)
+      .flatMap((group) => group.items)
+      .find(
+        (item) =>
+          item.law === law &&
+          item.id === id &&
+          M.paths(law, id)[item.variant].title.startsWith(path),
+      );
+  }
+  function mount(container, { prefix, domain, active, onOpen }) {
+    const doc = container.ownerDocument;
+    const el = (tag, cls, text) => {
+      const node = doc.createElement(tag);
+      if (cls) node.className = cls;
+      if (text) node.textContent = text;
+      return node;
+    };
+    const form = el("form", "grundlagen-controls");
+    const field = (key, cls, text) => {
+      const label = el("label", cls),
+        caption = el("span", "", text),
+        select = el("select");
+      label.htmlFor = select.id = prefix + "-" + key;
+      label.append(caption, select);
+      form.append(label);
+      return { caption, select };
+    };
+    const area = field("area", "grundlagen-domain", "Rechtsbereich").select;
+    const rule = field("rule", "grundlagen-choose", "Rechtsgrundlage");
+    const help = el("p", "grundlagen-basis");
+    help.id = prefix + "-vorschau";
+    rule.select.setAttribute("aria-describedby", help.id);
+    const submit = el("button", "grundlagen-submit", "Prüfung öffnen");
+    submit.type = "submit";
+    submit.id = prefix + "-open";
+    form.append(help, submit);
+    const option = (value, label) => {
+      const opt = el("option", "", label);
+      opt.value = value;
+      return opt;
+    };
+    for (const [key, [label]] of Object.entries(domains))
+      area.append(option(key, label));
+    let items = new Map();
+    function selection() {
+      return items.get(rule.select.value) || null;
+    }
+    function refresh() {
+      const selected = selection();
+      submit.disabled = !selected;
+      help.hidden = !selected;
+      help.replaceChildren();
+      if (!selected) return;
+      help.append(el("strong", "", rule.select.selectedOptions[0].textContent));
+      if (prefix !== "fallgrundlagen") {
+        const schema = M.paths(selected.law, selected.id)[selected.variant];
+        if (schema.obersatz) help.append(el("span", "", schema.obersatz));
+      }
+    }
+    function set(nextDomain, nextActive = null) {
+      area.value = Object.hasOwn(domains, nextDomain) ? nextDomain : "bgb";
+      const [_, caption] = domains[area.value];
+      rule.caption.textContent = caption;
+      rule.select.replaceChildren(option("", "Bitte auswählen"));
+      items = new Map();
+      for (const group of list(area.value)) {
+        const node = el("optgroup");
+        node.label = group.label;
+        for (const item of group.items) {
+          items.set(item.key, item);
+          node.append(option(item.key, item.label + " · " + item.basis));
+        }
+        rule.select.append(node);
+      }
+      rule.select.value =
+        nextActive?.key && items.has(nextActive.key) ? nextActive.key : "";
+      refresh();
+    }
+    area.onchange = () => set(area.value);
+    rule.select.onchange = refresh;
+    form.onsubmit = (e) => {
+      e.preventDefault();
+      const chosen = selection();
+      if (chosen) onOpen(chosen);
+    };
+    container.replaceChildren(form);
+    set(domain, active);
+    return { set, selection };
+  }
+  window.GrundlagenWahl = { domains, list, match, domainFor, alias, mount };
+})();

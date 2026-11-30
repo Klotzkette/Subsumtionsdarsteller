@@ -1,6 +1,12 @@
 # Subsumtionsdarsteller
 
-Der Subsumtionsdarsteller führt vom Prüfziel über den Obersatz und die einzelnen Voraussetzungen zur Rechtsfolge. Wer etwa einen Kaufpreis verlangt, kann den Vertragsschluss prüfen, bei Bedarf zur Stellvertretung verzweigen und anschließend zum Ausgangsmerkmal zurückkehren. Der Prüfstand zeigt, was die bisherigen Angaben tragen und wo eine entscheidende Frage offen ist. [Anwendung öffnen](https://klotzkette.github.io/Subsumtionsdarsteller/)
+Auf der Startseite wählen Sie einen Rechtsbereich und die Anspruchsgrundlage, den Grundtatbestand oder die Normfrage. **Prüfung öffnen** führt zum Obersatz und zu den einzelnen Voraussetzungen. Sie beantworten die Fragen per Klick oder Auswahlmenü. Die Anwendung wertet Ihre Angaben anhand des hinterlegten Prüfbaums im Browser aus. [Anwendung öffnen](https://klotzkette.github.io/Subsumtionsdarsteller/)
+
+| Womit möchten Sie beginnen? | Was der Prüfbaum klärt |
+| --- | --- |
+| [Anspruchsgrundlage im BGB auswählen](https://klotzkette.github.io/Subsumtionsdarsteller/#anspruch) | Wer kann von wem was verlangen? Wählen Sie etwa Kaufpreiszahlung, Rückzahlung eines Entgelts aus einer unwirksamen AGB-Klausel oder Erstattung einer nicht autorisierten Zahlung. Zu jedem Eintrag stehen die Anspruchsnorm und gegebenenfalls die ergänzenden Vorschriften. |
+| [Diebstahl mit möglichem Einbruch prüfen](https://klotzkette.github.io/Subsumtionsdarsteller/#einbruch) | Der Baum beginnt mit § 242 StGB. Nach den bestätigten Tatsachen führt er zum Grundtatbestand, zu einem Regelbeispiel nach § 243 StGB oder zu einer Qualifikation nach § 244 StGB. Bei einer Wohnung fragt er auch, ob sie dauerhaft privat genutzt wurde. |
+| [Rückgewähr nach Vorsatzanfechtung prüfen](https://klotzkette.github.io/Subsumtionsdarsteller/#vorsatzanfechtung) | Das Begehren ist die Rückgewähr zur Insolvenzmasse nach § 143 Abs. 1 InsO. Der Baum verbindet die Gläubigerbenachteiligung nach § 129 InsO mit dem einschlägigen Tatbestand des § 133 InsO und fragt nach Empfänger und Umfang der Rückgewähr. |
 
 ## Vier Prüfbereiche
 
@@ -21,9 +27,9 @@ Der Subsumtionsdarsteller führt vom Prüfziel über den Obersatz und die einzel
 
 ## Einen Fall prüfen
 
-1. Auf der gemeinsamen Startseite den bekannten Sachverhalt, das Verfahren, eine bestimmte Norm oder unmittelbar die Gerichtskosten wählen. Beim Sachverhalt „Erwerbsminderungsrente abgelehnt“ können der Rentenanspruch, die Klageart und die Gerichtsgebühren im selben Fall geprüft werden. Nach der Auswahl lässt sich jederzeit zwischen **Rechtsprüfung**, **Gerichtskosten** und **Beides** wechseln. Die Antworten bleiben fallbezogen im Browser erhalten. Nur ausdrücklich bestätigte Tatsachen fließen in ein Ergebnis ein. [Fall beginnen](https://klotzkette.github.io/Subsumtionsdarsteller/#start)
+1. Wer bereits eine Anspruchsgrundlage kennt, wählt sie direkt. Wer nur das Geschehen kennt, folgt **Ich kenne den Sachverhalt**. Beispielsweise lassen sich bei einer abgelehnten Erwerbsminderungsrente der Rentenanspruch, die Klageart und die Gerichtsgebühren im selben Fall prüfen. Zwischen **Rechtsprüfung**, **Gerichtskosten** und **Beides** lässt sich später wechseln. [Fall beginnen](https://klotzkette.github.io/Subsumtionsdarsteller/#start)
 2. **Durchklicken** zeigt jeweils einen Hauptprüfpunkt mit seinen Untermerkmalen. Bei einer Fallweiche den passenden Zweig wählen. Mit **Zurück** und **Weiter** lässt sich auch ein offener Punkt überspringen und später bearbeiten. **Auswahlmenüs** zeigt die Prüfpunkte gemeinsam mit Dropdowns. Beide Ansichten verwenden denselben Fallstand.
-3. Ein Merkmal mit **Erfüllt**, **Verneint**, **Unbekannt** oder **Streitig** bewerten. „Merkmal erklären“ zeigt die Hilfsfrage und, soweit hinterlegt, eine Definition. In der Schrittansicht öffnet ein Klick auf „Unbekannt“ die Hilfe. Mit einer lokal verfügbaren deutschen Stimme kann der Browser die Erklärung vorlesen.
+3. Ein Merkmal mit **Ja**, **Nein** oder **Unbekannt** bewerten. Über **Streitstatus anzeigen** kommt bei Bedarf **Streitig** hinzu. Für die materielle Prüfung genügt die Auswahl der Tatsachen. „Merkmal erklären“ zeigt die Hilfsfrage und, soweit hinterlegt, eine Definition. In der Schrittansicht öffnet ein Klick auf „Unbekannt“ die Hilfe. Mit einer lokal verfügbaren deutschen Stimme kann der Browser die Erklärung vorlesen.
 4. Normverweise öffnen Unterprüfungen. Der Rückweg führt zum Ausgangsmerkmal. Wo die Anspruchsprüfung Gegenrechte vorsieht, lassen sich Einwendungen oder Einreden und deren Voraussetzungen anklicken.
 5. Prüfpfade mit ihrer jeweiligen Funktion zur Prüfkette hinzufügen. Jede Prüfung behält ihr eigenes Ergebnis. Weitere Fälle und ein Fallwechsel sind ohne Namenseingabe möglich. Im Strafrechtsbereich lassen sich Tatbestand und Verfahrensfrage im selben Fall aufrufen.
 
@@ -41,7 +47,7 @@ In der Klappansicht zeigt jede UND- oder ODER-Gruppe auch im geschlossenen Zusta
 
 **Unbekannt** lässt die Tatsache offen. Fehlt eine entscheidungserhebliche Angabe, erscheint „Ergebnis liegt noch nicht vor.“ Bei kumulativen Voraussetzungen genügt ein verneintes notwendiges Merkmal für ein negatives Zwischenergebnis. In einer Alternativgruppe genügt ein erfüllter Zweig. Deshalb kann eine noch ungeklärte Frage in einem anderen Zweig für das Ergebnis unerheblich werden.
 
-**Streitig** kennzeichnet einen bestrittenen tatsächlichen Punkt. Hängt das Ergebnis von seiner Klärung ab, weist der Prüfstand den Streit aus. Für einen juristischen Meinungsstreit gibt es bei ausgewählten Normen eigene Prüfpfade. Dort bestimmt die gewählte Rechtsauffassung, welche Voraussetzungen oder Rechtsfolgen gelten. „Offenlassen“ hält die Auswahl offen. Beispiele sind das fehlende Erklärungsbewusstsein beim Angebot und die Abgrenzung von bedingtem Vorsatz und bewusster Fahrlässigkeit. Unter „Prüfungsgegenstand“ die jeweilige **Streitfrage** auswählen. [§ 145 BGB](https://klotzkette.github.io/Subsumtionsdarsteller/#145) · [§ 15 StGB](https://klotzkette.github.io/Subsumtionsdarsteller/#StGB:15)
+Der zuschaltbare Status **Streitig** kennzeichnet einen bestrittenen tatsächlichen Punkt. Hängt das Ergebnis von seiner Klärung ab, weist der Prüfstand den Streit aus. Für einen juristischen Meinungsstreit gibt es bei ausgewählten Normen eigene Prüfpfade. Dort bestimmt die gewählte Rechtsauffassung, welche Voraussetzungen oder Rechtsfolgen gelten. „Offenlassen“ hält die Auswahl offen. Beispiele sind das fehlende Erklärungsbewusstsein beim Angebot und die Abgrenzung von bedingtem Vorsatz und bewusster Fahrlässigkeit. Unter „Prüfungsgegenstand“ die jeweilige **Streitfrage** auswählen. [§ 145 BGB](https://klotzkette.github.io/Subsumtionsdarsteller/#145) · [§ 15 StGB](https://klotzkette.github.io/Subsumtionsdarsteller/#StGB:15)
 
 ## Gebühren und Prozesskosten
 
@@ -75,3 +81,14 @@ Die statische Anwendung wertet sämtliche Fallangaben nach festen Regeln im Brow
 GitHub Pages liefert die Anwendung von `main` aus dem Projektstamm aus. Lokal lässt sich `index.html` aus dem vollständigen Projektordner öffnen. Die veröffentlichte HTML-Datei enthält die Klickprüfung, BGB-Detailansicht, Relationsansichten, Kostenrechner und Gesetzestexte. Das ZIP entpacken und die enthaltene HTML-Datei im Browser öffnen. [Offline-Version herunterladen](https://klotzkette.github.io/Subsumtionsdarsteller/download/Subsumtionsdarsteller-Offline.zip)
 
 Mit `python3 scripts/offline.py Subsumtionsdarsteller.html --zip download/Subsumtionsdarsteller-Offline.zip` lassen sich die Einzeldatei und der öffentliche Download gemeinsam erzeugen. Die Projektchecks laufen mit `node scripts/check.mjs`, `node scripts/check-starthelfer.mjs`, `node scripts/kosten-test.mjs` und `node scripts/kostenerfolg-test.mjs`. Die Relationslogik, den Verfahrensrahmen und die Zuordnung der Gegenrechte prüfen `node scripts/relation-test.mjs`, `node scripts/relationsprofile-test.mjs` und `node scripts/gegenrechte-test.mjs`. Fachtests für die Erweiterung liegen in `scripts/migrationsrecht-test.mjs`, `scripts/asylrecht-test.mjs`, `scripts/pflegerecht-test.mjs` und `scripts/pflegegrad-test.mjs`. Die Gesamtmaske und die rechtswegspezifischen Kostenregeln prüfen `node scripts/semantikstart-test.mjs`, `node scripts/gerichtskosten-fach-test.mjs` und `node scripts/gerichtskosten-ordentlich-test.mjs`.
+
+### Direkteinstiege testen
+
+Die Fachtests prüfen die BGB-Auswahl, die wirtschaftsrechtlichen Normketten und die strafrechtlichen Fallweichen. Der Browsertest öffnet die gemeinsame Startmaske und die Direkteinstiege, wechselt zwischen Ansichten und prüft die Ergebnisse am Bildschirm. Er benötigt Python mit Playwright und Chromium. Mit der oben erzeugten Einzeldatei prüft er auch die Offline-Fassung auf einem schmalen Bildschirm.
+
+```sh
+node scripts/grundlagen-bgb-test.mjs
+node scripts/grundlagen-wirtschaft-test.mjs
+node scripts/strafgrundlagen-test.mjs
+python3 scripts/grundlagen-browser-test.py --offline Subsumtionsdarsteller.html
+```

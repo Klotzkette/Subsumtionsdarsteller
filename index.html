@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#173d33" />
+    <meta name="theme-color" content="#35414d" />
     <title>Subsumtionsdarsteller · Klickprüfung</title>
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="klick.css" />
@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="relationsdialog.css" />
     <link rel="stylesheet" href="relation.css" />
     <link rel="stylesheet" href="pflegegrad.css" />
+    <link rel="stylesheet" href="oberflaeche.css" />
   </head>
   <body class="click-app">
     <header class="masthead">
@@ -27,17 +28,33 @@
       </nav>
       <button id="show-relation" class="relation-launch" type="button" aria-haspopup="dialog">Als Relation anzeigen</button>
     </header>
+    <template id="grundlagen-vorlage">
+      <section id="grundlagen-home" class="grundlagen-start" aria-labelledby="grundlagen-title">
+        <h1 id="grundlagen-title">Rechtsgrundlage prüfen</h1>
+        <div id="grundlagen-form"></div>
+        <nav class="grundlagen-more" aria-label="Weitere Einstiege">
+          <a href="#sachverhalt">Nach Sachverhalt einsteigen</a>
+          <a href="#alle-normen">Alle Vorschriften</a>
+          <a href="#verfahren">Verfahren wählen</a>
+          <a href="#migration">Migrationsrecht</a>
+          <a href="#pflege">Pflegerecht</a>
+          <a href="kosten.html">Kosten berechnen</a>
+        </nav>
+      </section>
+    </template>
     <main id="semantic-home" tabindex="-1" hidden></main>
     <div class="click-layout" id="case-workspace">
       <aside class="click-picker" aria-label="Auswahl">
-        <div class="eyebrow">Fallauswahl</div>
-        <h2 id="picker-heading">Anspruch aufbauen</h2>
+        <h2 id="picker-heading">Rechtsgrundlage wählen</h2>
+        <div id="fallgrundlagen" class="grundlagen-switcher"></div>
+        <details id="goal-picker"><summary>Nach Prüfziel auswählen</summary>
         <label for="goal">Was soll geprüft werden?</label
         ><select id="goal"></select>
         <div id="basis-field">
           <label for="basis">Aus welchem Grund?</label
           ><select id="basis"></select>
         </div>
+        </details>
         <details id="library-picker">
           <summary>Direkt über das Gesetz wählen</summary>
           <label for="law">Gesetz</label
@@ -129,7 +146,11 @@
     <script src="data/asylrecht.js"></script>
     <script src="data/pflegerecht.js"></script>
     <script src="data/pflegeberuf.js"></script>
+    <script src="data/grundlagen-bgb.js"></script>
+    <script src="data/grundlagen-wirtschaft.js"></script>
+    <script src="data/grundlagen-strafrecht.js"></script>
     <script src="klick-modell.js"></script>
+    <script src="grundlagen.js"></script>
     <script src="starthelfer.js"></script>
     <script src="gebuehrentabellen.js"></script>
     <script src="semantikstart.js"></script>

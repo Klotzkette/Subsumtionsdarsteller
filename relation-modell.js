@@ -354,7 +354,11 @@
     const selfDefeating = disclosed.find(coversGoal);
     const additionalDefenses = raised.filter((d) => !d.disclosed);
     const stages = {};
+    const findingAnswers = { ...state.answers };
+    for (const row of rows)
+      findingAnswers[row.key] = leafValue(row, "finding", civil);
     const subject =
+      window.KlickModell?.conclusionFor?.(schema, findingAnswers) ||
       schema?.conclusion ||
       "Die Voraussetzungen der gewählten Rechtsfolge sind im geprüften Umfang erfüllt.";
     if (civil) {

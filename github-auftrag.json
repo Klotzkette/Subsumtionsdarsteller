@@ -8,6 +8,11 @@
     "pages_quelle": "main, / (root)"
   },
   "eingabe": "Verwende den bereitgestellten Projektordner oder entpacke Subsumtionsdarsteller.zip. Lege die vollständige statische Anwendung mit index.html, kosten.html, detail.html, ihren lokalen Skripten und Stylesheets, den Datenverzeichnissen, katalog, scripts, README.md und .nojekyll direkt im Repository-Stamm ab. Falls das Projekt fehlt, bitte um die ZIP-Datei.",
+  "direkteinstiege": {
+    "bgb_anspruchsgrundlagen": "https://klotzkette.github.io/Subsumtionsdarsteller/#anspruch",
+    "diebstahl_mit_moeglichem_einbruch": "https://klotzkette.github.io/Subsumtionsdarsteller/#einbruch",
+    "rueckgewaehr_nach_vorsatzanfechtung": "https://klotzkette.github.io/Subsumtionsdarsteller/#vorsatzanfechtung"
+  },
   "pruefbereiche": {
     "Zivil- und Wirtschaftsrecht": ["BGB", "HGB", "GmbHG", "AktG", "InsO", "StaRUG", "ZPO", "UWG", "GWB", "GVG", "RVG", "GKG", "FamGKG", "GNotKG", "JVEG", "GvKostG", "ArbGG", "KSchG", "FamFG", "PatKostG", "PatG", "WBVG", "PflegeZG", "FPfZG"],
     "Strafrecht und Strafprozess": ["StGB", "StPO", "OWiG", "StVollzG"],
@@ -16,23 +21,27 @@
   },
   "schritte": [
     "Prüfe das angemeldete Konto und das Zielrepository. Existiert es bereits, prüfe seine Inhalte und den aktuellen Stand von main. Lege es bei Bedarf öffentlich an, etwa mit gh repo create KlotzKette/Subsumtionsdarsteller --public.",
-    "Führe ausschließlich die gelieferten Projektänderungen mit dem aktuellen Stand zusammen. Erhalte Historie und fremde Änderungen. Führe node scripts/check.mjs, node scripts/relation-test.mjs und node scripts/relationsprofile-test.mjs aus und veröffentliche den geprüften Commit ohne Force-Push.",
+    "Führe ausschließlich die gelieferten Projektänderungen mit dem aktuellen Stand zusammen. Erhalte Historie und fremde Änderungen. Führe node scripts/check.mjs, node scripts/grundlagen-bgb-test.mjs, node scripts/grundlagen-wirtschaft-test.mjs, node scripts/strafgrundlagen-test.mjs, node scripts/relation-test.mjs und node scripts/relationsprofile-test.mjs aus.",
+    "Erzeuge mit python3 scripts/offline.py Subsumtionsdarsteller.html --zip download/Subsumtionsdarsteller-Offline.zip die Offline-Fassung. Prüfe Webfassung und Einzeldatei mit python3 scripts/grundlagen-browser-test.py --offline Subsumtionsdarsteller.html (Python mit Playwright und Chromium). Veröffentliche die geprüften Projektänderungen und das aktualisierte Download-ZIP ohne Force-Push.",
     "Prüfe die Pages-Konfiguration für main und / (root) und richte sie bei Bedarf ein. Warte auf den erfolgreichen Build dieses Commits und ermittle die öffentliche Pages-Adresse über GitHub.",
     "Teste die bereitgestellte Website mit den folgenden Funktionsprüfungen. Verwende dafür einen lokalen Beispielfall ohne personenbezogene Daten.",
     "Gib die bestätigte Repository-URL, die öffentliche Pages-URL, den Commit und die tatsächlich geprüften Funktionen zurück. Wenn eine Berechtigung fehlt, benenne die fehlgeschlagene Aktion und den kleinsten nötigen Freigabeschritt."
   ],
   "funktionspruefungen": [
+    "Öffne #anspruch. Wähle im BGB-Menü einen Kaufpreisanspruch, eine Rückforderung wegen einer unwirksamen AGB-Klausel und die Erstattung einer nicht autorisierten Zahlung jeweils gesondert. Kontrolliere Anspruchsnorm, Obersatz und zugehörige Fragen. Beantworte Merkmale mit Ja, Nein oder Unbekannt. Schalte den Streitstatus bei Bedarf ein und öffne denselben Fall als Relation.",
+    "Öffne #einbruch. Prüfe zunächst den Grundtatbestand des § 242 StGB. Verfolge nach den ausgewählten Tatsachen das Regelbeispiel nach § 243 Abs. 1 Satz 2 Nr. 1 StGB, den Wohnungseinbruchdiebstahl nach § 244 Abs. 1 Nr. 3 StGB und die dauerhaft genutzte Privatwohnung nach § 244 Abs. 4 StGB. Lasse eine entscheidende Angabe offen und prüfe das Ergebnis.",
+    "Öffne #vorsatzanfechtung. Prüfe die Rückgewähr zur Masse nach § 143 Abs. 1 InsO in Verbindung mit §§ 133, 129 InsO. Verfolge die Gläubigerbenachteiligung, die passende Variante und deren zeitliche Voraussetzungen sowie den Rückgewährumfang. Ein offenes entscheidungserhebliches Merkmal muss im Ergebnis erkennbar bleiben.",
     "Beginne jeweils einen Fall über #migration und #pflege. Prüfe etwa den Familiennachzug, den für einen Asylantrag maßgeblichen Übergang, Pflegegrad und Rechtsweg. Der Fall zur ausländischen Pflegeausbildung muss zwischen Berufsqualifikation und Aufenthaltstitel unterscheiden. Prüfe beide Einstiege auch mit der Offline-Datei.",
     "Öffne #relation, anschließend #BGB:433?relation=1. Trenne Schlüssigkeit, Bestreiten, Erfüllungseinwand, Replik, die noch entscheidungserhebliche Beweisfrage und eine ausdrückliche Feststellung. Überprüfe die Herkunft eines Merkmalverweises, die Trennung der Fälle, die Druckansicht und die Offline-Fassung.",
     "Wechsle im Strafrecht zwischen Anfangsverdacht und Hauptverhandlung, bei der VwGO zwischen Hauptsache und Eilrechtsschutz. Prüfe auch behördliche und GwG-Stationen sowie die eigenständige Kostenrelation. Bestätigungen und Beweislastentscheidungen müssen vom Menschen kommen.",
-    "Öffne den gemeinsamen Einstieg ohne Vorwahl. Prüfe beispielsweise einen Fall zur Erwerbsminderungsrente, schalte die Sozialgerichtsgebühren hinzu und wieder aus. Kontrolliere die getrennten Ergebnisse, ihre Speicherung und einen leeren neuen Fall.",
+    "Öffne über die gemeinsame Startmaske den geführten Sachverhaltseinstieg. Prüfe beispielsweise einen Fall zur Erwerbsminderungsrente, schalte die Sozialgerichtsgebühren hinzu und wieder aus. Kontrolliere die getrennten Ergebnisse, ihre Speicherung und einen leeren neuen Fall.",
     "Öffne die eigenständigen Gerichtskosten für alle eingebundenen Rechtswege. Prüfe offene Angaben, Wertgebühr, Festgebühr, Gebührenfreiheit und einen Sonderfall zur Einzelprüfung.",
     "Prüfe den Einstieg nach Sachverhalt, den direkten Einstieg nach Norm, offene Sachverhaltsangaben und die ausdrückliche Bestätigung eines Normalfalls.",
     "Springe im Vergütungsverzeichnis zu Nr. 3100 und öffne den Kostenrechner. Prüfe beim Gebührenstand Juni 2025 mit 5.000 Euro Streitwert, zwei Anwälten, Termin und streitigem Urteil in erster Instanz den Betrag 2.668,38 Euro sowie die Kostendeckung von rund 34,80 Prozent.",
     "Öffne alle vier Prüfbereiche. Rufe beispielhaft § 8 UWG, § 33a GWB, § 263 StGB, § 152 StPO, § 32 KWG, § 10 ZAG, § 15 WpIG, § 80 VwGO, Art. 12 GG und § 10 GwG auf. Prüfe Obersatz, Normtext, Quellenstand und Navigation.",
     "Öffne beim Kaufpreisanspruch ein Merkmal im Modus Durchklicken. Wechsle zu Auswahlmenüs und zurück. Prüfe, dass dieselben Antworten im selben Fall erhalten bleiben und Normverweise die Rückkehr zum Ausgangsmerkmal erlauben.",
     "Lasse ein entscheidungserhebliches Merkmal unbekannt. Prüfe die Anzeige „Ergebnis liegt noch nicht vor.“ und die Merkmalshilfe. Prüfe getrennt ein verneintes notwendiges Merkmal und eine erfüllte Alternative.",
-    "Markiere eine entscheidungserhebliche Tatsache in einem ansonsten geklärten Pfad als streitig. Wähle dann bei § 145 BGB oder § 15 StGB den eigenen Prüfungsgegenstand „Streitfrage“. Wechsle die Rechtsauffassung, kontrolliere die zugehörigen Folgefragen oder die Rechtsfolge und lasse die Wahl anschließend offen.",
+    "Schalte „Streitstatus anzeigen“ ein und markiere eine entscheidungserhebliche Tatsache in einem ansonsten geklärten Pfad als streitig. Wähle dann bei § 145 BGB oder § 15 StGB den eigenen Prüfungsgegenstand „Streitfrage“. Wechsle die Rechtsauffassung, kontrolliere die zugehörigen Folgefragen oder die Rechtsfolge und lasse die Wahl anschließend offen.",
     "Prüfe eine zivilrechtliche Einwendung und einen Wechsel von StGB zu StPO im selben Fall. Öffne die BGB-Detailansicht für Fallnotizen sowie den BGB-Normkatalog im GitHub-Dateibetrachter.",
     "Öffne die lokale Klickprüfung ohne Internetverbindung. Prüfe einen Fall und lade die Seite neu. Kontrolliere die lokale Auswertung und, bei verfügbarem Browserspeicher, die gespeicherten Antworten."
   ],

@@ -1530,6 +1530,12 @@
     session.api = {
       reset,
       openTopic,
+      openScreen(screen) {
+        if (!["examples", "proceedings", "norm"].includes(screen))
+          return reset();
+        session.stack = [{ screen: "home" }, { screen }];
+        render();
+      },
       resumeFrom(element) {
         const other = mounts.get(element);
         if (other) {

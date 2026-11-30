@@ -2,6 +2,22 @@
 "use strict";
 (() => {
   function isClaim(schema, law, id) {
+    if (!schema || schema.statutory || schema.isWorksheet) return false;
+    const catalog =
+      law === "BGB" ? window.GRUNDLAGEN_BGB : window.GRUNDLAGEN_WIRTSCHAFT;
+    if (
+      catalog?.some((group) =>
+        group.items.some(
+          (item) =>
+            item.law === law &&
+            item.id === id &&
+            item.path &&
+            schema.title.startsWith(item.path) &&
+            item.claim !== false,
+        ),
+      )
+    )
+      return true;
     if (
       ![
         "BGB",
@@ -15,10 +31,7 @@
         "PflegeZG",
         "FPfZG",
         "WBVG",
-      ].includes(law) ||
-      !schema ||
-      schema.isWorksheet ||
-      schema.statutory
+      ].includes(law)
     )
       return false;
     const premise = schema.obersatz || "";
