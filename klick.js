@@ -649,7 +649,7 @@
         showGuide(mode === "facts");
       },
       onManual() {
-        if (window.Relationsdialog?.isOpen()) window.Relationsdialog.close();
+        if (window.Relationsdialog?.isOpen()) window.Relationsdialog.dismiss();
         showGuide(false);
         $("fallgrundlagen-rule").focus();
       },
@@ -2130,9 +2130,10 @@
             },
           });
           window.SemantikStart.reset(host);
-          chooser.resumeFrom($("semantic-home"));
+          if (wizardRoute() === null) chooser.resumeFrom($("semantic-home"));
           return () => {
-            if (neutralStart()) semanticHome?.resumeFrom(host);
+            if (neutralStart() && wizardRoute() === null)
+              semanticHome?.resumeFrom(host);
           };
         },
       });
@@ -2278,6 +2279,8 @@
         if (!dest) return;
         pendingRelation = true;
         if (location.hash === dest) load();
+        // The target takes the place of the dialog's own history entry.
+        else if (window.Relationsdialog.ownsEntry?.()) location.replace(dest);
         else location.hash = dest;
       },
     });

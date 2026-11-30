@@ -96,6 +96,7 @@ Bei den Normalfällen sind Gericht, Datum und Aktenzeichen der zitierten Entsche
 - Fristenhilfen übergeben ihr Ergebnis als Fallhinweis. Eine Übernahme in einzelne Merkmale (etwa Verjährung als Gegenrecht) fehlt.
 - Die Relation führt neben der Ausgangsannahme eigene Angaben zu Erwiderung und Beweis. In die Klickprüfung fließt nur die Ausgangsannahme zurück. Die Kopfzeile der Relation kann deshalb „Ergebnis liegt noch nicht vor“ zeigen, während die Klickprüfung den Pfad bejaht. Ein erklärender Satz im Dialog fehlt.
 - Nach dem Schließen der Relation bleibt `?relation=1` in der Adresse; ein Neuladen öffnet sie wieder.
+- Die Relation legt einen eigenen Verlaufseintrag an, damit Browser-Zurück sie schließt (`relationsdialog.js`). Schließt das Programm den Dialog selbst, weil es gleich weiternavigiert, ruft es `close()` auf und lässt den Verlauf unberührt; nur `dismiss()` (Schaltfläche, Escape) nimmt den Eintrag zurück. Im Offline-Paket laufen Detailprüfung und Kostenrechner in Rahmen; dort bleibt der Verlauf unangetastet, Browser-Zurück verlässt bei offener Relation also die Seite. `scripts/bedienung-browser-test.py` prüft diese Abläufe für Web und Offline-Datei.
 - Auf Bildschirmen mit 740 px Höhe verdeckt die Ergebnisleiste beim Öffnen einer Prüfung einen Teil der ersten Antwortzeile; ein kurzer Wisch genügt. Android-Zurückgeste, iOS Safari und die Bildschirmtastatur sind nur im emulierten Chromium geprüft.
 
 ### 4. Fachliche Vertiefung
@@ -125,6 +126,9 @@ python3 scripts/grundlagen-browser-test.py --offline Subsumtionsdarsteller.html
 python3 scripts/normalfall-browser-test.py
 python3 scripts/weg-agg-browser-test.py
 python3 scripts/ki-geas-browser-test.py --offline Subsumtionsdarsteller.html
+python3 -m http.server 8000 &   # Webfassung für den Bedientest
+python3 scripts/bedienung-browser-test.py http://localhost:8000/index.html
+python3 scripts/bedienung-browser-test.py file:///absoluter/Pfad/Subsumtionsdarsteller.html
 ```
 
 Die Einzeldatei `Subsumtionsdarsteller.html` wird nicht eingecheckt, das ZIP unter `download/` schon. Arbeite auf einem eigenen Zweig, öffne einen Pull Request gegen `main` und führe ihn ohne Force-Push zusammen. GitHub Pages liefert danach `https://klotzkette.github.io/Subsumtionsdarsteller/` aus. Prüfe dort die Startseite, einen Weg durch den Frage-Antwort-Einstieg bis zur Prüfung, „Als Relation anzeigen“ und den Download des ZIP.

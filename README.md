@@ -152,6 +152,9 @@ node scripts/ki-verordnung-test.mjs
 node scripts/geas-pruefung-test.mjs
 python3 scripts/ki-geas-browser-test.py --offline Subsumtionsdarsteller.html
 python3 scripts/grundlagen-browser-test.py --offline Subsumtionsdarsteller.html
+python3 -m http.server 8000 &   # Webfassung für den Bedientest
+python3 scripts/bedienung-browser-test.py http://localhost:8000/index.html
+python3 scripts/bedienung-browser-test.py file:///absoluter/Pfad/Subsumtionsdarsteller.html
 ```
 
 ## Stand und Grenzen
