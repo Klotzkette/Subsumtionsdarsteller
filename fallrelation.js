@@ -189,8 +189,14 @@
             defenses: ctx.defenses,
             counterAvailable: ctx.counterAvailable,
             onChange(next) {
+              // The click check shows the same case: carry the pleading on a feature over.
+              for (const [key, fact] of Object.entries(next.facts || {})) {
+                const value = fact.allegation === "insufficient" ? "unknown" : fact.allegation;
+                if (/^p\d/.test(key) && value && !(value === "unknown" && state.answers[key] === "disputed"))
+                  state.answers[key] = value;
+              }
               state.relation = next;
-              ctx.save();
+              ctx.refresh();
             },
             onChoice(key, value) {
               if (value < 0) delete state.answers[key + "-choice"];

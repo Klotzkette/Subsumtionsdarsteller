@@ -224,7 +224,21 @@
     return raw ? raw.split(".") : [];
   };
   const address = (tokens) => PREFIX + (tokens.length ? "=" + tokens.join(".") : "");
-  const dates = new Map();
+  // The date survives a reload of the tab, which phones do after switching apps.
+  const dates = {
+    get(key) {
+      try {
+        return sessionStorage.getItem("wegweiser-datum:" + key) || "";
+      } catch {
+        return "";
+      }
+    },
+    set(key, value) {
+      try {
+        sessionStorage.setItem("wegweiser-datum:" + key, value);
+      } catch {}
+    },
+  };
 
   function mount(container, { tokens = [], embedded = false, onOpen }) {
     const doc = container.ownerDocument;
@@ -475,7 +489,7 @@
       nav.append(back);
       if (here.length) {
         const restart = el("a", "wegweiser-back", "Neu beginnen");
-        restart.href = "#start";
+        restart.href = PREFIX;
         nav.append(restart);
       }
       box.append(nav);

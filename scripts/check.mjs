@@ -261,6 +261,7 @@ function openCase() {
   const elements = new Map(), events = {};
   const element = () => ({
     innerHTML: "", setAttribute() {}, remove() {}, focus() {},
+    querySelector() { return null; }, scrollIntoView() {},
     insertAdjacentHTML(_, markup) { this.innerHTML += markup; },
   });
   const document = {
@@ -275,6 +276,7 @@ function openCase() {
   };
   const app = vm.createContext({
     document, location: {hash: "#BGB:145~" + variant},
+    matchMedia: () => ({matches: false}),
     localStorage: {
       getItem: (key) => stored.get(key) ?? null,
       setItem: (key, value) => stored.set(key, value),

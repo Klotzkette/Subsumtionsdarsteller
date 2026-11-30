@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="pflegegrad.css" />
     <link rel="stylesheet" href="oberflaeche.css" />
     <link rel="stylesheet" href="wegweiser.css" />
+    <link rel="stylesheet" href="mobil.css" />
   </head>
   <body class="click-app at-home">
     <header class="masthead">
@@ -37,7 +38,7 @@
       <p><strong>Experiment, keine Rechtsberatung.</strong> Diese Anwendung erprobt, wie weit sich Recht für den Normalfall als Prüfbaum darstellen lässt. Sie ist nicht dafür gedacht, eigene Fälle zu lösen. Benutzung auf eigene Gefahr.</p>
       <details>
         <summary>Hintergrund, Grenzen und Lizenz</summary>
-        <p>Der Subsumtionsdarsteller ist der Versuch, die Normalfallmethode von Fritjof Haft („Normalfalldenken statt Problemfalldenken“) mit KI-gestützter Programmierung umzusetzen, um zu sehen, wie weit das trägt. Es geht um die Frage, inwieweit eine formale Repräsentation des Rechts möglich ist. Vollständig gelingt das nicht; beim Normalfall gelingt es ein Stück weit, was immer im Einzelnen der Normalfall ist. Alle sind eingeladen, sich das anzusehen und es zu prüfen.</p>
+        <p>Der Subsumtionsdarsteller ist der Versuch, die Normalfallmethode von Fritjof Haft mit KI-gestützter Programmierung umzusetzen, um zu sehen, wie weit das trägt. Es geht um die Frage, inwieweit eine formale Repräsentation des Rechts möglich ist. Vollständig gelingt das nicht; beim Normalfall gelingt es ein Stück weit, was immer im Einzelnen der Normalfall ist. Alle sind eingeladen, sich das anzusehen und es zu prüfen.</p>
         <p>Die Anwendung wertet Klicks nach festen Regeln aus und verwendet zur Laufzeit keine KI. Prüfbäume, Fundstellen und Fristenhilfen können unvollständig, veraltet oder falsch sein. Sie ersetzen weder die Prüfung des Einzelfalls noch anwaltlichen Rat. Jede Gewährleistung und Haftung ist im gesetzlich zulässigen Umfang ausgeschlossen.</p>
         <p>Quelltext und eigene Inhalte stehen wahlweise unter der MIT-Lizenz oder der Apache-Lizenz 2.0. Amtliche Gesetzestexte und Entscheidungen sind als amtliche Werke gemeinfrei (§ 5 UrhG). Für die Rechtsakte der Europäischen Union gelten die Weiterverwendungsregeln von EUR-Lex. <a href="https://github.com/Klotzkette/Subsumtionsdarsteller#lizenz-und-haftung">Lizenz und Haftung im Repository</a></p>
       </details>
@@ -137,6 +138,7 @@
         <div id="fee-register"></div>
         <div id="checks"></div>
         <div id="counter"></div>
+        <div id="result-strip" class="result-strip" hidden><button type="button" id="strip-result" data-result></button><button type="button" id="strip-relation" class="relation-launch" aria-haspopup="dialog">Relation</button></div>
       </main>
       <aside class="click-status" aria-label="Ergebnis">
         <div id="outcome" aria-live="polite"></div>

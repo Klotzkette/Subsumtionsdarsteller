@@ -184,6 +184,11 @@
             "Verwendungsabsicht",
             "Sollte der Gegenstand dazu dienen, den Widerstand einer anderen Person durch Gewalt oder Drohung mit Gewalt zu verhindern oder zu überwinden?",
           ),
+          fact(
+            "Vorsatz zum Beisichführen und zum Zweck",
+            "War der Person bewusst, dass sie oder ein anderer Beteiligter den Gegenstand bei sich führte und dass er diesem Zweck dienen sollte?",
+            "StGB:15",
+          ),
         ),
         variant(
           "Gefahr einer schweren Gesundheitsschädigung · Abs. 1 Nr. 1 Buchst. c",
@@ -400,7 +405,7 @@
           "",
           fact(
             "Gelegenheit zur Äußerung · § 270b Abs. 3 Satz 1 und 2 InsO",
-            "Hatte ein bestellter vorläufiger Gläubigerausschuss Gelegenheit zur Äußerung und hat er sich geäußert oder sind seit der Antragstellung zwei Werktage vergangen? Ist kein Ausschuss bestellt, ist die Frage zu bejahen.",
+            "Hat sich ein bestellter vorläufiger Gläubigerausschuss geäußert, oder hatte er Gelegenheit zur Äußerung und sind seit der Antragstellung zwei Werktage vergangen? Ist kein Ausschuss bestellt, ist die Frage zu bejahen.",
             "InsO:270b",
           ),
           choose(
@@ -578,7 +583,7 @@
       ),
       fact(
         "Annahme durch die Planbetroffenen",
-        "Entfallen in jeder Gruppe mindestens drei Viertel der Stimmrechte auf die zustimmenden Gruppenmitglieder (§ 25 Abs. 1 StaRUG), oder gilt die fehlende Zustimmung einer Gruppe nach §§ 26 bis 28 StaRUG als erteilt?",
+        "Entfallen in jeder Gruppe mindestens drei Viertel der Stimmrechte auf die zustimmenden Gruppenmitglieder (§ 25 Abs. 1 StaRUG), oder gilt die fehlende Zustimmung einer Gruppe nach §§ 26 bis 28 StaRUG als erteilt? Fehlen die Voraussetzungen der §§ 26 bis 28 StaRUG allein wegen einer unzutreffenden Unternehmensbewertung, ist die Frage zu bejahen und der Mangel beim Versagungsgrund nach § 63 Abs. 1 Nr. 2 StaRUG zu prüfen.",
         "StaRUG:25",
       ),
       choose(
@@ -617,7 +622,7 @@
         ),
         fact(
           "Inhalt, Verfahren und Annahme eingehalten · Nr. 2",
-          "Sind die Vorschriften über Inhalt und verfahrensmäßige Behandlung des Plans sowie über seine Annahme in allen wesentlichen Punkten beachtet oder ist ein Mangel fristgerecht behoben worden? Fehlen allein wegen einer unzutreffenden Unternehmensbewertung die Voraussetzungen der §§ 26 bis 28 StaRUG, zählt dieser Mangel nur, wenn ein dadurch benachteiligter Planbetroffener die Versagung beantragt und dem Plan im Abstimmungsverfahren widersprochen hat (§ 63 Abs. 2 StaRUG).",
+          "Sind die Vorschriften über Inhalt und verfahrensmäßige Behandlung des Plans sowie über seine Annahme in allen wesentlichen Punkten beachtet oder ist ein Mangel fristgerecht behoben worden? Fehlen allein wegen einer unzutreffenden Unternehmensbewertung die Voraussetzungen der §§ 26 bis 28 StaRUG, zählt dieser Mangel nur, wenn ein dadurch benachteiligter Planbetroffener die Versagung zulässig beantragt (§ 63 Abs. 2 Satz 1 StaRUG). Zulässig ist der Antrag nur, wenn der Antragsteller dem Plan im Abstimmungsverfahren widersprochen hat; bei einer Abstimmung außerhalb eines gerichtlichen Abstimmungstermins gilt das nur, wenn im Planangebot oder, falls eine Versammlung der Planbetroffenen stattgefunden hat, im Einberufungsschreiben gesondert auf die Erforderlichkeit und die Folgen eines unterbliebenen Widerspruchs hingewiesen wurde (§ 63 Abs. 2 Satz 2 und 3 StaRUG).",
           "StaRUG:63",
         ),
         fact(

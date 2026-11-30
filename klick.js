@@ -277,6 +277,7 @@
     fees.court = procedure || null;
     fees.open = mode === "both";
     store();
+    focusRule = true;
     let dest = address([target]) + viewSuffix(mode, fees.court);
     if (relation) dest += (dest.includes("?") ? "&" : "?") + "relation=1";
     if (location.hash === dest) load();
@@ -361,6 +362,11 @@
         location.hash = "#start-" + area;
       },
       onManual: manual,
+      onHome() {
+        if (["#fallauswahl", "#relation"].includes(location.hash)) return false;
+        location.hash = "#start";
+        return true;
+      },
     });
     if (["#migration", "#pflege"].includes(location.hash)) {
       const topic = location.hash.slice(1);
@@ -686,7 +692,12 @@
     const previous = route;
     const next = parse();
     if (next === null) return;
-    route = next.length ? next : [frame("BGB", "433")];
+    // An unknown or mistyped address leads to the start page, not to an arbitrary provision.
+    if (!next.length) {
+      location.replace("#start");
+      return;
+    }
+    route = next;
     current = route.at(-1);
     const newScope = M.scope(route[0].law);
     if (scope !== newScope) {
@@ -728,9 +739,14 @@
     initGuide();
     updateCaseModules();
     showCareGrade();
-    if (focusRule) {
+    // A newly opened check or sub-check starts at its title; on a phone the check
+    // comes before the selection column, so the title has to be scrolled into view.
+    if (focusRule || !previous.length || route.length > previous.length) {
       focusRule = false;
-      $("subject").querySelector("h1")?.focus();
+      $("subject").querySelector("h1")?.focus({ preventScroll: true });
+      $("subject").scrollIntoView({
+        block: matchMedia("(max-width: 710px)").matches ? "start" : "nearest",
+      });
     }
     if (
       (pendingRelation || viewOptions().relation === "1") &&
@@ -751,7 +767,7 @@
         anchor.scrollIntoView({ block: "center" });
         (anchor.matches("a")
           ? anchor
-          : anchor.querySelector("input:checked")
+          : anchor.querySelector("input:checked, select[data-answer], [data-branch]")
         )?.focus({ preventScroll: true });
       }
     }
@@ -1330,7 +1346,13 @@
     state.step = Math.max(0, Math.min(step, stepCount() - 1));
     store();
     renderChecks();
-    if (focus) $("step-title")?.focus({ preventScroll: true });
+    if (focus) {
+      const title = $("step-title");
+      title?.focus({ preventScroll: true });
+      // A shorter next step must not leave answer buttons on screen without their question.
+      if (title && title.getBoundingClientRect().top < 0)
+        title.scrollIntoView({ block: "start" });
+    }
   }
   function bindTreeGroups(menus) {
     const groups = [
@@ -1378,7 +1400,9 @@
     const updateAncestors = (event) => {
       if (!event.target.dataset.answer) return;
       const parent = event.target.closest("[data-tree-group]");
-      Promise.resolve().then(() => {
+      // A microtask would run between the two handlers of a trusted event,
+      // before the document handler has stored the answer.
+      setTimeout(() => {
         for (
           let el = parent;
           el?.isConnected;
@@ -1485,7 +1509,9 @@
       id,
       models(law, id).indexOf(model),
     );
-    if (registered?.claim === false) return false;
+    // Einwendungen, Einreden und Wirksamkeitsfragen sind selbst Gegenrechte, keine Ansprüche.
+    if (registered?.claim === false || registered?.domain === "zivilfragen")
+      return false;
     if (law === "WEG" || law === "AGG")
       return !!window.Fallrelation?.isClaim(model, law, id);
     if (
@@ -1707,6 +1733,13 @@
   }
   function outcome() {
     const [tone, title, detail] = result();
+    // Phones show the status column at the end of the page; the strip keeps the result in view.
+    const strip = $("result-strip");
+    if (strip) {
+      strip.hidden = false;
+      strip.className = "result-strip " + tone;
+      $("strip-result").textContent = "Prüfstand: " + title;
+    }
     const counts = schema.checks.map((c, i) =>
       M.nodeStatus(c, "p" + i, state.answers),
     );
@@ -1899,6 +1932,9 @@
       setBranch(el);
     } else if (el.dataset.answer) {
       state.answers[el.dataset.answer] = el.value;
+      // The relation follows the answer given here instead of an older entry of its own.
+      if (state.relation?.facts?.[el.dataset.answer])
+        delete state.relation.facts[el.dataset.answer].allegation;
       if (el.value === "unknown") {
         const help = el.closest(".click-row")?.querySelector(".help");
         if (help) help.open = true;
@@ -2045,6 +2081,11 @@
   });
   function openRelation(trigger) {
     if (neutralStart()) {
+      // On the wizard's result page the relation of the selected check is meant.
+      if (wizardRoute() !== null && $("wegweiser-relation")) {
+        $("wegweiser-relation").click();
+        return;
+      }
       if (directHomes.has(location.hash) && homeRules) {
         const chosen = homeRules.selection();
         if (chosen) {
@@ -2081,6 +2122,7 @@
               location.hash = "#start-" + area;
             },
           });
+          window.SemantikStart.reset(host);
           chooser.resumeFrom($("semantic-home"));
           return () => {
             if (neutralStart()) semanticHome?.resumeFrom(host);
@@ -2234,7 +2276,7 @@
     });
   }
   if (window.Fallrelation) {
-    for (const id of ["show-relation", "result-relation"])
+    for (const id of ["show-relation", "result-relation", "strip-relation"])
       $(id).onclick = () => openRelation($(id));
   }
   window.addEventListener("hashchange", load);

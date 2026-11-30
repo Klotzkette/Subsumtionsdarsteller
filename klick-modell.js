@@ -434,6 +434,7 @@
           ["Bankgeschäfte und Finanzdienstleistungen", "KWG", "32"],
           ["Einschreiten bei unerlaubten Geschäften", "KWG", "37"],
           ["Zahlungsdienste", "ZAG", "10"],
+          ["Finanztransfergeschäft", "ZAG", "1", "Finanztransfergeschäft"],
           ["E-Geld-Geschäft", "ZAG", "11"],
           ["Wertpapierdienstleistungen", "WpIG", "15"],
         ],

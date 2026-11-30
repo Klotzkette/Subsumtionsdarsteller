@@ -1,0 +1,56 @@
+/* Bedienung auf dem Smartphone. Wird zuletzt geladen und ändert die Desktopansicht nicht. */
+
+/* Die Prüfung steht vor der Auswahlspalte, das Ergebnis darunter. */
+@media (max-width: 710px) {
+  .click-layout { display: flex; flex-direction: column; align-items: stretch; }
+  .click-tree { order: 0; }
+  .click-status { order: 1; }
+  .click-picker { order: 2; border-bottom: 0; border-top: 1px solid var(--line); }
+}
+
+/* Ergebnisleiste: Der Prüfstand bleibt beim Durchklicken am unteren Rand sichtbar. */
+.result-strip { display: none; }
+@media (max-width: 710px) {
+  .result-strip {
+    display: flex; align-items: stretch; gap: 8px; position: sticky; bottom: 0; z-index: 8;
+    width: calc(100% + 32px); margin: 12px -16px -17px; padding: 6px 16px;
+    border-top: 1px solid #bdcad5; border-inline-start: 4px solid #7990a3; background: #edf2f6; color: var(--ink);
+  }
+  .result-strip[hidden] { display: none; }
+  .result-strip > button { min-height: 44px; font: 600 14px/1.3 var(--sans); }
+  #strip-result { flex: 1 1 auto; min-width: 0; padding: 4px 0; color: inherit; text-align: start; }
+  #strip-relation { flex: none; }
+  .result-strip.yes { background: #edf5ef; border-color: #b2cdbe; border-inline-start-color: #548369; color: #2b503a; }
+  .result-strip.no { background: #faf0ef; border-color: #d8bebe; border-inline-start-color: #a76767; color: #653b3a; }
+  .result-strip:is(.disputed, .defense) { background: #f8f3e8; border-color: #d6c6a9; border-inline-start-color: #917445; color: #5b482f; }
+  .only-court .result-strip { display: none; }
+}
+
+/* Tippziele von mindestens 44 px und lesbare Schrift. */
+@media screen and (max-width: 710px) {
+  .click-row .choices span { min-height: 44px; font-size: 14px; }
+  .click-row .choices label { flex-basis: 5.7rem; }
+  .stepper button, .view-switch button, .branch-picks button { min-height: 44px; font-size: 14px; }
+  .relation-launch, .rd-actions button { min-height: 44px; }
+  .step-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; }
+  .click-result p { font-size: 14px; }
+  .wegweiser-weg a { display: inline-flex; align-items: center; min-height: 44px; }
+  .wegweiser-weg li { padding-block: 0; }
+  .wegweiser-back { min-height: 44px; }
+  .wegweiser-frist input { min-height: 44px; }
+  #subject select, .rd-context select { text-overflow: ellipsis; }
+}
+
+/* Frage-Antwort-Einstieg: "Prüfung öffnen" bleibt auch mit Fristenhilfe erreichbar. */
+@media (max-width: 46rem) {
+  .wegweiser-options:has(> .wegweiser-actions) { display: contents; }
+  .wegweiser-actions { position: sticky; bottom: 0; z-index: 2; margin: .7rem -1rem 0; padding: .6rem 1rem; border-top: 1px solid var(--line); background: var(--card); }
+  .wegweiser-auch { margin-top: .9rem; }
+}
+
+/* Startseite: Der Download-Hinweis für Mac und Windows steht auf dem Smartphone nach dem Einstieg. */
+@media screen and (max-width: 640px) {
+  body.click-app.at-home { display: flex; flex-direction: column; }
+  body.click-app.at-home > .offline-download { order: 1; margin-top: 0; }
+  body.click-app.at-home > .projekt-fuss { order: 2; }
+}

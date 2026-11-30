@@ -23,6 +23,7 @@ Du übernimmst den Subsumtionsdarsteller im Repository `Klotzkette/Subsumtionsda
 | `klick.js` | Oberfläche der Klickprüfung, Routing über die Adresse, Gegenrechte, Relation |
 | `grundlagen.js` | Auswahl „Rechtsbereich → Thema“ aus den Katalogen `GRUNDLAGEN_*` und `NORMALFAELLE_*` |
 | `data/wegweiser.js`, `wegweiser.js`, `wegweiser.css` | Frage-Antwort-Einstieg: Fragebaum, Fristenhilfen, Darstellung |
+| `mobil.css` | Smartphone: Prüfung vor Auswahlspalte, Ergebnisleiste, Tippziele; wird zuletzt geladen |
 | `data/ergaenzung-normalfaelle.js` | § 250 StGB, § 227 StGB, §§ 270a ff. InsO, §§ 51, 60 StaRUG, Art. 43 KI-VO, § 551 BGB |
 | `data/mietrecht-normalfaelle.js` | Kündigung wegen Zahlungsverzugs und Eigenbedarfs, Mieterhöhung, Betriebskosten, Mietpreisbremse |
 | `data/baurecht-normalfaelle.js` | Abschlagszahlung (§ 632a BGB), Bauhandwerkersicherung (§ 650f BGB) |
@@ -36,6 +37,7 @@ Ein Prüfpfad hat `title`, `obersatz`, `conclusion` und `checks`. Ein Knoten ist
 - Startseite mit zwei Wegen: Rechtsgebiet und Thema oder geschlossene Fragen. Der Weg steht in der Adresse (`#wegweiser=0.2.1`).
 - Fristenhilfen mit Datumseingabe: Kaufmangel, Mietkaution, Mieterhöhung, Betriebskosten, Insolvenzantrag, Testamentsanfechtung, Anfechtung nach § 123 BGB, Widerruf, Kündigungsschutzklage, Beschlussanfechtung nach dem WEG.
 - Korrekturen aus einer Fachprüfung der Normalfälle und der Schutzgesetz-Fallgruppen. Die Einzelheiten stehen in der Commit-Historie und im Pull Request #1.
+- Bedienung: Einwendungen und Einreden enden ohne den Schritt „Gegenrechte“. Relation und Klickprüfung übernehmen die Antworten zu einem Merkmal voneinander. Browser-Zurück schließt die Relation, ohne die Prüfung zu verlassen. Unbekannte Adressen führen zur Startseite. Auf dem Smartphone steht die Prüfung vor der Auswahlspalte, und eine Leiste am unteren Rand zeigt den Prüfstand.
 - Alle Prüfskripte unter `scripts/` laufen fehlerfrei.
 
 ## Offene Punkte, nach Rang
@@ -57,7 +59,7 @@ Gewünscht sind Markenrecht, Designrecht (früher Geschmacksmusterrecht), das Um
 
 ### 2. Schutzgesetze
 
-209 Fallgruppen, davon 159 mit gerichtlich bejahtem Individualschutz im beschriebenen Umfang, 38 verneint oder abgegrenzt, sechs offen, sechs eigenständig. Drei Fallgruppen wurden von „anerkannt“ auf „offen“ gesetzt: § 4 Abs. 4 GlüStV 2012 und § 284 StGB (Schutzgesetzfrage beim Online-Glücksspiel höchstrichterlich ungeklärt) sowie § 20 Abs. 1 ApBetrO (der hinterlegte Beleg ist eine lauterkeitsrechtliche Entscheidung). Das Ziel von 500 verschiedenen anerkannten Schutzgesetzen ist nicht belegt. Vor jeder Erweiterung gilt:
+209 Fallgruppen, davon 158 mit gerichtlich bejahtem Individualschutz im beschriebenen Umfang, 38 verneint oder abgegrenzt, sieben offen, sechs eigenständig. Vier Fallgruppen wurden von „anerkannt“ auf „offen“ gesetzt: § 4 Abs. 4 GlüStV 2012 und § 284 StGB (Schutzgesetzfrage beim Online-Glücksspiel höchstrichterlich ungeklärt), § 20 Abs. 1 ApBetrO (der hinterlegte Beleg ist eine lauterkeitsrechtliche Entscheidung) sowie § 305 Abs. 1 Nr. 1 InsO (die Vorschrift richtet sich an den Schuldner; ein Verbot unbefugter Beratung enthält § 3 RDG). Das Ziel von 500 verschiedenen anerkannten Schutzgesetzen ist nicht belegt. Vor jeder Erweiterung gilt:
 
 - Bei Instanzentscheidungen den Instanzenzug prüfen und Aufhebungen oder Abänderungen im Feld `grenze` ausweisen.
 - Randnummern und Leitsatzangaben am Volltext prüfen. Ein großer Teil der vorhandenen Angaben ist nur nach Gericht, Datum, Aktenzeichen und Gegenstand geprüft.
@@ -80,9 +82,8 @@ Gewünscht sind Markenrecht, Designrecht (früher Geschmacksmusterrecht), das Um
 | `stgb-291-lohn` | Rechtsmittelzug LAG Düsseldorf 8 Sa 1091/13, BAG 5 AZR 251/16 |
 | `stgb-249` | Streitgegenstand Restschuldbefreiung (§ 302 Nr. 1 InsO) |
 | `apbetro-beratung` | Status „offen“; BGH I ZR 40/11 ist eine lauterkeitsrechtliche Entscheidung |
+| `inso-305-schuldnerberatung-befugnis` | Status „offen“ und Klarstellung, dass das Verbot unbefugter Rechtsdienstleistung aus § 3 RDG folgt; am Volltext von OLG Brandenburg 4 U 38/19 prüfen, ob das Gericht § 3 RDG oder § 305 InsO als Schutzgesetz behandelt, und Norm und Status danach festlegen |
 | `pflvg-pflichtversicherung`, `stvo-handfahrzeug-licht`, `stvo-wenden` | Sachverhaltsangaben neutral gefasst, weil die Fahrzeugart bzw. der Unfallhergang im Datensatz widersprüchlich oder unbelegt war |
-
-| `inso-305-schuldnerberatung-befugnis` | Klarstellung, dass das Verbot unbefugter Rechtsdienstleistung aus § 3 RDG folgt; prüfen, ob das OLG die Schutzgesetzprüfung an § 3 RDG knüpft |
 | `sp-stvo-anhaengerlicht` | Unverändert. Urteilsdatum 26.01.1994 und Aktenzeichen 18 U 100/94 passen zeitlich schlecht zusammen; am Volltext prüfen |
 
 **Noch nicht per Suche abgeglichen.** Für die Einträge aus `data/schutz-spezial.js` (28) und für 19 der 27 Einträge aus `data/schutz-arbeit-soziales.js` und `data/schutz-zusatz.js` fehlt der Abgleich von Gericht, Datum und Aktenzeichen ganz. Dort ist nur geprüft, was der lokale Gesetzeswortlaut und die Auswertung hergeben. Abgeglichen sind dagegen `data/schutz-wirtschaft.js`, `data/schutz-strafrecht.js`, `data/schutz-verkehr.js` und `data/schutz-zivil.js`. Vorrangig nachzuprüfen ist die jüngste hinterlegte Entscheidung BGH, 05.11.2026 – III ZR 199/25.
@@ -93,9 +94,22 @@ Bei den Normalfällen sind Gericht, Datum und Aktenzeichen der zitierten Entsche
 
 - Die Auswahl „Rechtsbereich → Thema“ arbeitet mit zwei Auswahlfeldern. Für das Smartphone wäre eine Kachelansicht der Rechtsgebiete eine Verbesserung.
 - Fristenhilfen übergeben ihr Ergebnis als Fallhinweis. Eine Übernahme in einzelne Merkmale (etwa Verjährung als Gegenrecht) fehlt.
-- Derselbe Prüfpfad trägt im Normalfall-Menü und im Anspruchskatalog teils unterschiedliche Überschriften (etwa bei § 675u BGB).
+- Die Relation führt neben der Ausgangsannahme eigene Angaben zu Erwiderung und Beweis. In die Klickprüfung fließt nur die Ausgangsannahme zurück. Die Kopfzeile der Relation kann deshalb „Ergebnis liegt noch nicht vor“ zeigen, während die Klickprüfung den Pfad bejaht. Ein erklärender Satz im Dialog fehlt.
+- Nach dem Schließen der Relation bleibt `?relation=1` in der Adresse; ein Neuladen öffnet sie wieder.
+- Auf Bildschirmen mit 740 px Höhe verdeckt die Ergebnisleiste beim Öffnen einer Prüfung einen Teil der ersten Antwortzeile; ein kurzer Wisch genügt. Android-Zurückgeste, iOS Safari und die Bildschirmtastatur sind nur im emulierten Chromium geprüft.
 
 ### 4. Fachliche Vertiefung
+
+Aussagen der neuen Pfade, deren zweite Bestätigung ausfiel, weil das Suchkontingent erschöpft war. Bitte an der Quelle prüfen:
+
+- Mietkaution (§ 551 BGB) und Fristenhilfe „Mietkaution“: BGH, 20.07.2016 – VIII ZR 263/14; BGH, 24.07.2019 – VIII ZR 141/17; BGH, 18.01.2006 – VIII ZR 71/05. Gericht, Datum und Aktenzeichen wurden einmal per Suche bestätigt, die Aussagen nicht am Volltext.
+- Mietpreisbremse (§ 556g BGB): Die Stichtagsregel für vor dem 1. April 2020 begründete Mietverhältnisse beruht auf dem Übergangsrecht im EGBGB, das lokal nicht eingebunden ist.
+- Fristenhilfen: Der Hinweis auf § 193 BGB steht auch an Verjährungsfristen (Kaufmangel, § 548 BGB); ob die Rechtsprechung § 193 BGB dort anwendet, ist nicht belegt und deshalb nur als „kommt in Betracht“ formuliert. Der Satz zur Ausschöpfung der Höchstfrist des § 15a InsO ist nicht an Rechtsprechung geprüft.
+- § 250 Abs. 2 StGB wird im Ergebnis als „besonders schwerer Raub“ bezeichnet; die Tenorierungspraxis ist nicht mit einer Fundstelle hinterlegt.
+- KI-Verordnung: Maßgeblich ist die lokal eingebundene konsolidierte Fassung (Stand laut Datensatz 27.07.2026). Die Geltungsdaten aus Art. 113 stehen jetzt im Ergebnis; bei einer Neufassung dort anpassen.
+
+Inhaltliche Lücken:
+
 
 - § 227 StGB: erfolgsqualifizierter Versuch und Unterlassen sind nicht abgebildet.
 - § 270a InsO: Schutzschirmverfahren (§ 270d InsO) und Aufhebung der Eigenverwaltung (§ 272 InsO) fehlen als eigene Pfade.

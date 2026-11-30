@@ -17,6 +17,7 @@
     az,
     url,
     fundstelle,
+    status = "anerkannt",
   ) {
     catalogue.push({
       norm,
@@ -30,7 +31,7 @@
       az,
       url,
       fundstelle,
-      status: "anerkannt",
+      status,
     });
   }
   add(
@@ -175,6 +176,8 @@
     "4 U 38/19",
     "https://gerichtsentscheidungen.brandenburg.de/gerichtsentscheidung/15653",
     "Entscheidungsgründe II B 2 zum Anspruch gegen den Vereinsvorstand",
+    // Die Vorschrift richtet sich an den Schuldner und die Länder; ein Verbot enthält § 3 RDG.
+    "offen",
   );
   add(
     "Art. 1 § 1 Abs. 1 Satz 2 Nr. 2 RBerG a. F. (Versicherungsberatung)",
