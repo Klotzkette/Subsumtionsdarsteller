@@ -1,0 +1,8 @@
+.law-only-en, html[lang^="en"] .law-only-de { display: none; }
+html[lang^="en"] .law-only-en { display: block; }
+.law-bilingual .law-text { white-space: pre-line; }
+.law-language-label { margin: .8rem 0 .35rem; font-size: .85em; font-weight: 650; }
+.law-language-source { color: #484848; font-size: .85em; }
+.law-language-source a { text-decoration: underline; }
+.law-parallel { margin: .65rem 0; }
+.law-parallel > summary { cursor: pointer; font-weight: 600; }

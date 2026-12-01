@@ -17,6 +17,9 @@
     <link rel="stylesheet" href="gestaltung.css" />
     <link rel="stylesheet" href="mobil.css" />
     <link rel="stylesheet" href="zustaende.css" />
+    <link rel="stylesheet" href="workflow.css" />
+    <link rel="stylesheet" href="sprache.css" />
+    <link rel="stylesheet" href="gesetzessprache.css" />
   </head>
   <body class="click-app at-home">
     <header class="masthead">
@@ -30,6 +33,7 @@
         <a id="public" href="#KWG:32">Öffentliches Recht</a>
         <a id="aml" href="#GwG:10">Geldwäscheprävention</a>
       </nav>
+      <button id="show-workflow" class="relation-launch" type="button" aria-haspopup="dialog">Entscheidungsbaum</button>
       <button id="show-relation" class="relation-launch" type="button" aria-haspopup="dialog">Als Relation anzeigen</button>
     </header>
     <aside class="offline-download" aria-label="Download für Mac und Windows">
@@ -223,7 +227,21 @@
     <script src="kosten-relation.js"></script>
     <script src="fallrelation.js"></script>
     <script src="pflegegrad.js"></script>
+    <script src="data/englische-gesetze.js"></script>
+    <script src="data/englische-gesetze-arbeitsfassung.js"></script>
+    <script src="rechtsenglisch.js"></script>
+    <script src="gesetzessprache.js"></script>
     <script src="klick.js"></script>
+    <script src="workflow-neben.js"></script>
+    <script src="workflow.js"></script>
+    <script src="data/sprache-normpruefung.js"></script>
+    <script src="data/sprache-faelle.js"></script>
+    <script src="data/sprache-fachrecht.js"></script>
+    <script src="data/sprache-aufsicht.js"></script>
+    <script src="data/sprache-strafrecht.js"></script>
+    <script src="data/sprache-gegenrechte.js"></script>
+    <script src="data/sprache-ui.js"></script>
+    <script src="sprache.js"></script>
     <footer class="projekt-fuss">Experiment zur formalen Darstellung von Recht nach der Normalfallmethode · keine Rechtsberatung · Benutzung auf eigene Gefahr · Lizenz: MIT oder Apache 2.0</footer>
   </body>
 </html>

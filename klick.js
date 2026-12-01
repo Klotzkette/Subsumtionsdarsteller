@@ -1251,30 +1251,25 @@
       related
     );
   }
+  function chainEntries() {
+    return (activeRule?.kette || []).map(({ law, id, rolle }, index) => {
+      const citation = M.citation(law, id);
+      const from = "pr" + index;
+      if (law === current.law && id === current.id) return { citation, role: rolle };
+      const ancestor = route.findIndex(part => part.law === law && part.id === id);
+      const target = ancestor < 0
+        ? [...route, frame(law, id, undefined, from)]
+        : route.slice(0, ancestor + 1);
+      return { citation, role: rolle, from, href: address(target) };
+    });
+  }
   function normChain() {
-    if (!activeRule?.kette) return "";
-    const entries = activeRule.kette.map(({ law, id, rolle }, index) => {
-      const label = esc(M.citation(law, id));
-      let reference = label;
-      if (law !== current.law || id !== current.id) {
-        const ancestor = route.findIndex(
-          (part) => part.law === law && part.id === id,
-        );
-        const from = "pr" + index;
-        const target =
-          ancestor < 0
-            ? [...route, frame(law, id, undefined, from)]
-            : route.slice(0, ancestor + 1);
-        reference =
-          '<a id="merkmal-' +
-          from +
-          '" href="' +
-          address(target) +
-          '">' +
-          label +
-          "</a>";
-      }
-      return "<li>" + reference + " · " + esc(rolle) + "</li>";
+    const chain = chainEntries();
+    if (!chain.length) return "";
+    const entries = chain.map(({ citation, role, from, href }) => {
+      const label = esc(citation);
+      const reference = href ? '<a id="merkmal-' + from + '" href="' + href + '">' + label + "</a>" : label;
+      return "<li>" + reference + " · " + esc(role) + "</li>";
     });
     return (
       '<details class="click-card normenkette"><summary>Normkette ansehen</summary><ol>' +
@@ -1340,8 +1335,10 @@
     const previous = target.querySelector(".normalfall-wortlaut")?.open;
     const checks = schema.checks.map((node, i) => overviewNode(node, "p" + i, i));
     target.innerHTML = '<details class="normalfall-wortlaut"' + (previous ? ' open' : '') +
-      '><summary>Gesetzeswortlaut · ' + esc(schema.sourceLabel || lawName) + '</summary><p class="law-text">' +
-      esc(schema.sourceText || norm.text) + '</p></details><h3>' +
+      '><summary>Gesetzeswortlaut · ' + esc(schema.sourceLabel || lawName) + '</summary>' +
+      window.Gesetzessprache.render(current.law, current.id, schema.sourceText || norm.text, {
+        excerpt: Boolean(schema.sourceText && schema.sourceText !== norm.text),
+      }) + '</details><h3>' +
       (schema.statutory ? 'Prüffragen zum Wortlaut' : 'Merkmale und Fallvarianten') +
       '</h3><ol class="normalfall-liste">' + checks.join("") + '</ol>' + schutzLinks();
   }
@@ -1859,9 +1856,9 @@
           esc(norm.note) +
           "</p></details>"
         : "") +
-      '<details class="click-card"><summary>Gesetzestext und Quelle</summary><p class="law-text">' +
-      esc(norm.text) +
-      '</p><p class="muted">' +
+      '<details class="click-card"><summary>Gesetzestext und Quelle</summary>' +
+      window.Gesetzessprache.render(current.law, current.id, norm.text) +
+      '<p class="muted">' +
       esc(Array.isArray(stand) ? stand.join(" ") : stand) +
       '</p><a href="' +
       esc(url) +
@@ -1986,10 +1983,7 @@
     } else if (el.dataset.branch) {
       setBranch(el);
     } else if (el.dataset.answer) {
-      state.answers[el.dataset.answer] = el.value;
-      // The relation follows the answer given here instead of an older entry of its own.
-      if (state.relation?.facts?.[el.dataset.answer])
-        delete state.relation.facts[el.dataset.answer].allegation;
+      writeAnswer(el.dataset.answer, el.value);
       if (el.value === "unknown") {
         const help = el.closest(".click-row")?.querySelector(".help");
         if (help) help.open = true;
@@ -2346,6 +2340,70 @@
       },
     });
   }
+  // The diagram edits the same case record as the stepper, menus and relation.
+  function writeAnswer(key, value) {
+    state.answers[key] = value;
+    if (state.relation?.facts?.[key]) delete state.relation.facts[key].allegation;
+  }
+  window.KlickWorkflow = {
+    home() {
+      if (!neutralStart()) return null;
+      return {
+        tokens: wizardRoute() || [],
+        domain: $("grundlagen-area")?.value,
+        selected: homeRules?.selection(),
+        selectRule,
+        openSelection,
+      };
+    },
+    assessment() {
+      if (!route.length || neutralStart()) return null;
+      const refresh = () => {
+        store();
+        renderChecks();
+        outcome();
+        window.dispatchEvent(new CustomEvent("workflow:casechange", { detail: state }));
+      };
+      return {
+        schema, state, lawName, law: current.law, result: result(), chain: chainEntries(),
+        trail: route.slice(0, -1).map((part, i) => ({
+          label: M.citation(part.law, part.id) + " · " + models(part.law, part.id)[part.v].title,
+          go: () => go(route.slice(0, i + 1)),
+        })),
+        variants: models(current.law, current.id).map((path, v) => ({
+          label: path.title, current: v === current.v, go: () => go([...route.slice(0, -1), { ...current, v }]),
+        })),
+        defenses: canCounter() ? defenses() : null,
+        references(node, key, origin) {
+          const refs = [...new Set([node.ref, ...(node.refs || [])].filter(Boolean))];
+          return refs.flatMap((raw) => {
+            const dest = refFor(raw, node, origin);
+            return dest ? [{ label: M.citation(dest.law, dest.id), go: () => go([...route, { ...dest, from: key }]) }] : [];
+          });
+        },
+        reveal(key) {
+          const match = /^p(\d+)/.exec(key);
+          if (data.view !== "menus") selectStep(match ? Number(match[1]) : schema.checks.length);
+          const target = $("merkmal-" + key);
+          if (!target) return;
+          for (let group = target.closest("details"); group; group = group.parentElement?.closest("details"))
+            group.open = true;
+          const control = target.querySelector("input:checked, select, summary, button") || target;
+          if (control === target) control.tabIndex = -1;
+          control.focus({ preventScroll: true });
+          target.scrollIntoView({ block: "center" });
+        },
+        answer(key, value) { writeAnswer(key, value); refresh(); },
+        choose(key, value) { state.answers[key + "-choice"] = value; refresh(); },
+        counter(value) { state.counter = value; refresh(); },
+        defense(id) {
+          state.defenses = state.defenses.includes(id)
+            ? state.defenses.filter((item) => item !== id) : [...state.defenses, id];
+          refresh();
+        },
+      };
+    },
+  };
   if (window.Fallrelation) {
     for (const id of ["show-relation", "result-relation", "strip-relation"])
       $(id).onclick = () => openRelation($(id));

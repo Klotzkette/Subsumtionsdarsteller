@@ -356,7 +356,8 @@
         return;
       }
       help.hidden = false;
-      help.append(el("strong", "", rule.select.selectedOptions[0].textContent));
+      const selectedOption = rule.select.selectedOptions[0];
+      help.append(el("strong", "", window.Sprache?.original(selectedOption) ?? selectedOption.textContent));
       if (prefix !== "fallgrundlagen") {
         const schema = M.paths(selected.law, selected.id)[selected.variant];
         if (schema.obersatz) help.append(el("span", "", schema.obersatz));

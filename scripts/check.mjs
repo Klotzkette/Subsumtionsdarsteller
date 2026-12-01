@@ -287,7 +287,7 @@ function openCase() {
       getItem: (key) => stored.get(key) ?? null,
       setItem: (key, value) => stored.set(key, value),
     },
-    window: {KlickModell: engine, MERKMALSHILFEN: context.MERKMALSHILFEN,
+    window: {KlickModell: engine, Gesetzessprache: context.Gesetzessprache, MERKMALSHILFEN: context.MERKMALSHILFEN,
       BGB_DEFENSES: defenses, addEventListener() {}},
   });
   vm.runInContext(source, app, {filename:"klick.js"});

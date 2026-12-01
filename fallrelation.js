@@ -227,6 +227,10 @@
           ),
         );
         display();
+        const updateFromDiagram = event => {
+          if (get(chosen).state === event.detail) widget?.update({ state: event.detail });
+        };
+        window.addEventListener("workflow:casechange", updateFromDiagram);
         if (mode === "both") {
           const costs = el("details"),
             target = el("div");
@@ -236,6 +240,7 @@
           window.Kostenrelation.renderGericht(target, courtAnswers);
         }
         return () => {
+          window.removeEventListener("workflow:casechange", updateFromDiagram);
           widget?.destroy();
           gradeWidget?.destroy();
         };

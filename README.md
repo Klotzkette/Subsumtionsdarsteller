@@ -9,6 +9,14 @@
 
 Die Startseite bietet zwei Wege. Wer das Rechtsgebiet kennt, wählt den Rechtsbereich und danach das Thema oder den Normalfall. Wer es nicht kennt, beantwortet geschlossene Fragen, beginnend mit „Was möchten Sie erreichen?“. Jede Antwort führt weiter, bis die passende Prüfung feststeht. **Prüfung öffnen** führt zum Obersatz und zu den einzelnen Voraussetzungen. Sie beantworten die Fragen per Klick oder Auswahlmenü. Die Anwendung wertet Ihre Angaben anhand des hinterlegten Prüfbaums im Browser aus und verwendet dabei keine KI. [Anwendung öffnen](https://klotzkette.github.io/Subsumtionsdarsteller/) · [In Fragen zum Einstieg](https://klotzkette.github.io/Subsumtionsdarsteller/#wegweiser)
 
+## Entscheidungsbaum und Sprache
+
+**Entscheidungsbaum** öffnet die grafische Ansicht der aktuellen Prüfung. Zweige lassen sich zum Lesen aufklappen. Eine Antwort mit **Ja**, **Nein**, **Unbekannt** oder **Streitig** oder die ausdrückliche Auswahl einer Fallvariante übernimmt die Entscheidung in den Fall. Im Wegweiser führt ein Klick zum nächsten Ast. Der Baum ist auch aus der Relation, der BGB-Detailansicht und den Kostenrechnern erreichbar.
+
+**DE / 🇺🇸 EN** neben dem Logo wechselt zwischen Deutsch und amerikanischem Englisch. Der Schalter ist auch im geöffneten Baum und in der Relation erreichbar. Antworten, Fallvarianten und die aktuelle Position bleiben beim Umschalten erhalten. Englischsprachige Gesetzesausgaben behalten die Terminologie ihrer Quelle. [Open in American English](https://klotzkette.github.io/Subsumtionsdarsteller/?lang=en-US)
+
+Für die KI-Verordnung und die europäischen Asylrechtsakte sind die englischen Artikel und Anhänge offline eingebunden. Häufige deutsche Vorschriften haben eine eigene, gekennzeichnete Arbeitsübersetzung. Weitere Normen verweisen auf eine englische Ausgabe mit ihrem jeweiligen Rechtsstand. Bei 300 von 1.287 modellierten Fachpfaden sind Fragen, Verzweigungen und Ergebnissätze durchgehend englisch hinterlegt. In den übrigen Pfaden bleiben einzelne Fachtexte auf Deutsch lesbar. Die Abdeckung lässt sich mit `node scripts/sprachstand.mjs` nachzählen. [Übersetzungsquellen und Abdeckung](data/README.md)
+
 ## In Fragen zum Einstieg
 
 Der Frage-Antwort-Einstieg ist rein regelbasiert und geschlossen: Es gibt keine Freitextfelder, und jeder Weg endet bei einer Prüfung. Die letzte Antwort jeder Frage lautet „Nichts davon passt“ und öffnet den Themenkatalog des Rechtsgebiets oder die Auswahl nach Gesetz und Vorschrift. Auf diesem Weg ist jede der 14.847 eingebundenen Vorschriften erreichbar. Die bisherigen Antworten stehen als „Ihr Weg“ über der Frage und lassen sich einzeln ändern. Der Weg steht in der Adresse, sodass Browser-Zurück, Neuladen und Direktlinks denselben Stand zeigen.

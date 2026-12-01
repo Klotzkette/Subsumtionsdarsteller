@@ -34,8 +34,10 @@
   }
   function facts(parent, pairs) {
     const list = node("dl");
-    for (const [term, value] of pairs) {
-      list.append(node("dt", term), node("dd", value));
+    for (const [term, value, userInput] of pairs) {
+      const detail = node("dd", value);
+      if (userInput) detail.setAttribute("data-sprache-skip", "");
+      list.append(node("dt", term), detail);
     }
     parent.append(list);
   }
@@ -186,7 +188,7 @@
         ],
       ];
       if (snapshot.partyName)
-        pairs.unshift(["Partei / Mandant", snapshot.partyName]);
+        pairs.unshift(["Partei / Mandant", snapshot.partyName, true]);
       for (const side of ["own", "other"]) {
         const party = input[side];
         let value = "Ohne anwaltliche Vertretung";

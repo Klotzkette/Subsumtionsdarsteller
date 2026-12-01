@@ -185,11 +185,14 @@
       (n) => /^675[c-z]$|^676[a-c]?$/.test(n.id),
     ],
   };
+  function englishHeading(norm) {
+    return window.ENGLISH_WORKING_STATUTES?.BGB?.[norm.id]?.title || window.SPRACHE_EN?.[norm.title] || "";
+  }
   function filterNorms() {
     const query = $("search")
       .value.trim()
       .toLocaleLowerCase("de")
-      .replace(/^§+\s*/, "")
+      .replace(/^(?:§+|section\s+)\s*/i, "")
       .replace(/\s+bgb$/, "");
     const chosen = $("book").value;
     matches = norms.filter(
@@ -198,15 +201,14 @@
         (!query ||
           (/^\d+[a-z]*$/.test(query)
             ? n.id.startsWith(query)
-            : (n.id + " " + n.title + " " + n.text)
-                .toLocaleLowerCase("de")
-                .includes(query))),
+            : [n.id, n.title, n.text, englishHeading(n), window.ENGLISH_WORKING_STATUTES?.BGB?.[n.id]?.text]
+                .some(value => value && value.toLocaleLowerCase("de").includes(query)))),
     );
     if (query) matches.sort((a, b) => rank(b) - rank(a));
     function rank(n) {
       return (
         Number(n.id === query) * 3 +
-        Number(n.title.toLocaleLowerCase("de").includes(query))
+        Number([n.title, englishHeading(n)].some(title => title.toLocaleLowerCase("de").includes(query)))
       );
     }
     limit = 60;
@@ -607,12 +609,58 @@
       esc(books[n.book]) +
       '</div><div class="hero-art" aria-hidden="true"></div></header><div class="toolbar segmented" aria-label="Ansicht"><button data-tab="tree" aria-pressed="' +
       (tab === "tree") +
-      '">' + (usesClickTree() ? "Normnotizen" : "Prüfbaum") + '</button><button data-tab="law" aria-pressed="' +
+      '">' + (usesClickTree() ? "Normnotizen" : "Prüfformular") + '</button><button data-tab="law" aria-pressed="' +
       (tab === "law") +
       '">Gesetzestext</button>' +
       (usesClickTree() ? clickTreeLink("Als Relation anzeigen", true) :
         '<button type="button" data-action="relation" aria-haspopup="dialog">Als Relation anzeigen</button>') + '</div>';
   }
+  // The graph uses the same path keys as the editable BGB detail view.
+  function openWorkflowField(key) {
+    tab = "tree";
+    let path = "";
+    for (const part of key.split(".")) {
+      path += (path ? "." : "") + part;
+      expanded.add(path);
+    }
+    renderHead();
+    renderBody();
+    const target = document.querySelector('[data-key="' + CSS.escape(key) + '"][data-field="fact"]')
+      || document.querySelector('[data-toggle="' + CSS.escape(key) + '"]');
+    target?.focus();
+    target?.scrollIntoView({ block: "center" });
+  }
+  window.DetailWorkflow = {
+    snapshot() {
+      const current = frame();
+      if (!current) return null;
+      return {
+        citation: "§ " + current.id + " BGB",
+        schema: schema(), checks: checks(), status, result: usesClickTree() ? null : result(),
+        delegated: usesClickTree(), defenses: withDefs() ? selectedDefs() : [],
+        route: route.map((entry, i) => ({
+          label: "§ " + entry.id + " BGB · " + variants(byId.get(entry.id))[entry.v].title,
+          go: () => navigate(route.slice(0, i + 1)),
+        })),
+      };
+    },
+    openField: openWorkflowField,
+    openCounter() {
+      tab = "tree";
+      renderHead();
+      renderBody();
+      $("mode")?.focus();
+      $("counter-panel")?.scrollIntoView({ block: "center" });
+    },
+    openCase() {
+      const anchor = document.createElement("a");
+      anchor.href = "index.html#" + encodeURIComponent("BGB:" + frame().id) +
+        "?fachpfad=" + encodeURIComponent(schema().title);
+      document.body.append(anchor);
+      anchor.click();
+      anchor.remove();
+    },
+  };
   function openRelation(trigger) {
     const frames = route.map((entry, index) => {
       const path = route.slice(0, index + 1);
@@ -695,9 +743,8 @@
         esc(n.id) +
         ' BGB</h2><p class="muted">' +
         esc(n.path) +
-        '</p><div class="law-text">' +
-        esc(n.text) +
-        '</div><a class="reference-link" href="https://www.gesetze-im-internet.de/bgb/__' +
+        '</p>' + window.Gesetzessprache.render("BGB", n.id, n.text) +
+        '<a class="reference-link" href="https://www.gesetze-im-internet.de/bgb/__' +
         esc(n.id) +
         '.html" target="_blank" rel="noreferrer">Amtliche Fassung öffnen</a></section>';
       return;
@@ -720,18 +767,17 @@
       (sc.statutory
         ? '<details class="panel"><summary>Vollständiger Regelungszusammenhang · § ' +
           esc(n.id) +
-          ' BGB</summary><p class="law-text">' +
-          esc(n.text) +
-          "</p></details>"
+          ' BGB</summary>' +
+          window.Gesetzessprache.render("BGB", n.id, n.text) + "</details>"
         : "") +
       (sc.isWorksheet
         ? '<section class="panel"><label>Geprüfte Rechtsfolge im konkreten Fall<textarea id="legal-effect" rows="2" placeholder="Welche Rechtsfolge soll für wen eintreten?">' +
           esc(s.legalEffect) +
           "</textarea></label><details open><summary>Wortlaut für die eigene Prüfung · " +
           esc(sc.sourceLabel) +
-          '</summary><p class="law-text" id="source-passage">' +
-          esc(sc.sourceText) +
-          '</p><button class="secondary" data-action="quote">Markierten Wortlaut als Merkmal übernehmen</button><small class="muted" id="quote-hint" role="status"></small></details></section>'
+          '</summary>' + window.Gesetzessprache.render("BGB", n.id, sc.sourceText, {
+            quote: true, excerpt: sc.sourceText !== n.text,
+          }) + '<button class="secondary" data-action="quote">Markierten Wortlaut als Merkmal übernehmen</button><small class="muted" id="quote-hint" role="status"></small></details></section>'
         : "") +
       '<div class="section-title"><div class="eyebrow">Schlüssigkeitsprüfung</div><h2>Subsumtionsbaum</h2></div><div class="tree">' +
       list.map((c, i) => node(c, "p" + i, i)).join("") +

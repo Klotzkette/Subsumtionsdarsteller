@@ -617,7 +617,13 @@
     syncGroups();
     const name = $("client-name").value.trim();
     $("print-client").hidden = !name;
-    $("print-client").textContent = name ? "Partei / Mandant · " + name : "";
+    const printName = $("print-client");
+    printName.replaceChildren();
+    if (name) {
+      const client = el("span", name);
+      client.setAttribute("data-sprache-skip", "");
+      printName.append("Partei / Mandant", " · ", client);
+    }
     for (const toggle of document.querySelectorAll(".stage-toggle")) {
       const group = $(toggle.getAttribute("aria-controls"));
       group.hidden = !toggle.checked;
@@ -645,7 +651,8 @@
         invalid.closest(".percent-field,.amount-field")?.after(warning);
         if (!warning.isConnected) invalid.after(warning);
       }
-      const title = invalid.labels?.[0]?.textContent?.trim() || "Eingabe";
+      const label = invalid.labels?.[0];
+      const title = (window.Sprache?.original(label, "input,select,textarea") ?? label?.textContent)?.trim() || "Eingabe";
       showError(
         "Bitte prüfen Sie „" + title + "“. " + invalid.validationMessage,
       );

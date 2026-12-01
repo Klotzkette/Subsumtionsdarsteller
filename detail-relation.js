@@ -102,9 +102,11 @@
     record.relation = { ...next, facts: overrides };
   }
 
-  function appendField(list, label, value) {
+  function appendField(list, label, value, userInput = false) {
     if (!hasText(value)) return;
-    list.append(element("dt", label), element("dd", value));
+    const field = element("dd", value);
+    if (userInput) field.setAttribute("data-sprache-skip", "");
+    list.append(element("dt", label), field);
   }
 
   function draftEntries(form) {
@@ -121,17 +123,14 @@
       if (input.type === "checkbox" && !input.checked) continue;
       if (!hasText(input.value)) continue;
       const select = input.tagName === "SELECT";
-      const label = input.labels?.[0]?.cloneNode(true);
-      label
-        ?.querySelectorAll("select,input,textarea")
-        .forEach((control) => control.remove());
-      const name = label?.textContent.trim() || input.name;
+      const label = input.labels?.[0];
+      const name = (window.Sprache?.original(label, "select,input,textarea") ?? label?.textContent)?.trim() || input.name;
       const value = select
-        ? input.selectedOptions[0]?.textContent
+        ? (window.Sprache?.original(input.selectedOptions[0]) ?? input.selectedOptions[0]?.textContent)
         : input.type === "checkbox"
           ? "Ausgewählt"
           : input.value;
-      result.push([name, value]);
+      result.push([name, value, !select && input.type !== "checkbox"]);
     }
     return result;
   }
@@ -166,7 +165,7 @@
       source.open = current;
       source.append(element("summary", "Angaben aus der Fallprüfung"));
       const details = element("dl");
-      appendField(details, "Geprüfte Rechtsfolge", frame.record.legalEffect);
+      appendField(details, "Geprüfte Rechtsfolge", frame.record.legalEffect, true);
       appendField(
         details,
         "Gegenvortrag",
@@ -202,7 +201,7 @@
             ? "Vortrag zum Gegenrecht" +
                 (inactive ? " (derzeit nicht ausgewählt)" : "")
             : "Ausgangsvortrag",
-          answer.fact,
+          answer.fact, true,
         );
         appendField(
           list,
@@ -214,7 +213,7 @@
           hasDenial(frame.record)
             ? "Gegenvortrag zum Merkmal"
             : "Notierter Gegenvortrag (Bestreiten derzeit nicht ausgewählt)",
-          answer.opponent,
+          answer.opponent, true,
         );
         field.append(list);
         source.append(field);
@@ -223,7 +222,7 @@
         const pending = element("details");
         pending.append(element("summary", "Entwurf im Normalfallformular"));
         const list = element("dl");
-        draft.forEach(([label, value]) => appendField(list, label, value));
+        draft.forEach(([label, value, userInput]) => appendField(list, label, value, userInput));
         pending.append(
           list,
           element(

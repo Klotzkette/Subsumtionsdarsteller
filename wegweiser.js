@@ -542,5 +542,5 @@
     return { heading, state };
   }
 
-  window.Wegweiser = { PREFIX, parse, address, walk, resolveZiel, frist, fristAmMerkmal, addPeriod, parseDate, formatDate, check, mount };
+  window.Wegweiser = { PREFIX, parse, address, walk, resolveZiel, zielFor, frist, fristAmMerkmal, addPeriod, parseDate, formatDate, check, mount };
 })();
