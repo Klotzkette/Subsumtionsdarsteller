@@ -50,7 +50,7 @@ document.addEventListener("click", event => {
 embedded = json.dumps(fee_page, ensure_ascii=False).replace("<", "\\u003c")
 switcher = r"""
 <style>
-body.show-costs > :is(header,.click-layout,#semantic-home) { display: none; }
+body.show-costs > :is(header,.click-layout,#semantic-home) { display: none !important; }
 #offline-costs { border: 0; width: 100%; height: 100vh; height: 100dvh; display: block; }
 #offline-costs[hidden] { display: none; }
 </style>
