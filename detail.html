@@ -20,6 +20,9 @@
     <link rel="stylesheet" href="oberflaeche.css" />
     <link rel="stylesheet" href="gestaltung.css" />
     <link rel="stylesheet" href="zustaende.css" />
+    <link rel="stylesheet" href="workflow.css" />
+    <link rel="stylesheet" href="sprache.css" />
+    <link rel="stylesheet" href="gesetzessprache.css" />
   </head>
   <body>
     <header class="masthead">
@@ -31,6 +34,7 @@
         <a href="index.html">Klickprüfung</a><a href="#bibliothek">Normbibliothek</a
         ><a href="#pruefung">Fallprüfung</a>
       </nav>
+      <button id="show-workflow" class="relation-launch" type="button" aria-haspopup="dialog">Entscheidungsbaum</button>
       <span class="status">Bürgerliches Gesetzbuch</span>
     </header>
     <div class="workspace">
@@ -112,7 +116,21 @@
     <script src="relationsdialog.js"></script>
     <script src="fallrelation.js"></script>
     <script src="detail-relation.js"></script>
+    <script src="data/englische-gesetze.js"></script>
+    <script src="data/englische-gesetze-arbeitsfassung.js"></script>
+    <script src="rechtsenglisch.js"></script>
+    <script src="gesetzessprache.js"></script>
     <script src="app.js"></script>
-  <footer class="projekt-fuss" style="margin:1.5rem auto 0;padding:.9rem 1rem 1.2rem;border-top:1px solid #d3d3d3;color:#5e5e5e;font:400 .8rem/1.5 system-ui,sans-serif;text-align:center">Experiment zur formalen Darstellung von Recht nach der Normalfallmethode · keine Rechtsberatung · Benutzung auf eigene Gefahr · Lizenz: MIT oder Apache 2.0</footer>
+  <script src="workflow-neben.js"></script>
+    <script src="workflow.js"></script>
+    <script src="data/sprache-normpruefung.js"></script>
+    <script src="data/sprache-faelle.js"></script>
+    <script src="data/sprache-fachrecht.js"></script>
+    <script src="data/sprache-aufsicht.js"></script>
+    <script src="data/sprache-strafrecht.js"></script>
+    <script src="data/sprache-gegenrechte.js"></script>
+    <script src="data/sprache-ui.js"></script>
+    <script src="sprache.js"></script>
+    <footer class="projekt-fuss" style="margin:1.5rem auto 0;padding:.9rem 1rem 1.2rem;border-top:1px solid #d3d3d3;color:#5e5e5e;font:400 .8rem/1.5 system-ui,sans-serif;text-align:center">Experiment zur formalen Darstellung von Recht nach der Normalfallmethode · keine Rechtsberatung · Benutzung auf eigene Gefahr · Lizenz: MIT oder Apache 2.0</footer>
   </body>
 </html>

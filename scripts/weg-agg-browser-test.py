@@ -84,7 +84,7 @@ def source(page, wanted_suffix):
     url = urlsplit(link.get_attribute("href"))
     assert url.scheme == "https" and url.hostname == "www.gesetze-im-internet.de", url
     assert url.path.endswith(wanted_suffix), url.path
-    assert len(sources.locator(".law-text").inner_text()) > 40
+    assert len(sources.locator(".law-text:visible").inner_text()) > 40
 
 
 def profile(page, expected):

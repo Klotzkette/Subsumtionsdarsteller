@@ -1,0 +1,48 @@
+.masthead {
+  --sprachbreite: 5.55rem;
+  --sprachrand: max(.7rem, env(safe-area-inset-right));
+  --sprachoben: max(.45rem, env(safe-area-inset-top));
+}
+.sprachplatz, .sprachwahl { display: inline-flex; flex: none; align-items: center; }
+.sprachplatz { min-width: var(--sprachbreite); min-height: 2rem; }
+.sprachwahl {
+  border: 1px solid #969696; border-radius: 4px; background: #f7f7f7;
+  box-shadow: inset 0 1px white, 0 1px 2px rgb(0 0 0 / 8%);
+}
+.sprachwahl button, .rd-actions .sprachwahl button, .wf-actions .sprachwahl button {
+  display: inline-flex; align-items: center; justify-content: center; gap: .3rem;
+  padding: .38rem .45rem; min-height: 2rem; min-width: 2rem;
+  color: #242424; background: transparent; border: 0; border-radius: 3px;
+  font: 600 .78rem/1 system-ui,sans-serif; cursor: pointer;
+}
+.sprachwahl button[aria-pressed=true] { background: #303030; color: #fff; }
+.sprachwahl button:hover { text-decoration: underline; }
+.sprachwahl button:focus-visible { outline: 2px solid #222; outline-offset: 3px; z-index: 1; }
+.sprachwahl svg { width: 1.1rem; height: auto; box-shadow: 0 0 0 1px #888; }
+.sprachplatz .sprachwahl { box-sizing: border-box; width: var(--sprachbreite); }
+.sprachplatz .sprachwahl button:last-child { flex: 1; }
+.sprachplatz-fest .sprachwahl {
+  position: fixed; z-index: 10; inset-block-start: var(--sprachoben); inset-inline-end: var(--sprachrand);
+}
+.masthead:has(.sprachplatz-fest) #show-workflow {
+  position: fixed; z-index: 10; inset-block-start: var(--sprachoben);
+  inset-inline-end: calc(var(--sprachrand) + var(--sprachbreite) + .25rem);
+  margin: 0; min-height: calc(2rem + 2px); padding: .35rem .65rem;
+  font: 600 .8rem/1.2 system-ui,sans-serif;
+}
+.rd-actions, .wf-actions { align-items: center; flex-wrap: wrap; }
+[data-sprache-original]::after {
+  content: attr(data-sprache-original); display: inline-block; vertical-align: middle; margin-inline-start: .45em;
+  padding: .15em .35em; border: 1px solid #888; border-radius: 2px;
+  color: #414141; background: #fff; font: 600 .67rem/1.1 system-ui,sans-serif; letter-spacing: .03em;
+}
+@media (max-width: 710px) {
+  .sprachwahl button, .rd-actions .sprachwahl button, .wf-actions .sprachwahl button { min-height: 44px; min-width: 44px; }
+  .masthead { --sprachbreite: 6.25rem; }
+  .sprachplatz { min-height: 46px; }
+  .masthead:has(.sprachplatz-fest) #show-workflow { min-height: 46px; }
+}
+@media print { .sprachplatz,.sprachwahl { display: none !important; } }
+@media (forced-colors: active) {
+  .sprachwahl button[aria-pressed=true] { outline: 2px solid ButtonText; outline-offset: -3px; }
+}

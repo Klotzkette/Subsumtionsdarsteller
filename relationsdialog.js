@@ -58,7 +58,7 @@
     dialog.id = "relations-dialog";
     dialog.setAttribute("aria-labelledby", "relation-dialog-title");
     dialog.innerHTML =
-      '<header class="rd-bar"><h2 id="relation-dialog-title" tabindex="-1"></h2><div class="rd-actions"><button type="button" data-print>Drucken</button><button type="button" data-close>Schließen</button></div></header><div class="rd-content"></div>';
+      '<header class="rd-bar"><h2 id="relation-dialog-title" tabindex="-1"></h2><div class="rd-actions"><button type="button" data-workflow-open aria-haspopup="dialog">Entscheidungsbaum</button><button type="button" data-print>Drucken</button><button type="button" data-close>Schließen</button></div></header><div class="rd-content"></div>';
     document.body.append(dialog);
     title = dialog.querySelector("h2");
     content = dialog.querySelector(".rd-content");

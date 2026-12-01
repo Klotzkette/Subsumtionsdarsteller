@@ -66,7 +66,7 @@ def law_source(page, document_id, anchor):
     url = urlsplit(official.get_attribute("href"))
     assert url.scheme == "https" and url.hostname == "eur-lex.europa.eu", url
     assert document_id in unquote(url.geturl()) and url.fragment == anchor, url
-    assert len(sources.locator(".law-text").inner_text()) > 60
+    assert len(sources.locator(".law-text:visible").inner_text()) > 60
     check_width(page)
 
 
@@ -86,7 +86,7 @@ def ai_act(page):
     result = page.locator("#outcome")
     expect(result.locator("h2")).to_contain_text("Art. 113")
     law_source(page, "1689", "art_113")
-    law_text = page.locator("#source .law-text")
+    law_text = page.locator("#source .law-text:visible")
     for wording in ("Ausnahme von Artikel 6 Absatz 5", "2. Dezember 2027", "2. August 2028"):
         expect(law_text).to_contain_text(wording)
     relation(page, "KI-Verordnung · Einstufung und Anwendbarkeit")

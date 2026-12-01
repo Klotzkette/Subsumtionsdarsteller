@@ -1,0 +1,91 @@
+.workflow-dialog {
+  box-sizing: border-box;
+  width: min(58rem, calc(100% - 2rem));
+  max-width: 100%;
+  max-height: 89dvh;
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  color: #202020;
+  background: #fafafa;
+  border: 1px solid #777;
+  border-radius: 5px;
+  box-shadow: 0 10px 40px rgb(0 0 0 / 22%);
+  font-family: var(--sans, sans-serif);
+  overscroll-behavior: contain;
+}
+.workflow-dialog::backdrop { background: rgb(0 0 0 / 45%); }
+.wf-bar {
+  position: sticky; top: 0; z-index: 1;
+  display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+  padding: .8rem 1.15rem; border-bottom: 1px solid #aaa;
+  background: var(--metal, linear-gradient(#f7f7f7,#e9e9e9));
+}
+.wf-bar h2 { margin: 0; font-size: 1.12rem; line-height: 1.3; }
+.wf-actions, .wf-decisions { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem; }
+.wf-actions button, .wf-decisions button {
+  padding: .4rem .65rem; border: 1px solid #9a9a9a; border-radius: 3px;
+  background: linear-gradient(white, #ededed); color: #222; font: inherit; cursor: pointer;
+}
+.wf-actions button:hover, .wf-decisions button:hover, .wf-node > summary:hover, .wf-jump:hover { background: #ebebeb; }
+.wf-decisions button[aria-pressed=true] { background: #292929; color: white; border-color: #292929; }
+.wf-title { margin: 1rem 1.2rem .65rem; font-size: 1.15rem; overflow-wrap: anywhere; }
+.wf-content { padding: 0 1.2rem 1.25rem; }
+.wf-branches { margin: 0; padding: 0; list-style: none; }
+.wf-item { position: relative; margin: 0; padding: .23rem 0; }
+.wf-node {
+  display: block; box-sizing: border-box; margin: 0;
+  border: 1px solid #bebebe; border-radius: 3px; background: #fff;
+  color: #202020; font: inherit; text-align: start;
+}
+.wf-node > summary {
+  display: flex; align-items: baseline; gap: .55rem;
+  margin: 0; padding: .55rem .7rem;
+  cursor: pointer; list-style: none; border: 0;
+}
+.wf-node > summary::-webkit-details-marker { display: none; }
+.wf-node > summary::before { content: "▸"; color: #555; width: .7rem; flex: none; }
+.wf-node[open] > summary::before { content: "▾"; }
+.wf-node[open] > summary { background: #f5f5f5; }
+.wf-caption { display: flex; flex-wrap: wrap; align-items: baseline; gap: .18rem .65rem; min-width: 0; }
+.wf-kind, .wf-preview { color: #555; font-size: .79rem; }
+.wf-name, .wf-preview, .wf-note { overflow-wrap: anywhere; }
+.wf-name { font-size: .96rem; line-height: 1.4; }
+.wf-status {
+  border-inline-start: 3px solid #444;
+  padding-inline-start: .4rem; color: #393939; font-size: .77rem; font-weight: 600;
+}
+.wf-status[data-state=unknown] { border-inline-start-style: dashed; }
+.wf-status[data-state=no] { border-inline-start: 4px double #333; }
+.wf-status:is([data-state=disputed],[data-state=defense]) { border-inline-start-style: dotted; }
+.wf-body { padding: .25rem .7rem .55rem; }
+.wf-note { margin: .25rem 0 .45rem; line-height: 1.45; color: #383838; font-size: .91rem; }
+.wf-body > .wf-branches { --arm: 1.05rem; padding-inline-start: var(--arm); }
+.wf-body > .wf-branches > .wf-item::before {
+  content: ""; position: absolute; inset-inline-start: calc(-1 * var(--arm)); top: 0; bottom: 0;
+  border-inline-start: 1px solid #858585;
+}
+.wf-body > .wf-branches > .wf-item::after {
+  content: ""; position: absolute; inset-inline-start: calc(-1 * var(--arm)); top: 1.35rem;
+  width: var(--arm); border-top: 1px solid #858585;
+}
+.wf-body > .wf-branches > .wf-item:last-child::before { height: 1.35rem; bottom: auto; }
+.wf-jump, .wf-end { width: 100%; padding: .55rem .7rem; }
+.wf-jump { cursor: pointer; }
+.wf-jump .wf-caption::after { content: "›"; margin-inline-start: auto; font-size: 1rem; }
+.wf-preview { display: block; margin-top: .12rem; }
+.workflow-dialog :focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+@media (max-width: 650px) {
+  .workflow-dialog { width: calc(100% - .5rem); max-height: 96dvh; }
+  .wf-bar { flex-wrap: wrap; gap: .35rem; padding: .45rem .6rem; }
+  .wf-title { margin: .75rem .55rem .4rem; }
+  .wf-content { padding: 0 .45rem .75rem; }
+  .wf-body { padding: .15rem .2rem .3rem; }
+  .wf-body > .wf-branches { --arm: .45rem; }
+  .wf-node > summary, .wf-jump { min-height: 44px; padding: .45rem; }
+  .wf-actions button, .wf-decisions button { min-height: 44px; }
+}
+@media (forced-colors: active) {
+  .wf-decisions button[aria-pressed=true] { border: 3px double Highlight; }
+  .wf-body > .wf-branches > .wf-item::before, .wf-body > .wf-branches > .wf-item::after { border-color: CanvasText; }
+}
