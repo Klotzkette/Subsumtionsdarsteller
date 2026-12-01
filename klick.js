@@ -656,6 +656,7 @@
   function showGuide(active) {
     $("case-workspace").classList.toggle("guiding", active);
     $("start-panel").open = active;
+    $("fallwerkzeuge").open = active;
     for (const area of Object.keys(startingCases)) {
       $(area).href = active ? "#start-" + area : areaHomes[area];
     }
@@ -753,8 +754,10 @@
     ) {
       const from = previous[route.length].from;
       const matched = /^p(\d+)/.exec(from);
-      if (matched) state.step = Number(matched[1]);
-      else if (from.startsWith("d")) state.step = schema.checks.length;
+      if (matched || from.startsWith("d")) {
+        state.step = matched ? Number(matched[1]) : schema.checks.length;
+        state.stepKey = from;
+      }
     }
     document.title = lawName + " · Subsumtionsdarsteller";
     picker();
@@ -835,7 +838,7 @@
   }
   const answerLabels = { ...statusLabels, yes: "Ja", no: "Nein" };
   function controls(node, key) {
-    const value = M.nodeStatus(node, key, state.answers);
+    const value = Object.hasOwn(state.answers, key) ? M.nodeStatus(node, key, state.answers) : "";
     const groupLabel = ' aria-describedby="frage-' + key + '"';
     if (data.view === "menus") {
       return (
@@ -846,7 +849,7 @@
         ' data-answer="' +
         key +
         '">' +
-        Object.entries(answerLabels)
+        Object.entries({"": "Noch unbeantwortet", ...answerLabels})
           .map(
             ([answer, label]) =>
               '<option value="' +
@@ -997,7 +1000,7 @@
     offen: "Schutzgesetzfrage offen",
     eigenstaendig: "Eigenständige Rechtsgrundlage",
   };
-  function decision(node, key, origin) {
+  function decision(node, key, origin, single = false) {
     const selected = M.chosenBranch(node, key, state.answers);
     const value = state.answers[key + "-choice"] ?? -1;
     const choice = (v, text) =>
@@ -1041,9 +1044,12 @@
       ? '<p class="decision-note">' + esc(branch.note) + "</p>"
       : "";
     const source = branchSource(branch?.source);
+    renderedGroups.set(key, node);
     return (
-      groupStart(node, key, node.kind || "Fallweiche", "decision-fold") +
-      '<p class="tree-question">' +
+      (single
+        ? '<section class="click-row decision-fold fall-weiche" id="merkmal-' + key + '"><span class="fall-fachbegriff">' + esc(node.label) + '</span>'
+        : groupStart(node, key, node.kind || "Fallweiche", "decision-fold")) +
+      '<p class="tree-question" id="frage-' + key + '">' +
       esc(node.question) +
       "</p>" +
       caseCitation(node) +
@@ -1053,10 +1059,10 @@
       einordnung +
       note +
       source +
-      (branch?.checks || [])
+      (single ? "" : (branch?.checks || [])
         .map((child, i) => row(child, selected.prefix + i, origin))
-        .join("") +
-      "</details>"
+        .join("")) +
+      (single ? "</section>" : "</details>")
     );
   }
   function localVoice() {
@@ -1091,8 +1097,8 @@
       .join(" ");
     return links ? '<div class="step-links">' + links + "</div>" : "";
   }
-  function row(node, key, origin = current.law) {
-    if (node.branches) return decision(node, key, origin);
+  function row(node, key, origin = current.law, single = false) {
+    if (node.branches) return decision(node, key, origin, single);
     const list = node.any || node.all;
     const links = linksFor(node, key, origin);
     const label = node.label.toLocaleLowerCase("de");
@@ -1152,7 +1158,7 @@
         "</details>"
       );
     return (
-      '<section class="click-row" id="merkmal-' +
+      '<section class="click-row' + (askAboutLabel && !plainQuestion ? " frage-zum-begriff" : "") + '" id="merkmal-' +
       key +
       '"><div class="click-label">' +
       "<strong>" + esc(node.label) + "</strong>" + question +
@@ -1360,8 +1366,6 @@
   const phoneLayout = () => matchMedia("(max-width: 710px), (pointer: coarse) and (max-width: 1024px) and (max-height: 520px)").matches;
   const phoneHeaderBottom = () => phoneLayout() ? document.querySelector(".masthead").getBoundingClientRect().bottom : 0;
   function body() {
-    const compact = phoneLayout();
-
     const path =
       route.length > 1
         ? '<nav class="step-links" aria-label="Prüfpfad">' +
@@ -1385,7 +1389,7 @@
       '</div><h1 tabindex="-1">' +
       esc(activeRule?.label || shortTitle(norm)) +
       '</h1></header>' +
-      (compact ? '<details class="telefon-fallfrage"><summary data-de="Frage und Gesetz ansehen" data-en="View the question and its legal basis">Frage und Gesetz ansehen</summary>' : "") +
+      '<div class="fall-details"><details class="telefon-fallfrage"><summary data-de="Frage und Gesetz ansehen" data-en="View the question and its legal basis">Frage und Gesetz ansehen</summary>' +
       '<label for="variant">Welche Frage möchten Sie klären?</label><select id="variant">' +
       variantOptions() +
       "</select>" +
@@ -1399,13 +1403,12 @@
           "</summary><p>" +
           esc(schema.obersatz) +
           "</p></details>") +
-      (compact ? "</details>" : "");
+      '</details><details id="normalfall-uebersicht" class="click-card"><summary>Normalfall auf einen Blick</summary><div class="normalfall-inhalt"></div></details></div>';
     if (schema.schutzkatalog || schema.schutzzweck) {
       const other = schema.schutzkatalog ? '<a href="#schutzzweck">Weitere Vorschrift selbst prüfen</a>' :
         '<a href="#schutzgesetze">Fallgruppe mit Fundstelle auswählen</a>';
       $("subject").insertAdjacentHTML("beforeend", '<p class="step-links">' + other + '</p>');
     }
-    $("subject").insertAdjacentHTML("beforeend", '<details id="normalfall-uebersicht" class="click-card"><summary>Normalfall auf einen Blick</summary><div class="normalfall-inhalt"></div></details>');
     $("normalfall-uebersicht").ontoggle = fillOverview;
     $("variant").value = current.v;
     renderChecks();
@@ -1416,17 +1419,93 @@
   function stepIndex() {
     return Math.max(0, Math.min(state.step || 0, stepCount() - 1));
   }
-  function selectStep(step, focus = false) {
+  // The guided view walks the selected branch one question at a time. Full trees
+  // and saved answer keys stay the same for the diagram, menus and relation.
+  function guidedQuestions() {
+    const pages = [];
+    function add(node, key, major, trail, origin) {
+      const group = node.all || node.any;
+      if (group) {
+        const parent = {node, key, label: node.label, rule: node.any ? "Eine Alternative genügt" : "Alle Voraussetzungen erforderlich"};
+        group.forEach((child, i) => add(child, key + "." + i, major, [...trail, parent], origin));
+        return;
+      }
+      pages.push({key, major, node, trail, origin, label: node.label});
+      if (!node.branches) return;
+      const chosen = M.chosenBranch(node, key, state.answers);
+      if (chosen?.branch.checks) {
+        const parent = {label: chosen.branch.label};
+        chosen.branch.checks.forEach((child, i) => add(child, chosen.prefix + i, major, [...trail, parent], origin));
+      }
+    }
+    schema.checks.forEach((node, i) => add(node, "p" + i, i, [], current.law));
+    if (canCounter()) {
+      const major = schema.checks.length;
+      pages.push({key: "counter-mode", major, label: "Was spricht gegen den Anspruch?"});
+      if (state.counter === "yes") {
+        const offered = defenses();
+        if (offered.length || state.defenses.length)
+          pages.push({key: "counter-choices", major, label: "Einwand auswählen"});
+        for (const d of offered.filter(d => state.defenses.includes(d.id)))
+          d.checks.forEach((node, i) => add(node, "d" + d.id + "-" + i, major, [{label: d.title}], "BGB"));
+      }
+    }
+    return pages;
+  }
+  function pageIndex(pages) {
+    const major = stepIndex();
+    const at = pages.findIndex(p => p.major === major && p.key === state.stepKey);
+    return at >= 0 ? at : Math.max(0, pages.findIndex(p => p.major === major));
+  }
+  function selectStep(step, focus = false, key = "", previous = "") {
     state.step = Math.max(0, Math.min(step, stepCount() - 1));
+    state.stepKey = key;
+    state.previousQuestion = previous;
     store();
     renderChecks();
     if (focus) {
       const title = $("step-title");
       title?.focus({ preventScroll: true });
-      // A shorter next step must not leave answer buttons on screen without their question.
-      if (title && title.getBoundingClientRect().top < phoneHeaderBottom())
-        title.scrollIntoView({ block: "start" });
+      // Keep the new question in view when the previous answer was near the footer.
+      if (title && (title.getBoundingClientRect().top < phoneHeaderBottom() ||
+          title.getBoundingClientRect().bottom > window.innerHeight * .65))
+        title.scrollIntoView({block: "start"});
     }
+  }
+  function moveQuestion(offset, skipSettled = false) {
+    const pages = guidedQuestions(), start = pageIndex(pages);
+    let next = start + offset;
+    if (offset < 0 && state.previousQuestion) {
+      const previous = pages.findIndex(page => page.key === state.previousQuestion);
+      if (previous >= 0 && previous < start) next = previous;
+    }
+    if (skipSettled) {
+      // A settled AND/OR group needs no more sibling answers. Its questions
+      // remain available through Back, the question menu and the complete tree.
+      while (next < pages.length && pages[next].trail?.some(parent => {
+        if (!parent.key) return false;
+        const value = M.nodeStatus(parent.node, parent.key, state.answers);
+        return (parent.node.any && value === "yes") || (parent.node.all && value === "no");
+      })) next++;
+    }
+    if (pages[next]) {
+      selectStep(pages[next].major, true, pages[next].key, next > start ? pages[start].key : "");
+    }
+  }
+  function stepHeading(pages, index) {
+    const progress = "Prüfpunkt " + (index + 1) + " von " + pages.length;
+    return '<div class="fall-fortschritt"><p class="step-count" id="step-title" tabindex="-1">' + progress +
+      '</p><label class="fall-sprung"><span>Frage wählen</span><select id="fall-schritt" aria-label="Frage wählen">' +
+      pages.map((p, i) => '<option value="' + i + '"' + (i === index ? ' selected' : '') + '>' +
+        (i + 1) + ' · ' + esc(p.label) + '</option>').join("") +
+      '</select></label><progress aria-labelledby="step-title" max="' + pages.length + '" value="' +
+      (index + 1) + '"></progress></div>';
+  }
+  function questionTrail(page) {
+    if (!page.trail?.length) return "";
+    return '<div class="fall-gruppe">' + page.trail.map(parent =>
+      '<span>' + esc(parent.label) + (parent.rule ? ' · <span>' + esc(parent.rule) + '</span>' : '') + '</span>'
+    ).join(' / ') + '</div>';
   }
   function bindTreeGroups(menus) {
     const groups = [
@@ -1522,51 +1601,37 @@
         )
         .join("") +
       "</div>";
-    const step = stepIndex(),
-      last = stepCount() - 1,
-      main = step < schema.checks.length;
-    const back =
-      '<button type="button" data-step="back" ' +
-      (step === 0 ? "disabled" : "") +
-      ">Zurück</button>";
-    const next =
-      step === last
-        ? '<button type="button" data-result>Zum Ergebnis</button>'
-        : '<button type="button" data-step="next">Weiter</button>';
-    const rows = menus
-      ? schema.checks.map((n, i) => row(n, "p" + i)).join("")
-      : main
-        ? row(schema.checks[step], "p" + step)
-        : "";
-    const navigation =
-      '<nav class="stepper" aria-label="Prüfpunkte">' + back + next + "</nav>";
-    const disputeOption = menus
-      ? ""
-      : '<label class="answer-options"><input type="checkbox" id="show-disputed"' +
-        (data.showDisputed ? " checked" : "") +
-        ">„Streitig“ als Antwort anbieten</label>";
-    const heading = menus
-      ? '<div class="tree-heading"><h2>Voraussetzungen</h2><button type="button" id="tree-fold-all" title="Alle Merkmalsgruppen öffnen oder einklappen" hidden></button></div>'
-      : '<p class="step-count" id="step-title" tabindex="-1">Prüfpunkt ' +
-        (step + 1) +
-        " von " +
-        stepCount() +
-        "</p>";
-    $("checks").innerHTML =
-      '<div class="answer-view">' +
-      toggle +
-      disputeOption +
-      "</div>" +
-      heading +
-      (menus || step === 0 ? shortcutHtml() : "") +
-      rows +
-      (!menus && main ? navigation : "");
+    const pages = menus ? [] : guidedQuestions();
+    const index = menus ? -1 : pageIndex(pages);
+    const page = pages[index];
+    const last = index === pages.length - 1;
+    const back = '<button type="button" data-step="back"' + (index === 0 ? " disabled" : "") + '>Zurück</button>';
+    const next = last ? '<button type="button" data-result>Zum Ergebnis</button>' :
+      '<button type="button" data-step="next">Weiter</button>';
+    const navigation = '<nav class="stepper" aria-label="Prüfpunkte">' + back + next + '</nav>';
+    const disputeOption = '<label class="answer-options"><input type="checkbox" id="show-disputed"' +
+      (data.showDisputed ? " checked" : "") + '>„Streitig“ als Antwort anbieten</label>';
     $("counter").innerHTML = "";
-    if (menus || !main) renderCounter();
-    if (!menus && !main)
-      $("counter").insertAdjacentHTML("beforeend", navigation);
-    if (menus || step === last)
-      $("counter").insertAdjacentHTML("beforeend", companion());
+    if (menus) {
+      $("checks").innerHTML = '<div class="answer-view">' + toggle + '</div>' +
+        '<div class="tree-heading"><h2>Voraussetzungen</h2><button type="button" id="tree-fold-all" title="Alle Merkmalsgruppen öffnen oder einklappen" hidden></button></div>' +
+        shortcutHtml() + schema.checks.map((n, i) => row(n, "p" + i)).join("");
+      renderCounter();
+    } else if (page) {
+      const header = stepHeading(pages, index);
+      const question = page.node ? questionTrail(page) + row(page.node, page.key, page.origin, true) : "";
+      const main = page.key.startsWith("p");
+      const settings = '<div class="answer-view">' + toggle + disputeOption + '</div>';
+      const extra = index === 0 ? shortcutHtml() : "";
+      $("checks").innerHTML = '<div class="fall-fragekarte">' + header +
+        (main ? question + navigation : "") + '</div>' + (main ? settings + extra : "");
+      if (!main) {
+        if (page.node) $("counter").innerHTML = '<div class="fall-einwandfrage">' + question + '</div>';
+        else renderCounter(page.key);
+        $("counter").insertAdjacentHTML("beforeend", navigation + settings);
+      }
+    }
+    if (menus || last) $("counter").insertAdjacentHTML("beforeend", companion());
     bindTreeGroups(menus);
   }
   function canCounter(
@@ -1615,7 +1680,7 @@
   function defenses(law = current.law, id = current.id, model = schema) {
     return window.gegenrechteFuer(law, id, model);
   }
-  function renderCounter() {
+  function renderCounter(single = "") {
     if (!canCounter()) {
       $("counter").innerHTML = "";
       return;
@@ -1626,15 +1691,16 @@
       (id) => !list.some((d) => d.id === id),
     );
     $("counter").innerHTML =
-      '<section class="click-card"><h2>Was spricht gegen den Anspruch?</h2><label for="counter-mode">Beruft sich die Gegenseite auf einen Einwand?</label><select id="counter-mode">' +
+      '<section class="click-card"><h2>Was spricht gegen den Anspruch?</h2>' +
+      (single === "counter-choices" ? "" : '<label for="counter-mode">Beruft sich die Gegenseite auf einen Einwand?</label><select id="counter-mode">' +
       option("", "Unbekannt") +
       option("none", "Nein") +
       option("yes", "Ja") +
-      "</select>" +
+      "</select>") +
       (state.counter === "yes" && !list.length
         ? "<p>Für diesen Einwand sind keine Fragen hinterlegt. Seine Wirkung auf den Anspruch bleibt offen.</p>"
         : "") +
-      (state.counter === "yes" && (list.length || earlier.length)
+      (single !== "counter-mode" && state.counter === "yes" && (list.length || earlier.length)
         ? '<fieldset class="click-legend"><legend>Welche Einwendungen oder Einreden bringt sie vor?</legend>' +
           list
             .map(
@@ -1661,7 +1727,7 @@
             })
             .join("") +
           "</fieldset>" +
-          selected
+          (single ? [] : selected)
             .map(
               (d) =>
                 "<h3>" +
@@ -1674,7 +1740,7 @@
             .join("")
         : "") +
       "</section>";
-    $("counter-mode").value = state.counter;
+    if (single !== "counter-choices") $("counter-mode").value = state.counter;
   }
   function result() {
     return assessmentResult(schema, state, current.law, current.id);
@@ -1810,7 +1876,8 @@
   }
   function focusQuestion(key) {
     const main = /^p(\d+)/.exec(key);
-    if (data.view !== "menus") selectStep(main ? Number(main[1]) : schema.checks.length);
+    if (data.view !== "menus") selectStep(main ? Number(main[1]) : schema.checks.length, false,
+      key.startsWith("counter-choice/") ? "counter-choices" : key);
     let target;
     if (key === "counter-mode") target = $("counter-mode");
     else if (key.startsWith("counter-choice/")) {
@@ -1821,7 +1888,8 @@
     for (let group = target.closest("details"); group; group = group.parentElement?.closest("details"))
       group.open = true;
     const branch = target.matches(".decision-fold") ? target.querySelector("[data-branch]") : null;
-    const control = branch || target.querySelector("input:checked, select, summary, button") || target;
+    const control = branch || target.querySelector("input:checked") ||
+      target.querySelector("select, input[type=radio], summary, button") || target;
     if (control === target && !control.matches("input,select")) control.tabIndex = -1;
     control.focus({ preventScroll: true });
     (branch || target).scrollIntoView({ block: "center" });
@@ -1869,10 +1937,15 @@
   }
   function renderFollowups(items) {
     $("folgepruefungen").hidden = !items.length;
-    $("folge-ziele").innerHTML = items.map(item =>
-      '<li><a id="folge-' + esc(item.id) + '" href="' + esc(item.href) + '"><strong>' +
-      esc(item.label) + '</strong> <span>' + esc(item.citation) + '</span></a><p>' + esc(item.note) + '</p></li>'
-    ).join("");
+    const previous = new Set(Array.from($("folge-ziele").querySelectorAll?.("details[open]") || [], el => el.dataset.grund));
+    $("folge-ziele").innerHTML = items.map(item => {
+      const reasons = item.reasons.map(reason => "<li><span>" + esc(reason.label) +
+        "</span>" + (reason.value ? " · <b>" + esc(reason.value) + "</b>" : "") + "</li>").join("");
+      return '<li class="folgekarte"><a id="folge-' + esc(item.id) + '" href="' + esc(item.href) +
+        '"><span class="folge-zitat">' + esc(item.citation) + '</span><strong>' + esc(item.label) +
+        '</strong></a><details data-grund="' + esc(item.id) + '"' + (previous.has(item.id) ? " open" : "") +
+        '><summary>Warum diese Frage?</summary><ul>' + reasons + '</ul><p>' + esc(item.note) + '</p></details></li>';
+    }).join("");
   }
   function outcome() {
     const [tone, title, detail] = result();
@@ -1881,31 +1954,26 @@
     if (strip) {
       strip.hidden = false;
       strip.className = "result-strip " + tone;
-      $("strip-result").textContent = "Prüfstand: " + title;
+      $("strip-result").textContent = tone === "unknown" ? "Ergebnis offen" : title;
     }
-    const counts = schema.checks.map((c, i) =>
-      M.nodeStatus(c, "p" + i, state.answers),
-    );
+    const pending = tone === "unknown" && nextQuestion();
     const choices = schema.checks.flatMap((node, i) =>
       activeChoices(node, "p" + i),
     );
     const people = names().filter(Boolean).map(esc).join(" · ");
     $("outcome").innerHTML =
-      '<div class="eyebrow">Prüfstand</div><h2>' +
+      '<div class="ergebnis-kopf"><span>Ergebnis</span><h2>' +
       esc(lawName) +
-      "</h2>" +
-      (people ? "<p>" + people + "</p>" : "") +
+      "</h2></div>" +
+      (people ? '<p class="ergebnis-parteien">' + people + "</p>" : "") +
       '<div class="click-result ' +
       tone +
       '"><strong>' +
       esc(title) +
-      "</strong><p>" +
-      esc(detail) +
-      '</p></div><p class="muted">' +
-      counts.filter((s) => s !== "unknown").length +
-      " von " +
-      counts.length +
-      " Hauptmerkmalen bewertet</p>" +
+      "</strong>" +
+      (pending && detail === "Für das Ergebnis ist noch mindestens eine Frage offen."
+        ? "" : "<p>" + esc(detail) + "</p>") +
+      "</div>" +
       (choices.length
         ? '<details class="click-card"><summary>Gewählte Prüfzweige</summary><ul>' +
           choices.map((choice) => "<li>" + choice + "</li>").join("") +
@@ -1916,7 +1984,6 @@
     $("strip-folgen").hidden = !followups.length;
     if (followups.length)
       $("outcome").insertAdjacentHTML("beforeend", '<button type="button" class="secondary" data-zu-folgen>Folgeprüfungen ansehen</button>');
-    const pending = tone === "unknown" && nextQuestion();
     if (pending)
       $("outcome").insertAdjacentHTML("beforeend", '<button type="button" class="secondary" data-offene-frage="' +
         esc(pending) + '">Zur offenen Frage</button>');
@@ -2069,6 +2136,9 @@
       go(linkedPath(route, frame(current.law === "StGB" ? "StPO" : "StGB", el.value)));
     } else if (el.id === "variant") {
       go(linkedPath(route.slice(0, -1), { ...current, v: Number(el.value) }));
+    } else if (el.id === "fall-schritt") {
+      const page = guidedQuestions()[Number(el.value)];
+      if (page) selectStep(page.major, true, page.key);
     } else if (el.id === "show-disputed") {
       data.showDisputed = el.checked;
       store();
@@ -2094,13 +2164,7 @@
         el.value !== "unknown" &&
         !navigatingAnswers
       ) {
-        const i = stepIndex();
-        if (
-          i < schema.checks.length &&
-          i + 1 < stepCount() &&
-          M.nodeStatus(schema.checks[i], "p" + i, state.answers) !== "unknown"
-        )
-          selectStep(i + 1, true);
+        moveQuestion(1, true);
       }
     } else if (el.id === "counter-mode") {
       state.counter = el.value;
@@ -2159,8 +2223,8 @@
       return;
     }
     if (el.hasAttribute("data-zu-folgen")) {
-      $("folge-titel").focus();
-      $("folge-titel").scrollIntoView({block: "center"});
+      $("folge-titel").focus({preventScroll: true});
+      $("folgepruefungen").scrollIntoView({block: "start"});
     } else if (el.dataset.offeneFrage) {
       focusQuestion(el.dataset.offeneFrage);
     } else if (el.dataset.pruefpunkt !== undefined) {
@@ -2191,7 +2255,7 @@
     } else if (el.dataset.branch) {
       setBranch(el);
     } else if (el.dataset.step) {
-      selectStep(stepIndex() + (el.dataset.step === "next" ? 1 : -1), true);
+      moveQuestion(el.dataset.step === "next" ? 1 : -1);
     } else if (el.hasAttribute("data-result")) {
       $("outcome").tabIndex = -1;
       $("outcome").focus();
@@ -2212,6 +2276,7 @@
             (n, i) => M.nodeStatus(n, "p" + i, state.answers) === "unknown",
           );
           state.step = missing >= 0 ? missing : stepCount() - 1;
+          state.stepKey = "";
         }
         store();
         body();
@@ -2440,7 +2505,8 @@
   }
   // The diagram edits the same case record as the stepper, menus and relation.
   function writeAnswer(key, value) {
-    state.answers[key] = value;
+    if (value === "") delete state.answers[key];
+    else state.answers[key] = value;
     if (state.relation?.facts?.[key]) delete state.relation.facts[key].allegation;
   }
   window.KlickWorkflow = {

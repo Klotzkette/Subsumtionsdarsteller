@@ -177,29 +177,32 @@
     group.querySelectorAll("button").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.lang === locale)));
   }
 
-  // Keep the real navigation links and their history targets when the phone rotates.
-  function setupPhoneHeader(host) {
-    const phone = matchMedia("(max-width: 710px), (pointer: coarse) and (max-width: 1024px) and (max-height: 520px)");
+  // Keep the navigation links and their history targets when opening the compact menu.
+  function setupHeaderMenu(host) {
+    const compact = matchMedia("(max-width: 80rem)");
     const nav = host.querySelector("nav");
     if (nav && nav.children.length > 1) {
       const menu = document.createElement("details");
       menu.className = "telefon-menue";
       const summary = document.createElement("summary");
-      summary.dataset.de = "Menü";
-      summary.dataset.en = "Menu";
-      summary.textContent = locale === "de" ? "Menü" : "Menu";
+      const label = document.createElement("span");
+      const areas = nav.classList.contains("scope-switch");
+      label.dataset.de = areas ? "Rechtsgebiete" : "Menü";
+      label.dataset.en = areas ? "Areas of law" : "Menu";
+      label.textContent = locale === "de" ? label.dataset.de : label.dataset.en;
+      summary.append(label);
       menu.append(summary);
       const syncLayout = () => {
-        if (phone.matches && !menu.isConnected) {
+        if (compact.matches && !menu.isConnected) {
           nav.replaceWith(menu);
           menu.append(nav);
-        } else if (!phone.matches && menu.isConnected) {
+        } else if (!compact.matches && menu.isConnected) {
           menu.open = false;
           menu.replaceWith(nav);
         }
       };
       syncLayout();
-      phone.addEventListener("change", syncLayout);
+      compact.addEventListener("change", syncLayout);
       nav.addEventListener("click", event => {
         if (event.target.closest("a")) menu.open = false;
       });
@@ -228,16 +231,8 @@
     const slot = document.createElement("span");
     slot.className = "sprachplatz";
     slot.append(group);
-    const brand = host.querySelector(".brand");
-    if (brand) brand.after(slot);
-    else host.append(slot);
-    setupPhoneHeader(host);
-    if (typeof IntersectionObserver !== "undefined") {
-      const visibility = new IntersectionObserver(([entry]) => {
-        slot.classList.toggle("sprachplatz-fest", !entry.isIntersecting && entry.boundingClientRect.bottom < 0);
-      });
-      visibility.observe(host);
-    }
+    host.append(slot);
+    setupHeaderMenu(host);
   }
   const hosts = ".masthead,.rd-actions,.wf-actions";
   function mountIn(node) {

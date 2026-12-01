@@ -11,6 +11,10 @@
   Object.assign(english, {
     "Was folgt aus Ihren Angaben?": "What can you check next?",
     "Diese Fragen prüfen Sie gesondert.": "Each question has its own assessment.",
+    "Warum diese Frage?": "Why this question?",
+    "Die Prüfung ist nach Ihren Angaben erfüllt.": "Based on your answers, the requirements are met.",
+    "Eine notwendige Voraussetzung fehlt.": "A required element is missing.",
+    "Ein Einwand greift nach Ihren Angaben ein.": "Based on your answers, a defense applies.",
     "Folgefragen": "Follow-ups",
     "Folgeprüfungen ansehen": "View follow-up assessments",
   });
@@ -47,6 +51,23 @@
     return test.key || "outcome";
   }
 
+  // Describe only the findings used by the rule. For an OR, show the actual
+  // selected facts that established the alternative.
+  function reasonsFor(test, nodes, answers) {
+    if (test.all) return test.all.flatMap(part => reasonsFor(part, nodes, answers));
+    if (test.result) {
+      const findings = {yes: "Die Prüfung ist nach Ihren Angaben erfüllt.", no: "Eine notwendige Voraussetzung fehlt.",
+        defense: "Ein Einwand greift nach Ihren Angaben ein."};
+      return [{label: findings[test.result]}];
+    }
+    const node = nodes.get(test.key);
+    if (test.branch) return [{label: node.label, value: test.branch}];
+    if (test.status === "yes" && node.any)
+      return node.any.filter((child, i) => M.nodeStatus(child, test.key + "." + i, answers) === "yes")
+        .map(child => ({label: child.label, value: "Ja"}));
+    return [{label: node.label, value: test.status === "yes" ? "Ja" : "Nein"}];
+  }
+
   function passend(law, id, schema, answers, tone) {
     const candidates = rules.filter(rule => rule.source.law === law && rule.source.id === id && rule.source.title === schema.title);
     if (!candidates.length) return [];
@@ -59,6 +80,7 @@
       if (!paths[variant]) return [];
       return [{
         id: rule.id, key: triggerKey(rule.when, nodes, answers), label: rule.label[0], note: rule.note[0],
+        reasons: reasonsFor(rule.when, nodes, answers),
         citation: M.citation(target.law, target.id), law: target.law, norm: target.id, variant,
       }];
     });

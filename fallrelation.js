@@ -97,6 +97,7 @@
         }
         const controls = el("div"),
           profileBox = el("div"),
+          settings = el("details"),
           followups = el("section"),
           body = el("div"),
           grade = el("details"),
@@ -107,6 +108,11 @@
           gradeFields,
         );
         controls.className = profileBox.className = "rd-context";
+        settings.className = "rel-view-settings";
+        const settingsLabel = el("summary", "Prüfung und Verfahrensrahmen wählen");
+        settingsLabel.dataset.de = settingsLabel.textContent;
+        settingsLabel.dataset.en = "Choose the assessment and procedure";
+        settings.append(settingsLabel, controls, profileBox);
         followups.className = "rel-folge";
         const heading = el("h3", "Was folgt aus der Ausgangsannahme?");
         heading.id = "rel-folge-titel";
@@ -115,7 +121,7 @@
         followups.setAttribute("aria-labelledby", heading.id);
         const links = el("ul");
         followups.append(heading, links);
-        container.append(controls, profileBox, followups, body, grade);
+        container.append(settings, followups, body, grade);
         let widget,
           gradeWidget,
           chosen = entries[0].value;

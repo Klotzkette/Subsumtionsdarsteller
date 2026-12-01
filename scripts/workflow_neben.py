@@ -31,6 +31,10 @@ def verify_secondary(page, base, bundled):
     page.keyboard.press("Escape")
 
     costs = visit("kosten.html#prozesskosten", "kosten", "#offline-costs")
+    if bundled:
+        expect(page.locator("body > .masthead")).to_be_hidden()
+        expect(page.locator("#case-workspace")).to_be_hidden()
+        expect(page.locator("#offline-costs")).to_be_in_viewport(ratio=0.99)
     costs.locator("#show-workflow").click()
     dialog = costs.locator("#workflow-dialog")
     for title in ("Berechnungsgrundlage", "Streitwert in Euro"):

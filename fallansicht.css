@@ -1,0 +1,185 @@
+/* Guided cases keep their question, answers, and movement through the facts together. */
+#subject .hero {
+  min-height: 0;
+  margin: 0;
+  padding: clamp(.85rem, 2vw, 1.6rem) 0 .45rem;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+#subject .hero h1 {
+  margin: .25rem 0;
+  font: 520 clamp(1.7rem, 3.2vw, 2.85rem)/1.07 Georgia, "Times New Roman", serif;
+  letter-spacing: -.038em;
+}
+#subject .hero .eyebrow {
+  color: #565656;
+  font: 650 .82rem/1.35 var(--sans);
+  text-transform: none;
+  letter-spacing: .025em;
+}
+.fall-details {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0 clamp(.85rem, 3vw, 1.5rem);
+  margin: 0 0 .9rem;
+}
+#subject .fall-details > details {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
+#subject .fall-details > details[open] { flex-basis: 100%; padding-bottom: .65rem; }
+#subject .fall-details > details > summary {
+  min-height: 44px;
+  align-content: center;
+  font: 550 .9rem/1.3 var(--sans);
+  padding: .3rem 0;
+  color: #414141;
+}
+.fall-fragekarte, .fall-einwandfrage {
+  min-width: 0;
+  border: 1px solid #c7c7c7;
+  border-radius: .65rem;
+  background: #fff;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 4%);
+  padding: 0 clamp(1.05rem, 3vw, 2rem);
+}
+.fall-fragekarte:has(.fall-fortschritt:only-child) { border-bottom: 0; border-radius: .65rem .65rem 0 0; }
+.fall-fortschritt {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 .65rem;
+  padding: .35rem 0 0;
+}
+.fall-fortschritt #step-title {
+  color: #4a4a4a;
+  font: 650 .875rem/1.45 var(--sans);
+  letter-spacing: 0;
+  text-transform: none;
+  margin: 0;
+  scroll-margin-block-start: .65rem;
+}
+.fall-fortschritt progress {
+  appearance: none; -webkit-appearance: none;
+  display: block;
+  width: 100%;
+  height: 3px;
+  grid-column: 1/-1;
+  background: #e4e4e4;
+  color: #333;
+  border: 0; border-radius: 8px; overflow: hidden;
+}
+.fall-fortschritt progress::-webkit-progress-bar { background: #e4e4e4; }
+.fall-fortschritt progress::-webkit-progress-value { background: #333; }
+.fall-fortschritt progress::-moz-progress-bar { background: #333; }
+.fall-sprung {
+  display: flex; position: relative; align-items: center; gap: .55rem; overflow: hidden;
+  min-height: 44px;
+  margin: 0; padding: 0 .15rem 0 .5rem;
+  font: 550 .875rem/1.3 var(--sans);
+  color: #363636;
+}
+.fall-sprung::after {
+  content: ""; width: .43rem; height: .43rem;
+  border: solid currentColor; border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-.1rem) rotate(45deg);
+}
+.fall-sprung:focus-within { outline: 2px solid #252525; outline-offset: -2px; border-radius: .2rem; }
+#fall-schritt { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; max-width: 100%; min-width: 0; }
+#checks .fall-fragekarte .click-row, #counter .fall-einwandfrage .click-row {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+  margin: 0;
+  padding: clamp(.85rem, 2.4vw, 1.65rem) 0 .8rem;
+  gap: .7rem;
+  background: none;
+  box-shadow: none;
+  border: 0;
+  border-radius: 0;
+}
+.fall-fragekarte .click-label strong, .fall-einwandfrage .click-label strong, .fall-fachbegriff {
+  display: block; color: #555;
+  font: 620 .875rem/1.35 var(--sans);
+}
+#checks .fall-fragekarte .tree-question, #counter .fall-einwandfrage .tree-question,
+#checks .fall-fragekarte .frage-zum-begriff strong, #counter .fall-einwandfrage .frage-zum-begriff strong {
+  margin: .35rem 0 .15rem;
+  color: #202020;
+  font: 550 clamp(1.15rem, 1.65vw, 1.52rem)/1.32 var(--sans);
+  letter-spacing: -.018em;
+  text-wrap: pretty;
+}
+#checks .fall-fragekarte .frage-zum-begriff .tree-question, #counter .fall-einwandfrage .frage-zum-begriff .tree-question {
+  font: 450 1rem/1.45 var(--sans); letter-spacing: 0; color: #414141;
+}
+.fall-gruppe { margin: .75rem 0 -.5rem; color: #505050; font: 500 .875rem/1.4 var(--sans); overflow-wrap: anywhere; }
+#checks .fall-fragekarte .choices, #counter .fall-einwandfrage .choices {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 5rem), 1fr));
+  gap: .45rem; width: 100%; margin: 0; padding: 0;
+  background: none; border: 0; border-radius: 0;
+}
+#checks .fall-fragekarte .choices label, #counter .fall-einwandfrage .choices label { display: flex; width: auto; }
+#checks .fall-fragekarte .choices span, #counter .fall-einwandfrage .choices span {
+  width: 100%; min-height: 48px; gap: .4rem; padding: .38rem .45rem;
+  color: #272727; background: linear-gradient(white, #fafafa);
+  border: 1px solid #aaa; border-radius: .32rem;
+  font: 580 1rem/1.25 var(--sans); word-break: normal;
+}
+#checks .fall-fragekarte .choices span::before, #counter .fall-einwandfrage .choices span::before {
+  flex: 0 0 .7rem; width: .7rem; height: .7rem; border: 1.5px solid #797979;
+}
+#checks .fall-fragekarte .choices label:hover span, #counter .fall-einwandfrage .choices label:hover span { background: #eee; border-color: #535353; }
+#checks .fall-fragekarte .choices input:checked + span, #counter .fall-einwandfrage .choices input:checked + span {
+  background: #282828; border-color: #282828; color: white;
+}
+#checks .fall-fragekarte .choices input:checked + span::before, #counter .fall-einwandfrage .choices input:checked + span::before {
+  border-color: #fff; background: #fff; box-shadow: inset 0 0 0 2px #282828;
+}
+.fall-fragekarte .help, .fall-fragekarte .step-links { margin: 0; }
+.fall-fragekarte .help > summary { min-height: 44px; align-content: center; font-size: .9rem; }
+#checks .fall-fragekarte .stepper {
+  display: flex; justify-content: space-between;
+  margin: 0; padding: .55rem 0; border: 0; border-top: 1px solid #e3e3e3;
+}
+#checks .fall-fragekarte .stepper button, #counter .stepper button { min-height: 44px; padding: .45rem .95rem; font-size: .95rem; }
+#checks .fall-fragekarte .stepper [data-step="back"] { background: transparent; color: #373737; border-color: transparent; }
+#checks .fall-fragekarte .stepper [disabled] { opacity: .46; }
+#checks .answer-view, #counter .answer-view {
+  align-items: center; justify-content: space-between; gap: .45rem .8rem;
+  padding: .6rem 0; margin: 0;
+}
+#checks .answer-options, #counter .answer-options { min-height: 44px; align-content: center; font-size: .875rem; }
+#checks #shortcut { white-space: normal; max-width: 100%; height: auto; line-height: 1.45; }
+@media screen and (max-width: 710px) {
+  #subject .hero { padding: .4rem 0 .1rem; }
+  #subject .hero h1 { font-size: clamp(1.5rem, 7vw, 2.2rem); }
+  .fall-details { gap: 0 .85rem; margin-bottom: .4rem; }
+  #subject .fall-details > details > summary { font-size: .875rem; }
+  #checks .fall-fragekarte .choices, #counter .fall-einwandfrage .choices {
+    grid-template-columns: minmax(0, .85fr) minmax(0, .9fr) minmax(0, 1.25fr);
+  }
+  #checks .fall-fragekarte .choices span, #counter .fall-einwandfrage .choices span {
+    white-space: nowrap; overflow-wrap: normal;
+  }
+  #checks .fall-fragekarte .choices:has(label:nth-of-type(4)), #counter .fall-einwandfrage .choices:has(label:nth-of-type(4)) {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+  }
+}
+@media (max-width: 360px) {
+  .fall-fragekarte, .fall-einwandfrage { padding-inline: .75rem; }
+  #checks .fall-fragekarte .choices span, #counter .fall-einwandfrage .choices span { gap: .25rem; padding-inline: .25rem; font-size: .94rem; }
+}
+@media (forced-colors: active) {
+  #checks .fall-fragekarte .choices input:checked + span, #counter .fall-einwandfrage .choices input:checked + span { outline: 2px solid Highlight; }
+  .fall-fortschritt progress { appearance: auto; }
+}

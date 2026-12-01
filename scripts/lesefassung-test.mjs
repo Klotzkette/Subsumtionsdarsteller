@@ -17,7 +17,7 @@ function inspect(node) {
   if (node.question) seen.add(node.question);
   for (const field of ["checks", "branches", "all", "any"]) (node[field] || []).forEach(inspect);
 }
-for (const [law, id] of [["BGB", "433"], ["BGB", "439"], ["BGB", "675u"], ["StGB", "242"], ["KWG", "32"]]) {
+for (const [law, id] of [["BGB", "433"], ["BGB", "439"], ["BGB", "675u"], ["StGB", "242"], ["KWG", "32"], ["BGB", "823"], ["StGB", "303"]]) {
   const index = ctx.KlickModell.defaultIndex(law, id);
   inspect(ctx.KlickModell.paths(law, id)[index]);
 }
