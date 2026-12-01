@@ -75,6 +75,9 @@ def case_checks(page, base):
                            ("#wirtschaft", "wirtschaft"), ("#strafnorm", "straf"),
                            ("#anspruch", "bgb")]:
         page.goto(base + link)
+        if link in ("", "#start"):
+            expect(page.locator("#grundlagen-title")).to_have_text("Ist das rechtliche Problem bekannt?")
+            page.locator("#start-known").click()
         expect(page.locator("#grundlagen-area")).to_have_value(selected)
         expect(page.locator("#grundlagen-rule")).to_be_visible()
         assert page.locator("textarea:visible").count() == 0

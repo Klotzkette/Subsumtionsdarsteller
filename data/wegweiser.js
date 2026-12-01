@@ -12,43 +12,43 @@
 
   const knoten = {
     start: {
-      frage: "Was möchten Sie erreichen?",
+      frage: "Worum geht es?",
       hilfe:
-        "Wählen Sie die Antwort, die Ihrem Anliegen am nächsten kommt. Jeder Weg endet bei einer Prüfung, die Sie Merkmal für Merkmal durchklicken.",
+        "Wählen Sie, was am besten passt.",
       antworten: [
         ["Geld bekommen oder zurückbekommen", "geld"],
-        ["Eine Sache, eine Reparatur oder eine andere Leistung bekommen", "leistung"],
-        ["Miete und Wohnung: Kaution, Mängel, Kündigung oder Miethöhe", "miete"],
-        ["Einen Vertrag, eine Erklärung oder ein Testament angreifen oder beenden", "loesen"],
-        ["Mich gegen eine Forderung oder eine Sicherheit verteidigen", "abwehr"],
-        ["Eine Erlaubnis oder Pflicht klären: Bank, Zahlungsdienst, KI oder Geldwäsche", "aufsicht"],
-        ["Ein Unternehmen ist in der Krise: Insolvenz oder Restrukturierung", "krise"],
-        ["Etwas von einer Behörde bekommen oder mich gegen sie wehren", "behoerde"],
-        ["Prüfen, ob sich jemand strafbar gemacht hat", "straftat"],
-        ["Streit in Gesellschaft, Wohnungseigentum, Arbeit, Familie oder Erbe", "verband"],
-        ["Ein Gerichtsverfahren oder Kosten klären", "verfahren"],
-        [none + ": Gesetz und Vorschrift selbst wählen", gesetz()],
+        ["Eine Sache bekommen, reparieren lassen oder schützen", "leistung"],
+        ["Miete und Wohnung", "miete"],
+        ["Vertrag, Erklärung oder Testament", "loesen"],
+        ["Mich gegen eine Forderung wehren", "abwehr"],
+        ["Regeln für Banken, Zahlungsdienste, KI oder Geldwäsche", "aufsicht"],
+        ["Ein Unternehmen ist in der Krise", "krise"],
+        ["Ein Antrag oder ein Streit mit einer Behörde", "behoerde"],
+        ["Eine mögliche Straftat", "straftat"],
+        ["Streit um Arbeit, Familie, Erbe, Firma oder Wohnungseigentum", "verband"],
+        ["Gerichtsverfahren oder Kosten", "verfahren"],
+        [none + " – Gesetz selbst wählen", gesetz()],
       ],
     },
 
     // ------------------------------------------------------------------ Geld
     geld: {
-      frage: "Woraus soll sich die Zahlung ergeben?",
+      frage: "Warum soll jemand zahlen?",
       antworten: [
         ["Aus einem Kauf", "geldKauf"],
         ["Aus einem Mietverhältnis", "miete"],
-        ["Aus Darlehen, Bürgschaft oder einer anderen Kreditsicherheit", "geldKredit"],
+        ["Es geht um einen Kredit oder eine Sicherheit für einen Kredit", "geldKredit"],
         ["Aus Arbeit, Werkvertrag oder Auftrag", "geldArbeit"],
-        ["Von meiner Bank: falsche Abbuchung, Überweisung oder Entgelt", "geldBank"],
-        ["Ich habe ohne Grund gezahlt und will das Geld zurück", "geldRueck"],
-        ["Schadensersatz, weil mir jemand einen Schaden zugefügt hat", "schaden"],
+        ["Die Bank hat falsch abgebucht, überwiesen oder Gebühren berechnet", "geldBank"],
+        ["Ich habe etwas bezahlt, das ich nicht schuldete", "geldRueck"],
+        ["Jemand hat mir einen Schaden zugefügt", "schaden"],
         ["Unterhalt, Zugewinn, Pflichtteil oder Erbe", "familieErbe"],
-        ["Als Gesellschaft oder Insolvenzverwalter: Rückgewähr, Einlage oder Organhaftung", "geldUnternehmen"],
+        ["Geld für eine Gesellschaft oder für die Insolvenzmasse", "geldUnternehmen"],
         [none, katalog("bgb")],
       ],
     },
     geldKauf: {
-      frage: "Welche Rolle haben Sie bei dem Kauf?",
+      frage: "Was ist beim Kauf passiert?",
       antworten: [
         [
           "Ich habe verkauft und will den Kaufpreis",
@@ -56,9 +56,9 @@
             auch: [also("Verzugszinsen verlangen", "BGB", "288", "Verzugszinsen")],
           }),
         ],
-        ["Ich habe gekauft und die Sache hat einen Mangel", "kaufMangelWer"],
+        ["Das Gekaufte hat einen Mangel", "kaufMangelWer"],
         [
-          "Ich habe online, am Telefon oder an der Haustür gekauft und widerrufen",
+          "Ich habe einen Online-, Telefon- oder Haustürkauf widerrufen",
           Z(
             "BGB",
             "357",
@@ -73,16 +73,16 @@
     kaufMangelWer: {
       frage: "Haben Sie als Privatperson bei einem Unternehmen gekauft?",
       hilfe:
-        "Davon hängt ab, ob die Sonderregeln für den Verbrauchsgüterkauf gelten, etwa die Beweislastumkehr.",
+        "Davon kann abhängen, wer beweisen muss, wann der Mangel vorlag.",
       antworten: [
         ["Ja, privat bei einem Unternehmen", "kaufMangel", { verbraucher: true }],
         ["Nein, von privat gekauft oder beide Seiten sind Unternehmen", "kaufMangel"],
       ],
     },
     kaufMangel: {
-      frage: "Was verlangen Sie wegen des Mangels?",
+      frage: "Was soll der Verkäufer tun?",
       hilfe:
-        "Grundsätzlich muss der Verkäufer zuerst Gelegenheit zur Nacherfüllung erhalten, bevor Rücktritt, Minderung oder Schadensersatz statt der Leistung in Betracht kommen.",
+        "Meist muss der Verkäufer zuerst die Möglichkeit bekommen, die Sache zu reparieren oder zu ersetzen.",
       antworten: [
         [
           "Reparatur oder Ersatzlieferung",
@@ -121,7 +121,7 @@
           ),
         ],
         [
-          "Ersatz für einen Folgeschaden, den der Mangel an anderen Sachen oder an mir verursacht hat",
+          "Ersatz für meine Verletzung oder für Schäden an anderen Sachen",
           Z(
             "BGB",
             "280",
@@ -144,8 +144,8 @@
       ],
     },
     miete: {
-      frage: "Worum geht es im Mietverhältnis?",
-      hilfe: "Gemeint ist vor allem die Miete von Wohnraum. Für andere Mietverhältnisse gelten teils abweichende Regeln.",
+      frage: "Was ist bei der Miete passiert?",
+      hilfe: "Die Fragen betreffen vor allem gemieteten Wohnraum.",
       antworten: [
         [
           "Ich bin Mieter und will meine Kaution zurück",
@@ -311,10 +311,10 @@
       ],
     },
     geldBank: {
-      frage: "Was ist bei der Bank geschehen?",
+      frage: "Was ist mit Ihrem Konto passiert?",
       antworten: [
         [
-          "Von meinem Konto wurde ohne meine Zustimmung abgebucht oder überwiesen",
+          "Von meinem Konto ging ohne meine Zustimmung Geld ab",
           Z("BGB", "675u", "Erstattung einer nicht autorisierten Zahlung", "Sie wollen eine nicht autorisierte Zahlung von Ihrer Bank erstattet verlangen.", {
             auch: [also("Gegenanspruch der Bank bei grober Fahrlässigkeit", "BGB", "675v", "Gesamtschaden bei Betrug oder qualifiziertem Pflichtverstoß")],
           }),
@@ -328,7 +328,7 @@
           Z("BGB", "675x", "Erstattung einer autorisierten SEPA-Lastschrift", "Sie wollen die Erstattung einer SEPA-Lastschrift verlangen."),
         ],
         [
-          "Die Bank hat Entgelte nach einer stillschweigenden Vertragsänderung berechnet",
+          "Die Bank verlangt neue Gebühren und wertet mein Schweigen als Zustimmung",
           Z("BGB", "812", "Bankentgelt nach unwirksamer Zustimmungsfiktion zurückverlangen", "Sie wollen Bankentgelte zurückverlangen, denen Sie nie ausdrücklich zugestimmt haben."),
         ],
         [none, katalog("bgb")],
@@ -469,15 +469,15 @@
         ],
         ["Reparatur oder Ersatz für eine mangelhafte Kaufsache", "kaufMangelWer"],
         [
-          "Nachbesserung eines mangelhaften Werks, etwa vom Handwerker",
+          "Fehler bei einer beauftragten Arbeit beheben lassen",
           Z("BGB", "635", "Nacherfüllung eines Werkes", "Sie wollen als Besteller Nacherfüllung eines mangelhaften Werks verlangen."),
         ],
         [
-          "Meine Sache von jemandem zurück, der sie besitzt",
+          "Jemand hat meine Sache. Ich will sie zurück.",
           Z("BGB", "985", "Herausgabe des Besitzes", "Sie wollen als Eigentümer Ihre Sache vom Besitzer herausverlangen."),
         ],
         [
-          "Die vermietete Wohnung oder Sache nach Mietende zurück",
+          "Die vermietete Wohnung oder Sache nach Mietende zurückbekommen",
           Z("BGB", "546", "Rückgabe der Mietsache durch den Mieter", "Sie wollen als Vermieter die Mietsache zurückverlangen."),
         ],
         [
@@ -489,7 +489,7 @@
         ["Am Bau: Mängel beseitigen, Abschlag oder Sicherheit", "bau"],
         ["Auskunft oder Einsicht in Unterlagen", "auskunft"],
         [
-          "Ein Konkurrent soll unlautere Werbung unterlassen",
+          "Ein Konkurrent soll unfaire Werbung einstellen",
           Z("UWG", "8", "Unterlassung einer unlauteren Geschäftspraxis", "Sie wollen die Unterlassung einer unlauteren geschäftlichen Handlung verlangen."),
         ],
         [none, katalog("bgb")],
@@ -592,7 +592,7 @@
 
     // ---------------------------------------------------------------- Abwehr
     abwehr: {
-      frage: "Womit wollen Sie sich verteidigen?",
+      frage: "Warum halten Sie die Forderung für falsch?",
       antworten: [
         [
           "Die Forderung ist verjährt",
@@ -607,7 +607,7 @@
           Z("BGB", "387", "", "Sie wollen mit einer eigenen Forderung aufrechnen."),
         ],
         [
-          "Der andere hat seine eigene Leistung noch nicht erbracht",
+          "Die andere Seite hat ihren Teil noch nicht erfüllt",
           Z("BGB", "320", "", "Sie wollen die Einrede des nicht erfüllten Vertrags erheben."),
         ],
         ["Der Vertrag ist nicht wirksam zustande gekommen", "abwehrWirksam"],
@@ -618,7 +618,7 @@
           }),
         ],
         [
-          "Aus einer Grundschuld soll in mein Grundstück vollstreckt werden",
+          "Jemand will eine Grundschuld auf meinem Grundstück durchsetzen",
           Z("BGB", "1147", "Sicherungsgrundschuld – Duldung der Zwangsvollstreckung", "Sie wollen sich gegen die Vollstreckung aus einer Sicherungsgrundschuld verteidigen."),
         ],
         [none, katalog("zivilfragen")],
@@ -678,10 +678,10 @@
     aufsicht: {
       frage: "Um welchen Bereich geht es?",
       antworten: [
-        ["Bank- oder Finanzgeschäfte: Brauche ich eine Erlaubnis? (KWG)", "kwg"],
-        ["Zahlungsdienste oder E-Geld: Brauche ich eine Erlaubnis? (ZAG)", "zag"],
-        ["Künstliche Intelligenz: Einstufung, Pflichten und Konformität (KI-Verordnung)", "ki"],
-        ["Geldwäscheprävention: Kundenprüfung und Verdachtsmeldung (GwG)", "gwg"],
+        ["Bank- oder Finanzgeschäfte anbieten", "kwg"],
+        ["Zahlungsdienste oder E-Geld anbieten", "zag"],
+        ["Künstliche Intelligenz einsetzen oder anbieten", "ki"],
+        ["Kunden überprüfen oder Geldwäscheverdacht melden", "gwg"],
         [
           "Wertpapierdienstleistungen (WpIG)",
           Z("WpIG", "15", "Erlaubnispflicht für Wertpapierdienstleistungen", "Sie wollen klären, ob eine Erlaubnis nach dem Wertpapierinstitutsgesetz erforderlich ist."),
@@ -968,9 +968,9 @@
 
     // --------------------------------------------------------------- Behörde
     behoerde: {
-      frage: "Worum geht es gegenüber der Behörde?",
+      frage: "Was wollen Sie bei der Behörde klären?",
       antworten: [
-        ["Einen Bescheid angreifen oder einen Bescheid verlangen (Verwaltungsgericht)", "vg"],
+        ["Eine Entscheidung der Behörde bekommen oder anfechten", "vg"],
         ["Steuerbescheid oder Steuererstattung", "steuer"],
         ["Rente oder andere Sozialleistung", "sozial"],
         ["Aufenthalt, Visum, Asyl oder Einbürgerung", { seite: "#migration", satz: "Sie wechseln in die Fallauswahl zum Migrationsrecht." }],
@@ -1087,7 +1087,7 @@
           "Alkohol oder Drogen am Steuer",
           Z("StGB", "316", "Trunkenheit im Verkehr", "Sie wollen die Strafbarkeit wegen Trunkenheit im Verkehr prüfen."),
         ],
-        ["Es geht um das Strafverfahren: Anzeige, Anklage oder Hauptverhandlung", "strafVerfahren"],
+        ["Anzeige, Anklage oder Strafverhandlung", "strafVerfahren"],
         [none, gesetz("StGB", "StPO", "OWiG")],
       ],
     },
@@ -1267,22 +1267,22 @@
         ],
         ["Unterhalt, Zugewinn, Pflichtteil oder Erbe", "familieErbe"],
         ["Ein Testament anfechten", "testament"],
-        [none + ": Gesetz und Vorschrift selbst wählen", gesetz("BGB", "KSchG", "AGG", "WEG", "FamFG", "ArbGG", "HGB", "GmbHG", "AktG")],
+        [none + " – Gesetz selbst wählen", gesetz("BGB", "KSchG", "AGG", "WEG", "FamFG", "ArbGG", "HGB", "GmbHG", "AktG")],
       ],
     },
 
     // ------------------------------------------------------------- Verfahren
     verfahren: {
-      frage: "Was wollen Sie zum Verfahren klären?",
+      frage: "Was möchten Sie über das Gerichtsverfahren wissen?",
       antworten: [
         [
-          "Ich will auf Zahlung oder Leistung klagen: Ist die Klage zulässig?",
+          "Kann ich auf Zahlung oder eine andere Leistung klagen?",
           Z("ZPO", "253", "Zulässigkeit der Leistungsklage", "Sie wollen die Zulässigkeit einer Leistungsklage prüfen.", {
             auch: [also("Amtsgericht oder Landgericht", "GVG", "23", "")],
           }),
         ],
         [
-          "Amtsgericht oder Landgericht: Welches Gericht ist zuständig?",
+          "Muss ich zum Amtsgericht oder zum Landgericht?",
           Z("GVG", "23", "", "Sie wollen das sachlich zuständige Gericht bestimmen."),
         ],
         ["Ich weiß, um welches Gerichtsverfahren es geht", { seite: "#verfahren", satz: "Sie wechseln zur Auswahl des Verfahrens." }],
@@ -1333,12 +1333,12 @@
     ["Architektenhonorar vereinbaren oder berechnen", Z("HOAI", "7", "Honorarvereinbarung und Basishonorarsatz", "Sie möchten den für das Honorar geltenden Maßstab bestimmen.")],
     ["Ein Architekt verlangt seine Schlusszahlung", Z("HOAI", "15", "Fälligkeit des Architektenhonorars", "Sie prüfen die Fälligkeit der Honorarschlussrechnung.")]);
   ergaenze("miete",
-    ["Eine Betriebskostenposition einordnen", Z("BetrKV", "2", "Betriebskostenposition einordnen", "Sie prüfen, ob die Kostenart umlagefähig ist.")],
+    ["Darf der Vermieter diese Kosten abrechnen?", Z("BetrKV", "2", "Betriebskostenposition einordnen", "Sie prüfen, ob die Kostenart umlagefähig ist.")],
     ["Meinen Heizkostenanteil kürzen", Z("HeizkostenV", "12", "Heizkostenanteil kürzen", "Sie prüfen, ob ein gesetzliches Kürzungsrecht besteht.")],
-    ["Eine Mietpreisüberhöhung prüfen", Z("WiStG", "5", "Mietpreisüberhöhung", "Sie prüfen die Voraussetzungen der Mietpreisüberhöhung nach dem Wirtschaftsstrafgesetz.")],
-    ["Der Vermieter erhöht nach einer Modernisierung", Z("BGB", "559", "Mieterhöhung nach Modernisierung", "Sie prüfen die Modernisierungsumlage.")],
-    ["Der Formularmietvertrag verpflichtet mich zur Renovierung", Z("BGB", "307", "Schönheitsreparaturen in Wohnraum-AGB", "Sie prüfen die Klausel zu Schönheitsreparaturen.")],
-    ["Der Vertrag sieht eine Staffelmiete vor", Z("BGB", "557a", "Staffelmiete verlangen", "Sie prüfen die vereinbarte Mietstaffel.")],
+    ["Ist die verlangte Miete überhöht?", Z("WiStG", "5", "Mietpreisüberhöhung", "Sie prüfen die Voraussetzungen der Mietpreisüberhöhung nach dem Wirtschaftsstrafgesetz.")],
+    ["Nach einer Modernisierung soll ich mehr Miete zahlen", Z("BGB", "559", "Mieterhöhung nach Modernisierung", "Sie prüfen die Modernisierungsumlage.")],
+    ["Laut vorgedrucktem Mietvertrag soll ich renovieren", Z("BGB", "307", "Schönheitsreparaturen in Wohnraum-AGB", "Sie prüfen die Klausel zu Schönheitsreparaturen.")],
+    ["Die Miete steigt laut Vertrag in festen Stufen", Z("BGB", "557a", "Staffelmiete verlangen", "Sie prüfen die vereinbarte Mietstaffel.")],
     ["Die Miete soll mit dem Preisindex steigen", Z("BGB", "557b", "Indexmiete anpassen", "Sie prüfen die verlangte Änderung der Indexmiete.")],
     ["Balkon, Dachschräge oder andere Wohnfläche anrechnen", Z("WoFlV", "4", "Anrechenbare Wohnfläche", "Sie prüfen die anrechenbare Grundfläche.")]);
 

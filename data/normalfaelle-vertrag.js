@@ -10,9 +10,9 @@
     };
   }
   const duldung = bgh("2011-05-11", "VIII ZR 289/09", "KORE310992011", "Rn. 15",
-    "Der Geschäftsherr kennt und duldet das Auftreten. Der Vertragspartner muss das Verhalten als Bevollmächtigung für dieses Geschäft verstehen dürfen.");
+    "Bei der Duldungsvollmacht weiß die vertretene Person, dass jemand für sie auftritt, und lässt das geschehen. Die Gegenseite muss das als Vollmacht verstehen dürfen. Im eBay-Fall wusste die Kontoinhaberin nichts vom Angebot ihres Ehemanns.");
   const anschein = bgh("2011-05-11", "VIII ZR 289/09", "KORE310992011", "Rn. 16–18",
-    "Das Auftreten muss für den Geschäftsherrn erkennbar und vermeidbar sein. In der Regel bedarf es einer gewissen Dauer und Häufigkeit. Das Vertrauen des Geschäftspartners muss gerechtfertigt sein.");
+    "Bei der Anscheinsvollmacht hätte die vertretene Person das Auftreten erkennen und verhindern können. Die Gegenseite muss auf die Vollmacht vertrauen dürfen. Dafür ist in der Regel wiederholtes Auftreten über eine gewisse Zeit nötig. Im eBay-Fall reichte die erstmalige unbefugte Nutzung des Kontos nicht aus.");
   duldung.herkunft = "richterrecht";
   anschein.herkunft = "richterrecht";
   const agb = bgh("2012-07-26", "VII ZR 262/11", "KORE311162012", "Leitsatz und Rn. 10–13",
@@ -21,10 +21,10 @@
     "Die gegenüber Verbrauchern verwendete Zustimmungsfiktion erlaubte der Bank weitreichende Änderungen ihrer Geschäftsbedingungen. Der BGH erklärte die konkret geprüften Klauseln für unwirksam.");
   const zustimmung = bgh("2024-11-19", "XI ZR 139/23", "KORE700182025", "Rn. 13–18, insbesondere Rn. 17",
     "Allein die weitere Nutzung des Girokontos nach Mitteilung eines rechtsgrundlos erhöhten Entgelts begründete im entschiedenen Fall keine neue Preisvereinbarung.");
-  const dreijahr = bgh("2024-11-19", "XI ZR 139/23", "KORE700182025", "Leitsatz und Rn. 21–26",
-    "Die Dreijahreslösung aus dem Energielieferungsrecht gilt für rechtsgrundlos erhobene Kontoführungsentgelte nicht. Der Kunde kann die Entgelte auch dann zurückverlangen, wenn er sie länger als drei Jahre widerspruchslos gezahlt hat.");
+  const dreijahr = bgh("2024-11-19", "XI ZR 139/23", "KORE700182025", "Leitsatz und Rn. 21–25",
+    "Der Kunde erhielt die ohne Rechtsgrund abgebuchten Entgelte zurück. Dass er sie länger als drei Jahre ohne Widerspruch gezahlt hatte, stand dem Anspruch für sich genommen nicht entgegen. Die besondere Dreijahresregel für Energieverträge ließ sich auf diesen Kontovertrag nicht übertragen.");
   const zahlung = bgh("2016-01-26", "XI ZR 91/14", "KORE303252016", "Leitsätze a–c (im verlinkten Volltext 1–3) zur damaligen Fassung des § 675w BGB",
-    "Bei einem bestrittenen Zahlungsvorgang unterscheidet der BGH die technische Aufzeichnung von der Zustimmung des Zahlers. Für einen Anscheinsbeweis verlangte er Feststellungen zur Sicherheit, Anwendung und Funktion des Verfahrens im Einzelfall.");
+    "Das Urteil betrifft die damals geltende Fassung von § 675w BGB. Bei einer bestrittenen Onlineüberweisung belegte die technische Aufzeichnung allein keine Zustimmung des Zahlers. Für einen Anscheinsbeweis kam es auch darauf an, wie sicher das Verfahren war und ob es im konkreten Fall richtig angewendet wurde und fehlerfrei funktionierte.");
   const items = [];
   function attach(id, title, basis, claim, rules, label = title) {
     const schema = M.paths("BGB", id).find((s) => s.title === title);

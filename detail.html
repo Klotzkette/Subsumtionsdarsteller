@@ -2,7 +2,7 @@
 <html lang="de">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover" />
     <meta name="theme-color" content="#ededed" />
     <title>Subsumtionsdarsteller · BGB</title>
     <link rel="stylesheet" href="style.css" />
@@ -23,6 +23,7 @@
     <link rel="stylesheet" href="workflow.css" />
     <link rel="stylesheet" href="sprache.css" />
     <link rel="stylesheet" href="gesetzessprache.css" />
+    <link rel="stylesheet" href="iphone.css" />
   </head>
   <body>
     <header class="masthead">
@@ -37,6 +38,10 @@
       <button id="show-workflow" class="relation-launch" type="button" aria-haspopup="dialog">Entscheidungsbaum</button>
       <span class="status">Bürgerliches Gesetzbuch</span>
     </header>
+    <aside class="projekt-kurzinfo" data-sprache-skip translate="no">
+      <p lang="de"><strong>Experiment zum deutschen Recht.</strong> <span>Für Normalfälle kann der Prüfbaum ein Ergebnis zeigen, wenn die entscheidenden Fakten bekannt sind.</span> Keine Rechtsberatung.</p>
+      <p lang="en-US"><strong>Experiment in German law.</strong> <span>For typical cases, the tree can show a result when the key facts are known.</span> Not legal advice.</p>
+    </aside>
     <div class="workspace">
       <aside class="library" id="bibliothek">
         <div class="eyebrow">Gesetzessammlung</div>
@@ -86,6 +91,7 @@
       </main>
       <aside class="context" id="context" aria-label="Prüfstand"></aside>
     </div>
+    <script src="data/sprache-bedienung.js"></script>
     <script src="data/norms.js"></script>
     <script src="data/schemas.js"></script>
     <script src="data/weitere.js"></script>
@@ -129,6 +135,7 @@
     <script src="data/sprache-aufsicht.js"></script>
     <script src="data/sprache-strafrecht.js"></script>
     <script src="data/sprache-gegenrechte.js"></script>
+    <script src="data/sprache-start.js"></script>
     <script src="data/sprache-ui.js"></script>
     <script src="sprache.js"></script>
     <footer class="projekt-fuss" style="margin:1.5rem auto 0;padding:.9rem 1rem 1.2rem;border-top:1px solid #d3d3d3;color:#5e5e5e;font:400 .8rem/1.5 system-ui,sans-serif;text-align:center">Experiment zur formalen Darstellung von Recht nach der Normalfallmethode · keine Rechtsberatung · Benutzung auf eigene Gefahr · Lizenz: MIT oder Apache 2.0</footer>

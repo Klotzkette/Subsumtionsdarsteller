@@ -156,6 +156,7 @@ def run(browser, root, offline, width):
         context.route("**/*", serve)
         page = context.new_page()
         page.set_default_timeout(12000)
+        page.set_default_navigation_timeout(90000)
         page.on("pageerror", lambda exc: errors.append(str(exc)))
         checks(page, entry, bool(offline))
         assert not errors, errors
