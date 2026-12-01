@@ -43,6 +43,11 @@ const expected = [
   ["nachlass", { law: "FamFG", id: "26", procedure: "nachlass" }],
   ["famfg-allgemein", { law: "FamFG", id: "26" }],
   ["straf-materiell", { law: "StGB", id: "263", procedure: "straf" }],
+  ["straf-materiell", { law: "KWG", id: 54, scope: "public", procedure: "vg" }],
+  ["straf-materiell", { law: "ZAG", id: 63 }],
+  ["aufsicht", { law: "KWG", id: 37 }],
+  ["aufsicht", { law: "ZAG", id: 7 }],
+  ["vg", { law: "KWG", id: 54, profile: "vg" }],
   ["straf-anfang", { law: "StPO", id: 152 }],
   ["straf-anklage", { law: "StPO", id: "170" }],
   ["straf-eroeffnung", { law: "StPO", id: "203" }],
@@ -154,6 +159,9 @@ for (const p of list()) {
     );
 }
 assert.equal(get("gibt-es-nicht"), undefined);
+for (const [law, id] of [["KWG", 54], ["ZAG", 63]]) {
+  assert.equal(caseCosts({ law, id }).court, "straf");
+}
 assert.equal(caseCosts({ law: "WEG", id: 44 }).court, "zivil");
 assert.match(caseCosts({ law: "WEG", id: 44 }).note, /Siebeneinhalbfache.+Verkehrswert/);
 assert.equal(caseCosts({ law: "WEG", id: 7 }).court, "");

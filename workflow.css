@@ -72,6 +72,8 @@
 .wf-body > .wf-branches > .wf-item:last-child::before { height: 1.35rem; bottom: auto; }
 .wf-jump, .wf-end { width: 100%; padding: .55rem .7rem; }
 .wf-jump { cursor: pointer; }
+.wf-followup { text-decoration: none; }
+.wf-followup .wf-name { text-decoration: underline; text-underline-offset: .15em; }
 .wf-jump .wf-caption::after { content: "›"; margin-inline-start: auto; font-size: 1rem; }
 .wf-preview { display: block; margin-top: .12rem; }
 .workflow-dialog :focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }

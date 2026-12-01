@@ -71,21 +71,36 @@
     v: v ?? M.defaultIndex(law, id),
     from,
   });
+  const validOrigin = key => /^(?:[pd][a-z\d.-]+|folge-[a-z\d][a-z\d_.-]*)$/i.test(key);
   const segment = (r) =>
     encodeURIComponent(r.law + ":" + r.id) +
     "~" +
     r.v +
     (r.from ? "~" + r.from : "");
   const address = (path) => "#" + path.map(segment).join("/");
+  // Follow an existing check back to its original position, including its
+  // answers and entry point. Other variants of that provision are separate checks.
+  function linkedPath(path, target) {
+    const ancestor = path.findIndex(r => r.law === target.law && r.id === target.id && r.v === target.v);
+    return ancestor < 0 ? [...path, target] : path.slice(0, ancestor + 1);
+  }
+  function relatedPath(target) {
+    if (route.some(part => part.from.startsWith("folge-"))) return linkedPath(route, target);
+    // Keep the original file addresses of companion questions saved by the guided entry.
+    return M.scope(target.law) === caseScope() ? [target] : linkedPath([route[0]], target);
+  }
   const go = (path) => {
     const next = address(path);
     if (location.hash === next) load();
     else location.hash = next;
   };
-  function fileIndex() {
-    return (data.activeCases ||= {})[scope] || 1;
+  // The open provision determines the legal checks. The first provision keeps
+  // the case file, so a change of legal area cannot swap in another person's case.
+  const caseScope = () => route.length ? M.scope(route[0].law) : scope;
+  function fileIndex(area = caseScope()) {
+    return (data.activeCases ||= {})[area] || 1;
   }
-  const slot = () => scope + "-" + fileIndex();
+  const slot = (area = caseScope()) => area + "-" + fileIndex(area);
   const names = () => (data.parties[slot()] ||= ["", ""]);
   const bookmarks = () => (data.saved[slot()] ||= []);
   const availableLaws = () =>
@@ -440,7 +455,7 @@
         if (event.target.value === "") return;
         const item = related[Number(event.target.value)];
         const next = frame(item.law, item.id, item.variant);
-        const path = M.scope(next.law) === scope ? [next] : [route[0], next];
+        const path = relatedPath(next);
         location.hash =
           address(path) + viewSuffix(visible ? "both" : "law", fees.court);
       };
@@ -538,7 +553,7 @@
       }
       const [name, index, from = ""] = plain.split("~");
       const [law, id] = name.includes(":") ? name.split(":") : ["BGB", name];
-      if (!M.lookup(law, id) || (from && !/^[pd][a-z\d.-]+$/i.test(from)))
+      if (!M.lookup(law, id) || (from && !validOrigin(from)))
         return [];
       const exact = requestedPath && parts.length === 1
         ? models(law, id).findIndex((path) => path.title === requestedPath) : -1;
@@ -617,7 +632,7 @@
         });
     }
     [$("party-a-label").textContent, $("party-b-label").textContent] =
-      M.areas[scope].parties;
+      M.areas[caseScope()].parties;
     [$("party-a").value, $("party-b").value] = names();
     [goal, activeBasis] = groupFor(current.law, current.id);
     goalOptions();
@@ -632,7 +647,7 @@
     const key = JSON.stringify(
       path.map((r) => [r.law, r.id, models(r.law, r.id)[r.v].title, r.from]),
     );
-    return (data.vault[slot() + key] ||= {
+    return (data.vault[slot(M.scope(path[0].law)) + key] ||= {
       answers: {},
       counter: "",
       defenses: [],
@@ -710,7 +725,7 @@
     }
     route = next;
     current = route.at(-1);
-    const newScope = M.scope(route[0].law);
+    const newScope = M.scope(current.law);
     if (scope !== newScope) {
       scope = newScope;
       goal = -1;
@@ -744,6 +759,10 @@
     document.title = lawName + " · Subsumtionsdarsteller";
     picker();
     body();
+    window.Folgeauswahl.mount($("weitere-norm"), {
+      current,
+      href: (law, id, v) => address(linkedPath(route, frame(law, id, v, "folge-auswahl"))),
+    });
     outcome();
     sources();
     caseList();
@@ -791,16 +810,23 @@
       openRelation($("show-relation"));
     }
     window.Gebuehrentabellen?.show($("fee-register"), current.law, norm);
+    if (options.weitereNorm === "1" && !window.Relationsdialog.isOpen()) {
+      const remaining = new URLSearchParams(location.hash.split("?")[1]);
+      remaining.delete("weitereNorm");
+      history.replaceState(history.state, "", address(route) + (remaining.size ? "?" + remaining : ""));
+      requestAnimationFrame(() => window.Folgeauswahl.focus());
+    }
     if (
       previous.length > route.length &&
       address(previous.slice(0, route.length)) === address(route)
     ) {
-      const anchor = $("merkmal-" + previous[route.length].from);
+      const from = previous[route.length].from;
+      const anchor = $(from.startsWith("folge-") ? from : "merkmal-" + from);
       if (anchor) {
         for (let group = anchor.closest("details"); group; group = group.parentElement?.closest("details"))
           group.open = true;
         anchor.scrollIntoView({ block: "center" });
-        (anchor.matches("a")
+        (anchor.matches("a, button, select, summary")
           ? anchor
           : anchor.querySelector("input:checked, select[data-answer], [data-branch]")
         )?.focus({ preventScroll: true });
@@ -1048,7 +1074,7 @@
       .flatMap((target) => {
         const link = (v, label) =>
           '<a href="' +
-          address([...route, { ...target, v, from: key }]) +
+          address(linkedPath(route, { ...target, v, from: key })) +
           '">' +
           esc(label) +
           "</a>";
@@ -1058,7 +1084,7 @@
         const disputes = window.STREITFRAGEN[target.law]?.[target.id] || [];
         for (const dispute of disputes) {
           const v = models(target.law, target.id).indexOf(dispute);
-          if (v !== target.v) result.push(link(v, dispute.title));
+          if (v >= 0 && v !== target.v) result.push(link(v, dispute.title));
         }
         return result;
       })
@@ -1196,20 +1222,8 @@
           "</span></button>";
   }
   function companion() {
-    let related = "";
-    if (current.law === "GwG" && current.id === "43") {
-      related =
-        '<div class="step-links"><a href="' +
-        address([...route, frame("StGB", "261")]) +
-        '">Strafbarkeit gesondert prüfen · § 261 StGB</a></div>';
-    } else if (current.law === "StGB" && current.id === "261") {
-      related =
-        '<div class="step-links"><a href="' +
-        address([...route, frame("GwG", "43")]) +
-        '">FIU-Meldepflicht gesondert prüfen · § 43 GwG</a></div>';
-    }
     if (scope !== "criminal" || !["StGB", "StPO"].includes(current.law))
-      return related;
+      return "";
     const procedural = current.law === "StGB";
     const choices = procedural
       ? [
@@ -1239,8 +1253,7 @@
           ),
         )
         .join("") +
-      "</select>" +
-      related
+      "</select>"
     );
   }
   function chainEntries() {
@@ -1664,6 +1677,9 @@
     $("counter-mode").value = state.counter;
   }
   function result() {
+    return assessmentResult(schema, state, current.law, current.id);
+  }
+  function assessmentResult(schema, state, law, id) {
     const value = M.groupStatus(schema.checks, "p", state.answers);
     if (
       value === "no" &&
@@ -1724,7 +1740,7 @@
           "Das Ergebnis hängt davon ab, wie der streitige Punkt geklärt wird.",
       ];
     if (
-      canCounter() &&
+      canCounter(schema, law, M.scope(law), id) &&
       (!state.counter || (state.counter === "yes" && !state.defenses.length))
     )
       return [
@@ -1732,8 +1748,8 @@
         "Ergebnis liegt noch nicht vor.",
         "Die Voraussetzungen sind erfüllt. Prüfen Sie noch, ob die Gegenseite einen Einwand erhebt und ob er greift.",
       ];
-    if (canCounter() && state.counter === "yes") {
-      const clauses = defenses()
+    if (canCounter(schema, law, M.scope(law), id) && state.counter === "yes") {
+      const clauses = defenses(law, id, schema)
         .filter((d) => state.defenses.includes(d.id))
         .map((d) => ({
           value: M.groupStatus(d.checks, "d" + d.id + "-", state.answers),
@@ -1845,6 +1861,19 @@
       }
     }
   }
+  function followupsFor(path, model, caseState, tone) {
+    const last = path.at(-1);
+    return window.Folgepruefung.passend(last.law, last.id, model, caseState.answers, tone).map(item => ({
+      ...item, href: address(linkedPath(path, frame(item.law, item.norm, item.variant, "folge-" + item.id))),
+    }));
+  }
+  function renderFollowups(items) {
+    $("folgepruefungen").hidden = !items.length;
+    $("folge-ziele").innerHTML = items.map(item =>
+      '<li><a id="folge-' + esc(item.id) + '" href="' + esc(item.href) + '"><strong>' +
+      esc(item.label) + '</strong> <span>' + esc(item.citation) + '</span></a><p>' + esc(item.note) + '</p></li>'
+    ).join("");
+  }
   function outcome() {
     const [tone, title, detail] = result();
     // Phones show the status column at the end of the page; the strip keeps the result in view.
@@ -1882,6 +1911,11 @@
           choices.map((choice) => "<li>" + choice + "</li>").join("") +
           "</ul></details>"
         : "");
+    const followups = followupsFor(route, schema, state, tone);
+    renderFollowups(followups);
+    $("strip-folgen").hidden = !followups.length;
+    if (followups.length)
+      $("outcome").insertAdjacentHTML("beforeend", '<button type="button" class="secondary" data-zu-folgen>Folgeprüfungen ansehen</button>');
     const pending = tone === "unknown" && nextQuestion();
     if (pending)
       $("outcome").insertAdjacentHTML("beforeend", '<button type="button" class="secondary" data-offene-frage="' +
@@ -1945,7 +1979,7 @@
     const list = bookmarks(),
       currentUrl = address(route);
     const roles = M.areas[scope].roles;
-    const count = (data.caseCounts ||= {})[scope] || 1;
+    const count = (data.caseCounts ||= {})[caseScope()] || 1;
     const caseOptions = Array.from({ length: count }, (_, i) =>
       option(i + 1, "Fall " + (i + 1)),
     ).join("");
@@ -2006,7 +2040,7 @@
   document.addEventListener("change", (e) => {
     const el = e.target;
     if (el.id === "case-number") {
-      data.activeCases[scope] = Number(el.value);
+      data.activeCases[caseScope()] = Number(el.value);
       store();
       load();
     } else if (el.id === "goal") {
@@ -2032,9 +2066,9 @@
     } else if (el.id === "norm") {
       go([frame(current.law, el.value)]);
     } else if (el.id === "companion" && el.value) {
-      go([...route, frame(current.law === "StGB" ? "StPO" : "StGB", el.value)]);
+      go(linkedPath(route, frame(current.law === "StGB" ? "StPO" : "StGB", el.value)));
     } else if (el.id === "variant") {
-      go([...route.slice(0, -1), { ...current, v: Number(el.value) }]);
+      go(linkedPath(route.slice(0, -1), { ...current, v: Number(el.value) }));
     } else if (el.id === "show-disputed") {
       data.showDisputed = el.checked;
       store();
@@ -2124,7 +2158,10 @@
       }
       return;
     }
-    if (el.dataset.offeneFrage) {
+    if (el.hasAttribute("data-zu-folgen")) {
+      $("folge-titel").focus();
+      $("folge-titel").scrollIntoView({block: "center"});
+    } else if (el.dataset.offeneFrage) {
       focusQuestion(el.dataset.offeneFrage);
     } else if (el.dataset.pruefpunkt !== undefined) {
       const index = Number(el.dataset.pruefpunkt);
@@ -2160,9 +2197,10 @@
       $("outcome").focus();
       $("outcome").scrollIntoView({ block: "center" });
     } else if (el.id === "new-case") {
-      const number = (data.caseCounts[scope] || 1) + 1;
-      data.caseCounts[scope] = number;
-      data.activeCases[scope] = number;
+      const area = caseScope();
+      const number = (data.caseCounts[area] || 1) + 1;
+      data.caseCounts[area] = number;
+      data.activeCases[area] = number;
       store();
       load();
     } else if (el.id === "shortcut") {
@@ -2277,7 +2315,7 @@
     const settings = feeRecord(),
       paths = new Map();
     function include(path, role) {
-      if (!path?.length || M.scope(path[0].law) !== scope) return;
+      if (!path?.length || M.scope(path[0].law) !== caseScope()) return;
       const value = address(path);
       if (paths.has(value)) return;
       const last = path.at(-1),
@@ -2300,10 +2338,7 @@
       )
         continue;
       const f = frame(item.law, item.id, item.variant);
-      include(
-        M.scope(f.law) === scope ? [f] : [route[0], f],
-        "Weitere Rechtsfrage",
-      );
+      include(relatedPath(f), "Weitere Rechtsfrage");
     }
     function relationHref(value, law, id, key, refVariant) {
       if (!M.lookup(law, id)) return;
@@ -2312,20 +2347,22 @@
         Number.isInteger(refVariant) && models(law, id)[refVariant]
           ? refVariant
           : M.defaultIndex(law, id);
-      const prev = path.findIndex(
-        (f) => f.law === law && f.id === id && f.v === variant,
-      );
-      const from = /^[pd][a-z0-9.-]+$/i.test(key || "") ? key : "";
-      const next =
-        prev >= 0
-          ? path.slice(0, prev + 1)
-          : [...path, frame(law, id, variant, from)];
+      const from = key && validOrigin(key) ? key : "";
+      const next = linkedPath(path, frame(law, id, variant, from));
       const suffix = courtWidget
         ? viewSuffix("both", courtWidget.getState().court)
         : "";
       return address(next) + suffix;
     }
 
+    function openFollowup(dest) {
+      if (!dest) return;
+      pendingRelation = true;
+      if (location.hash === dest) load();
+      // The target takes the place of the dialog's own history entry.
+      else if (window.Relationsdialog.takeEntry()) location.replace(dest);
+      else location.hash = dest;
+    }
     window.Fallrelation.open({
       trigger,
       entries: [...paths.values()],
@@ -2359,8 +2396,10 @@
           (settings.relationProcedure ??
             oldContext?.procedure ??
             (topic.startsWith("verfahren-") ? topic.slice(10) : null));
+        const caseState = record(path);
         return {
-          state: record(path),
+          state: caseState,
+          followups: followupsFor(path, model, caseState, assessmentResult(model, caseState, last.law, last.id)[0]),
           schema: model,
           law: last.law,
           id: last.id,
@@ -2395,15 +2434,8 @@
           address + (address.includes("?") ? "&" : "?") + "relation=1"
         );
       },
-      onNorm(...args) {
-        const dest = relationHref(...args);
-        if (!dest) return;
-        pendingRelation = true;
-        if (location.hash === dest) load();
-        // The target takes the place of the dialog's own history entry.
-        else if (window.Relationsdialog.takeEntry()) location.replace(dest);
-        else location.hash = dest;
-      },
+      onNorm(...args) { openFollowup(relationHref(...args)); },
+      onFollowup: openFollowup,
     });
   }
   // The diagram edits the same case record as the stepper, menus and relation.
@@ -2430,21 +2462,27 @@
         outcome();
         window.dispatchEvent(new CustomEvent("workflow:casechange", { detail: state }));
       };
+      const finding = result();
       return {
-        schema, state, lawName, law: current.law, result: result(), chain: chainEntries(),
+        schema, state, lawName, law: current.law, routeKey: address(route), result: finding, chain: chainEntries(),
+        followups: followupsFor(route, schema, state, finding[0]),
+        addNorm() {
+          if (window.Relationsdialog.isOpen()) window.Relationsdialog.dismiss();
+          window.Folgeauswahl.focus();
+        },
         trail: route.slice(0, -1).map((part, i) => ({
           label: M.citation(part.law, part.id) + " · " + models(part.law, part.id)[part.v].title,
           go: () => go(route.slice(0, i + 1)),
         })),
         variants: models(current.law, current.id).map((path, v) => ({
-          label: path.title, current: v === current.v, go: () => go([...route.slice(0, -1), { ...current, v }]),
+          label: path.title, current: v === current.v, go: () => go(linkedPath(route.slice(0, -1), { ...current, v })),
         })),
         defenses: canCounter() ? defenses() : null,
         references(node, key, origin) {
           const refs = [...new Set([node.ref, ...(node.refs || [])].filter(Boolean))];
           return refs.flatMap((raw) => {
             const dest = refFor(raw, node, origin);
-            return dest ? [{ label: M.citation(dest.law, dest.id), go: () => go([...route, { ...dest, from: key }]) }] : [];
+            return dest ? [{ label: M.citation(dest.law, dest.id), go: () => go(linkedPath(route, { ...dest, from: key })) }] : [];
           });
         },
         reveal: focusQuestion,

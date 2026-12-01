@@ -156,11 +156,17 @@
         <div id="fee-register"></div>
         <div id="checks"></div>
         <div id="counter"></div>
-        <div id="result-strip" class="result-strip" hidden><button type="button" id="strip-result" data-result></button><button type="button" id="strip-relation" class="relation-launch" aria-haspopup="dialog">Relation</button></div>
+        <section id="folgepruefungen" class="folgepruefungen" aria-labelledby="folge-titel" hidden>
+          <h2 id="folge-titel" tabindex="-1">Was folgt aus Ihren Angaben?</h2>
+          <p>Diese Fragen prüfen Sie gesondert.</p>
+          <ul id="folge-ziele"></ul>
+        </section>
+        <div id="result-strip" class="result-strip" hidden><button type="button" id="strip-result" data-result></button><button type="button" id="strip-folgen" data-zu-folgen hidden>Folgefragen</button><button type="button" id="strip-relation" class="relation-launch" aria-haspopup="dialog">Relation</button></div>
       </main>
       <aside class="click-status" aria-label="Ergebnis">
         <div id="outcome" aria-live="polite"></div>
         <button id="result-relation" class="relation-launch" type="button" aria-haspopup="dialog">Als Relation anzeigen</button>
+        <div id="weitere-norm"></div>
         <div id="source"></div>
       </aside>
     </div>
@@ -247,6 +253,9 @@
     <script src="data/englische-gesetze-arbeitsfassung.js"></script>
     <script src="rechtsenglisch.js"></script>
     <script src="gesetzessprache.js"></script>
+    <script src="data/folgepruefungen.js"></script>
+    <script src="folgepruefung.js"></script>
+    <script src="folgeauswahl.js"></script>
     <script src="klick.js"></script>
     <script src="workflow-neben.js"></script>
     <script src="workflow.js"></script>

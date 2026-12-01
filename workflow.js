@@ -28,6 +28,7 @@
     "In welchem Gesetz steht die Vorschrift?": "Which statute contains the provision?",
     "Vorschrift auswählen": "Select a provision", "Diesen Schritt öffnen": "Open this step",
     "Nichts davon passt": "None of these apply", "Weiter": "Continue",
+    "Anschließend prüfen": "Assess next", "Andere Norm anknüpfen": "Link another provision",
   });
   const M = window.KlickModell;
   const labels = { yes: "Erfüllt", no: "Verneint", unknown: "Unbekannt", disputed: "Streitig", defense: "Gegenrecht greift" };
@@ -59,6 +60,20 @@
   }
   function caseGraph(c) {
     const a = c.state.answers;
+    function attachFollowups(node) {
+      const links = (c.followups || []).filter(link => link.key === node.key);
+      if (!links.length) return node;
+      const original = node.children;
+      node.expanded = true;
+      node.children = () => [
+        ...(typeof original === "function" ? original() : original || []),
+        ...links.map(link => ({
+          key: "folge-" + link.id, label: link.label, kind: "Anschließend prüfen",
+          qualifier: link.citation, note: link.note, followup: link,
+        })),
+      ];
+      return node;
+    }
     function check(node, key, origin, active = true) {
       const state = active ? M.nodeStatus(node, key, a) : undefined;
       const children = node.all || node.any;
@@ -80,7 +95,7 @@
           const value = b.id ?? i;
           const selected = chosen?.branch === b;
           const prefix = key + ".b" + value + ".";
-          return {
+          const branch = {
             key: prefix, label: b.label, kind: selected ? "Ausgewählter Zweig" : "Fallvariante",
             note: b.note, expanded: selected,
             actions: active ? [{ label: "Zweig auswählen", active: selected, run: () => c.choose(key, value) }] : [],
@@ -88,6 +103,7 @@
               ? [{ kind: "Festes Zweigergebnis", label: (b.outcome === "no" ? b.negativeConclusion : b.conclusion) || labels[b.outcome], state: b.outcome }]
               : (b.checks || []).map((ch, j) => check(ch, prefix + j, origin, active && selected)),
           };
+          return active && selected ? attachFollowups(branch) : branch;
         }, b => b.label, chosen?.branch);
       } else if (children) {
         n.kind = node.any ? "Eine Alternative genügt" : "Alle erforderlich";
@@ -102,7 +118,7 @@
       if (refs.length && active) {
         n.actions = [...(n.actions || []), ...refs.map(ref => ({ label: ref.label + " ↗", run: ref.go }))];
       }
-      return n;
+      return active ? attachFollowups(n) : n;
     }
     const nodes = [{
       label: c.schema.title, kind: "Prüfung", note: c.schema.obersatz, expanded: true, key: "assessment",
@@ -133,7 +149,11 @@
         ] : undefined,
       });
     }
-    nodes.push({ key: "outcome", label: c.result[1], kind: "Prüfergebnis", note: c.result[2], state: c.result[0], expanded: true });
+    nodes.push(attachFollowups({
+      key: "outcome", label: c.result[1], kind: "Prüfergebnis", note: c.result[2],
+      state: c.result[0], expanded: true,
+      actions: c.addNorm ? [{ label: "Andere Norm anknüpfen", close: true, run: c.addNorm }] : [],
+    }));
     if (c.trail.length) nodes.unshift({
       label: "Prüfpfad", expanded: true, children: c.trail.map(link => ({
         label: link.label, direct: true, actions: [{ label: "Zur Ausgangsprüfung", run: link.go }],
@@ -152,7 +172,7 @@
       })),
     });
     nodes.push(...(window.WorkflowNeben?.extras?.() || []));
-    return { title: c.lawName, nodes };
+    return { title: c.lawName, nodes, routeKey: c.routeKey };
   }
 
   function guideGraph(home) {
@@ -269,7 +289,9 @@
     } catch { return window; }
   })();
   const address = () => outerRoute.location.href;
-  let dlg, title, tree, trigger, route, positions = new Map();
+  let dlg, title, tree, trigger, route, graphRouteKey, positions = new Map();
+  // Keep the user's place when returning from a linked assessment within this dialog.
+  const followupReturns = new Map();
   function graph() {
     const other = window.WorkflowNeben?.graph?.(trigger);
     if (other) return other;
@@ -338,13 +360,24 @@
       const item = el("li", "wf-item");
       const actions = node.actions || [];
       ul.append(item);
-      if (node.direct && actions.length === 1) {
-        const jump = el("button", "wf-node wf-jump");
-        jump.type = "button";
+      if (node.followup || (node.direct && actions.length === 1)) {
+        const jump = el(node.followup ? "a" : "button", "wf-node wf-jump");
         jump.dataset.wfFocus = key;
         jump.append(caption(node));
         if (node.note) jump.append(el("span", "wf-preview", node.note));
-        jump.onclick = () => run(actions[0], key);
+        if (node.followup) {
+          jump.classList.add("wf-followup");
+          jump.href = node.followup.href;
+          jump.dataset.folge = node.followup.id;
+          jump.onclick = () => {
+            const openGroups = new Map(Array.from(tree.querySelectorAll("details[data-wf-key]"),
+              group => [group.dataset.wfKey, group.open]));
+            followupReturns.set(graphRouteKey, { key, openGroups });
+          };
+        } else {
+          jump.type = "button";
+          jump.onclick = () => run(actions[0], key);
+        }
         item.append(jump);
         return;
       }
@@ -402,9 +435,10 @@
   function refresh(focusKey) {
     const data = graph();
     if (!data) { if (dlg?.open) dlg.close(); return false; }
+    graphRouteKey = data.routeKey || outerRoute.location.hash;
     if (route !== address()) {
       route = address();
-      positions = new Map();
+      positions = new Map(followupReturns.get(graphRouteKey)?.openGroups);
       dlg.scrollTop = 0;
     } else {
       for (const d of tree.querySelectorAll("details[data-wf-key]")) positions.set(d.dataset.wfKey, d.open);
@@ -420,6 +454,7 @@
   function open(source = document.activeElement) {
     init();
     trigger = source;
+    followupReturns.clear();
     route = null;
     if (!refresh()) return;
     if (!dlg.open) dlg.showModal();
@@ -436,7 +471,14 @@
       dlg.close();
     else {
       refresh();
-      if (dlg.open) dlg.querySelector("h2").focus({ preventScroll: true });
+      if (dlg.open) {
+        const previous = followupReturns.get(graphRouteKey);
+        const link = previous && [...tree.querySelectorAll(".wf-followup")].find(el => el.dataset.wfFocus === previous.key);
+        if (link) {
+          link.focus({ preventScroll: true });
+          link.scrollIntoView({ block: "center" });
+        } else dlg.querySelector("h2").focus({ preventScroll: true });
+      }
     }
   });
   window.Workflow = { open, refresh: () => { if (dlg?.open) refresh(); }, isOpen: () => Boolean(dlg?.open) };
