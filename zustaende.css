@@ -1,0 +1,81 @@
+/* The same edge marks a finding in the tree, relation, mobile strip and fee panel. */
+:where(.click-result, .result-strip, .result, .rel-status, .gc-result) {
+  --status-edge: dashed #888;
+  --status-surface: #fafafa;
+}
+:is(.click-result, .result-strip).yes, .result.bejaht,
+.rel-status[data-status="yes"], .gc-result[data-status="calculated"] {
+  --status-edge: solid #282828;
+  --status-surface: #f0f0f0;
+}
+:is(.click-result, .result-strip).no, .result.verneint, .rel-status[data-status="no"] {
+  --status-edge: double #282828;
+  --status-surface: #fff;
+}
+:is(.click-result, .result-strip):is(.disputed, .defense), .result:is(.streitig, .erheblich),
+.rel-status[data-status="qualified"], .gc-result[data-status="manual"] {
+  --status-edge: dotted #555;
+  --status-surface: #f6f6f6;
+}
+body :is(.click-result, .result-strip, .result, .rel-status, .gc-widget .gc-result[data-status]) {
+  color: #202020;
+  background-color: var(--status-surface);
+  border-color: #bdbdbd;
+  border-inline-start: 4px var(--status-edge);
+}
+
+/* Short status labels use the same shapes when their tree branch is folded. */
+.tree-status[data-state], .node[class] > .node-head .node-state, .result[class] .chip {
+  border: 1px dashed #888;
+  border-radius: 3px;
+  background: #fff;
+  color: #444;
+  font-weight: 600;
+}
+.tree-status[data-state="yes"], .node.yes > .node-head .node-state, .result.bejaht .chip {
+  border: 1px solid #333;
+  background: #333;
+  color: #fff;
+}
+.tree-status[data-state="no"], .node.no > .node-head .node-state, .result.verneint .chip {
+  border: 3px double #555;
+  padding-block: 0;
+  color: #222;
+}
+.tree-status[data-state="disputed"], .result:is(.streitig, .erheblich) .chip {
+  border-style: dotted;
+  border-color: #555;
+}
+.result .chip::before { content: none; }
+
+@media screen {
+  .choices input:checked + span, .branch-picks button[aria-pressed="true"],
+  .presets button[aria-pressed="true"], body .gc-widget .gc-quick button[aria-pressed="true"] {
+    background: #303030;
+    color: #fff;
+    border-color: #242424;
+  }
+  .choices input:checked + span::before, .branch-picks button[aria-pressed="true"]::before {
+    background: #fff;
+    border-color: #fff;
+    box-shadow: inset 0 0 0 2px #303030;
+  }
+  fieldset.click-legend label:has(input:checked), .defense-choice:has(input:checked) {
+    background: #ededed;
+    color: #222;
+    font-weight: 600;
+  }
+}
+@media print {
+  body :is(.click-result, .result, .rel-status, .gc-widget .gc-result[data-status]) {
+    background: #fff;
+    color: #000;
+  }
+}
+@media (forced-colors: active) {
+  .choices input:checked + span::before, .branch-picks button[aria-pressed="true"]::before {
+    /* A thick radio border survives when the system removes backgrounds and shadows. */
+    border: 3px solid Highlight;
+    box-sizing: border-box;
+  }
+}

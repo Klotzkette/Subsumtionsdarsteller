@@ -1,7 +1,7 @@
 .rel-workspace {
-  --rel-ink: #203c31;
-  --rel-quiet: #59695b;
-  --rel-line: #cad3c5;
+  --rel-ink: #373737;
+  --rel-quiet: #656565;
+  --rel-line: #d0d0d0;
   color: var(--rel-ink);
   min-width: 0;
   overflow-wrap: anywhere;
@@ -27,10 +27,10 @@
   font: 16px/1.5 var(--serif, Georgia, serif);
 }
 .rel-status {
-  border: 1px solid #d8cfb5;
-  border-left: 3px solid #a88c58;
+  border: 1px solid #cfcfcf;
+  border-left: 3px solid #909090;
   border-radius: 4px;
-  background: #f6f1e4;
+  background: #f1f1f1;
   padding: 11px 13px;
 }
 .rel-status strong {
@@ -40,18 +40,18 @@
   font-size: 13px;
   line-height: 1.5;
   margin-top: 4px;
-  color: #594e38;
+  color: #4f4f4f;
 }
 .rel-status[data-status="yes"],
 .rel-status[data-status="qualified"] {
-  background: #eaf0e5;
-  border-color: #bbccb6;
-  border-left-color: #648561;
+  background: #eeeeee;
+  border-color: #c7c7c7;
+  border-left-color: #7d7d7d;
 }
 .rel-status[data-status="no"] {
-  background: #f4e9e2;
-  border-color: #d9c9bc;
-  border-left-color: #a27857;
+  background: #ebebeb;
+  border-color: #cccccc;
+  border-left-color: #818181;
 }
 .rel-switch {
   display: inline-flex;
@@ -63,7 +63,7 @@
   padding: 3px;
   border: 1px solid var(--rel-line);
   border-radius: 5px;
-  background: #eef1e7;
+  background: #f0f0f0;
 }
 .rel-switch button {
   padding: 6px 12px;
@@ -75,7 +75,7 @@
   font-size: 13px;
 }
 .rel-switch button[aria-pressed="true"] {
-  background: #234a37;
+  background: #434343;
   color: #fff;
 }
 .rel-workspace button,
@@ -83,7 +83,7 @@
   cursor: pointer;
 }
 .rel-workspace :is(button, a, select, summary, input):focus-visible {
-  outline: 3px solid #a57c42;
+  outline: 3px solid #838383;
   outline-offset: 2px;
 }
 .rel-fold,
@@ -92,7 +92,7 @@
   border-radius: 5px;
   min-width: 0;
   margin: 8px 0;
-  background: #fffefa;
+  background: #fefefe;
   padding: 0 clamp(10px, 1.5vw, 18px);
 }
 .rel-fold[open],
@@ -109,7 +109,7 @@
 }
 .rel-fold summary::marker,
 .rel-leaf summary::marker {
-  color: #78916c;
+  color: #8a8a8a;
 }
 .rel-fold h4,
 .rel-branches h4,
@@ -163,7 +163,7 @@
   display: block;
   font-size: 12px;
   font-weight: 600;
-  color: #485c4d;
+  color: #575757;
   margin: 4px 0 3px;
 }
 .rel-field select {
@@ -171,7 +171,7 @@
   width: 100%;
   min-height: 36px;
   max-width: 100%;
-  border: 1px solid #aebbab;
+  border: 1px solid #b7b7b7;
   border-radius: 4px;
   background: white;
   padding: 5px 8px;
@@ -198,7 +198,7 @@
 }
 .rel-picks input {
   flex-shrink: 0;
-  accent-color: #285639;
+  accent-color: #4d4d4d;
 }
 .rel-ref-list,
 .rel-sources {
@@ -210,7 +210,7 @@
 .rel-ref-list a,
 .rel-sources a,
 .rel-jump {
-  color: #305a40;
+  color: #515151;
   font: 12px/1.45 var(--sans, sans-serif);
   text-decoration: underline;
   text-underline-offset: 0.2em;
@@ -232,7 +232,7 @@
 .rel-tree-line {
   position: relative;
   padding: 0 0 0 14px;
-  border-left: 1px solid #b6c6b0;
+  border-left: 1px solid #c1c1c1;
 }
 .rel-leaf {
   position: relative;
@@ -243,7 +243,7 @@
   top: 20px;
   left: -15px;
   width: 14px;
-  border-top: 1px solid #b6c6b0;
+  border-top: 1px solid #c1c1c1;
 }
 .rel-print {
   display: none;
@@ -296,7 +296,7 @@
 .rel-picks .rel-disclosed {
   margin: 0 0 7px 20px;
   padding-left: 8px;
-  border-left: 2px solid #c0cebb;
+  border-left: 2px solid #cacaca;
   color: var(--rel-quiet);
   font-size: 12px;
 }

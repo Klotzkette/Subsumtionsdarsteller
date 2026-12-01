@@ -5,8 +5,8 @@
   .gebiets-kacheln { display: block; }
   .gebiets-kacheln summary { display: list-item; min-height: 44px; padding: .7rem 0; cursor: pointer; color: var(--ink); }
   .gebiets-raster { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; }
-  .gebiets-raster button { min-height: 48px; border: 1px solid #bdcad5; border-radius: .35rem; padding: .65rem; font: 600 .88rem/1.3 var(--sans); text-align: left; color: var(--ink); background: linear-gradient(#fff, #edf1f5); overflow-wrap: anywhere; }
-  .gebiets-raster button[aria-pressed="true"] { color: #fff; border-color: #314e62; background: #314e62; }
+  .gebiets-raster button { min-height: 48px; border: 1px solid #c8c8c8; border-radius: .35rem; padding: .65rem; font: 600 .88rem/1.3 var(--sans); text-align: left; color: var(--ink); background: linear-gradient(#fff, #f0f0f0); overflow-wrap: anywhere; }
+  .gebiets-raster button[aria-pressed="true"] { color: #fff; border-color: #4b4b4b; background: #4b4b4b; }
 }
 
 /* Die Prüfung steht vor der Auswahlspalte, das Ergebnis darunter. */
@@ -23,15 +23,15 @@
   .result-strip {
     display: flex; align-items: stretch; gap: 8px; position: sticky; bottom: 0; z-index: 8;
     width: calc(100% + 32px); margin: 12px -16px -17px; padding: 6px 16px;
-    border-top: 1px solid #bdcad5; border-inline-start: 4px solid #7990a3; background: #edf2f6; color: var(--ink);
+    border-top: 1px solid #c8c8c8; border-inline-start: 4px solid #8d8d8d; background: #f1f1f1; color: var(--ink);
   }
   .result-strip[hidden] { display: none; }
   .result-strip > button { min-height: 44px; font: 600 14px/1.3 var(--sans); }
   #strip-result { flex: 1 1 auto; min-width: 0; padding: 4px 0; color: inherit; text-align: start; }
   #strip-relation { flex: none; }
-  .result-strip.yes { background: #edf5ef; border-color: #b2cdbe; border-inline-start-color: #548369; color: #2b503a; }
-  .result-strip.no { background: #faf0ef; border-color: #d8bebe; border-inline-start-color: #a76767; color: #653b3a; }
-  .result-strip:is(.disputed, .defense) { background: #f8f3e8; border-color: #d6c6a9; border-inline-start-color: #917445; color: #5b482f; }
+  .result-strip.yes { background: #f3f3f3; border-color: #c7c7c7; border-inline-start-color: #797979; color: #484848; }
+  .result-strip.no { background: #f2f2f2; border-color: #c4c4c4; border-inline-start-color: #787878; color: #464646; }
+  .result-strip:is(.disputed, .defense) { background: #f3f3f3; border-color: #c8c8c8; border-inline-start-color: #787878; color: #4b4b4b; }
   .only-court .result-strip { display: none; }
 }
 
