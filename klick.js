@@ -797,8 +797,8 @@
     ) {
       const anchor = $("merkmal-" + previous[route.length].from);
       if (anchor) {
-        if (anchor.closest(".normenkette"))
-          anchor.closest(".normenkette").open = true;
+        for (let group = anchor.closest("details"); group; group = group.parentElement?.closest("details"))
+          group.open = true;
         anchor.scrollIntoView({ block: "center" });
         (anchor.matches("a")
           ? anchor

@@ -114,6 +114,7 @@ def case_checks(page, base):
     expect(result).to_contain_text("Ergebnis liegt noch nicht vor")
     expect(result.locator("h2")).to_contain_text("143")
     chain = subject.locator("details.normenkette")
+    open_details(chain)
     chain.get_by_text("Normkette ansehen", exact=True).click()
     chain.get_by_role("link", name="§ 133 InsO", exact=True).click()
     expect(result.locator("h2")).to_contain_text("§ 133 InsO")
