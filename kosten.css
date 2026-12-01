@@ -126,3 +126,14 @@
   .cost-modes a { display: grid; align-items: center; padding: 7px; text-align: center; font-size: 13px; }
 }
 @media print { .cost-modes { display: none; } }
+
+@media screen {
+  .costs .masthead > nav > a { color: #f2f2f2; }
+}
+@media (max-width: 24rem) {
+  .costs .cost-intro h1 {
+    font-size: clamp(1.5rem, 8.3vw, 2rem);
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+}

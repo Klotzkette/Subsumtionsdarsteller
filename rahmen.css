@@ -200,11 +200,12 @@
 @media screen and (max-width: 46rem) {
   .masthead, .click-app .masthead:has(#aml), .costs .masthead {
     --kopf-rand: .65rem;
+    flex-wrap: wrap;
     gap: .12rem;
     min-height: 3.28rem;
     padding-block: max(.18rem, env(safe-area-inset-top)) .18rem;
   }
-  .masthead .brand { flex: 1 1 auto; min-width: 44px; gap: .3rem; font-size: .94rem; }
+  .masthead .brand { flex: 1 1 44px; min-width: 44px; gap: .3rem; font-size: .94rem; }
   .masthead .brand-mark { width: 1.7rem; height: 1.87rem; font-size: 1.48rem; }
   .masthead .markenname { min-width: 0; white-space: normal; line-height: 1.03; }
   .masthead .kopf-lang { display: none; }

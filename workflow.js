@@ -31,6 +31,9 @@
     "Anschließend prüfen": "Assess next", "Andere Norm anknüpfen": "Link another provision",
     "Fallvariante wählen": "Choose the case variant", "Passende Folgefrage": "Related follow-up",
     "Noch unbeantwortet": "Not answered yet",
+    "Zur nächsten offenen Stelle": "Go to the next open question",
+    "Hier fehlt eine Angabe": "Answer needed here",
+    "Noch zu klären": "Needs clarification",
   });
   const M = window.KlickModell;
   const labels = { yes: "Erfüllt", no: "Verneint", unknown: "Unbekannt", disputed: "Streitig", defense: "Gegenrecht greift" };
@@ -55,6 +58,7 @@
       const slice = items.slice(i, i + 40);
       groups.push({
         label: caption(slice[0]) + " … " + caption(slice.at(-1)), expanded: selected && slice.includes(selected),
+        selectedRange: Boolean(selected && slice.includes(selected)),
         children: () => slice.map((item, j) => make(item, first + j)),
       });
     }
@@ -179,7 +183,10 @@
       })),
     });
     nodes.push(...(window.WorkflowNeben?.extras?.() || []));
-    return { title: c.lawName, nodes, routeKey: c.routeKey };
+    const key = c.nextMissingKey;
+    // Choosing an objection is still open; none of the offered objections is compulsory.
+    const missing = key === "counter-mode" || key?.startsWith("counter-choice/") ? "defenses" : key;
+    return { title: c.lawName, nodes, routeKey: c.routeKey, missing, needsClarification: c.nextMissingState === "unknown" };
   }
 
   function guideGraph(home) {
@@ -231,24 +238,50 @@
       } }] }];
     }
     const nodes = [];
-    if (home.selected) nodes.push({
-      label: home.selected.label, kind: "Ausgewählte Prüfung", direct: true,
-      actions: [{ label: "Prüfung öffnen", run: () => home.selectRule(home.selected) }],
-    });
     if (trail.length) nodes.push({
       label: "Antwortweg", children: () => trail.map(step => ({
         label: step.label, direct: true, actions: [{ label: "Diesen Schritt öffnen", run: () => nav(step.tokens) }],
       })),
     });
     nodes.push({ label: question, key: "guide", expanded: true, children: choices });
-    if (home.domain && G.domains[home.domain]) nodes.push({
-      label: G.domains[home.domain][0], kind: "Rechtsbereich", children: () => G.list(home.domain).map(group => ({
+    return { title: "Weg zur Prüfung", nodes };
+  }
+
+  function startGraph(home) {
+    const start = document.getElementById("start-auswahl");
+    const source = el => (window.Sprache?.original(el) ?? el.textContent).trim();
+    if (start && !start.hidden) return {
+      title: source(document.getElementById("grundlagen-title")),
+      nodes: [...start.querySelectorAll("a[href]")].map(link => ({
+        label: source(link.querySelector("strong")), note: source(link.querySelector(".einstieg-beschreibung")),
+        direct: true, actions: [{ label: "Diesen Weg wählen", run: () => link.click() }],
+      })),
+    };
+    const G = window.GrundlagenWahl;
+    if (!G?.domains[home.domain]) return guideGraph(home);
+    const select = document.getElementById("grundlagen-area");
+    const nodes = [{
+      label: "Rechtsbereich", note: G.domains[home.domain][0],
+      children: () => [...select.options].map(opt => ({
+        label: source(opt), kind: opt.selected ? "Ausgewählt" : undefined, direct: true,
+        actions: [{ label: "Diesen Weg wählen", run: () => {
+          select.value = opt.value;
+          select.dispatchEvent(new Event("change", { bubbles: true }));
+        } }],
+      })),
+    }, {
+      label: G.domains[home.domain][0], kind: "Thema oder Frage", expanded: true,
+      children: () => G.list(home.domain).map(group => ({
         label: group.label, children: () => ranges(group.items, rule => ({
           label: rule.label, kind: rule.basis, direct: true, actions: [{ label: "Prüfung öffnen", run: () => home.selectRule(rule) }],
         })),
       })),
+    }];
+    if (home.selected) nodes.unshift({
+      label: home.selected.label, kind: "Ausgewählte Prüfung", direct: true,
+      actions: [{ label: "Prüfung öffnen", run: () => home.selectRule(home.selected) }],
     });
-    return { title: "Weg zur Prüfung", nodes };
+    return { title: source(document.getElementById("grundlagen-title")), nodes };
   }
 
   // The semantic and area-specific entry screens have their own navigation
@@ -296,7 +329,7 @@
     } catch { return window; }
   })();
   const address = () => outerRoute.location.href;
-  let dlg, title, tree, trigger, route, graphRouteKey, positions = new Map();
+  let dlg, title, tree, locate, trigger, route, graphRouteKey, positions = new Map();
   // Keep the user's place when returning from a linked assessment within this dialog.
   const followupReturns = new Map();
   function graph() {
@@ -307,7 +340,7 @@
     const home = window.KlickWorkflow?.home();
     if (home) {
       const semantic = document.querySelector("#semantic-home .semantikstart");
-      return semantic ? entryScreen(semantic) : guideGraph(home);
+      return semantic ? entryScreen(semantic) : startGraph(home);
     }
     const start = document.querySelector("#case-workspace.guiding #fact-start .starthelfer");
     if (start) return entryScreen(start);
@@ -330,8 +363,11 @@
     actions.append(close);
     header.append(heading, actions);
     title = el("h3", "wf-title");
+    locate = el("button", "wf-locate", "Zur nächsten offenen Stelle");
+    locate.type = "button";
+    locate.onclick = () => refresh(undefined, true);
     tree = el("div", "wf-content");
-    dlg.append(header, title, tree);
+    dlg.append(header, title, locate, tree);
     document.body.append(dlg);
     dlg.addEventListener("close", () => { if (trigger?.isConnected) trigger.focus({ preventScroll: true }); });
   }
@@ -361,7 +397,15 @@
     // displayed court with replaceState, which emits no hashchange event.
     else setTimeout(() => { if (dlg.open && route !== address()) refresh(); }, 0);
   }
-  function list(nodes, prefix) {
+  function onMissingPath(node, prefix, key, missing) {
+    if (!missing) return false;
+    if (key === "assessment") return missing.startsWith("p");
+    if (key === "defenses") return missing.startsWith("d");
+    if (node.selectedRange) return missing.startsWith(prefix + ".b");
+    if (key.endsWith(".")) return missing.startsWith(key);
+    return key === missing || missing.startsWith(key + ".") || missing.startsWith(key + "-");
+  }
+  function list(nodes, prefix, data, reveal) {
     const ul = el("ul", "wf-branches");
     nodes.forEach((node, i) => {
       const key = node.key || prefix + "/" + i;
@@ -401,6 +445,15 @@
       const summary = el("summary");
       summary.dataset.wfFocus = key;
       summary.append(caption(node));
+      if (key === data.missing) {
+        details.classList.add("wf-missing");
+        if (node.unanswered) summary.querySelector(".wf-status")?.remove();
+        const pointer = el("span", "wf-pointer");
+        const arrow = el("span", "", "→");
+        arrow.setAttribute("aria-hidden", "true");
+        pointer.append(arrow, el("span", "", data.needsClarification ? "Noch zu klären" : "Hier fehlt eine Angabe"));
+        summary.querySelector(".wf-caption").append(pointer);
+      }
       details.append(summary);
       let built = false;
       function build() {
@@ -428,10 +481,10 @@
         }
         if (node.controls) body.append(node.controls());
         const children = typeof node.children === "function" ? node.children() : node.children;
-        if (children?.length) body.append(list(children, key));
+        if (children?.length) body.append(list(children, key, data, reveal));
         details.append(body);
       }
-      details.open = positions.get(key) ?? Boolean(node.expanded);
+      details.open = (reveal && onMissingPath(node, prefix, key, data.missing)) || (positions.get(key) ?? Boolean(node.expanded));
       if (details.open) build();
       details.addEventListener("toggle", () => {
         if (!details.isConnected) return;
@@ -442,7 +495,7 @@
     });
     return ul;
   }
-  function refresh(focusKey) {
+  function refresh(focusKey, reveal = false) {
     const data = graph();
     if (!data) { if (dlg?.open) dlg.close(); return false; }
     graphRouteKey = data.routeKey || outerRoute.location.hash;
@@ -454,7 +507,13 @@
       for (const d of tree.querySelectorAll("details[data-wf-key]")) positions.set(d.dataset.wfKey, d.open);
     }
     title.textContent = data.title;
-    tree.replaceChildren(list(data.nodes, "root"));
+    locate.hidden = !data.missing;
+    tree.replaceChildren(list(data.nodes, "root", data, reveal));
+    if (reveal && data.missing) {
+      const step = tree.querySelector(".wf-missing > summary");
+      step?.focus({ preventScroll: true });
+      step?.scrollIntoView({ block: "center" });
+    }
     if (focusKey) {
       const target = Array.from(tree.querySelectorAll("[data-wf-focus]")).find(n => n.dataset.wfFocus === focusKey);
       target?.focus({ preventScroll: true });

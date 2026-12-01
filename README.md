@@ -11,6 +11,8 @@ Die Startseite fragt **„Ist das rechtliche Problem bekannt?“** bzw. **„Wha
 
 ## Entscheidungsbaum und Sprache
 
+Der grafische Prüfweg ist direkt bei den Fragen sichtbar. Ein Pfeil führt zu der nächsten Angabe, von der das Ergebnis noch abhängt. Bei der Sachbeschädigung genügt für die Tathandlung beispielsweise schon die Beschädigung der Sache. Ist sie bejaht, kann die Frage nach der alternativen Zerstörung offenbleiben. Der Pfeil führt zum nächsten entscheidenden Punkt. [Sachbeschädigung prüfen](https://klotzkette.github.io/Subsumtionsdarsteller/#StGB:303)
+
 Im Modus **Schritt für Schritt** erscheint jeweils eine Frage, auch bei verschachtelten Voraussetzungen. Über **Frage wählen** können Sie zu einer anderen Stelle springen. **Alle Fragen** zeigt die Gesamtansicht. Eine unbeantwortete Frage und die bewusst gewählte Antwort **Unbekannt** bleiben unterscheidbar. Fallauswahl, Beteiligte und Kostenoptionen finden Sie unter **Werkzeuge zum Fall**.
 
 Unter **„Was folgt aus Ihren Angaben?“** erscheinen weitere Prüfungen, sobald die dafür hinterlegte Antwort, Fallvariante oder das Ergebnis vorliegt. Beispielsweise führt eine festgestellte Beschädigung von § 303 StGB zur gesonderten Schadensersatzprüfung nach § 823 Abs. 1 BGB. Dieselben Verzweigungen sind im Entscheidungsbaum und in der Relation erreichbar. **„Andere Norm anknüpfen“** öffnet die Auswahl aus allen eingebundenen Gesetzen. Der Rückweg führt zur Ausgangsprüfung mit ihren bisherigen Antworten. [Sachbeschädigung öffnen](https://klotzkette.github.io/Subsumtionsdarsteller/#StGB:303)
@@ -102,6 +104,8 @@ Beim Gemeinsamen Europäischen Asylsystem (GEAS) hängt der Übergang vom konkre
 5. Prüfpfade mit ihrer jeweiligen Funktion zur Prüfkette hinzufügen. Jede Prüfung behält ihr eigenes Ergebnis. Weitere Fälle und ein Fallwechsel sind ohne Namenseingabe möglich. Im Strafrechtsbereich lassen sich Tatbestand und Verfahrensfrage im selben Fall aufrufen.
 
 ## Einen Fall als Relation anzeigen
+
+Eine Relation ordnet einen Fall aus Sicht des Gerichts. Bei einer Zivilklage fragt sie, ob die Tatsachen der klagenden Seite den Anspruch tragen, was die Gegenseite erwidert und welche bestrittenen Tatsachen für die Entscheidung geklärt werden müssen. Die Klickprüfung kann den Anspruch unter den ausgewählten Annahmen schon bejahen, während in der Relation die Antwort der Gegenseite noch offen ist.
 
 **Als Relation anzeigen** öffnet dieselbe Prüfung als Stationsansicht oder Merkmalsbaum. Der Einstieg funktioniert auch ohne vorausgewählte Norm. In der Relation kann man zwischen dem aktuellen Prüfpfad, seinen übergeordneten Prüfungen und den im Fall vorgemerkten Rechtsfragen wechseln. [Fall als Relation beginnen](https://klotzkette.github.io/Subsumtionsdarsteller/#relation)
 

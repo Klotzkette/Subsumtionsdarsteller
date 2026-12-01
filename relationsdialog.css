@@ -164,3 +164,11 @@ body:has(> .rd-shortcut:not([hidden])) {
     display: none !important;
   }
 }
+
+.rd-definition {
+  margin: 0;
+  padding: .8rem clamp(.8rem, 3vw, 1.8rem) .6rem;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+.rd-route:not(:empty) { padding: 0 clamp(.8rem, 3vw, 1.8rem); }

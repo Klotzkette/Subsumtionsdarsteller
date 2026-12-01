@@ -382,3 +382,54 @@
 .rel-folge li + li { border-top: 1px solid #c8c8c8; }
 .rel-folge a { text-decoration-thickness: 1px; }
 .rel-folge p { line-height: 1.5; }
+
+.rel-route {
+  padding: .35rem .7rem 0;
+  border: 1px solid #c6c6c6;
+  border-radius: .6rem;
+  background: linear-gradient(172deg, #fff, #f3f3f3);
+  color: #252525;
+}
+.rel-route-stops {
+  display: flex;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.rel-route-stops li { position: relative; flex: 1 1 0; min-width: 0; }
+.rel-route-stops li + li::before {
+  content: ""; position: absolute; top: .82rem; right: 50%;
+  width: 100%; border-top: 1px solid #797979; pointer-events: none;
+}
+.rel-route-stops button {
+  position: relative; display: flex; flex-direction: column; align-items: center;
+  justify-content: flex-start; gap: .3rem; width: 100%; min-height: 46px;
+  padding: .48rem .08rem .3rem; font: 550 .875rem/1.26 system-ui, sans-serif;
+  color: inherit; background: none; border: 0; cursor: pointer;
+}
+.rel-route-stops button::before {
+  content: ""; position: relative; z-index: 1; width: .73rem; height: .73rem;
+  box-sizing: border-box; border: 1.5px solid #777; border-radius: 50%; background: #fff;
+}
+.rel-route-stops button[aria-current="step"] { font-weight: 750; }
+.rel-route-stops button[aria-current="step"]::before { border-color: #222; background: #222; }
+.rel-route-gap {
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: .15rem .4rem;
+  width: 100%; min-height: 44px; padding: .6rem .5rem; border: 0; border-top: 1px solid #cacaca;
+  color: #202020; background: transparent; text-align: start; font: inherit; font-size: .95rem; cursor: pointer;
+}
+.rel-route-arrow { color: #141414; }
+.rel-route-gap strong { font-weight: 700; }
+.rel-route-gap span:last-child { overflow-wrap: anywhere; }
+.rel-example { border-top: 1px solid #cacaca; }
+.rel-example summary { width: fit-content; min-height: 44px; padding: .6rem 0; cursor: pointer; font-size: .94rem; }
+.rel-example p { font: 1rem/1.48 system-ui, sans-serif; margin: 0 0 .7rem; }
+.rel-route button:focus-visible, .rel-example summary:focus-visible { outline: 2px solid #191919; outline-offset: -2px; }
+@media (max-width: 37rem) {
+  .rel-route-stops:has(li:nth-child(5)) { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .rel-route-stops li:nth-child(4):not(:last-child)::before { display: none; }
+}
+@media print { .rel-route, .rd-route { display: none; } }
+.rel-route-stops button[data-resolved]:not([aria-current])::before {
+  border-color: #3e3e3e; background: #646464; box-shadow: inset 0 0 0 2px #fff;
+}

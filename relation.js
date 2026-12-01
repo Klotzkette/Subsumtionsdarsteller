@@ -19,6 +19,12 @@
     if (className) node.className = className;
     return node;
   }
+  function translated(tag, de, en, className) {
+    const node = el(tag, document.documentElement.lang === "en-US" ? en : de, className);
+    node.dataset.de = de;
+    node.dataset.en = en;
+    return node;
+  }
   function button(text, action, className) {
     const btn = el("button", text, className);
     btn.type = "button";
@@ -564,6 +570,10 @@
         const box = fold("profile-stage-" + s.id, s.label, i === 0);
         if (s.question) box.append(el("p", s.question));
         if (s.hint) box.append(el("p", s.hint, "rel-help"));
+        box.dataset.stages = [
+          i === 0 && "pleading", i === replyIndex && "response",
+          i === evidenceIndex && "proof", i === end && "finding",
+        ].filter(Boolean).join(" ");
         if (i === 0) {
           box.append(summaryStatus(result.stations.pleading));
           const variants = branchControls(result);
@@ -913,6 +923,7 @@
           description?.label || label,
           initial,
         );
+        box.dataset.stages = key;
         if (description?.question)
           box.append(el("p", description.question, "rel-help"));
         const info = summaryStatus(result.stations[key]);
@@ -988,6 +999,112 @@
         }
       }
       return content;
+    }
+    // The model identifies the rows that can still affect the assessment.
+    // The route takes the reader to an existing control; it never records an answer.
+    function nextEntry(result) {
+      if (result.stations.finding.status !== "unknown") return null;
+      const rows = result.rows.filter(row => row.pleadingRelevant || row.decisionRelevant);
+      const choice = result.choices.find(item => item.selected === -1 && (item.pleadingRelevant || item.decisionRelevant));
+      if (choice) return {stage: "pleading", field: "branch-" + choice.key, label: choice.label};
+      const missing = rows.find(row => row.pleadingRelevant && ["unknown", "insufficient"].includes(row.allegation));
+      if (missing) {
+        const defense = missing.side === "defense";
+        return {stage: defense ? "response" : "pleading", row: missing.key, field: "allegation", label: missing.label};
+      }
+      const unresolved = rows.filter(row => row.decisionRelevant);
+      const stated = unresolved.filter(row => ["yes", "no"].includes(row.allegation));
+      if (civil && result.stations.pleading.status !== "unknown") {
+        const reply = stated.find(row => row.reply === "unknown" && row.kind !== "law");
+        if (reply) return {stage: reply.side === "defense" ? "reply" : "response", row: reply.key, field: "reply", label: reply.label};
+      }
+      const evidence = stated[0] || unresolved[0];
+      if (evidence) {
+        const field = evidence.kind === "unknown" ? "kind"
+          : evidence.proof === "unresolved" && civil ? "burden" : "proof";
+        return {stage: "proof", row: evidence.key, field, label: evidence.label};
+      }
+      if (civil && options.counterAvailable) {
+        if (!state.counter || state.counter === "yes" && !result.defenses.length)
+          return {stage: "response", field: "counter", de: "Einwände", en: "Defenses"};
+        const extent = result.defenses.find(item => item.finding === "yes" && !["full", "partial"].includes(state.relation.extents?.[item.id]));
+        if (extent) return {stage: "response", field: "extent-" + extent.id, label: extent.title};
+      }
+      return null;
+    }
+
+    function caseRoute(result) {
+      const flow = el("div", undefined, "rel-route");
+      const list = el("ol", undefined, "rel-route-stops");
+      const missing = nextEntry(result);
+      const stages = [
+        ["pleading", civil ? "Vortrag" : "Annahmen", civil ? "Claim" : "Facts"],
+        ["response", civil ? "Einwände" : "Varianten", civil ? "Response" : "Alternatives"],
+        ...(result.defenses.length && result.rows.some(row => row.side === "defense") ? [["reply", "Replik", "Reply"]] : []),
+        ["proof", "Klärung", "Findings"],
+        ["finding", "Ergebnis", "Result"],
+      ];
+      function go(stage) {
+        if (display !== "stations") { display = "stations"; render(); }
+        const panel = section.querySelector('.rel-stations [data-stages~="' + stage + '"]');
+        if (!panel) return;
+        panel.open = true;
+        let target;
+        if (missing?.stage === stage) {
+          if (missing.row) {
+            const row = [...panel.querySelectorAll("[data-row-key]")].find(node => node.dataset.rowKey === missing.row);
+            target = row?.querySelector('[data-rel-focus$="-' + missing.field + '"]');
+          } else {
+            target = [...panel.querySelectorAll("[data-rel-focus]")].find(node => node.dataset.relFocus === missing.field);
+            if (missing.field === "counter" && state.counter === "yes")
+              target = panel.querySelector(".rel-picks input") || target;
+          }
+        }
+        target ||= panel.querySelector("summary");
+        target.focus({preventScroll: true});
+        target.scrollIntoView({block: "center"});
+      }
+      for (const [key, de, en] of stages) {
+        const item = el("li");
+        const stop = button("", () => go(key));
+        stop.dataset.relStage = key;
+        const status = result.stations[key]?.status || "unknown";
+        if (status !== "unknown" && (key !== "proof" || status === "no"))
+          stop.dataset.resolved = "";
+        if (key === missing?.stage) stop.setAttribute("aria-current", "step");
+        stop.append(translated("span", de, en));
+        item.append(stop);
+        list.append(item);
+      }
+      flow.append(list);
+      if (missing) {
+        const jump = button("", () => go(missing.stage), "rel-route-gap");
+        const arrow = el("span", "➜", "rel-route-arrow");
+        arrow.setAttribute("aria-hidden", "true");
+        jump.append(arrow, translated("strong", "Hier fehlt noch etwas", "More information needed"),
+          missing.label ? el("span", missing.label) : translated("span", missing.de, missing.en));
+        flow.append(jump);
+      }
+      const help = el("details", undefined, "rel-example");
+      help.open = (options.routeHost || section).querySelector(".rel-example")?.open || false;
+      help.append(translated("summary", "Wie liest man die Relation?", "How does case analysis work?"));
+      if (civil) {
+        help.append(translated("p",
+          "Zuerst wird gefragt, ob der geschilderte Fall den Anspruch tragen würde (Schlüssigkeit). Dann wird geprüft, ob die Antwort der Gegenseite das Ergebnis ändern würde (Erheblichkeit). Über streitige Tatsachen, auf die es ankommt, kann Beweis nötig sein.",
+          "First, assume the claimant’s account is true. Would it support the claim? Next, would the other side’s account change the result? A disputed fact may need to be proven if the outcome depends on it."));
+        help.append(translated("p",
+          "Eine Verkäuferin verlangt den Kaufpreis. Der Käufer sagt, er habe schon bezahlt. Bestreitet sie den Zahlungseingang und kommt es darauf an, wird die Zahlung zur Beweisfrage.",
+          "For example, a seller asks for the purchase price. The buyer says he already paid. If the seller disputes receiving payment and the outcome turns on that fact, the payment may need to be proven."));
+      } else {
+        help.append(translated("p",
+          "Zuerst werden die Ausgangsannahmen geprüft. Dann lässt sich vergleichen, welche abweichenden Angaben das Ergebnis ändern. Wie offene Tatsachen geklärt werden und welche rechtlichen Maßstäbe gelten, hängt vom gewählten Verfahren ab.",
+          "Start with the facts as stated. Then check whether a different account would change the result. The selected procedure determines how unresolved facts are investigated and which legal standards apply."));
+      }
+      if (options.sharesClickAnswers) help.append(translated("p",
+        "Die Klickprüfung beginnt mit den Angaben zum Fall. Auch wenn sie unter diesen Annahmen zu einem Ergebnis kommt, kann die Relation noch offen sein, weil die Gegendarstellung oder eine Feststellung fehlt.",
+        "The step-by-step assessment can reach a result based on the facts you enter. Case analysis may still be open if a competing account or a finding is missing."));
+      flow.append(help);
+      return flow;
     }
     function tree(result) {
       const block = el("div", undefined, "rel-tree");
@@ -1185,6 +1302,11 @@
         civilClaim: options.civilClaim === true,
       });
       civil = result.civil;
+      const route = caseRoute(result);
+      if (options.routeHost) {
+        root.Relationsdialog.describe(civil ? "civil" : "case");
+        options.routeHost.replaceChildren(route);
+      } else shell.append(route);
       const top = el("header", undefined, "rel-top");
       if (options.schema.title) top.append(el("h3", options.schema.title));
       if (options.schema.obersatz) top.append(el("p", options.schema.obersatz));
@@ -1197,9 +1319,16 @@
       if (outcome) {
         outcome.setAttribute("aria-live", "polite");
         shell.append(outcome);
-        if (options.sharesClickAnswers) shell.append(el("p",
-          "Die Klickprüfung beginnt mit den Angaben zum Fall. In der Relation kommt hinzu, was die Gegenseite einwendet und welche Tatsachen sich belegen lassen. Deshalb kann das Ergebnis hier noch offen sein.",
-          "rel-trail"));
+        if (options.sharesClickAnswers && result.stations.pleading.status === "yes" && result.stations.finding.status === "unknown") {
+          shell.append(translated("p",
+            civil
+              ? "Nach der ersten Schilderung wäre der Anspruch begründet. Für das Ergebnis der Relation fehlen noch Angaben zur Gegenseite oder dazu, was tatsächlich feststeht."
+              : "Die Ausgangsannahmen tragen das Ergebnis der Klickprüfung. Für das Ergebnis der Relation muss noch geklärt werden, was sich tatsächlich feststellen lässt.",
+            civil
+              ? "The first side’s account would support the claim. The case analysis still needs information about the other side’s account or what has actually been established."
+              : "The initial assumptions support the result of the step-by-step assessment. The case analysis still needs to establish the facts that support a final finding.",
+            "rel-trail"));
+        }
       }
       const screen = el("div", undefined, "rel-screen");
       const nav = el("div", undefined, "rel-switch");

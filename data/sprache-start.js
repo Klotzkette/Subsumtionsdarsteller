@@ -37,4 +37,12 @@ Object.assign(globalThis.SPRACHE_EN ||= {}, {
   "Die Falldaten werden geladen.": "Loading case information.",
   "Thema oder Frage": "Topic or question",
   "Gesetz und Paragraf direkt wählen": "Go straight to a statute and section",
+  "Situation wählen": "Choose your situation",
+  "Sachverhalt auswählen": "Choose what happened",
+  "Prüfziel wählen": "Choose what to check",
+  "Rechtsfrage wählen": "Choose a legal question",
+  "Antwort wählen": "Choose an answer",
+  "Prüfpfad wählen": "Choose an assessment",
+  "Gesetz wählen": "Choose a statute",
+  "Vorschrift wählen": "Choose a provision",
 });

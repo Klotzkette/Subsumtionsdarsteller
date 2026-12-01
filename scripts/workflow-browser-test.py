@@ -37,10 +37,21 @@ def verify(page, base):
         expand(key).locator(":scope > .wf-body > .wf-decisions").get_by_role("button", name=text, exact=True).click()
 
     open_diagram()
+    dialog.get_by_role("button", name="Ja, ich kenne das Thema", exact=False).click()
+    expect(dialog.locator(".wf-name").filter(has_text="Rechtsbereich").first).to_be_visible()
+    page.go_back()
+    dialog.get_by_role("button", name="Noch nicht. Bitte Fragen stellen.", exact=False).click()
     for label in ("Geld bekommen oder zurückbekommen", "Aus einem Kauf", "Ich habe verkauft und will den Kaufpreis"):
         dialog.locator(".wf-jump").filter(has_text=label).first.click()
     dialog.get_by_role("button", name="Prüfung öffnen", exact=False).click()
     expect(dialog.locator(".wf-title")).to_have_text("§ 433 BGB")
+    # A collapsed part of the tree can contain the next missing fact.
+    # Jumping to it opens the path and leaves every answer untouched.
+    node("assessment").locator(":scope > summary").click()
+    dialog.locator(".wf-locate").click()
+    expect(node("p0").locator(":scope > summary")).to_be_focused()
+    expect(node("p0").locator(".wf-pointer")).to_have_text("→Hier fehlt eine Angabe")
+    expect(node("p0").locator('[aria-pressed="true"]')).to_have_count(0)
     # Claim and defense entries write exactly the same data used by the normal
     # form and the relation. A diagram link returns to the corresponding field.
     choose("p0", "Streitig")
@@ -69,6 +80,7 @@ def verify(page, base):
     allegation.select_option("no")
     relation.locator("[data-workflow-open]").click()
     expect(node("p0").locator(":scope > summary .wf-status")).to_have_text("Verneint")
+    expect(dialog.locator(".wf-locate")).to_be_hidden()
     choose("p0", "Ja")
     dialog.get_by_role("button", name="Schließen", exact=True).click()
     expect(allegation).to_have_value("yes")
@@ -86,6 +98,9 @@ def verify(page, base):
         expand(option + "0")
         expect(node(option + "0").get_by_role("button", name="Ja", exact=True)).to_have_count(0)
         choose(option, "Zweig auswählen")
+        # Only the selected branch can supply an open fact.
+        open_key = dialog.locator(".wf-missing").get_attribute("data-wf-key")
+        assert open_key.startswith(option), open_key
         choose(option + "0", "Ja")
         expect(node(option + "0").locator(":scope > summary .wf-status")).to_have_text("Erfüllt")
     choose("p0.b0.", "Zweig auswählen")

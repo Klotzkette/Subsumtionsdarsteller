@@ -85,6 +85,7 @@
   #outcome [data-offene-frage] { border: 1px solid #343434; color: #fff; background: #303030; }
   #outcome [data-offene-frage]:hover { background: #131313; }
   #case-workspace .click-status > * + * { margin-top: .85rem; }
+  #case-workspace #relation-kurz { margin: .35rem 0 0; color: #464646; font-size: .94rem; line-height: 1.45; }
   #case-workspace .click-status :is(details, #source > a) { font-size: .93rem; }
   #case-workspace .click-status summary { min-height: 44px; align-content: center; }
   #case-workspace .click-status details:not([open]) { padding-block: 0; }

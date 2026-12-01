@@ -868,7 +868,7 @@
         () => {
           session.mode = "facts";
           if (!session.stack.length || session.done)
-            session.stack = [scenarios[scope]];
+            session.stack = [{node: scenarios[scope]}];
           session.done = false;
           session.options.onMode?.("facts");
           paint(true);
@@ -896,13 +896,14 @@
           ),
         );
       }
+      if (!session.mode || session.done) body.append(element("p", "auswahl-zeiger", "Einstieg wählen"));
       body.append(modes);
       let heading;
       if (session.mode === "facts" && !session.done) {
-        const screen = session.stack.at(-1);
+        const {node: screen, label: lastChoice} = session.stack.at(-1);
         const panel = element("div", "starthelfer-panel");
-        const next = (screen) => {
-          session.stack.push(screen);
+        const next = (node, label) => {
+          session.stack.push({node, label});
           paint(true);
         };
         const headingText = screen.choices
@@ -912,20 +913,23 @@
             : resolve(screen).path.title;
         heading = element("h1", "starthelfer-question", headingText);
         heading.tabIndex = -1;
+        if (lastChoice) panel.append(element("p", "starthelfer-stand auswahl-gewaehlt", lastChoice));
         panel.append(heading);
         const choices = element("div", "starthelfer-choices");
         if (screen.choices) {
+          panel.append(element("p", "auswahl-zeiger", "Antwort wählen"));
           for (const [text, destination] of screen.choices) {
             choices.append(
-              button(text, "starthelfer-option", () => next(destination)),
+              button(text, "starthelfer-option", () => next(destination, text)),
             );
           }
           choices.append(
             button("Das ist noch unklar", "starthelfer-link", () =>
-              next({ candidates: possible(screen) }),
+              next({ candidates: possible(screen) }, "Das ist noch unklar"),
             ),
           );
         } else if (screen.candidates) {
+          panel.append(element("p", "auswahl-zeiger", "Prüfpfad wählen"));
           choices.append(
             element(
               "p",
@@ -939,7 +943,7 @@
               button(
                 path.title + " · " + window.KlickModell.citation(law, id),
                 "starthelfer-option",
-                () => next(candidate),
+                () => next(candidate, path.title),
               ),
             );
           }
@@ -980,7 +984,7 @@
             choices.append(field);
           }
           choices.append(
-            button("Prüfpfad öffnen", "starthelfer-open", () => {
+            button("Prüfpfad öffnen", "starthelfer-open auswahl-weiter", () => {
               const result = selection(screen, [...confirmed]);
               session.done = true;
               paint();

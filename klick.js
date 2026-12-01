@@ -1495,11 +1495,123 @@
   function stepHeading(pages, index) {
     const progress = "Prüfpunkt " + (index + 1) + " von " + pages.length;
     return '<div class="fall-fortschritt"><p class="step-count" id="step-title" tabindex="-1">' + progress +
-      '</p><label class="fall-sprung"><span>Frage wählen</span><select id="fall-schritt" aria-label="Frage wählen">' +
+      '</p><label class="fall-sprung"><span class="pfad-wahl">Frage wählen</span><span class="pfad-zaehler" aria-hidden="true">' +
+      (index + 1) + ' / ' + pages.length + '</span><select id="fall-schritt" aria-label="Frage wählen">' +
       pages.map((p, i) => '<option value="' + i + '"' + (i === index ? ' selected' : '') + '>' +
         (i + 1) + ' · ' + esc(p.label) + '</option>').join("") +
       '</select></label><progress aria-labelledby="step-title" max="' + pages.length + '" value="' +
       (index + 1) + '"></progress></div>';
+  }
+  // The compact map uses the same keys as the full tree, so a jump opens the
+  // actual question even when it lives in an alternative or a selected defense.
+  const pathWords = (de, en) => '<span data-de="' + esc(de) + '" data-en="' + esc(en) + '">' + esc(de) + '</span>';
+  function missingState(key) {
+    if (!key) return undefined;
+    return state.answers[key] === "unknown" || state.answers[key + "-choice"] === -1 ? "unknown" : "open";
+  }
+  function compactPath(pages, currentKey) {
+    const host = $("fall-pruefweg");
+    if (!host) return;
+    const [tone, title] = result();
+    const missing = tone === "unknown" ? nextQuestion() : undefined;
+    const missingPage = missing?.startsWith("counter-choice/") ? "counter-choices" : missing;
+    const needed = pages.find(page => page.key === missingPage);
+    const statusText = {
+      yes: ["Ja", "Yes"], no: ["Nein", "No"], disputed: ["Streitig", "Disputed"],
+      unknown: ["Unbekannt", "Unknown"], open: ["Unbeantwortet", "Unanswered"],
+      chosen: ["Ausgewählt", "Selected"], skipped: ["Nicht erforderlich", "Not required"],
+    };
+    const marks = {yes: "✓", no: "×", disputed: "±", unknown: "?", chosen: "✓", skipped: "–"};
+    function station(key, label, value, number) {
+      const current = key === currentKey;
+      const isNeeded = key === missingPage;
+      return '<button type="button" class="pfad-station" data-pfad-frage="' + esc(key) +
+        '" data-stand="' + value + '"' + (isNeeded ? ' data-pfad-ziel' : '') + (current ? ' aria-current="step"' : '') + '>' +
+        '<span class="pfad-marke" aria-hidden="true">' + (marks[value] || (isNeeded ? '→' : number)) + '</span>' +
+        '<span class="pfad-name">' + esc(label) + '</span><span class="pfad-sr">' +
+        pathWords(...statusText[value]) + '</span></button>';
+    }
+    function pageStation(page, index) {
+      const {key, node} = page;
+      let value;
+      if (key === "counter-mode") value = {none: "no", yes: "yes"}[state.counter];
+      else if (key === "counter-choices") value = state.defenses.length ? "chosen" : "";
+      else if (node.branches) value = M.chosenBranch(node, key, state.answers) ? "chosen" : "";
+      else if (Object.hasOwn(state.answers, key)) value = M.nodeStatus(node, key, state.answers);
+      const settled = !value && page.trail?.some(parent => {
+        if (!parent.key) return false;
+        const status = M.nodeStatus(parent.node, parent.key, state.answers);
+        return (parent.node.any && status === "yes") || (parent.node.all && status === "no");
+      });
+      return station(key, page.label, value || (settled ? "skipped" : missingState(key)), index + 1);
+    }
+    function branchChoices(page) {
+      const chosen = M.chosenBranch(page.node, page.key, state.answers)?.branch;
+      const branches = page.node.branches;
+      const shown = branches.slice(0, 3);
+      if (chosen && !shown.includes(chosen)) shown[shown.length - 1] = chosen;
+      const choices = shown.map(branch => {
+        const id = branch.id ?? branches.indexOf(branch);
+        return '<button type="button" class="pfad-zweig" data-pfad-variante="' + esc(id) +
+          '" data-pfad-weiche="' + esc(page.key) + '" aria-pressed="' + (branch === chosen) + '">' +
+          '<span class="pfad-name">' + esc(branch.label) + '</span></button>';
+      });
+      if (shown.length < branches.length) choices.push('<button type="button" class="pfad-zweig" data-pfad-frage="' +
+        esc(page.key) + '">' + pathWords("Alle Varianten", "All options") + '</button>');
+      return fork(choices, pathWords("Variante", "Option"));
+    }
+    function fork(children, label) {
+      return '<div class="pfad-gabel"><span class="pfad-art">' + label + '</span>' + children.join("") + '</div>';
+    }
+    // Alternatives share a branching connector. Ordinary requirements lie on
+    // the same line. Unchosen case variants remain selectable at their fork.
+    function graph(from, until, depth) {
+      const parts = [];
+      for (let i = from; i < until;) {
+        const page = pages[i];
+        const alternatives = page.trail?.filter(parent => parent.node?.any) || [];
+        const group = alternatives[depth];
+        if (group) {
+          let end = i + 1;
+          while (end < until && pages[end].trail?.some(parent => parent.key === group.key)) end++;
+          const lanes = [];
+          for (let start = i; start < end;) {
+            const branchPrefix = group.key + "." + pages[start].key.slice(group.key.length + 1).split(".")[0];
+            let after = start + 1;
+            while (after < end && pages[after].key.startsWith(branchPrefix + ".")) after++;
+            lanes.push('<span class="pfad-arm">' + graph(start, after, depth + 1) + '</span>');
+            start = after;
+          }
+          parts.push(fork(lanes, pathWords("ODER", "OR")));
+          i = end;
+        } else {
+          parts.push(pageStation(page, i));
+          if (page.node?.branches) parts.push(branchChoices(page));
+          i++;
+        }
+      }
+      return parts.join("");
+    }
+    const missingLabel = needed?.label || "Einwand auswählen";
+    host.dataset.ergebnis = tone;
+    host.innerHTML = '<div class="pfad-kopf"><b id="pfad-titel">' + pathWords("Prüfweg", "Case path") + '</b>' +
+      (missing ? '<button type="button" class="pfad-hinweis" data-pfad-fehlt="' + esc(missing) + '">' +
+        '<span class="pfad-pfeil" aria-hidden="true">→</span>' +
+        '<span>' + (missingState(missing) === "unknown" ? pathWords("Noch unklar", "Still unclear") : pathWords("Hier fehlt noch", "Still needed")) +
+        ' · <strong>' + esc(missingLabel) + '</strong></span></button>' :
+        '<button type="button" class="pfad-hinweis" data-result>' +
+        '<span class="pfad-pfeil" aria-hidden="true">' + (tone === "yes" ? '✓' : tone === "no" ? '×' : 'ⓘ') +
+        '</span><span>' + esc(title) + '</span></button>') + '</div>' +
+      '<div class="pfad-fenster"><div class="pfad-spur">' + graph(0, pages.length, 0) + '</div></div>';
+    // Pan only inside the diagram. In particular, refreshing the result must
+    // never scroll the surrounding form or move focus away from an answer.
+    const active = host.querySelector('[aria-current="step"]') ||
+      [...host.querySelectorAll(".pfad-station")].find(el => el.dataset.pfadFrage === missingPage);
+    if (active) {
+      const viewport = host.querySelector(".pfad-fenster");
+      viewport.scrollLeft = active.getBoundingClientRect().left - viewport.getBoundingClientRect().left -
+        Math.max(0, (viewport.clientWidth - active.offsetWidth) / 2);
+    }
   }
   function questionTrail(page) {
     if (!page.trail?.length) return "";
@@ -1601,7 +1713,7 @@
         )
         .join("") +
       "</div>";
-    const pages = menus ? [] : guidedQuestions();
+    const pages = guidedQuestions();
     const index = menus ? -1 : pageIndex(pages);
     const page = pages[index];
     const last = index === pages.length - 1;
@@ -1613,7 +1725,7 @@
       (data.showDisputed ? " checked" : "") + '>„Streitig“ als Antwort anbieten</label>';
     $("counter").innerHTML = "";
     if (menus) {
-      $("checks").innerHTML = '<div class="answer-view">' + toggle + '</div>' +
+      $("checks").innerHTML = '<nav id="fall-pruefweg" aria-labelledby="pfad-titel"></nav><div class="answer-view">' + toggle + '</div>' +
         '<div class="tree-heading"><h2>Voraussetzungen</h2><button type="button" id="tree-fold-all" title="Alle Merkmalsgruppen öffnen oder einklappen" hidden></button></div>' +
         shortcutHtml() + schema.checks.map((n, i) => row(n, "p" + i)).join("");
       renderCounter();
@@ -1623,7 +1735,7 @@
       const main = page.key.startsWith("p");
       const settings = '<div class="answer-view">' + toggle + disputeOption + '</div>';
       const extra = index === 0 ? shortcutHtml() : "";
-      $("checks").innerHTML = '<div class="fall-fragekarte">' + header +
+      $("checks").innerHTML = '<div class="fall-fragekarte">' + header + '<nav id="fall-pruefweg" aria-labelledby="pfad-titel"></nav>' +
         (main ? question + navigation : "") + '</div>' + (main ? settings + extra : "");
       if (!main) {
         if (page.node) $("counter").innerHTML = '<div class="fall-einwandfrage">' + question + '</div>';
@@ -1633,6 +1745,7 @@
     }
     if (menus || last) $("counter").insertAdjacentHTML("beforeend", companion());
     bindTreeGroups(menus);
+    compactPath(pages, page?.key);
   }
   function canCounter(
     model = schema,
@@ -1880,6 +1993,7 @@
       key.startsWith("counter-choice/") ? "counter-choices" : key);
     let target;
     if (key === "counter-mode") target = $("counter-mode");
+    else if (key === "counter-choices") target = $("counter").querySelector("[data-defense]");
     else if (key.startsWith("counter-choice/")) {
       const id = key.slice("counter-choice/".length);
       target = Array.from($("counter").querySelectorAll("[data-defense]")).find(el => el.dataset.defense === id);
@@ -1888,7 +2002,7 @@
     for (let group = target.closest("details"); group; group = group.parentElement?.closest("details"))
       group.open = true;
     const branch = target.matches(".decision-fold") ? target.querySelector("[data-branch]") : null;
-    const control = branch || target.querySelector("input:checked") ||
+    const control = branch || (target.matches("input,select") && target) || target.querySelector("input:checked") ||
       target.querySelector("select, input[type=radio], summary, button") || target;
     if (control === target && !control.matches("input,select")) control.tabIndex = -1;
     control.focus({ preventScroll: true });
@@ -2158,6 +2272,8 @@
       }
       store();
       outcome();
+      const pages = guidedQuestions();
+      compactPath(pages, data.view === "menus" ? el.dataset.answer : pages[pageIndex(pages)]?.key);
       if ($("shortcut") && !shortcutHtml()) $("shortcut").remove();
       if (
         data.view !== "menus" &&
@@ -2222,7 +2338,12 @@
       }
       return;
     }
-    if (el.hasAttribute("data-zu-folgen")) {
+    if (el.dataset.pfadFehlt || el.dataset.pfadFrage || el.dataset.pfadWeiche) {
+      const key = el.dataset.pfadFehlt || el.dataset.pfadFrage || el.dataset.pfadWeiche;
+      focusQuestion(key);
+      if (el.hasAttribute("data-pfad-variante"))
+        setBranch({dataset: {branch: key}, value: el.dataset.pfadVariante});
+    } else if (el.hasAttribute("data-zu-folgen")) {
       $("folge-titel").focus({preventScroll: true});
       $("folgepruefungen").scrollIntoView({block: "start"});
     } else if (el.dataset.offeneFrage) {
@@ -2529,7 +2650,9 @@
         window.dispatchEvent(new CustomEvent("workflow:casechange", { detail: state }));
       };
       const finding = result();
+      const nextMissingKey = finding[0] === "unknown" ? nextQuestion() : undefined;
       return {
+        nextMissingKey, nextMissingState: missingState(nextMissingKey),
         schema, state, lawName, law: current.law, routeKey: address(route), result: finding, chain: chainEntries(),
         followups: followupsFor(route, schema, state, finding[0]),
         addNorm() {

@@ -359,26 +359,101 @@
     );
   }
 
+  // The dialog presents the same steps as the calculator. Its links take the
+  // reader back to the original input, including a newly required field.
+  function showCalculationSteps(host, source) {
+    if (!source) return;
+    function draw() {
+      const copy = source.cloneNode(true);
+      copy.removeAttribute("id");
+      copy.dataset.spracheSkip = "";
+      const buttons = source.querySelectorAll("button");
+      copy.querySelectorAll("button").forEach((button, index) => {
+        button.onclick = () => {
+          window.Relationsdialog.dismiss();
+          buttons[index].click();
+        };
+      });
+      host.replaceChildren(copy);
+    }
+    const observer = new MutationObserver(draw);
+    observer.observe(source, {childList: true, subtree: true, characterData: true, attributes: true});
+    draw();
+    return () => observer.disconnect();
+  }
+  function comparisonSteps(host, content) {
+    const form = document.getElementById("cost-economics");
+    if (!form || form.hidden) return;
+    const steps = node("nav");
+    steps.className = "nebenweg";
+    const list = node("ol");
+    const parts = [...content.querySelectorAll(":scope > section > h3")];
+    const missing = [...form.querySelectorAll("input:invalid")].find(input => !input.closest("[hidden]"));
+    parts.forEach((head, index) => {
+      const row = node("li"), control = node("button");
+      control.type = "button";
+      row.dataset.step = missing && !index ? "current" : "later";
+      if (missing && !index) control.setAttribute("aria-current", "step");
+      const mark = node("span", String(index + 1));
+      mark.className = "nw-mark";
+      mark.setAttribute("aria-hidden", "true");
+      control.append(mark, node("span", head.textContent));
+      control.onclick = () => {
+        head.tabIndex = -1;
+        head.focus({preventScroll: true});
+        head.scrollIntoView({block: "center"});
+      };
+      row.append(control);
+      list.append(row);
+    });
+    if (missing) {
+      const feedback = node("button");
+      feedback.type = "button";
+      feedback.className = "nw-jump";
+      const arrow = node("span", "→");
+      arrow.setAttribute("aria-hidden", "true");
+      feedback.append(arrow, node("span", form.querySelector("[aria-live]")?.textContent));
+      feedback.onclick = () => {
+        window.Relationsdialog.dismiss();
+        missing.focus();
+      };
+      steps.append(feedback);
+    }
+    steps.append(list);
+    host.replaceChildren(steps);
+  }
   function bind(trigger, title, render, eventName) {
     if (!trigger) return;
     trigger.addEventListener("click", () => {
       window.Relationsdialog.open({
+        costs: true,
         title,
         trigger,
-        render(container) {
+        render(container, routeHost) {
+          const court = trigger.id === "court-relation";
+          const source = document.querySelector(court ? "#court-widget .nebenweg" : "#prozess-weg");
+          let stop;
           function update() {
             container.replaceChildren();
             render(container);
+            stop?.();
+            const comparing = trigger.id === "comparison-relation" && !document.getElementById("cost-economics")?.hidden;
+            if (comparing) comparisonSteps(routeHost, container);
+            else stop = showCalculationSteps(routeHost, source);
           }
           update();
           window.addEventListener(eventName, update);
-          return () => window.removeEventListener(eventName, update);
+          return () => {
+            stop?.();
+            window.removeEventListener(eventName, update);
+          };
         },
       });
     });
   }
   window.Kostenrelation = Object.freeze({
     renderGericht,
+    showCalculationSteps,
     renderProcess,
     renderComparison,
     bind,

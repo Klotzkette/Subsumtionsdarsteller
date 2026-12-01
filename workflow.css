@@ -123,8 +123,18 @@
 .wf-decisions { margin-block: .45rem .2rem; }
 .wf-decisions .wf-secondary { color: #333; border-color: transparent; background: transparent; text-decoration: underline; text-underline-offset: .2em; }
 .wf-secondary:focus-visible { background: white; }
+.wf-locate {
+  margin: 0 1.2rem .5rem; min-height: 44px; padding: 0; border: 0;
+  background: transparent; color: #242424; font: 600 .94rem/1.35 var(--sans, sans-serif);
+  text-align: start; text-decoration: underline; text-underline-offset: .22em; cursor: pointer;
+}
+.wf-missing { border-inline-start: 3px solid #252525; }
+.wf-missing > summary { scroll-margin-block: 4.5rem 1rem; }
+.wf-pointer { display: inline-flex; gap: .38rem; align-items: baseline; color: #202020; font: 650 .88rem/1.35 var(--sans, sans-serif); }
+.wf-pointer > [aria-hidden] { font-size: 1.15em; }
 @media (max-width: 650px) {
   .wf-title { margin: .85rem .65rem .5rem; font-size: 1.4rem; }
+  .wf-locate { margin-inline: .65rem; }
   .wf-name { font-size: .97rem; }
   .wf-status { margin-inline-start: 0; }
 }
