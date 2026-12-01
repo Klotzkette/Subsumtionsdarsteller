@@ -5,10 +5,10 @@
   font-weight: 650;
   line-height: 1.25;
   padding: 0.54rem 0.8rem;
-  border: 1px solid #a2b7b1;
+  border: 1px solid #b2b2b2;
   border-radius: 0.45rem;
-  color: #124b41;
-  background: #f7fcf9;
+  color: #434343;
+  background: #fbfbfb;
 }
 .masthead .relation-launch {
   margin-left: auto;
@@ -20,15 +20,15 @@
   max-width: none;
   max-height: 90dvh;
   padding: 0;
-  border: 1px solid #b4c8c0;
+  border: 1px solid #c3c3c3;
   border-radius: 0.8rem;
-  color: #192d27;
-  background: #f7f9f6;
+  color: #292929;
+  background: #f8f8f8;
   overscroll-behavior: contain;
-  box-shadow: 0 1rem 5rem #162e2b44;
+  box-shadow: 0 1rem 5rem #2a2a2a44;
 }
 #relations-dialog::backdrop {
-  background: rgb(11 31 26 / 0.57);
+  background: rgb(27 27 27 / 0.57);
 }
 .rd-bar {
   position: sticky;
@@ -40,13 +40,13 @@
   gap: 0.8rem;
   flex-wrap: wrap;
   padding: 0.8rem clamp(0.8rem, 3vw, 1.8rem);
-  background: #f6faf7;
-  border-bottom: 1px solid #c5d3cb;
+  background: #f9f9f9;
+  border-bottom: 1px solid #d0d0d0;
 }
 .rd-bar h2 {
   font: 650 clamp(1.1rem, 2vw, 1.5rem) / 1.2 system-ui;
   margin: 0;
-  color: #133d33;
+  color: #363636;
 }
 .rd-actions {
   display: flex;
@@ -73,7 +73,7 @@
 .rd-context select {
   font: inherit;
   color: inherit;
-  border: 1px solid #91aaa0;
+  border: 1px solid #a4a4a4;
   border-radius: 0.4rem;
   padding: 0.45rem;
   background: white;
@@ -85,7 +85,7 @@
   margin-top: 1rem;
   padding: 0.8rem;
   background: white;
-  border: 1px solid #ced9d1;
+  border: 1px solid #d6d6d6;
   border-radius: 0.45rem;
 }
 .rd-content summary {
@@ -152,9 +152,9 @@
   bottom: max(0.8rem, env(safe-area-inset-bottom));
   right: max(0.8rem, env(safe-area-inset-right));
   color: white;
-  background: #214f43;
+  background: #474747;
   border-color: #fff;
-  box-shadow: 0 2px 9px #162e2b38;
+  box-shadow: 0 2px 9px #2a2a2a38;
 }
 body:has(> .rd-shortcut:not([hidden])) {
   scroll-padding-bottom: 3.6rem;

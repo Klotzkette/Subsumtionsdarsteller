@@ -20,8 +20,8 @@
 }
 .pflegegrad-rechner .pg-result {
   padding: 0.55rem 0.8rem;
-  border-inline-start: 3px solid var(--pine, #254b3d);
-  background: var(--pine-light, #edf3ed);
+  border-inline-start: 3px solid var(--pine, #444444);
+  background: var(--pine-light, #f1f1f1);
 }
 .pflegegrad-rechner .pg-result p {
   margin: 0.2rem 0;

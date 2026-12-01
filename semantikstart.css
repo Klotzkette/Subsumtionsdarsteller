@@ -30,7 +30,7 @@
   min-height: 3rem;
   width: 100%;
   padding: 0.8rem 1rem;
-  border: 1px solid #a7b8ab;
+  border: 1px solid #b4b4b4;
   border-radius: 6px;
   background: var(--card);
   color: var(--pine);
@@ -93,6 +93,6 @@
   background: var(--pine);
 }
 .semantikstart :focus-visible {
-  outline: 3px solid #976322;
+  outline: 3px solid #6e6e6e;
   outline-offset: 3px;
 }
