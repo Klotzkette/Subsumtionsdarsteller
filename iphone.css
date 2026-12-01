@@ -94,7 +94,7 @@
   .click-tree .choices span, .stepper button, .view-switch button, .branch-picks button,
   .case-modes button, .rel-switch button, .rel-fold > summary,
   .wf-node > summary, .wf-jump, .wf-decisions button, .wf-actions button, .rd-actions button,
-  .cost-modes a, .presets button, .stage-toggle, .toolbar button, .norm-row {
+  .cost-modes a, .presets button, .stage-toggle, .toolbar button, .toolbar .reference-link, .norm-row {
     min-height: 44px;
   }
   .wf-node > summary, .wf-jump { align-content: center; }

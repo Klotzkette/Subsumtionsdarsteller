@@ -85,6 +85,7 @@
     courtAnswers,
     onNorm,
     normHref,
+    onFollowup,
   }) {
     window.Relationsdialog.open({
       title: "Relation · " + caseLabel,
@@ -96,6 +97,7 @@
         }
         const controls = el("div"),
           profileBox = el("div"),
+          followups = el("section"),
           body = el("div"),
           grade = el("details"),
           gradeFields = el("div");
@@ -105,14 +107,43 @@
           gradeFields,
         );
         controls.className = profileBox.className = "rd-context";
-        container.append(controls, profileBox, body, grade);
+        followups.className = "rel-folge";
+        const heading = el("h3", "Was folgt aus der Ausgangsannahme?");
+        heading.id = "rel-folge-titel";
+        heading.dataset.de = heading.textContent;
+        heading.dataset.en = "What follows from the facts as stated?";
+        followups.setAttribute("aria-labelledby", heading.id);
+        const links = el("ul");
+        followups.append(heading, links);
+        container.append(controls, profileBox, followups, body, grade);
         let widget,
           gradeWidget,
           chosen = entries[0].value;
+        function showFollowups(items = []) {
+          followups.hidden = !items.length;
+          links.replaceChildren(...items.map(item => {
+            const row = el("li"), link = el("a");
+            link.dataset.folge = item.id;
+            link.href = item.href + (item.href.includes("?") ? "&" : "?") + "relation=1";
+            link.append(el("span", item.label), document.createTextNode(" · "), el("span", item.citation));
+            if (onFollowup) link.onclick = event => {
+              if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+              event.preventDefault();
+              onFollowup(item.href);
+            };
+            row.append(link, el("p", item.note));
+            return row;
+          }));
+        }
         function display() {
           widget?.destroy();
           const ctx = get(chosen),
             { state, schema, law, id } = ctx;
+          showFollowups(ctx.followups);
+          function refresh() {
+            ctx.refresh();
+            showFollowups(get(chosen).followups);
+          }
           gradeWidget?.destroy();
           grade.hidden = !ctx.mountCareGrade;
           gradeWidget = ctx.mountCareGrade?.(gradeFields);
@@ -197,17 +228,17 @@
                   state.answers[key] = value;
               }
               state.relation = next;
-              ctx.refresh();
+              refresh();
             },
             onChoice(key, value) {
               if (value < 0) delete state.answers[key + "-choice"];
               else state.answers[key + "-choice"] = value;
-              ctx.refresh();
+              refresh();
             },
             onCounter(value, ids) {
               state.counter = value;
               state.defenses = [...ids];
-              ctx.refresh();
+              refresh();
             },
             normHref: (law, id, key, variant) =>
               normHref(chosen, law, id, key, variant),
@@ -228,7 +259,11 @@
         );
         display();
         const updateFromDiagram = event => {
-          if (get(chosen).state === event.detail) widget?.update({ state: event.detail });
+          const ctx = get(chosen);
+          if (ctx.state === event.detail) {
+            widget?.update({ state: event.detail });
+            showFollowups(ctx.followups);
+          }
         };
         window.addEventListener("workflow:casechange", updateFromDiagram);
         if (mode === "both") {

@@ -288,10 +288,10 @@ function openCase() {
       setItem: (key, value) => stored.set(key, value),
     },
     window: {KlickModell: engine, Gesetzessprache: context.Gesetzessprache, MERKMALSHILFEN: context.MERKMALSHILFEN,
-      BGB_DEFENSES: defenses, addEventListener() {}},
+      BGB_DEFENSES: defenses, Folgepruefung: context.Folgepruefung, Folgeauswahl: {mount() {}}, addEventListener() {}},
   });
   vm.runInContext(source, app, {filename:"klick.js"});
-  events.click({target:{ dataset:{view:"menus"}, matches:()=>false, closest() { return this; } }});
+  events.click({target:{ dataset:{view:"menus"}, matches:()=>false, hasAttribute:()=>false, closest() { return this; } }});
   return {
     choose(value) { events.change({target:{dataset:{branch:key},value:String(value)}}); },
     answer(key, value) { events.change({target:{dataset:{answer:key},value}}); },

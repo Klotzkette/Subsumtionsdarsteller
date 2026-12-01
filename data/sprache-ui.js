@@ -1,5 +1,6 @@
 // US English for the German application. Keys are complete German interface strings.
 Object.assign(globalThis.SPRACHE_EN ||= {}, {
+  "Andere Norm anknüpfen": "Add another provision",
   "Zur offenen Frage": "Go to the unanswered question",
   "Was das Gericht zu dieser Frage sagt": "What the court said about this issue",
   "Wie das Gericht dieses Merkmal erklärt": "How the court explains this requirement",
@@ -1415,8 +1416,6 @@ Object.assign(globalThis.SPRACHE_EN ||= {}, {
   "Angebot und Annahme durch Käufer und Verkäufer persönlich sind unstreitig": "It is undisputed that the buyer and seller personally made the offer and acceptance",
   "Verbraucherkauf mit gestellten und wirksam einbezogenen AGB": "Consumer purchase with standard terms supplied and validly incorporated",
   "Anwendbares Zahlungsdiensterecht und Belastung durch die in Anspruch genommene Bank sind unstreitig": "Applicability of payment services law and the debit by the bank against which the claim is made are undisputed",
-  "Strafbarkeit gesondert prüfen · § 261 StGB": "Assess criminal liability separately · § 261 StGB",
-  "FIU-Meldepflicht gesondert prüfen · § 43 GwG": "Assess the duty to report to the FIU separately · § 43 GwG",
   "Normkette ansehen": "View related provisions",
   "Schutzgesetz mit Fundstelle aus dem Katalog auswählen": "Choose a protective statute and its citation from the catalog",
   "Individualschutz nach § 823 Abs. 2 BGB": "Protection of individuals under § 823(2) BGB",

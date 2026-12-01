@@ -72,9 +72,9 @@
         group.items.some((item) => item.id === frame().id && item.path === current.title))
     );
   }
-  function clickTreeLink(label, relation = false) {
+  function clickTreeLink(label, extraQuery = "") {
     const href = "index.html#" + encodeURIComponent("BGB:" + frame().id) +
-      "?fachpfad=" + encodeURIComponent(schema().title) + (relation ? "&relation=1" : "");
+      "?fachpfad=" + encodeURIComponent(schema().title) + (extraQuery ? "&" + extraQuery : "");
     return '<a class="reference-link" aria-label="' + esc(label) + '" href="' + esc(href) + '">' + esc(label) + '</a>';
   }
   const caseKey = (path) =>
@@ -612,8 +612,9 @@
       '">' + (usesClickTree() ? "Normnotizen" : "Prüfformular") + '</button><button data-tab="law" aria-pressed="' +
       (tab === "law") +
       '">Gesetzestext</button>' +
-      (usesClickTree() ? clickTreeLink("Als Relation anzeigen", true) :
-        '<button type="button" data-action="relation" aria-haspopup="dialog">Als Relation anzeigen</button>') + '</div>';
+      (usesClickTree() ? clickTreeLink("Als Relation anzeigen", "relation=1") :
+        '<button type="button" data-action="relation" aria-haspopup="dialog">Als Relation anzeigen</button>') +
+      clickTreeLink("Andere Norm anknüpfen", "weitereNorm=1") + '</div>';
   }
   // The graph uses the same path keys as the editable BGB detail view.
   function openWorkflowField(key) {

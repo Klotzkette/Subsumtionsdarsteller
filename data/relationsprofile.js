@@ -1876,6 +1876,7 @@
     SGG: ["86a", "86b"],
   };
   const administration = new Set(["KWG", "ZAG", "WpIG", "VwVfG"]);
+  const financialOffences = new Set(["KWG:54", "ZAG:63"]);
   const criminalStages = {
     152: "straf-anfang",
     160: "straf-anfang",
@@ -2041,6 +2042,7 @@
     if (Object.hasOwn(publicCourts, law))
       return publicCourts[law] + (interimNorms[law].includes(id) ? "-eil" : "");
     if (law === "StPO") return criminalStages[id] || "straf-verfahren";
+    if (financialOffences.has(law + ":" + id)) return "straf-materiell";
     if (law === "OWiG" || (law === "GwG" && id === "56")) return "owi";
     if (law === "StVollzG") return "vollzug";
     if (law === "GwG")
@@ -2134,6 +2136,7 @@
   function caseCosts(context) {
     const { law } = context;
     const id = String(context.id);
+    if (financialOffences.has(law + ":" + id)) return { court: "straf", note: "" };
     if (law === "KI-VO") {
       if (resolve(context).id === "ki-aufsicht") return {
         court: "",

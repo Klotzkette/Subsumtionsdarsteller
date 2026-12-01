@@ -358,3 +358,13 @@
 .frist-am-merkmal summary { cursor: pointer; }
 .frist-am-merkmal p { margin: .5rem 0; }
 .frist-am-merkmal button { min-height: 44px; text-decoration: underline; }
+
+.folgepruefungen { border-block-start: 1px solid #aaa; margin-block: 1rem; padding-block-start: .8rem; }
+.folgepruefungen[hidden] { display: none; }
+.folgepruefungen h2 { font-size: 1.15rem; margin: 0; }
+.folgepruefungen p { margin: .2rem 0 .55rem; }
+.folgepruefungen ul { list-style: none; margin: 0; padding: 0; }
+.folgepruefungen li { padding: .25rem .75rem; border-inline-start: 2px solid #aaa; margin-block: .6rem; }
+.folgepruefungen a { display: inline-flex; align-items: center; flex-wrap: wrap; gap: .15rem .65rem; min-height: 44px; color: inherit; }
+.folgepruefungen a span { font-size: .9rem; }
+.folgepruefungen li p { color: #454545; font-size: .94rem; line-height: 1.45; }
