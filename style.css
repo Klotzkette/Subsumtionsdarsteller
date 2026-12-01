@@ -291,3 +291,24 @@ dialog::backdrop { background: #30303066; }
 .quick-entry form, .quick-entry form > label { grid-template-columns: minmax(0, 1fr); }
 .quick-entry form > .defense-choice { display: flex; }
 .quick-entry .primary { justify-self: start; }
+
+/* A drawn chevron stays the same ink color as the label in Safari, including
+   browsers that render the default disclosure character as a color emoji. */
+@media screen {
+  :where(details:not(.wf-node, .tree-fold, .telefon-menue)) > summary { list-style: none; }
+  :where(details:not(.wf-node, .tree-fold, .telefon-menue)) > summary::-webkit-details-marker { display: none; }
+  :where(details:not(.wf-node, .tree-fold, .telefon-menue)) > summary::before {
+    content: "";
+    display: inline-block;
+    width: .43em;
+    height: .43em;
+    margin-inline: .04em .62em;
+    vertical-align: .13em;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(-45deg);
+  }
+  :where(details[open]:not(.wf-node, .tree-fold, .telefon-menue)) > summary::before {
+    transform: rotate(45deg);
+  }
+}

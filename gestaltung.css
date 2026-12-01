@@ -156,3 +156,23 @@
 @media screen and (max-width: 61.99rem) {
   .start-zweiwege .start-weg + .start-weg { border-block-start: 1px solid var(--line); padding-block-start: 1.35rem; }
 }
+
+/* Beide Sprachen bleiben im Einstieg lesbar, unabhängig von der Menü-Sprache. */
+.projekt-kurzinfo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .45rem clamp(1.25rem, 3vw, 2.75rem);
+  width: min(calc(100% - 2rem), 70rem);
+  margin: .85rem auto 0;
+  color: #484848;
+  font: 400 .9rem/1.45 var(--sans, system-ui, sans-serif);
+}
+.projekt-kurzinfo p { margin: 0; }
+.projekt-kurzinfo strong { color: #242424; font-weight: 650; }
+body:not(.at-home) > .projekt-kurzinfo span,
+body.im-wegweiser > .projekt-kurzinfo span { display: none; }
+body:not(.at-home) > .projekt-kurzinfo { margin-bottom: .85rem; }
+body:is(.show-costs, .show-detail) > .projekt-kurzinfo { display: none; }
+@media (max-width: 46rem) {
+  .projekt-kurzinfo { grid-template-columns: minmax(0, 1fr); font-size: .875rem; line-height: 1.4; }
+}

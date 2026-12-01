@@ -75,6 +75,9 @@ def case_checks(page, base):
                            ("#wirtschaft", "wirtschaft"), ("#strafnorm", "straf"),
                            ("#anspruch", "bgb")]:
         page.goto(base + link)
+        if link in ("", "#start"):
+            expect(page.locator("#grundlagen-title")).to_have_text("Ist das rechtliche Problem bekannt?")
+            page.locator("#start-known").click()
         expect(page.locator("#grundlagen-area")).to_have_value(selected)
         expect(page.locator("#grundlagen-rule")).to_be_visible()
         assert page.locator("textarea:visible").count() == 0
@@ -111,6 +114,7 @@ def case_checks(page, base):
     expect(result).to_contain_text("Ergebnis liegt noch nicht vor")
     expect(result.locator("h2")).to_contain_text("143")
     chain = subject.locator("details.normenkette")
+    open_details(chain)
     chain.get_by_text("Normkette ansehen", exact=True).click()
     chain.get_by_role("link", name="§ 133 InsO", exact=True).click()
     expect(result.locator("h2")).to_contain_text("§ 133 InsO")

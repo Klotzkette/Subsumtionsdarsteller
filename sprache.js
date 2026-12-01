@@ -177,6 +177,50 @@
     group.querySelectorAll("button").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.lang === locale)));
   }
 
+  // Keep the real navigation links and their history targets when the phone rotates.
+  function setupPhoneHeader(host) {
+    const phone = matchMedia("(max-width: 710px), (pointer: coarse) and (max-width: 1024px) and (max-height: 520px)");
+    const nav = host.querySelector("nav");
+    if (nav && nav.children.length > 1) {
+      const menu = document.createElement("details");
+      menu.className = "telefon-menue";
+      const summary = document.createElement("summary");
+      summary.dataset.de = "Menü";
+      summary.dataset.en = "Menu";
+      summary.textContent = locale === "de" ? "Menü" : "Menu";
+      menu.append(summary);
+      const syncLayout = () => {
+        if (phone.matches && !menu.isConnected) {
+          nav.replaceWith(menu);
+          menu.append(nav);
+        } else if (!phone.matches && menu.isConnected) {
+          menu.open = false;
+          menu.replaceWith(nav);
+        }
+      };
+      syncLayout();
+      phone.addEventListener("change", syncLayout);
+      nav.addEventListener("click", event => {
+        if (event.target.closest("a")) menu.open = false;
+      });
+      document.addEventListener("click", event => {
+        if (menu.open && !menu.contains(event.target)) menu.open = false;
+      });
+      menu.addEventListener("keydown", event => {
+        if (event.key === "Escape" && menu.open) {
+          menu.open = false;
+          summary.focus();
+        }
+      });
+      window.addEventListener("hashchange", () => { menu.open = false; });
+    }
+    if (typeof ResizeObserver !== "undefined") {
+      const size = new ResizeObserver(() => {
+        document.documentElement.style.setProperty("--telefon-kopfhoehe", host.offsetHeight + "px");
+      });
+      size.observe(host);
+    }
+  }
   function mount(host) {
     if (host.querySelector(":scope > .sprachwahl, :scope > .sprachplatz")) return;
     const group = makeSwitch();
@@ -187,6 +231,7 @@
     const brand = host.querySelector(".brand");
     if (brand) brand.after(slot);
     else host.append(slot);
+    setupPhoneHeader(host);
     if (typeof IntersectionObserver !== "undefined") {
       const visibility = new IntersectionObserver(([entry]) => {
         slot.classList.toggle("sprachplatz-fest", !entry.isIntersecting && entry.boundingClientRect.bottom < 0);
@@ -263,7 +308,7 @@
 
   mountIn(document.body);
   if (locale !== "de") refresh();
-  new MutationObserver(records => {
+  const observer = new MutationObserver(records => {
     for (const record of records) {
       const target = record.target.nodeType === Node.ELEMENT_NODE ? record.target : record.target.parentElement;
       if (!target || target.closest(excluded)) continue;
@@ -279,5 +324,21 @@
         }
       }
     }
-  }).observe(document.documentElement, {subtree:true, childList:true, characterData:true, attributes:true, attributeFilter:attrNames});
+  });
+  const watch = root => observer.observe(root, {
+    subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: attrNames,
+  });
+  if (document.readyState === "loading") {
+    // WebKit can queue mutations for every chunk of a large inline statute before
+    // this observer gets to discard them. Only watch the interactive entry while parsing.
+    const entry = document.getElementById("semantic-home");
+    if (entry) watch(entry);
+    document.addEventListener("DOMContentLoaded", () => {
+      observer.disconnect();
+      englishValues = null;
+      mountIn(document.body);
+      if (locale !== "de") refresh();
+      watch(document.documentElement);
+    }, {once: true});
+  } else watch(document.documentElement);
 })();

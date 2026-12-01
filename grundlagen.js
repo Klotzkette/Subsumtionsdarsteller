@@ -272,7 +272,7 @@
           M.paths(law, id)[item.variant].title.startsWith(path),
       );
   }
-  function mount(container, { prefix, domain, active, onOpen }) {
+  function mount(container, { prefix, domain, active, onOpen, plainLabels = false }) {
     const doc = container.ownerDocument;
     const el = (tag, cls, text) => {
       const node = doc.createElement(tag);
@@ -290,7 +290,7 @@
       form.append(label);
       return { caption, select };
     };
-    const area = field("area", "grundlagen-domain", "Rechtsbereich").select;
+    const area = field("area", "grundlagen-domain", plainLabels ? "Rechtsgebiet" : "Rechtsbereich").select;
     const tiles = prefix === "grundlagen" ? el("details", "gebiets-kacheln") : null;
     const tileButtons = new Map();
     if (tiles) {
@@ -368,7 +368,7 @@
       for (const [key, button] of tileButtons)
         button.setAttribute("aria-pressed", String(area.value === key));
       const [_, caption] = domains[area.value];
-      rule.caption.textContent = caption;
+      rule.caption.textContent = plainLabels ? "Thema oder Frage" : caption;
       rule.select.replaceChildren(option("", "Bitte auswählen"));
       items = new Map();
       for (const group of list(area.value)) {

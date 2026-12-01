@@ -22,7 +22,8 @@ def click_checks(page, base):
     page.evaluate("localStorage.clear(); sessionStorage.clear()")
     page.reload(timeout=90000)
     # A defence found through the questions ends with a result and without counter rights.
-    page.get_by_text("Mich gegen eine Forderung oder eine Sicherheit verteidigen").click()
+    page.locator("#start-guided").click()
+    page.get_by_text("Mich gegen eine Forderung wehren").click()
     page.get_by_text("Ich habe schon gezahlt oder geleistet").click()
     page.locator("#wegweiser-oeffnen").click()
     expect(page.locator("#subject h1")).to_be_visible()
@@ -31,12 +32,27 @@ def click_checks(page, base):
     for field in page.locator("#checks select[data-answer]").all():
         field.select_option("yes")
     expect(page.locator("#outcome .click-result.yes")).to_be_visible()
+    expect(page.locator("[data-offene-frage]")).to_have_count(0)
     expect(page.locator("#counter")).not_to_contain_text("Einwendungen und Einreden")
     # The status of a group follows a real click at once.
     page.goto(base + "#InsO:17~0")
     page.locator('[data-view="menus"]').click()
     page.locator('#checks select[data-answer="p0.1"]').select_option("yes")
     expect(page.locator("#checks [data-tree-group] .tree-status").first).to_have_text("Erfüllt")
+    # When a case is unresolved, its result links to a real, editable question.
+    page.goto(base + "#433")
+    page.locator('[data-view="steps"]').click()
+    pending = page.locator("#outcome [data-offene-frage]")
+    expect(pending).to_be_visible()
+    key = pending.get_attribute("data-offene-frage")
+    pending.click()
+    expect(page.locator('[id="merkmal-' + key + '"]')).to_be_visible()
+    page.locator("#shortcut").click()
+    expect(pending).to_have_attribute("data-offene-frage", "counter-mode")
+    pending.click()
+    expect(page.locator("#counter-mode")).to_be_focused()
+    page.locator("#counter-mode").select_option("none")
+    expect(pending).to_have_count(0)
     # Unknown addresses lead to the start page, known ones stay.
     for wrong in ("#tankbetrugg", "#StGB:263~99"):
         page.goto(base + wrong)
@@ -53,7 +69,7 @@ def relation_checks(page, base):
     expect(page.locator("#subject h1")).to_be_visible()
     page.locator("#show-relation").click()
     expect(dialog).to_be_visible()
-    expect(dialog).to_contain_text("Die Klickprüfung übernimmt Ihre Ausgangsannahmen")
+    expect(dialog).to_contain_text("Die Klickprüfung beginnt mit den Angaben zum Fall.")
     page.go_back()
     expect(dialog).to_be_hidden()
     assert fragment(page).startswith("#BGB:433"), fragment(page)
@@ -156,7 +172,8 @@ def fee_dialog_back(page, base):
 
 def deadline_checks(page, base):
     page.goto(base + "#start")
-    page.get_by_text("Miete und Wohnung: Kaution, Mängel, Kündigung oder Miethöhe", exact=True).click()
+    page.locator("#start-guided").click()
+    page.get_by_text("Miete und Wohnung", exact=True).click()
     page.get_by_text("Streit um die Betriebskostenabrechnung", exact=True).click()
     page.locator("#wegweiser-datum").fill("2025-12-31")
     page.locator("#wegweiser-oeffnen").click()
@@ -190,7 +207,8 @@ def deadline_checks(page, base):
 
 def new_case_checks(page, base):
     page.goto(base + "#start")
-    page.get_by_text("Eine Sache, eine Reparatur oder eine andere Leistung bekommen", exact=True).click()
+    page.locator("#start-guided").click()
+    page.get_by_text("Eine Sache bekommen, reparieren lassen oder schützen", exact=True).click()
     page.get_by_text("Eine Marke, eine geschäftliche Bezeichnung oder ein Design schützen", exact=True).click()
     page.get_by_text("Die Verwendung meiner Marke unterbinden", exact=True).click()
     page.locator("#wegweiser-oeffnen").click()
@@ -215,6 +233,7 @@ def phone_checks(page, base):
     """On a phone the check comes first and the status strip stays in view."""
     page.goto(base + "#start", timeout=90000)
     page.evaluate("localStorage.clear(); sessionStorage.clear()")
+    page.locator("#start-known").click()
     tiles = page.locator(".gebiets-kacheln")
     tiles.locator("summary").click()
     tiles.get_by_role("button", name="Marken- und Designrecht").click()

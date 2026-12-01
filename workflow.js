@@ -63,8 +63,11 @@
       const state = active ? M.nodeStatus(node, key, a) : undefined;
       const children = node.all || node.any;
       const refs = c.references(node, key, origin);
+      const plain = window.Alltagsfragen?.get(node.question);
       const n = {
-        label: node.label, key, state, note: node.question !== node.label ? node.question : "",
+        label: node.label, key, state,
+        note: plain || (node.question !== node.label ? node.question : ""),
+        legalQuestion: plain ? node.question : "",
         kind: node.premise ? "Voraussetzung der Fallvariante" : "Prüfmerkmal",
       };
       if (node.branches) {
@@ -109,7 +112,7 @@
       const selected = c.state.counter === "yes";
       const available = c.defenses.map(d => d.id);
       nodes.push({
-        key: "defenses", label: "Einwendungen und Einreden", note: "Gegenrecht geltend gemacht?",
+        key: "defenses", label: "Was spricht gegen den Anspruch?", note: "Beruft sich die Gegenseite auf einen Einwand?",
         expanded: selected,
         actions: answerActions({ "": "Unbekannt", none: "Nein", yes: "Ja" }, c.state.counter, c.counter),
         children: selected ? () => [
@@ -363,6 +366,11 @@
         built = true;
         const body = el("div", "wf-body");
         if (node.note) body.append(el("p", "wf-note", node.note));
+        if (node.legalQuestion) {
+          const explanation = el("details", "help");
+          explanation.append(el("summary", "", "Rechtliche Erläuterung"), el("p", "wf-note", node.legalQuestion));
+          body.append(explanation);
+        }
         if (actions.length) {
           const row = el("div", "wf-decisions");
           actions.forEach((a, j) => {

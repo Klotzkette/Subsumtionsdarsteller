@@ -76,30 +76,30 @@ assert.match(target(follow("Eine Sache", "Am Bau", "Ich bin Bauunternehmer oder 
 const defect = follow("Eine Sache", "Reparatur oder Ersatz", "Ja, privat", "Reparatur oder Ersatzlieferung");
 assert.match(target(defect), /^BGB:439 · Nacherfüllung beim Kauf/);
 assert.equal(defect.flags.verbraucher, true);
-assert.match(target(follow("Eine Erlaubnis", "Zahlungsdienste", "Ist das ein Finanztransfergeschäft")), /^ZAG:1 · Finanztransfergeschäft/);
-assert.match(target(follow("Eine Erlaubnis", "Bank- oder Finanzgeschäfte", "Ich nehme Geld")), /^KWG:32 · Normalfall/);
-assert.match(target(follow("Eine Erlaubnis", "Künstliche Intelligenz", "Welche Konformitätsbewertung")), /^KI-VO:43 · Konformitätsbewertung/);
+assert.match(target(follow("Regeln für Banken", "Zahlungsdienste", "Ist das ein Finanztransfergeschäft")), /^ZAG:1 · Finanztransfergeschäft/);
+assert.match(target(follow("Regeln für Banken", "Bank- oder Finanzgeschäfte", "Ich nehme Geld")), /^KWG:32 · Normalfall/);
+assert.match(target(follow("Regeln für Banken", "Künstliche Intelligenz", "Welche Konformitätsbewertung")), /^KI-VO:43 · Konformitätsbewertung/);
 assert.match(target(follow("Ein Unternehmen ist in der Krise", "Das Unternehmen will sich im Insolvenzverfahren")), /^InsO:270a · Eigenverwaltung/);
 assert.match(target(follow("Ein Unternehmen ist in der Krise", "Sanierung ohne Insolvenzverfahren", "Vollstreckungen der Gläubiger stoppen")), /^StaRUG:51 · Stabilisierungsanordnung/);
 assert.match(target(follow("Ein Unternehmen ist in der Krise", "Sanierung ohne Insolvenzverfahren", "Den Plan vom Gericht")), /^StaRUG:60 · Gerichtliche Bestätigung/);
-assert.match(target(follow("Prüfen, ob sich jemand strafbar", "Jemandem wurde etwas weggenommen", "Raub mit Waffe")), /^StGB:250 · Schwerer Raub/);
-assert.match(target(follow("Prüfen, ob sich jemand strafbar", "Jemand wurde verletzt", "Sie wurde mit Waffe")), /^StGB:224 · Qualifikation/);
-assert.match(target(follow("Prüfen, ob sich jemand strafbar", "Jemand wurde verletzt", "Sie ist an der Körperverletzung gestorben")), /^StGB:227 · Körperverletzung mit Todesfolge/);
-assert.match(target(follow("Einen Vertrag", "Ein Testament anfechten", "Der Erblasser hat sich geirrt")), /^BGB:2078 · /);
-assert.match(target(follow("Prüfen, ob sich jemand strafbar", "Jemand wurde getäuscht", "Getankt und weggefahren")), /^StGB:263 · Normalfall · Unbezahlte Tankfüllung/);
-assert.match(target(follow("Einen Vertrag", "Eine Bürgschaft für den Ehepartner")), /^BGB:138 · Ehegattenbürgschaft/);
+assert.match(target(follow("Eine mögliche Straftat", "Jemandem wurde etwas weggenommen", "Raub mit Waffe")), /^StGB:250 · Schwerer Raub/);
+assert.match(target(follow("Eine mögliche Straftat", "Jemand wurde verletzt", "Sie wurde mit Waffe")), /^StGB:224 · Qualifikation/);
+assert.match(target(follow("Eine mögliche Straftat", "Jemand wurde verletzt", "Sie ist an der Körperverletzung gestorben")), /^StGB:227 · Körperverletzung mit Todesfolge/);
+assert.match(target(follow("Vertrag, Erklärung oder Testament", "Ein Testament anfechten", "Der Erblasser hat sich geirrt")), /^BGB:2078 · /);
+assert.match(target(follow("Eine mögliche Straftat", "Jemand wurde getäuscht", "Getankt und weggefahren")), /^StGB:263 · Normalfall · Unbezahlte Tankfüllung/);
+assert.match(target(follow("Vertrag, Erklärung oder Testament", "Eine Bürgschaft für den Ehepartner")), /^BGB:138 · Ehegattenbürgschaft/);
 // Die Antwort verspricht nur, was der Zielpfad prüft: Drohung, Haustürkauf, Demenz, volle Erwerbsminderung.
-assert.match(target(follow("Einen Vertrag", "Ich wurde bedroht")), /^BGB:123 · Widerrechtliche Drohung/);
-assert.match(target(follow("Einen Vertrag", "Ich wurde getäuscht")), /^BGB:123 · Arglistige Täuschung/);
-assert.match(target(follow("Einen Vertrag", "Ein Testament anfechten", "Der Erblasser wurde bedroht")), /^BGB:2078 · § 2078 Abs\. 2/);
-const doorstep = W.resolveZiel(follow("Einen Vertrag", "Einen Online-, Telefon- oder Haustürkauf widerrufen").node.spec.ziel).schema;
+assert.match(target(follow("Vertrag, Erklärung oder Testament", "Ich wurde bedroht")), /^BGB:123 · Widerrechtliche Drohung/);
+assert.match(target(follow("Vertrag, Erklärung oder Testament", "Ich wurde getäuscht")), /^BGB:123 · Arglistige Täuschung/);
+assert.match(target(follow("Vertrag, Erklärung oder Testament", "Ein Testament anfechten", "Der Erblasser wurde bedroht")), /^BGB:2078 · § 2078 Abs\. 2/);
+const doorstep = W.resolveZiel(follow("Vertrag, Erklärung oder Testament", "Einen Online-, Telefon- oder Haustürkauf widerrufen").node.spec.ziel).schema;
 assert.match(doorstep.title, /außerhalb von Geschäftsräumen/);
 const doorstepAnswers = { "p0.0": "no", "p0.1": "yes", p1: "yes", p2: "yes", p3: "yes" };
 assert.equal(M.groupStatus(doorstep.checks, "p", doorstepAnswers), "yes");
 assert.equal(M.groupStatus(doorstep.checks, "p", { ...doorstepAnswers, "p0.1": "no" }), "no");
 assert.match(target(follow("Mich gegen eine Forderung", "Der Vertrag ist nicht wirksa", "Ein Beteiligter war geschäftsunfähig")), /^BGB:104 · Ausschluss freier Willensbestimmung/);
 assert.match(target(follow("Mich gegen eine Forderung", "Der Vertrag ist nicht wirksa", "Die Klausel wurde nie Vertragsbestandteil")), /^BGB:305 · Einbeziehung bei Vertragsschluss/);
-assert.match(target(follow("Prüfen, ob sich jemand strafbar", "Jemand wurde genötigt", "Jemand wurde mit einer Straftat bedroht")), /^StGB:241 · /);
+assert.match(target(follow("Eine mögliche Straftat", "Jemand wurde genötigt", "Jemand wurde mit einer Straftat bedroht")), /^StGB:241 · /);
 assert.match(target(follow("Eine Sache", "Reparatur oder Ersatz", "Ja, privat", "Geld statt Reparatur")), /^BGB:280 · Schadensersatz statt der Leistung/);
 
 // 4. Katalog- und Gesetzeswege bleiben geschlossen.

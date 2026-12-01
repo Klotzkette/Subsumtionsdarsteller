@@ -84,20 +84,20 @@
 
   const pleading = station(
     "pleading",
-    "Klägerstation · Schlüssigkeit",
-    "Welche konkreten Tatsachen tragen, als wahr unterstellt, den geltend gemachten Anspruch?",
+    "Wer verlangt was? (Schlüssigkeit)",
+    "Angenommen, die Angaben der klagenden Seite stimmen. Reichen sie aus, um den Anspruch zu begründen?",
     "Antrag, Anspruchsgrundlage und Tatsachen zu jedem Merkmal zuordnen. Erkennbare Gegenrechte im eigenen Vortrag mitprüfen.",
   );
   const response = station(
     "response",
-    "Beklagtenstation · Erheblichkeit",
-    "Bestreitet die Gegenseite eine erhebliche Tatsache oder trägt sie ein selbständiges Gegenrecht vor?",
+    "Was hält die Gegenseite entgegen? (Erheblichkeit)",
+    "Bestreitet die Gegenseite eine Tatsache, auf die es ankommt? Oder bringt sie eigene Tatsachen vor, die das Ergebnis ändern könnten?",
     "Bestreiten, rechtshindernde und rechtsvernichtende Einwendungen sowie Einreden auseinanderhalten. Erklärungen mit Nichtwissen und das Bestreiten mit ausreichender Substanz richten sich nach § 138 ZPO.",
   );
   const reply = station(
     "reply",
-    "Replik · Antwort auf den Gegenvortrag",
-    "Was wird zugestanden, bestritten oder als Gegeneinwand erwidert?",
+    "Wie antwortet die klagende Seite? (Replik)",
+    "Welche Angaben der Gegenseite erkennt die klagende Seite an? Welche bestreitet sie, und was hält sie ihnen entgegen?",
     "Den behaupteten Gegeneinwand zunächst als wahr unterstellen. Auch die weitere Erwiderung kann darüber entscheiden, welche Tatsachen streitig bleiben.",
   );
   const proof = station(

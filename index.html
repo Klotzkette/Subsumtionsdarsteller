@@ -2,7 +2,7 @@
 <html lang="de">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta name="theme-color" content="#ededed" />
     <title>Subsumtionsdarsteller · Klickprüfung</title>
     <link rel="stylesheet" href="style.css" />
@@ -20,6 +20,8 @@
     <link rel="stylesheet" href="workflow.css" />
     <link rel="stylesheet" href="sprache.css" />
     <link rel="stylesheet" href="gesetzessprache.css" />
+    <link rel="stylesheet" href="einstieg.css" />
+    <link rel="stylesheet" href="iphone.css" />
   </head>
   <body class="click-app at-home">
     <header class="masthead">
@@ -36,35 +38,32 @@
       <button id="show-workflow" class="relation-launch" type="button" aria-haspopup="dialog">Entscheidungsbaum</button>
       <button id="show-relation" class="relation-launch" type="button" aria-haspopup="dialog">Als Relation anzeigen</button>
     </header>
-    <aside class="offline-download" aria-label="Download für Mac und Windows">
-      <a href="download/Subsumtionsdarsteller-Offline.zip" download>Offline-ZIP herunterladen</a>
-      <p>Für Mac und Windows. ZIP entpacken und im Ordner <strong>Subsumtionsdarsteller</strong> die Datei <strong>Start.html</strong> doppelklicken.</p>
-    </aside>
-    <aside class="projekt-hinweis" aria-label="Hinweis zu diesem Projekt">
-      <p><strong>Experiment, keine Rechtsberatung.</strong> Diese Anwendung erprobt, wie weit sich Recht für den Normalfall als Prüfbaum darstellen lässt. Sie ist nicht dafür gedacht, eigene Fälle zu lösen. Benutzung auf eigene Gefahr.</p>
-      <details>
-        <summary>Hintergrund, Grenzen und Lizenz</summary>
-        <p>Der Subsumtionsdarsteller ist der Versuch, die Normalfallmethode von Fritjof Haft mit KI-gestützter Programmierung umzusetzen, um zu sehen, wie weit das trägt. Es geht um die Frage, inwieweit eine formale Repräsentation des Rechts möglich ist. Vollständig gelingt das nicht; beim Normalfall gelingt es ein Stück weit, was immer im Einzelnen der Normalfall ist. Alle sind eingeladen, sich das anzusehen und es zu prüfen.</p>
-        <p>Die Anwendung wertet Klicks nach festen Regeln aus und verwendet zur Laufzeit keine KI. Prüfbäume, Fundstellen und Fristenhilfen können unvollständig, veraltet oder falsch sein. Sie ersetzen weder die Prüfung des Einzelfalls noch anwaltlichen Rat. Jede Gewährleistung und Haftung ist im gesetzlich zulässigen Umfang ausgeschlossen.</p>
-        <p>Quelltext und eigene Inhalte stehen wahlweise unter der MIT-Lizenz oder der Apache-Lizenz 2.0. Amtliche Gesetzestexte und Entscheidungen sind als amtliche Werke gemeinfrei (§ 5 UrhG). Für die Rechtsakte der Europäischen Union gelten die Weiterverwendungsregeln von EUR-Lex. <a href="https://github.com/Klotzkette/Subsumtionsdarsteller#lizenz-und-haftung" target="_blank" rel="noreferrer">Lizenz und Haftung im Repository</a></p>
-      </details>
+    <aside class="projekt-kurzinfo" data-sprache-skip translate="no">
+      <p lang="de"><strong>Experiment zum deutschen Recht.</strong> <span>Für Normalfälle kann der Prüfbaum ein Ergebnis zeigen, wenn die entscheidenden Fakten bekannt sind.</span> Keine Rechtsberatung.</p>
+      <p lang="en-US"><strong>Experiment in German law.</strong> <span>For typical cases, the tree can show a result when the key facts are known.</span> Not legal advice.</p>
     </aside>
     <template id="grundlagen-vorlage">
       <section id="grundlagen-home" class="grundlagen-start" aria-labelledby="grundlagen-title">
-        <h1 id="grundlagen-title">Rechtsgrundlage prüfen</h1>
-        <div class="start-wege">
-          <div class="start-weg" id="start-direkt">
-            <h2 id="start-direkt-titel" hidden>Ich kenne das Rechtsgebiet</h2>
-            <p id="start-direkt-hilfe" class="start-hilfe" hidden>Rechtsgebiet wählen, dann das Thema oder den Normalfall.</p>
-            <div id="grundlagen-form"></div>
-          </div>
-          <div class="start-weg" id="start-fragen" hidden>
-            <p class="start-hilfe start-kicker">Ich weiß nicht, wo ich bin · Schritt für Schritt</p>
-            <div id="wegweiser-start"></div>
-          </div>
+        <h1 id="grundlagen-title" tabindex="-1">Ist das rechtliche Problem bekannt?</h1>
+        <div id="start-auswahl" class="einstiegswege">
+          <a id="start-known" class="einstiegsweg" href="#grundlagen">
+            <strong>Ja, ich kenne das Thema</strong>
+            <span>Ein Rechtsgebiet, eine Frage oder einen Paragrafen auswählen.</span>
+          </a>
+          <a id="start-guided" class="einstiegsweg" href="#wegweiser">
+            <strong>Noch nicht. Bitte Fragen stellen.</strong>
+            <span>Angeben, was passiert ist und was ich erreichen möchte.</span>
+          </a>
         </div>
+        <div id="grundlagen-form" hidden></div>
+        <div class="einstieg-zurueck" id="start-zurueck" hidden>
+          <a href="#alle-normen">Gesetz und Paragraf direkt wählen</a>
+          <a href="#start">Zur Startfrage</a>
+        </div>
+        <details class="einstieg-mehr">
+          <summary>Weitere Möglichkeiten</summary>
         <nav class="grundlagen-more" aria-label="Weitere Einstiege">
-          <a href="#wegweiser" id="more-wegweiser">In Fragen zum Einstieg</a>
+          <a href="#wegweiser" id="more-wegweiser" hidden>In Fragen zum Einstieg</a>
           <a href="#normalfaelle">Normalfälle aufblättern</a>
           <a href="#schutzgesetze">Schutzgesetz prüfen</a>
           <a href="#sachverhalt">Nach Sachverhalt einsteigen</a>
@@ -74,9 +73,22 @@
           <a href="#pflege">Pflegerecht</a>
           <a href="kosten.html">Kosten berechnen</a>
         </nav>
+        </details>
       </section>
     </template>
     <main id="semantic-home" tabindex="-1" hidden></main>
+    <aside class="offline-download" aria-label="Download für Mac und Windows">
+      <a href="download/Subsumtionsdarsteller-Offline.zip" download>Offline-ZIP herunterladen</a>
+      <p>Für Mac und Windows. ZIP entpacken und im Ordner <strong>Subsumtionsdarsteller</strong> die Datei <strong>Start.html</strong> doppelklicken.</p>
+    </aside>
+    <aside class="projekt-hinweis" aria-label="Hinweis zu diesem Projekt">
+      <details>
+        <summary>Hintergrund, Grenzen und Lizenz</summary>
+        <p>Der Subsumtionsdarsteller ist der Versuch, die Normalfallmethode von Fritjof Haft mit KI-gestützter Programmierung umzusetzen, um zu sehen, wie weit das trägt. Es geht um die Frage, inwieweit eine formale Repräsentation des Rechts möglich ist. Vollständig gelingt das nicht; beim Normalfall gelingt es ein Stück weit, was immer im Einzelnen der Normalfall ist. Alle sind eingeladen, sich das anzusehen und es zu prüfen.</p>
+        <p>Die Anwendung wertet Klicks nach festen Regeln aus und verwendet zur Laufzeit keine KI. Prüfbäume, Fundstellen und Fristenhilfen können unvollständig, veraltet oder falsch sein. Sie ersetzen weder die Prüfung des Einzelfalls noch anwaltlichen Rat. Jede Gewährleistung und Haftung ist im gesetzlich zulässigen Umfang ausgeschlossen.</p>
+        <p>Quelltext und eigene Inhalte stehen wahlweise unter der MIT-Lizenz oder der Apache-Lizenz 2.0. Amtliche Gesetzestexte und Entscheidungen sind als amtliche Werke gemeinfrei (§ 5 UrhG). Für die Rechtsakte der Europäischen Union gelten die Weiterverwendungsregeln von EUR-Lex. <a href="https://github.com/Klotzkette/Subsumtionsdarsteller#lizenz-und-haftung" target="_blank" rel="noreferrer">Lizenz und Haftung im Repository</a></p>
+      </details>
+    </aside>
     <div class="click-layout" id="case-workspace">
       <aside class="click-picker" aria-label="Auswahl">
         <h2 id="picker-heading">Rechtsgrundlage wählen</h2>
@@ -152,6 +164,10 @@
         <div id="source"></div>
       </aside>
     </div>
+    <script src="data/sprache-bedienung.js"></script>
+    <script src="data/sprache-start.js"></script>
+    <script src="sprache.js"></script>
+    <script src="einstieg.js"></script>
     <script src="data/norms.js"></script>
     <script src="data/schemas.js"></script>
     <script src="data/weitere.js"></script>
@@ -241,7 +257,6 @@
     <script src="data/sprache-strafrecht.js"></script>
     <script src="data/sprache-gegenrechte.js"></script>
     <script src="data/sprache-ui.js"></script>
-    <script src="sprache.js"></script>
     <footer class="projekt-fuss">Experiment zur formalen Darstellung von Recht nach der Normalfallmethode · keine Rechtsberatung · Benutzung auf eigene Gefahr · Lizenz: MIT oder Apache 2.0</footer>
   </body>
 </html>

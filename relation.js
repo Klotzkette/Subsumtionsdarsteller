@@ -6,11 +6,11 @@
   let nextId = 0;
 
   const fieldNames = {
-    allegation: "Vortrag zum Merkmal",
-    reply: "Erklärung der anderen Seite",
-    proof: "Stand der Feststellung",
-    kind: "Art der Frage",
-    burden: "Beweislast bei Unaufklärbarkeit",
+    allegation: "Was wird zu diesem Punkt vorgetragen?",
+    reply: "Was sagt die andere Seite dazu?",
+    proof: "Was steht dazu fest?",
+    kind: "Geht es um Tatsachen oder um Recht?",
+    burden: "Wer trägt die Beweislast, wenn die Tatsache ungeklärt bleibt?",
   };
 
   function el(tag, text, className) {
@@ -129,7 +129,7 @@
           : name === "proof" && row.kind === "law"
             ? "Rechtliche Würdigung"
             : !civil && name === "allegation"
-              ? "Prüfung unter der Ausgangsannahme"
+              ? "Was wird für diesen Fall angenommen?"
               : !civil && name === "reply"
                 ? "Abweichende Darstellung"
                 : fieldNames[name];
@@ -1198,7 +1198,7 @@
         outcome.setAttribute("aria-live", "polite");
         shell.append(outcome);
         if (options.sharesClickAnswers) shell.append(el("p",
-          "Die Klickprüfung übernimmt Ihre Ausgangsannahmen. Das Ergebnis der Relation berücksichtigt zusätzlich die Angaben zu Erwiderung und Beweis. Bei offenen Streitpunkten kann ihr Ergebnis daher noch ausstehen.",
+          "Die Klickprüfung beginnt mit den Angaben zum Fall. In der Relation kommt hinzu, was die Gegenseite einwendet und welche Tatsachen sich belegen lassen. Deshalb kann das Ergebnis hier noch offen sein.",
           "rel-trail"));
       }
       const screen = el("div", undefined, "rel-screen");

@@ -344,9 +344,13 @@
 .normalfall-liste small { display: block; color: #585858; }
 .normalfall-liste button { padding: .27rem .5rem; font-size: .84rem; }
 .norm-beleg { grid-column: 1 / -1; margin: .25rem 0 .4rem; font-size: .85rem; overflow-wrap: anywhere; }
-.norm-beleg span { color: #585858; }
-
-.norm-massstab { display: block; margin-top: .15rem; }
+.norm-beleg > summary { cursor: pointer; font-weight: 600; }
+.norm-beleg p { margin: .4rem 0; }
+.norm-beleg a { text-decoration: underline; }
+.norm-fundstelle { color: #525252; }
+@media (pointer: coarse) {
+  .norm-beleg > summary { box-sizing: border-box; min-height: 44px; padding-block: .7rem; }
+}
 
 .schutz-filter { display: grid; gap: .25rem; margin-block: .5rem .6rem; font-weight: 600; }
 .norm-einordnung { font-weight: 650; margin-bottom: .2rem; }

@@ -110,6 +110,7 @@ def scenario(page, url):
         check_width(page)
 
     page.goto(url + "#start")
+    page.locator("#start-known").click()
     page.locator("#grundlagen-area").select_option("weg")
     choose(page, "weg", "Wohnungseigentümerbeschluss anfechten")
     subject = page.locator("#subject")
@@ -149,6 +150,7 @@ def scenario(page, url):
     expect(page.locator('#checks select[data-answer="p0"]')).to_have_value("yes")
 
     page.goto(url + "#start")
+    page.locator("#start-known").click()
     page.locator("#grundlagen-area").select_option("agg")
     choose(page, "agg", "Entschädigung wegen Benachteiligung im Arbeitsleben")
     expect(result.locator("h2")).to_contain_text("§ 15 AGG")
