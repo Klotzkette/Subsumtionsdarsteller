@@ -334,8 +334,15 @@
     if (!embedded) {
       const nav = el("nav", "wegweiser-nav");
       nav.setAttribute("aria-label", "Ihr Weg");
-      const back = here.length ? el("a", "wegweiser-back", "Zurück") :
+      const back = here.length ? el("a", "wegweiser-back wegweiser-gewaehlt") :
         bilingual("a", "wegweiser-back", "Zur Startfrage", "Back to the start");
+      if (trail.length) {
+        const check = el("span", "wegweiser-haken", "✓");
+        check.setAttribute("aria-hidden", "true");
+        back.append(check, el("span", "", trail.at(-1).label));
+        back.title = "Diese Antwort ändern";
+        back.setAttribute("aria-description", back.title);
+      }
       back.href = here.length ? address(here.slice(0, -1)) : "#start";
       nav.append(back);
       if (trail.length) {
@@ -366,7 +373,7 @@
     if (node.type === "frage") {
       const question = data.knoten[node.id];
       heading.textContent = question.frage;
-      if (question.hilfe) extra.push(el("p", "wegweiser-hilfe", question.hilfe));
+      if (question.hilfe && node.id !== data.start) extra.push(el("p", "wegweiser-hilfe", question.hilfe));
       if (node.id === data.start && !embedded) {
         list.classList.add("wegweiser-themen");
         const groups = new Map();
@@ -580,6 +587,9 @@
       const start = el("button", "wegweiser-open", "Prüfung öffnen");
       start.type = "button";
       start.id = "wegweiser-oeffnen";
+      const arrow = el("span", "wegweiser-oeffnen-pfeil", "→");
+      arrow.setAttribute("aria-hidden", "true");
+      start.prepend(arrow);
       start.addEventListener("click", () => open(false));
       const relation = el("button", "wegweiser-secondary", "Als Relation anzeigen");
       relation.type = "button";
@@ -598,7 +608,27 @@
       }
     }
 
-    box.append(heading, ...extra, list);
+    box.append(heading, ...extra);
+    if (node.type !== "ziel" && node.type !== "seite") {
+      const picker = list.querySelector("select");
+      const prompts = node.type === "gesetz" ?
+        (node.law ? ["Vorschrift wählen", "Choose a provision"] : ["Gesetz wählen", "Choose a statute"]) :
+        node.type === "katalog" ? ["Thema wählen", "Choose a topic"] :
+          node.id === data.start ? ["Situation wählen", "Choose your situation"] : ["Antwort wählen", "Choose an answer"];
+      const pointer = el("button", "wegweiser-zeiger");
+      pointer.type = "button";
+      const arrow = el("span", "einstieg-pfeil", "→");
+      arrow.setAttribute("aria-hidden", "true");
+      pointer.append(arrow, bilingual("span", "", ...prompts));
+      const target = () => picker?.value ? list.querySelector('[type="submit"]') : picker || list.querySelector(".wegweiser-choice");
+      pointer.addEventListener("click", () => target()?.focus());
+      picker?.addEventListener("change", () => {
+        const [de, en] = picker.value ? ["Auswahl übernehmen", "Confirm selection"] : prompts;
+        pointer.lastElementChild.replaceWith(bilingual("span", "", de, en));
+      });
+      box.append(pointer);
+    }
+    box.append(list);
     container.replaceChildren(box);
     return { heading, state };
   }

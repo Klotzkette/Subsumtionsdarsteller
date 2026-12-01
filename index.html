@@ -24,7 +24,9 @@
     <link rel="stylesheet" href="iphone.css" />
     <link rel="stylesheet" href="rahmen.css" />
     <link rel="stylesheet" href="fallansicht.css" />
+    <link rel="stylesheet" href="pruefweg.css" />
     <link rel="stylesheet" href="fallraum.css" />
+    <link rel="stylesheet" href="nebenweg.css" />
   </head>
   <body class="click-app at-home">
     <header class="masthead">
@@ -36,7 +38,7 @@
         <a id="aml" href="#GwG:10">Geldwäscheprävention</a>
       </nav>
       <button id="show-workflow" class="relation-launch" type="button" aria-haspopup="dialog" aria-label="Entscheidungsbaum"><span class="kopf-lang">Entscheidungsbaum</span><span class="kopf-kurz" data-de="Baum" data-en="Tree">Baum</span></button>
-      <button id="show-relation" class="relation-launch" type="button" aria-haspopup="dialog" title="Als Relation anzeigen"><span class="kopf-lang" data-de="Fallanalyse (Relation)" data-en="Case analysis">Fallanalyse (Relation)</span><span class="kopf-kurz" data-de="Relation" data-en="Analysis">Relation</span></button>
+      <button id="show-relation" class="relation-launch" type="button" aria-haspopup="dialog" aria-describedby="relation-kurz" title="Als Relation anzeigen"><span class="kopf-lang" data-de="Fallanalyse (Relation)" data-en="Case analysis">Fallanalyse (Relation)</span><span class="kopf-kurz" data-de="Relation" data-en="Analysis">Relation</span></button>
     </header>
     <aside class="projekt-kurzinfo" data-sprache-skip translate="no">
       <p lang="de"><strong>Experiment zum deutschen Recht.</strong> <span>Sind die entscheidenden Fakten bekannt, kann der Prüfbaum den Normalfall lösen.</span> Keine Rechtsberatung.</p>
@@ -46,6 +48,7 @@
       <section id="grundlagen-home" class="grundlagen-start" aria-labelledby="grundlagen-title">
         <h1 id="grundlagen-title" tabindex="-1">Ist das rechtliche Problem bekannt?</h1>
         <div id="start-auswahl" class="einstiegswege">
+          <p class="einstieg-pfadkopf"><span aria-hidden="true">→</span> <span data-de="Einstieg wählen" data-en="Choose how to start">Einstieg wählen</span></p>
           <a id="start-guided" class="einstiegsweg" href="#wegweiser">
             <span class="einstieg-signet" aria-hidden="true"><i class="einstieg-zweig"></i></span>
             <strong>Noch nicht. Bitte Fragen stellen.</strong>
@@ -168,11 +171,12 @@
           <p>Diese Fragen prüfen Sie gesondert.</p>
           <ul id="folge-ziele"></ul>
         </section>
-        <div id="result-strip" class="result-strip" hidden><button type="button" id="strip-result" data-result></button><button type="button" id="strip-folgen" data-zu-folgen hidden>Folgefragen</button><button type="button" id="strip-relation" class="relation-launch" aria-haspopup="dialog">Relation</button></div>
+        <div id="result-strip" class="result-strip" hidden><button type="button" id="strip-result" data-result></button><button type="button" id="strip-folgen" data-zu-folgen hidden>Folgefragen</button><button type="button" id="strip-relation" class="relation-launch" aria-haspopup="dialog" aria-describedby="relation-kurz">Relation</button></div>
       </main>
       <aside class="click-status" aria-label="Ergebnis">
         <div id="outcome" aria-live="polite"></div>
-        <button id="result-relation" class="relation-launch" type="button" aria-haspopup="dialog">Als Relation anzeigen</button>
+        <button id="result-relation" class="relation-launch" type="button" aria-haspopup="dialog" aria-describedby="relation-kurz">Als Relation anzeigen</button>
+        <p id="relation-kurz" data-de="In der Relation sehen Sie, welche Angaben das Ergebnis tragen und was noch zu klären ist." data-en="Case analysis shows which facts support the result and which questions are still open.">In der Relation sehen Sie, welche Angaben das Ergebnis tragen und was noch zu klären ist.</p>
         <div id="weitere-norm"></div>
         <div id="source"></div>
       </aside>
@@ -265,6 +269,7 @@
     <script src="folgeauswahl.js"></script>
     <script src="klick.js"></script>
     <script src="workflow-neben.js"></script>
+    <script src="nebenweg.js"></script>
     <script src="workflow.js"></script>
     <script src="data/sprache-normpruefung.js"></script>
     <script src="data/sprache-faelle.js"></script>

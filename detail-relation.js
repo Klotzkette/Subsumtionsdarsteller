@@ -282,7 +282,7 @@
       onClose() {
         if (counterChanged) refreshCounter();
       },
-      render(container) {
+      render(container, routeHost) {
         const contextArea = element("div");
         container.append(contextArea);
         context(contextArea, frames, draft);
@@ -321,6 +321,7 @@
             return [law, String(id), match?.key || "", variant];
           }
           return {
+            routeHost,
             law: "BGB",
             id: frame.id,
             schema: selectedSchema,

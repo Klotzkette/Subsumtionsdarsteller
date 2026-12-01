@@ -266,8 +266,8 @@ const key = "p" + dispute.checks.findIndex((n) => n.branches);
 function openCase() {
   const elements = new Map(), events = {};
   const element = () => ({
-    innerHTML: "", setAttribute() {}, remove() {}, focus() {},
-    querySelector() { return null; }, scrollIntoView() {},
+    innerHTML: "", dataset: {}, setAttribute() {}, remove() {}, focus() {},
+    querySelector() { return null; }, querySelectorAll() { return []; }, scrollIntoView() {},
     insertAdjacentHTML(_, markup) { this.innerHTML += markup; },
   });
   const document = {

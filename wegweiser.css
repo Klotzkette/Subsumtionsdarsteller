@@ -184,3 +184,27 @@ body.show-detail > :is(.projekt-fuss, .projekt-hinweis) { display: none !importa
 .wegweiser-picker select { width: 100%; min-height: 2.9rem; padding: 0.3rem 0.5rem; border: 1px solid var(--control-line); border-radius: 6px; background: var(--card); font: 500 0.97rem/1.3 var(--sans); }
 .wegweiser-picker button { width: fit-content; }
 @media print { .projekt-hinweis details, .wegweiser-nav { display: none; } }
+
+/* The current question branches directly into editable alternatives. */
+.wegweiser-back.wegweiser-gewaehlt { max-width: 100%; min-width: 0; }
+.wegweiser-gewaehlt span:last-child { overflow-wrap: anywhere; }
+.wegweiser-haken {
+  display: inline-grid; place-items: center; flex: none; width: 1.4rem; height: 1.4rem;
+  border: 1px solid #858585; border-radius: 50%; background: #f3f3f3; font-size: .9rem;
+}
+.wegweiser .wegweiser-zeiger {
+  display: inline-flex; align-items: center; gap: .55rem; min-height: 44px;
+  margin: .25rem 0 0; padding: 0; border: 0; background: transparent;
+  box-shadow: none; color: #242424; font: 650 .95rem/1.35 var(--sans); cursor: pointer;
+}
+.wegweiser .wegweiser-zeiger:hover span:last-child { text-decoration: underline; text-underline-offset: .2em; }
+.wegweiser-zeiger + .wegweiser-options { margin-top: 0; }
+.wegweiser-seite .wegweiser .wegweiser-choice:not(.wegweiser-andere) {
+  position: relative; margin-inline-start: .76rem; border-inline-start: 1px solid #aaa; padding-inline-start: 1.08rem;
+}
+.wegweiser-seite .wegweiser .wegweiser-choice:not(.wegweiser-andere)::before {
+  content: ""; position: absolute; inset-inline-start: 0; width: .65rem; inset-block-start: 50%;
+  border-block-start: 1px solid #888;
+}
+.wegweiser-seite .wegweiser .wegweiser-choice.wegweiser-zuletzt { box-shadow: inset 3px 0 #404040; }
+.wegweiser-oeffnen-pfeil { margin-inline-end: .55rem; font-size: 1.2em; line-height: 1; }

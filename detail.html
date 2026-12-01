@@ -21,6 +21,7 @@
     <link rel="stylesheet" href="gestaltung.css" />
     <link rel="stylesheet" href="zustaende.css" />
     <link rel="stylesheet" href="workflow.css" />
+    <link rel="stylesheet" href="nebenweg.css" />
     <link rel="stylesheet" href="sprache.css" />
     <link rel="stylesheet" href="gesetzessprache.css" />
     <link rel="stylesheet" href="iphone.css" />
@@ -85,6 +86,7 @@
       </aside>
       <main class="reader" id="pruefung" tabindex="-1">
         <div id="heading"></div>
+        <nav class="nebenweg" id="detail-weg" aria-label="Prüfweg" hidden></nav>
         <div id="content"></div>
       </main>
       <aside class="context" id="context" aria-label="Prüfstand"></aside>
@@ -126,6 +128,7 @@
     <script src="gesetzessprache.js"></script>
     <script src="app.js"></script>
   <script src="workflow-neben.js"></script>
+    <script src="nebenweg.js"></script>
     <script src="workflow.js"></script>
     <script src="data/sprache-normpruefung.js"></script>
     <script src="data/sprache-faelle.js"></script>

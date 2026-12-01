@@ -317,6 +317,24 @@
     submit.type = "submit";
     submit.id = prefix + "-open";
     form.append(help, submit);
+    // On the direct entry, the controls themselves form the diagram. Changes
+    // move the arrow between the empty topic field and the action that opens it.
+    const showPath = prefix === "grundlagen" || prefix === "relationsgrundlagen";
+    let ruleMark, openMark;
+    function marker(symbol) {
+      const mark = el("span", "grundlagen-marke", symbol);
+      mark.setAttribute("aria-hidden", "true");
+      return mark;
+    }
+    if (showPath) {
+      form.classList.add("grundlagen-pfad");
+      area.parentElement.prepend(marker("✓"));
+      ruleMark = marker("→");
+      rule.select.parentElement.prepend(ruleMark);
+      rule.select.setAttribute("aria-required", "true");
+      openMark = marker("○");
+      submit.prepend(openMark);
+    }
     const option = (value, label) => {
       const opt = el("option", "", label);
       opt.value = value;
@@ -331,6 +349,13 @@
     function refresh() {
       const selected = selection();
       submit.disabled = !selected;
+      if (showPath) {
+        ruleMark.textContent = selected ? "✓" : "→";
+        openMark.textContent = selected ? "→" : "○";
+        rule.select.parentElement.classList.toggle("pfad-aktuell", !selected);
+        rule.select.setAttribute("aria-current", selected ? "false" : "step");
+        submit.setAttribute("aria-current", selected ? "step" : "false");
+      }
       help.replaceChildren();
       if (!selected) {
         if (prefix !== "fallgrundlagen" && area.value === "ki") {

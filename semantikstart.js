@@ -1577,6 +1577,13 @@
       const title = el("h1", "semantik-title");
       title.tabIndex = -1;
       const list = el("div", "semantik-options");
+      const prompts = {
+        home: "Einstieg wählen", examples: "Situation wählen", facts: "Sachverhalt auswählen",
+        proceedings: "Verfahren wählen", mode: "Prüfziel wählen", clarifyCourt: "Verfahren wählen",
+        target: "Rechtsfrage wählen", norm: "Gesetz wählen",
+      };
+      const pointer = el("p", "auswahl-zeiger", prompts[page.screen]);
+      list.append(pointer);
       let subtitle;
       if (page.screen === "home") {
         title.textContent = "Womit möchten Sie beginnen?";
@@ -1685,7 +1692,7 @@
         );
       } else if (page.screen === "target") {
         title.textContent = "Welche Rechtsfrage steht im Vordergrund?";
-        subtitle = page.context.label + " · " + modes[page.mode];
+        subtitle = [page.context.label, modes[page.mode]];
         for (const kind of ["Sachfrage", "Verfahrensfrage"]) {
           const filtered = page.context.targets.filter(
             (k) => targets[k].kind === kind,
@@ -1749,6 +1756,13 @@
           "semantik-open",
         );
         open.disabled = true;
+        function markNext() {
+          const current = !lawSelect.value ? lawSelect : !normSelect.value ? normSelect : open;
+          for (const control of [lawSelect, normSelect, open])
+            control.ariaCurrent = control === current ? "step" : "false";
+          pointer.textContent = current === lawSelect ? "Gesetz wählen" :
+            current === normSelect ? "Vorschrift wählen" : "Vorschrift öffnen";
+        }
         function showNorms() {
           const entry = model().laws[lawSelect.value];
           normSelect.replaceChildren(option("", "Vorschrift auswählen"));
@@ -1769,10 +1783,12 @@
           page.lawSelection = lawSelect.value;
           page.normSelection = "";
           showNorms();
+          markNext();
         });
         normSelect.addEventListener("change", () => {
           page.normSelection = normSelect.value;
           open.disabled = !normSelect.value;
+          markNext();
         });
         if (page.lawSelection) {
           lawSelect.value = page.lawSelection;
@@ -1780,11 +1796,16 @@
           normSelect.value = page.normSelection || "";
           open.disabled = !normSelect.value;
         }
+        markNext();
         list.append(lawLabel, normLabel, open);
       }
       if (page.screen !== "home") {
         box.prepend(title);
-        if (subtitle) box.prepend(el("p", "semantik-context", subtitle));
+        if (subtitle) {
+          const previous = el("p", "semantik-context auswahl-gewaehlt");
+          for (const label of [].concat(subtitle)) previous.append(el("span", "", label));
+          box.prepend(previous);
+        }
         box.append(
           list,
           button(

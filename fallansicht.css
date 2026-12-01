@@ -124,16 +124,18 @@
 }
 .fall-gruppe { margin: .75rem 0 -.5rem; color: #505050; font: 500 .875rem/1.4 var(--sans); overflow-wrap: anywhere; }
 #checks .fall-fragekarte .choices, #counter .fall-einwandfrage .choices {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 5rem), 1fr));
+  display: flex; flex-wrap: wrap; align-items: stretch;
   gap: .45rem; width: 100%; margin: 0; padding: 0;
   background: none; border: 0; border-radius: 0;
 }
-#checks .fall-fragekarte .choices label, #counter .fall-einwandfrage .choices label { display: flex; width: auto; }
+#checks .fall-fragekarte .choices label, #counter .fall-einwandfrage .choices label {
+  display: flex; flex: 1 0 auto; width: auto; min-width: max-content;
+}
 #checks .fall-fragekarte .choices span, #counter .fall-einwandfrage .choices span {
   width: 100%; min-height: 48px; gap: .4rem; padding: .38rem .45rem;
   color: #272727; background: linear-gradient(white, #fafafa);
   border: 1px solid #aaa; border-radius: .32rem;
-  font: 580 1rem/1.25 var(--sans); word-break: normal;
+  font: 580 1rem/1.25 var(--sans); white-space: nowrap; overflow-wrap: normal;
 }
 #checks .fall-fragekarte .choices span::before, #counter .fall-einwandfrage .choices span::before {
   flex: 0 0 .7rem; width: .7rem; height: .7rem; border: 1.5px solid #797979;
@@ -165,19 +167,14 @@
   #subject .hero h1 { font-size: clamp(1.5rem, 7vw, 2.2rem); }
   .fall-details { gap: 0 .85rem; margin-bottom: .4rem; }
   #subject .fall-details > details > summary { font-size: .875rem; }
-  #checks .fall-fragekarte .choices, #counter .fall-einwandfrage .choices {
-    grid-template-columns: minmax(0, .85fr) minmax(0, .9fr) minmax(0, 1.25fr);
-  }
-  #checks .fall-fragekarte .choices span, #counter .fall-einwandfrage .choices span {
-    white-space: nowrap; overflow-wrap: normal;
-  }
-  #checks .fall-fragekarte .choices:has(label:nth-of-type(4)), #counter .fall-einwandfrage .choices:has(label:nth-of-type(4)) {
-    grid-template-columns: repeat(2, minmax(0,1fr));
+  #checks .fall-fragekarte .choices:has(label:nth-of-type(4)) label,
+  #counter .fall-einwandfrage .choices:has(label:nth-of-type(4)) label {
+    flex-basis: calc(50% - .225rem);
   }
 }
 @media (max-width: 360px) {
-  .fall-fragekarte, .fall-einwandfrage { padding-inline: .75rem; }
-  #checks .fall-fragekarte .choices span, #counter .fall-einwandfrage .choices span { gap: .25rem; padding-inline: .25rem; font-size: .94rem; }
+  .fall-fragekarte, .fall-einwandfrage { padding-inline: min(.75rem, 12px); }
+  #checks .fall-fragekarte .choices span, #counter .fall-einwandfrage .choices span { gap: .25rem; padding-inline: .25rem; }
 }
 @media (forced-colors: active) {
   #checks .fall-fragekarte .choices input:checked + span, #counter .fall-einwandfrage .choices input:checked + span { outline: 2px solid Highlight; }

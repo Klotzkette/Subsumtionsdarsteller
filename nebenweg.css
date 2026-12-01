@@ -1,0 +1,48 @@
+.nebenweg {
+  display: block;
+  min-width: 0;
+  margin: .65rem 0 1rem;
+  padding: .5rem .75rem;
+  background: #fff;
+  border: 1px solid #c8c8c8;
+  border-radius: .45rem;
+  color: #242424;
+  text-align: left;
+}
+.nebenweg[hidden] { display: none; }
+.nebenweg .nw-jump, .nebenweg li button {
+  background: transparent; border: 0; box-shadow: none; color: inherit;
+  font: inherit; letter-spacing: normal; text-transform: none;
+  cursor: pointer; min-height: 44px;
+}
+.nebenweg .nw-jump {
+  display: flex; align-items: center; gap: .55rem;
+  width: 100%; padding: 0 .1rem; text-align: left; font-weight: 650;
+  font-size: .96rem; line-height: 1.35; overflow-wrap: anywhere;
+}
+.nw-jump > span[aria-hidden] {
+  flex: none; font-size: 1.3rem; line-height: 1;
+}
+.nebenweg ol {
+  margin: 0; padding: 0; display: flex; list-style: none;
+}
+.nebenweg li { position: relative; flex: 1; min-width: 0; }
+.nebenweg li + li::before {
+  content: ""; position: absolute; width: 100%; left: -50%; top: .69rem;
+  border-top: 1px solid #919191; pointer-events: none;
+}
+.nebenweg li button {
+  position: relative; z-index: 1; width: 100%; padding: 0 .15rem .1rem;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+  gap: .2rem; font-size: .83rem; line-height: 1.3; overflow-wrap: break-word;
+}
+.nebenweg li button:disabled { opacity: 1; cursor: default; }
+.nebenweg .nw-mark {
+  display: grid; place-items: center; width: 1.35rem; height: 1.35rem;
+  border: 1px solid #777; border-radius: 50%; background: #fff; font-size: .8rem;
+}
+.nebenweg [data-step="current"] .nw-mark { background: #252525; color: white; border-color: #252525; }
+.nebenweg [data-step="done"] .nw-mark { background: #ededed; }
+.nebenweg [data-step="current"] button { font-weight: 700; }
+.nebenweg button:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+@media print { .nebenweg { display: none; } }

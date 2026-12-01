@@ -88,12 +88,14 @@
     onFollowup,
   }) {
     window.Relationsdialog.open({
+      costs: mode === "costs",
       title: "Relation · " + caseLabel,
       trigger,
-      render(container) {
+      render(container, routeHost) {
         if (mode === "costs") {
           window.Kostenrelation.renderGericht(container, courtAnswers);
-          return;
+          return window.Kostenrelation.showCalculationSteps(routeHost,
+            document.querySelector("#case-court-fields .nebenweg"));
         }
         const controls = el("div"),
           profileBox = el("div"),
@@ -212,6 +214,7 @@
             profileBox.append(typeChoice);
           }
           widget = window.Relationsansicht.mount(body, {
+            routeHost,
             schema,
             state,
             law,

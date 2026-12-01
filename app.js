@@ -320,6 +320,17 @@
     ">" +
     esc(label) +
     "</option>";
+  function missingDetailCheck(list, prefix) {
+    for (const [i, check] of list.entries()) {
+      const key = prefix + i;
+      if (status(check, key) !== "open") continue;
+      const group = check.all || check.any;
+      if (group?.length) return missingDetailCheck(group, key + ".");
+      const field = ans(key).fact?.trim() ? "vote" : "fact";
+      return { key, field, label: check.label };
+    }
+    return { selector: "#add-form input", label: "Prüfmerkmal ergänzen" };
+  }
   function result() {
     const list = checks(),
       s = state(),
@@ -330,6 +341,7 @@
         "offen",
         "Ergebnis liegt noch nicht vor.",
         "Für die Hauptprüfung fehlen entscheidungserhebliche Angaben.",
+        missingDetailCheck(list, "p"),
       ];
     if (primary === "no")
       return [
@@ -342,12 +354,16 @@
         "offen",
         "Ergebnis liegt noch nicht vor.",
         "Der Ausgangsvortrag trägt die geprüfte Rechtsfolge. Die Erheblichkeitsprüfung ist noch offen.",
+        s.mode ? { selector: "#counter-panel [data-defense],#def-form [name=title]", label: "Gegenrecht auswählen" }
+          : { selector: "#mode", label: "Antwort der Gegenseite" },
       ];
-    if (withDefs() && s.defenses.some((id) => !defs.some((d) => d.id === id)))
+    const unmapped = withDefs() && s.defenses.find(id => !defs.some(d => d.id === id));
+    if (unmapped)
       return [
         "offen",
         "Ergebnis liegt noch nicht vor.",
         "Die Zuordnung eines früher ausgewählten Gegenrechts zu diesem Anspruch ist offen.",
+        { selector: "#counter-panel [data-defense=\"" + CSS.escape(unmapped) + "\"]", label: "Zuordnung des Gegenrechts prüfen" },
       ];
     const ds = withDefs()
       ? defs.map((d) => groupStatus(d.checks, "d" + d.id + "-"))
@@ -357,6 +373,7 @@
         "offen",
         "Ergebnis liegt noch nicht vor.",
         "Mindestens eine ausgewählte Gegenprüfung ist offen.",
+        missingDetailCheck(defs[ds.indexOf("open")].checks, "d" + defs[ds.indexOf("open")].id + "-"),
       ];
     const established = defs.filter((_, i) => ds[i] === "yes");
     if (established.length)
@@ -372,6 +389,7 @@
           "offen",
           "Ergebnis liegt noch nicht vor.",
           "Erfassen Sie das Bestreiten beim betroffenen Merkmal im Feld Gegenvortrag.",
+          { selector: ".tree [data-toggle]", label: "Bestrittenes Merkmal auswählen" },
         ];
       if (list.some((c, i) => effectiveDispute(c, "p" + i)))
         return [
@@ -385,6 +403,7 @@
         "offen",
         "Ergebnis liegt noch nicht vor.",
         "Formulieren Sie die konkret geprüfte Rechtsfolge im Feld unter dem Obersatz.",
+        { selector: "#legal-effect", label: "Rechtsfolge eintragen" },
       ];
     return [
       "bejaht",
@@ -399,6 +418,7 @@
       : !!ans(k).opponent?.trim();
   }
   function renderContext() {
+    window.Nebenweg?.detail();
     if (usesClickTree()) {
       $("context").innerHTML = '<h2>Prüfstand</h2><section class="panel"><p>Die Klickprüfung zeigt das Ergebnis des gewählten Fachpfads aus Ihren Angaben.</p>' +
         clickTreeLink("Zum Fachpfad") + "</section>";
@@ -617,7 +637,7 @@
       clickTreeLink("Andere Norm anknüpfen", "weitereNorm=1") + '</div>';
   }
   // The graph uses the same path keys as the editable BGB detail view.
-  function openWorkflowField(key) {
+  function openWorkflowField(key, field = "fact") {
     tab = "tree";
     let path = "";
     for (const part of key.split(".")) {
@@ -626,7 +646,7 @@
     }
     renderHead();
     renderBody();
-    const target = document.querySelector('[data-key="' + CSS.escape(key) + '"][data-field="fact"]')
+    const target = document.querySelector('[data-key="' + CSS.escape(key) + '"][data-field="' + CSS.escape(field) + '"]')
       || document.querySelector('[data-toggle="' + CSS.escape(key) + '"]');
     target?.focus();
     target?.scrollIntoView({ block: "center" });

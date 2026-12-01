@@ -98,6 +98,13 @@
     min-height: 44px;
   }
   .wf-node > summary, .wf-jump { align-content: center; }
+  /* Whole buttons move to the next line. Longer branch and action labels can wrap inside them. */
+  .branch-picks button, .wf-decisions button {
+    flex: none; min-width: 44px; max-width: 100%; overflow-wrap: break-word; word-break: normal;
+  }
+  :is(.click-row, .rel-field, .node-body, .cost-main) select, #counter-mode {
+    overflow-wrap: normal; word-break: normal;
+  }
   #shortcut { display: block; min-height: 44px; text-align: start; }
   .case-modes { gap: .32rem; }
   .case-modes button { flex: 1 1 auto; padding: .4rem .5rem; }
@@ -116,7 +123,7 @@
   .wegweiser-actions { padding-bottom: max(.6rem, env(safe-area-inset-bottom)); }
   .projekt-fuss { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
   .workflow-dialog, #relations-dialog {
-    width: calc(100% - env(safe-area-inset-left) - env(safe-area-inset-right));
+    width: calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right));
     max-width: none; max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
     margin: auto env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
     overscroll-behavior: contain;

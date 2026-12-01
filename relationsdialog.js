@@ -5,7 +5,25 @@
     content,
     active,
     printDetails = [];
-  let quick;
+  let quick, definition, routeHost;
+
+  function describe(kind) {
+    const isCosts = kind === "costs";
+    const de = isCosts
+      ? "Die Kostenrelation zeigt den Rechenweg. Sie sehen, auf welchen Angaben und Gebühren die Summe beruht oder welche Angabe noch fehlt."
+      : kind === "civil"
+        ? "Eine Relation ordnet einen Rechtsstreit. Würde der Anspruch nach der Schilderung der ersten Seite bestehen? Was ändert die Antwort der anderen Seite? Welche streitigen Tatsachen müssen geklärt werden?"
+        : "Eine Relation ist eine geordnete Fallanalyse. Sie zeigt, was aus den Angaben folgt und welche offenen Fragen das Ergebnis ändern können.";
+    const en = isCosts
+      ? "The fee breakdown shows how the total is calculated, which facts and fees it uses, and what information is still missing."
+      : kind === "civil"
+        ? "A case analysis works through a dispute. Would the claim succeed if the first side’s account were true? Would the other side’s response change that? Which disputed facts need to be established?"
+        : "A case analysis shows how the facts support a legal conclusion and which open questions could change the result.";
+    if (definition.dataset.de === de) return;
+    definition.dataset.de = de;
+    definition.dataset.en = en;
+    definition.textContent = document.documentElement.lang === "en-US" ? en : de;
+  }
   // Number of history steps this module triggered itself and must not react to.
   let ownSteps = 0;
   // The dialog gets a history entry of its own, so that browser back closes it.
@@ -58,10 +76,12 @@
     dialog.id = "relations-dialog";
     dialog.setAttribute("aria-labelledby", "relation-dialog-title");
     dialog.innerHTML =
-      '<header class="rd-bar"><h2 id="relation-dialog-title" tabindex="-1"></h2><div class="rd-actions"><button type="button" data-workflow-open aria-haspopup="dialog">Entscheidungsbaum</button><button type="button" data-print>Drucken</button><button type="button" data-close>Schließen</button></div></header><div class="rd-content"></div>';
+      '<header class="rd-bar"><h2 id="relation-dialog-title" tabindex="-1"></h2><div class="rd-actions"><button type="button" data-workflow-open aria-haspopup="dialog">Entscheidungsbaum</button><button type="button" data-print>Drucken</button><button type="button" data-close>Schließen</button></div></header><p class="rd-definition"></p><div class="rd-route"></div><div class="rd-content"></div>';
     document.body.append(dialog);
     title = dialog.querySelector("h2");
     content = dialog.querySelector(".rd-content");
+    definition = dialog.querySelector(".rd-definition");
+    routeHost = dialog.querySelector(".rd-route");
     dialog.querySelector("[data-close]").onclick = dismiss;
     dialog.querySelector("[data-print]").onclick = () => window.print();
     dialog.addEventListener("cancel", (event) => {
@@ -87,6 +107,7 @@
   }
   function open({
     title: caption = "Relation zum Fall",
+    costs = false,
     trigger,
     render,
     onClose,
@@ -102,6 +123,7 @@
     }
     active = { trigger: opener, onClose };
     title.textContent = caption;
+    describe(costs ? "costs" : "case");
     content.replaceChildren();
     if (!dialog.open) {
       dialog.showModal();
@@ -109,7 +131,8 @@
       // step back of our own is still pending, the entry is added once it has arrived.
       if (!ownSteps) mark();
     }
-    const cleanup = render(content);
+    routeHost.replaceChildren();
+    const cleanup = render(content, routeHost);
     if (typeof cleanup === "function") active.cleanup = cleanup;
     dialog.scrollTop = 0;
     title.focus({ preventScroll: true });
@@ -191,6 +214,7 @@
     open,
     close,
     dismiss,
+    describe,
     ownsEntry,
     takeEntry,
     isOpen: () => Boolean(dialog?.open),

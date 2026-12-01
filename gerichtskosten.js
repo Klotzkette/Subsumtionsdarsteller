@@ -334,6 +334,7 @@
       inputs = nextInputs;
       const summary = rule ? rule.calculate(valid) : { status: "open" };
       showResult(summary || { status: "open" });
+      window.Nebenweg?.gericht(section);
       options.onResult?.(readState(), summary || { status: "open" });
     }
 

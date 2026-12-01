@@ -29,6 +29,7 @@ def run(page, url, offline):
     page.locator("#show-workflow").click()
     tree = page.locator("#workflow-dialog")
     expect(tree.get_by_role("heading", name="Decision tree", exact=True)).to_be_visible()
+    tree.get_by_role("button", name=re.compile("Help me find the right topic", re.I)).click()
     tree.get_by_role("button", name=re.compile("Get paid or get money back")).click()
     expect(page).to_have_url(re.compile(r"#wegweiser="))
     expect(tree).to_be_visible()

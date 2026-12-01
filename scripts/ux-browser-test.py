@@ -17,6 +17,7 @@ def verify(page, url, mobile):
     expect(page.locator("#grundlagen-title")).to_have_text("Ist das rechtliche Problem bekannt?")
     guided = page.locator("#start-guided")
     direct = page.locator("#start-known")
+    expect(page.locator(".einstieg-pfadkopf")).to_contain_text("Einstieg wählen")
     # Most readers know the facts first. Both choices must fit on the opening screen.
     for link in (guided, direct):
         expect(link).to_be_in_viewport(ratio=1)
@@ -27,10 +28,16 @@ def verify(page, url, mobile):
     )"""), "The guided entry should come first for a screen reader or keyboard"
 
     guided.click()
+    expect(page.locator("#wegweiser-frage")).to_be_focused()
+    pointer = page.locator(".wegweiser-zeiger")
+    expect(pointer).to_contain_text("Situation wählen")
+    pointer.click()
+    expect(page.locator(".wegweiser-choice").first).to_be_focused()
     for words in ("Eine mögliche Straftat", "Jemandem wurde etwas weggenommen oder eine Sache wurde beschädigt",
                   "Eine Sache beschädigt oder zerstört"):
-        expect(page.locator("#wegweiser-frage")).to_be_focused()
         page.locator(".wegweiser-choice").filter(has_text=words).click()
+        expect(page.locator("#wegweiser-frage")).to_be_focused()
+        expect(page.locator(".wegweiser-gewaehlt")).to_contain_text(words)
     page.locator("#wegweiser-oeffnen").click()
     expect(page.locator("#outcome h2")).to_contain_text("303")
     if mobile:

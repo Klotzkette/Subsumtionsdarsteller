@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="gestaltung.css" />
     <link rel="stylesheet" href="zustaende.css" />
     <link rel="stylesheet" href="workflow.css" />
+    <link rel="stylesheet" href="nebenweg.css" />
     <link rel="stylesheet" href="sprache.css" />
     <link rel="stylesheet" href="gesetzessprache.css" />
     <link rel="stylesheet" href="iphone.css" />
@@ -41,6 +42,7 @@
     <p>Berechnen Sie die gesetzlichen Gebühren und Ihren Kostenanteil für den gewählten Verfahrensverlauf.</p>
     <div class="cost-actions"><a class="result-anchor" href="#cost-results">Zum Ergebnis ↓</a><button type="button" class="secondary" id="process-relation">Als Relation anzeigen</button><button type="button" class="secondary" id="new-calculation">Neue Berechnung</button></div>
   </header>
+  <nav class="nebenweg" id="prozess-weg" aria-label="Rechenweg" hidden></nav>
   <noscript>Aktivieren Sie JavaScript, um die Kosten zu berechnen.</noscript>
   <div class="cost-layout">
     <form id="parameters" aria-labelledby="input-title" novalidate>
@@ -120,6 +122,7 @@
 <script src="data/gerichtskosten-patent.js"></script>
 <script src="gerichtskosten.js"></script>
 <script src="workflow-neben.js"></script>
+    <script src="nebenweg.js"></script>
     <script src="workflow.js"></script>
     <script src="data/sprache-normpruefung.js"></script>
     <script src="data/sprache-faelle.js"></script>
