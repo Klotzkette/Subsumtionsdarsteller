@@ -202,7 +202,7 @@ def deadline_checks(page, base):
     defense.locator(".frist-am-merkmal summary").click()
     defense.get_by_role("button", name="Frist für dieses Merkmal übernehmen").click()
     expect(defense).to_contain_text("06.10.2027")
-    expect(defense.locator("select[data-answer]")).to_have_value("unknown")
+    expect(defense.locator("select[data-answer]")).to_have_value("")
 
 
 def new_case_checks(page, base):

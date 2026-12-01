@@ -4,6 +4,56 @@
   "use strict";
   const questions = [
     [
+      "Welcher körperliche Gegenstand gehört zumindest auch einer anderen Person?",
+      "Gehörte die Sache ganz oder teilweise jemand anderem als der Person, die gehandelt hat?",
+      "Did someone other than the person who acted own all or part of the item?"
+    ],
+    [
+      "Welche nicht nur unerhebliche Beeinträchtigung der Substanz oder bestimmungsgemäßen Brauchbarkeit ist festgestellt?",
+      "War die Sache mehr als nur geringfügig beschädigt oder in ihrer Nutzung für den vorgesehenen Zweck mehr als nur geringfügig eingeschränkt?",
+      "Was the item more than slightly damaged, or was its usefulness for its intended purpose more than slightly impaired?"
+    ],
+    [
+      "Wodurch ist die bestimmungsgemäße Brauchbarkeit vollständig aufgehoben worden?",
+      "War die Sache für ihren vorgesehenen Zweck überhaupt nicht mehr zu gebrauchen?",
+      "Was the item completely unusable for its intended purpose?"
+    ],
+    [
+      "Wodurch hat das Verhalten den Erfolg verursacht? Welches rechtlich missbilligte Risiko hat sich gerade im Erfolg verwirklicht?",
+      "Hat das Verhalten die Folge verursacht, und hat sich darin gerade die rechtlich unzulässige Gefahr dieses Verhaltens verwirklicht?",
+      "Did the conduct cause the outcome, and did that outcome result from the legally prohibited risk the conduct created?"
+    ],
+    [
+      "Welche Tatsachen belegen Wissen und Wollen hinsichtlich der objektiven Tatbestandsmerkmale bei der Tat?",
+      "Wusste die Person, was sie tat, und wollte sie die Tat so begehen oder nahm sie diese zumindest billigend in Kauf?",
+      "Was the person aware of the facts of the offense and did they intend to commit it or at least accept that it might happen?"
+    ],
+    [
+      "Welches nach § 823 Abs. 1 BGB geschützte Rechtsgut oder sonstige absolute Recht des Anspruchstellers wurde beeinträchtigt?",
+      "Wurde ein geschütztes Recht dieser Person verletzt, etwa ihr Eigentum, ihre Gesundheit oder ihre Freiheit?",
+      "Was one of this person’s protected rights harmed, such as their property, health, or liberty?"
+    ],
+    [
+      "Welche Handlung oder welches pflichtwidrige Unterlassen verursachte die Verletzung in rechtlich zurechenbarer Weise?",
+      "Hat die andere Person die Verletzung verursacht, und ist ihr diese rechtlich zuzurechnen? Auch ein Unterlassen zählt, wenn sie hätte handeln müssen.",
+      "Can the injury legally be attributed to the other person because of something they did or failed to do despite a duty to act?"
+    ],
+    [
+      "Woraus folgt die Rechtswidrigkeit des Eingriffs unter Berücksichtigung etwaiger Rechtfertigungsgründe und einer gegebenenfalls gebotenen Interessenabwägung?",
+      "War der Eingriff rechtswidrig, auch wenn man mögliche Rechtfertigungen und eine nötige Abwägung der Interessen berücksichtigt?",
+      "Was the interference unlawful after considering any justification and any required balancing of interests?"
+    ],
+    [
+      "Welche Tatsachen tragen Vorsatz oder Fahrlässigkeit und die deliktsrechtliche Verantwortlichkeit der handelnden Person?",
+      "Hat die Person vorsätzlich oder fahrlässig gehandelt und kann sie dafür rechtlich verantwortlich gemacht werden?",
+      "Did the person act intentionally or negligently, and can they be held legally responsible?"
+    ],
+    [
+      "Welcher konkrete Schaden ist durch die Rechtsgutsverletzung zurechenbar entstanden?",
+      "Ist durch diese Verletzung ein konkreter Schaden entstanden, der ihr rechtlich zugerechnet werden kann?",
+      "Did the injury cause a specific loss that can legally be attributed to it?"
+    ],
+    [
       "Wer hat wem den Kauf so bestimmt oder bestimmbar angeboten, dass ein einfaches Einverständnis genügt? Welche Parteien, welcher Kaufgegenstand und welcher Kaufpreis ergeben sich aus der Erklärung?",
       "Hat eine Seite der anderen einen Kauf angeboten, bei dem ein einfaches Ja genügte? Dafür muss erkennbar sein, wer was zu welchem Preis kaufen soll.",
       "Did one side offer a deal the other could accept just by saying yes? The offer must make it possible to tell who is buying what and at what price."
@@ -62,6 +112,13 @@
   globalThis.Alltagsfragen = new Map(questions.map(([original, de]) => [original, de]));
   Object.assign(globalThis.SPRACHE_EN ||= {},
     Object.fromEntries(questions.map(([, de, en]) => [de, en])), {
+      "Noch unbeantwortet": "Not answered yet",
+      "Frage wählen": "Choose a question",
+      "Einwand auswählen": "Choose a defense",
+      "Geschütztes Rechtsgut oder Recht": "Protected interest or right",
+      "Zurechenbares Verhalten": "Conduct giving rise to liability",
+      "Ersatzfähiger Folgeschaden": "Compensable loss arising from the injury",
+      "Verschulden und Verantwortlichkeit": "Fault and legal responsibility",
       "Schritt für Schritt": "One step at a time",
       "Alle Fragen": "All questions",
       "Was wird hier geprüft? (Obersatz)": "What issue are we deciding?",

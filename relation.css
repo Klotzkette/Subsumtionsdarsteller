@@ -366,3 +366,19 @@
     padding-block: 2pt;
   }
 }
+
+/* Keep the case analysis in reading order and its technical settings within reach. */
+.rel-view-settings { margin: 0 0 .85rem; border-block-end: 1px solid #c9c9c9; }
+.rel-view-settings > summary { width: fit-content; min-height: 44px; padding-block: .65rem; font-size: .94rem; font-weight: 600; }
+.rel-view-settings[open] > .rd-context { margin: .25rem 0 .8rem; }
+.rd-content .rel-status { padding: .8rem 1rem; }
+.rel-workspace .rel-top h3 { font: 500 clamp(1.45rem, 3vw, 2rem)/1.18 Georgia, serif; }
+.rel-workspace .rel-trail { font-size: .85rem; line-height: 1.45; }
+.rel-workspace :is(.rel-help,.rel-question,.rel-field label) { font-size: .91rem; }
+.rel-workspace .rel-fold[open] > summary, .rel-workspace .rel-leaf[open] > summary { color: #222; }
+.rel-workspace .rel-row-title strong { font-size: 1rem; }
+.rel-fold > summary, .rel-leaf > summary, .rel-switch button { min-height: 44px; }
+.rel-folge { border-radius: 0 .35rem .35rem 0; background: linear-gradient(110deg, #eee, #fafafa); }
+.rel-folge li + li { border-top: 1px solid #c8c8c8; }
+.rel-folge a { text-decoration-thickness: 1px; }
+.rel-folge p { line-height: 1.5; }

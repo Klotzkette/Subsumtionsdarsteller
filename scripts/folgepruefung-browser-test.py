@@ -62,7 +62,7 @@ def verify(page, url):
     german_label = link.inner_text()
     link.click()
     destination(page, "GwG", "43", "aml")
-    expect(field(page, "p0")).to_have_value("unknown")
+    expect(field(page, "p0")).to_have_value("")
     next_link = page.locator("#folge-" + TRANSACTION)
     expect(next_link).to_have_count(0)
     answer(page, "p0", "yes")
@@ -78,7 +78,7 @@ def verify(page, url):
     next_link.click()
     destination(page, "GwG", "46", "aml")
     # A duty to report in the parent case is not evidence that the bank sent a report.
-    expect(field(page, "p0")).to_have_value("unknown")
+    expect(field(page, "p0")).to_have_value("")
     steps = unquote(page.url.split("#", 1)[1]).split("/")
     assert [s.split("~")[0] for s in steps] == ["StGB:261", "GwG:43", "GwG:46"], steps
     page.go_back()
@@ -168,7 +168,7 @@ def verify(page, url):
     damages.click()
     destination(page, "BGB", "823", "civil")
     expect(page.locator("#variant option:checked")).to_have_text("Verletzung eines absoluten Rechts · Abs. 1")
-    expect(field(page, "p0")).to_have_value("unknown")
+    expect(field(page, "p0")).to_have_value("")
 
     offline = url.startswith("file:")
     page.goto(url + "#detail/433~1" if offline else urljoin(url, "detail.html#433~1"))

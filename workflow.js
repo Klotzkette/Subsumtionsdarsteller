@@ -29,6 +29,8 @@
     "Vorschrift auswählen": "Select a provision", "Diesen Schritt öffnen": "Open this step",
     "Nichts davon passt": "None of these apply", "Weiter": "Continue",
     "Anschließend prüfen": "Assess next", "Andere Norm anknüpfen": "Link another provision",
+    "Fallvariante wählen": "Choose the case variant", "Passende Folgefrage": "Related follow-up",
+    "Noch unbeantwortet": "Not answered yet",
   });
   const M = window.KlickModell;
   const labels = { yes: "Erfüllt", no: "Verneint", unknown: "Unbekannt", disputed: "Streitig", defense: "Gegenrecht greift" };
@@ -65,6 +67,7 @@
       if (!links.length) return node;
       const original = node.children;
       node.expanded = true;
+      node.hasFollowup = true;
       node.children = () => [
         ...(typeof original === "function" ? original() : original || []),
         ...links.map(link => ({
@@ -87,7 +90,7 @@
       };
       if (node.branches) {
         const chosen = M.chosenBranch(node, key, a);
-        n.kind = "Fallweiche";
+        n.kind = "Fallvariante wählen";
         n.expanded = active;
         if (active && chosen)
           n.actions = [{ label: "Zweig offenlassen", run: () => c.choose(key, -1) }];
@@ -97,7 +100,7 @@
           const prefix = key + ".b" + value + ".";
           const branch = {
             key: prefix, label: b.label, kind: selected ? "Ausgewählter Zweig" : "Fallvariante",
-            note: b.note, expanded: selected,
+            note: b.note, expanded: selected, selected: active && selected,
             actions: active ? [{ label: "Zweig auswählen", active: selected, run: () => c.choose(key, value) }] : [],
             children: () => b.outcome
               ? [{ kind: "Festes Zweigergebnis", label: (b.outcome === "no" ? b.negativeConclusion : b.conclusion) || labels[b.outcome], state: b.outcome }]
@@ -110,13 +113,17 @@
         n.expanded = active;
         n.children = () => children.map((ch, i) => check(ch, key + "." + i, origin, active));
       } else if (active) {
-        n.actions = answerActions(answers, state, v => c.answer(key, v));
+        n.unanswered = !Object.hasOwn(answers, a[key]);
+        n.actions = answerActions(answers, a[key], v => c.answer(key, v));
       }
       if (node.premise && (children || node.branches)) n.qualifier = "Voraussetzung der Fallvariante";
       if (active && !children && !node.branches)
-        n.actions.push({ label: "Im Formular bearbeiten", close: true, run: () => c.reveal(key) });
+        n.actions.push({ label: "Im Formular bearbeiten", secondary: true, close: true, run: () => {
+          if (window.Relationsdialog?.isOpen()) window.Relationsdialog.dismiss();
+          c.reveal(key);
+        } });
       if (refs.length && active) {
-        n.actions = [...(n.actions || []), ...refs.map(ref => ({ label: ref.label + " ↗", run: ref.go }))];
+        n.actions = [...(n.actions || []), ...refs.map(ref => ({ label: ref.label, secondary: true, run: ref.go }))];
       }
       return active ? attachFollowups(n) : n;
     }
@@ -330,11 +337,12 @@
   }
   function caption(node) {
     const row = el("span", "wf-caption");
-    if (node.qualifier) row.append(el("small", "wf-kind", node.qualifier));
-    if (node.kind) row.append(el("small", "wf-kind", node.kind));
     row.append(el("strong", "wf-name", node.label));
+    if (node.kind && node.kind !== "Prüfmerkmal") row.append(el("small", "wf-kind", node.kind));
+    if (node.qualifier) row.append(el("small", "wf-kind", node.qualifier));
+    if (node.hasFollowup) row.append(el("span", "wf-available", "Passende Folgefrage"));
     if (labels[node.state]) {
-      const badge = el("span", "wf-status", labels[node.state]);
+      const badge = el("span", "wf-status", node.unanswered ? "Noch unbeantwortet" : labels[node.state]);
       badge.dataset.state = node.state;
       row.append(badge);
     }
@@ -389,6 +397,7 @@
       }
       const details = el("details", "wf-node");
       details.dataset.wfKey = key;
+      if (node.selected) details.classList.add("wf-selected-branch");
       const summary = el("summary");
       summary.dataset.wfFocus = key;
       summary.append(caption(node));
@@ -409,6 +418,7 @@
           actions.forEach((a, j) => {
             const btn = el("button", "", a.label);
             btn.type = "button";
+            if (a.secondary) btn.className = "wf-secondary";
             btn.dataset.wfFocus = key + "/action" + j;
             if (a.active != null) btn.setAttribute("aria-pressed", String(a.active));
             btn.onclick = () => run(a, btn.dataset.wfFocus);

@@ -269,6 +269,26 @@
     },
   };
 
+  // These groups organize the first menu only. The answer's own token remains its address.
+  const topics = [
+    { de: "Geld, Wohnen und Verträge", en: "Money, housing, and contracts", ids: ["geld", "leistung", "miete", "loesen"] },
+    { de: "Unternehmen und Behörden", en: "Businesses and public agencies", ids: ["aufsicht", "krise", "behoerde"] },
+    { de: "Streit und Verfahren", en: "Disputes and legal proceedings", ids: ["abwehr", "straftat", "verband", "verfahren"] },
+  ];
+  // These catalog titles also name destinations in the plain-language guide.
+  Object.assign(window.SPRACHE_EN ||= {}, {
+    "Widerrechtliche Drohung": "Unlawful threats",
+    "Ausschluss freier Willensbestimmung": "Inability to make a decision freely",
+    "Bankgeschäfte ausschließlich im Konzern": "Banking conducted only within a corporate group",
+    "Versagung wegen fehlender Mittel": "License refusal for insufficient funds",
+    "Absonderung aus einem Pfandgegenstand": "Payment from pledged property in insolvency",
+    "Zulässigkeit des Gläubigerantrags": "Can the creditor file for insolvency?",
+    "Außergerichtlicher Rechtsbehelf vor Klage": "Challenging a decision before going to court",
+    "Rente wegen voller Erwerbsminderung": "Pension for a complete loss of earning capacity",
+    "Nachprüfungsantrag bei der Vergabekammer": "Applying for review of a public contract award",
+  });
+  let lastRoute = [];
+
   function mount(container, { tokens = [], embedded = false, onOpen }) {
     const doc = container.ownerDocument;
     const el = (tag, cls, text) => {
@@ -277,9 +297,18 @@
       if (text != null) node.textContent = text;
       return node;
     };
+    const bilingual = (tag, cls, de, en) => {
+      const item = el(tag, cls, de);
+      item.dataset.de = de;
+      item.dataset.en = en;
+      return item;
+    };
     const state = walk(tokens);
     const { node, trail, flags } = state;
     const here = state.tokens;
+    const returning = !embedded && lastRoute.length > here.length &&
+      here.every((token, i) => token === lastRoute[i]) ? lastRoute[here.length] : null;
+    if (!embedded) lastRoute = here;
     const go = (next) => {
       doc.defaultView.location.hash = address(next);
     };
@@ -288,6 +317,10 @@
       link.href = address([...here, String(index)]);
       link.append(el("span", "wegweiser-choice-label", label));
       if (detail) link.append(el("small", "", detail));
+      if (String(index) === returning) {
+        link.classList.add("wegweiser-zuletzt");
+        link.append(bilingual("small", "wegweiser-merker", "Zuletzt gewählt", "Last selected"));
+      }
       return link;
     };
     const box = el("section", "wegweiser");
@@ -298,28 +331,63 @@
     const list = el("div", "wegweiser-options");
     const extra = [];
 
-    if (!embedded && trail.length) {
-      const way = el("nav", "wegweiser-weg");
-      way.setAttribute("aria-label", "Ihre bisherigen Antworten");
-      way.append(el("span", "wegweiser-weg-titel", "Ihr Weg"));
-      const steps = el("ol");
-      trail.forEach((step, i) => {
-        const item = el("li");
-        const link = el("a", "", step.label);
-        link.href = address(step.tokens);
-        link.title = "Diese Antwort ändern";
-        item.append(el("span", "wegweiser-nr", String(i + 1)), link);
-        steps.append(item);
-      });
-      way.append(steps);
-      box.append(way);
+    if (!embedded) {
+      const nav = el("nav", "wegweiser-nav");
+      nav.setAttribute("aria-label", "Ihr Weg");
+      const back = here.length ? el("a", "wegweiser-back", "Zurück") :
+        bilingual("a", "wegweiser-back", "Zur Startfrage", "Back to the start");
+      back.href = here.length ? address(here.slice(0, -1)) : "#start";
+      nav.append(back);
+      if (trail.length) {
+        const history = el("details", "wegweiser-weg");
+        const summary = el("summary");
+        summary.append(bilingual("span", "", "Antworten ändern", "Edit answers"), el("span", "wegweiser-anzahl", String(trail.length)));
+        history.append(summary);
+        const steps = el("ol");
+        trail.forEach(step => {
+          const item = el("li");
+          const link = el("a", "", step.label);
+          link.href = address(step.tokens);
+          link.title = "Diese Antwort ändern";
+          item.append(link);
+          steps.append(item);
+        });
+        history.append(steps);
+        nav.append(history);
+        if (trail.length > 1) {
+          const restart = bilingual("a", "wegweiser-themenwechsel", "Alle Themen", "All topics");
+          restart.href = PREFIX;
+          nav.append(restart);
+        }
+      }
+      box.append(nav);
     }
 
     if (node.type === "frage") {
       const question = data.knoten[node.id];
       heading.textContent = question.frage;
       if (question.hilfe) extra.push(el("p", "wegweiser-hilfe", question.hilfe));
-      question.antworten.forEach(([label, , , token], index) => list.append(choice(label, token ?? index)));
+      if (node.id === data.start && !embedded) {
+        list.classList.add("wegweiser-themen");
+        const groups = new Map();
+        for (const topic of topics) {
+          const section = el("section", "wegweiser-themengruppe");
+          section.append(bilingual("h2", "", topic.de, topic.en));
+          for (const id of topic.ids) groups.set(id, section);
+          list.append(section);
+        }
+        question.antworten.forEach(([label, target, , token], index) => {
+          const link = choice(label, token ?? index);
+          if (!groups.has(target)) link.classList.add("wegweiser-andere");
+          (groups.get(target) || list).append(link);
+        });
+      } else {
+        question.antworten.forEach(([label, , , token], index) => {
+          const link = choice(label, token ?? index);
+          if (index === question.antworten.length - 1) link.classList.add("wegweiser-andere");
+          list.append(link);
+        });
+      }
     } else if (node.type === "katalog" && node.group == null) {
       heading.textContent = "Welches Themenfeld trifft zu?";
       extra.push(el("p", "wegweiser-hilfe", G().domains[node.domain][0]));
@@ -413,26 +481,31 @@
     }
     function renderZiel() {
       const found = zielFor(node);
-      heading.textContent = "Ihre Prüfung steht fest";
       if (!found) {
+        heading.textContent = "Ihre Prüfung steht fest";
         extra.push(el("p", "wegweiser-hilfe", "Dieses Prüfziel ist im Katalog nicht mehr vorhanden. Bitte wählen Sie einen anderen Weg."));
         return;
       }
       const { law, id, variant, schema } = found;
       const spec = node.spec;
+      box.classList.add("wegweiser-erreicht");
+      // For a generic statutory paragraph, the selected request is a clearer title.
+      const request = schema.statutory && spec.variant == null ? trail.at(-1)?.label : null;
+      heading.textContent = request || G().match(law, id, variant)?.label || schema.title;
+      extra.push(el("p", "wegweiser-norm", M().citation(law, id)));
       if (spec.satz) extra.push(el("p", "wegweiser-satz", spec.satz));
-      const card = el("div", "wegweiser-ziel");
-      card.append(
-        el("strong", "", schema.title),
-        el("span", "wegweiser-norm", M().citation(law, id)),
-      );
-      if (schema.obersatz) card.append(el("p", "", schema.obersatz));
-      extra.push(card);
-      if (spec.hinweis) extra.push(el("p", "wegweiser-hilfe", spec.hinweis));
 
       const key = here.join(".");
       let summary = "";
       let deadline;
+      const supporting = [];
+      if (schema.obersatz || spec.hinweis) {
+        const basis = el("details", "wegweiser-grundlage");
+        basis.append(bilingual("summary", "", "Rechtliche Prüffrage", "Legal question"));
+        if (schema.obersatz) basis.append(el("p", "", schema.obersatz));
+        if (spec.hinweis) basis.append(el("p", "", spec.hinweis));
+        supporting.push(basis);
+      }
       if (spec.frist) {
         const help = frist(spec.frist, "", flags);
         const section = el("div", "wegweiser-frist");
@@ -475,7 +548,7 @@
         input.value = dates.get(key) || "";
         input.addEventListener("input", update);
         section.append(label, input, hint, output);
-        extra.push(section);
+        supporting.push(section);
         update();
       }
 
@@ -513,7 +586,7 @@
       relation.id = "wegweiser-relation";
       relation.addEventListener("click", () => open(true));
       actions.append(start, relation);
-      list.append(actions);
+      list.append(actions, ...supporting);
       if (companions.length) {
         const more = el("div", "wegweiser-auch");
         more.append(el("h2", "", "Im selben Fall stehen außerdem bereit"));
@@ -526,18 +599,6 @@
     }
 
     box.append(heading, ...extra, list);
-    if (!embedded) {
-      const nav = el("div", "wegweiser-nav");
-      const back = el("a", "wegweiser-back", "Zurück");
-      back.href = here.length ? address(here.slice(0, -1)) : "#start";
-      nav.append(back);
-      if (here.length) {
-        const restart = el("a", "wegweiser-back", "Neu beginnen");
-        restart.href = PREFIX;
-        nav.append(restart);
-      }
-      box.append(nav);
-    }
     container.replaceChildren(box);
     return { heading, state };
   }

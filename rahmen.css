@@ -1,0 +1,236 @@
+/* A single persistent tool row leaves room for the current question.
+   The area menu keeps the same links in both layouts. */
+@media screen {
+  html { scroll-padding-block-start: calc(var(--telefon-kopfhoehe, 4.1rem) + .4rem); }
+  .masthead, .click-app .masthead:has(#aml), .costs .masthead {
+    --kopf-flaeche: #252525;
+    --kopf-linie: #585858;
+    --kopf-licht: #fcfcfc;
+    --kopf-rand: max(1rem, (100% - 88rem) / 2);
+    --sprachbreite: auto;
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 11;
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: clamp(.15rem, .8vw, .8rem);
+    min-height: 4.1rem;
+    padding: max(.35rem, env(safe-area-inset-top)) max(var(--kopf-rand), env(safe-area-inset-right)) .35rem max(var(--kopf-rand), env(safe-area-inset-left));
+    color: var(--kopf-licht);
+    border: 0;
+    border-bottom: 1px solid #131313;
+    background: linear-gradient(180deg, #303030, var(--kopf-flaeche) 48%, #242424);
+    box-shadow: inset 0 -1px 0 #424242;
+  }
+  .masthead .brand {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: .68rem;
+    min-height: 44px;
+    margin-inline-end: auto;
+    color: var(--kopf-licht);
+    font: 520 clamp(1.15rem, 1.65vw, 1.5rem)/1.04 var(--sans, system-ui, sans-serif);
+    letter-spacing: -.042em;
+    text-shadow: none;
+    white-space: nowrap;
+  }
+  .masthead .brand-mark {
+    box-sizing: border-box;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2.15rem;
+    flex: none;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    background: linear-gradient(150deg, #fafafa, #d9d9d9 61%, #bdbdbd);
+    box-shadow: inset 0 1px 0 white, 0 1px 3px #111;
+    color: #252525;
+    text-shadow: 0 1px white;
+    font: 500 1.75rem/1 Georgia, "Times New Roman", serif;
+  }
+  .masthead .status { display: none; }
+  .masthead > nav, .click-app .masthead > .scope-switch:has(#aml) {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    flex: none;
+    gap: .2rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+  .masthead nav a, .click-app .masthead .scope-switch:has(#aml) a,
+  .masthead > button.relation-launch, .masthead .telefon-menue > summary {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    gap: .42rem;
+    min-height: 44px;
+    min-width: 44px;
+    margin: 0;
+    padding: .3rem .6rem;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    background: transparent;
+    box-shadow: none;
+    color: #efefef;
+    font: 510 .91rem/1.2 var(--sans, system-ui, sans-serif);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .masthead :is(nav a,.relation-launch,.telefon-menue > summary):hover,
+  .click-app .masthead .scope-switch:has(#aml) a:hover,
+  .masthead .telefon-menue[open] > summary { background: #414141; color: white; }
+  .click-app .masthead .scope-switch:has(#aml) a[aria-current=page] {
+    background: #414141;
+    color: white;
+    box-shadow: inset 0 -2px 0 #dedede;
+    text-decoration: none;
+  }
+  .click-app.at-home .masthead .scope-switch:has(#aml), .at-home .masthead .telefon-menue:has(.scope-switch) { display: none; }
+  .masthead .telefon-menue { position: relative; flex: none; }
+  .masthead .telefon-menue > summary { list-style: none; cursor: pointer; }
+  .masthead .telefon-menue:not([open]) > nav,
+  .click-app .masthead .telefon-menue:not([open]) > .scope-switch:has(#aml) { display: none; }
+  .masthead .telefon-menue > summary::-webkit-details-marker { display: none; }
+  .masthead .telefon-menue > summary::before {
+    content: "";
+    width: 1rem;
+    height: .75rem;
+    margin: 0;
+    border: 0;
+    transform: none;
+    background: linear-gradient(currentColor 0 2px, transparent 2px calc(50% - 1px), currentColor calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px) calc(100% - 2px), currentColor calc(100% - 2px));
+  }
+  .masthead .telefon-menue > summary::after { content: none; }
+  .masthead .telefon-menue[open] nav, .click-app .masthead .telefon-menue[open] .scope-switch:has(#aml) {
+    position: absolute;
+    top: calc(100% + .35rem);
+    inset-inline: auto 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .1rem;
+    width: max-content;
+    min-width: 13.5rem;
+    max-width: calc(100vw - 1.5rem);
+    max-height: calc(100dvh - var(--telefon-kopfhoehe, 4rem) - .5rem);
+    overflow: auto;
+    padding: .35rem;
+    margin: 0;
+    border: 1px solid #aaa;
+    border-radius: .5rem;
+    background: white;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 16%);
+  }
+  .masthead .telefon-menue nav a, .click-app .masthead .telefon-menue .scope-switch:has(#aml) a {
+    display: flex;
+    justify-content: flex-start;
+    padding-inline: .75rem;
+    color: #242424;
+    text-align: start;
+  }
+  .masthead .telefon-menue nav a:hover, .click-app .masthead .telefon-menue .scope-switch:has(#aml) a:hover,
+  .click-app .masthead .telefon-menue .scope-switch:has(#aml) a[aria-current=page] {
+    background: #e8e8e8; color: #151515; box-shadow: none;
+  }
+  .masthead .sprachplatz {
+    flex: none;
+    min-width: 0;
+    margin-inline-start: .45rem;
+    padding-inline-start: .7rem;
+    border-inline-start: 1px solid var(--kopf-linie);
+  }
+  .masthead .sprachplatz .sprachwahl {
+    display: flex;
+    width: auto;
+    align-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+  .masthead .sprachwahl button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .2rem;
+    min-width: 44px;
+    min-height: 44px;
+    padding: .2rem .4rem;
+    border: 0;
+    border-radius: 4px;
+    color: #d7d7d7;
+    background: transparent;
+    font: 600 .85rem/1.1 var(--sans, system-ui, sans-serif);
+  }
+  .masthead .sprachwahl button[aria-pressed=true] {
+    background: #444;
+    color: white;
+    box-shadow: inset 0 -2px 0 #eee;
+  }
+  .masthead .sprachwahl svg { box-shadow: none; width: 1rem; }
+  .masthead :is(a,button,summary):focus-visible {
+    outline: 2px solid white;
+    outline-offset: -2px;
+  }
+  .masthead .telefon-menue nav a:focus-visible { outline-color: #222; }
+  .masthead .kopf-kurz { display: none; }
+  .projekt-kurzinfo {
+    width: var(--home-width, min(calc(100% - 2rem), 70rem));
+    margin: 0 auto;
+    padding: .95rem 0;
+    border-bottom: 1px solid #d5d5d5;
+    gap: 0;
+    font: 400 .9rem/1.42 var(--sans, system-ui, sans-serif);
+    color: #454545;
+  }
+  .projekt-kurzinfo p { padding-inline-end: 1.4rem; }
+  .projekt-kurzinfo p + p { padding: 0 0 0 1.4rem; border-inline-start: 1px solid #c6c6c6; }
+  .projekt-kurzinfo strong { color: #262626; }
+}
+@media screen and (max-width: 46rem) {
+  .masthead, .click-app .masthead:has(#aml), .costs .masthead {
+    --kopf-rand: .65rem;
+    gap: .12rem;
+    min-height: 3.28rem;
+    padding-block: max(.18rem, env(safe-area-inset-top)) .18rem;
+  }
+  .masthead .brand { flex: 1 1 auto; min-width: 44px; gap: .3rem; font-size: .94rem; }
+  .masthead .brand-mark { width: 1.7rem; height: 1.87rem; font-size: 1.48rem; }
+  .masthead .markenname { min-width: 0; white-space: normal; line-height: 1.03; }
+  .masthead .kopf-lang { display: none; }
+  .masthead .kopf-kurz { display: inline; }
+  .masthead > button.relation-launch, .masthead .telefon-menue > summary { font-size: .875rem; padding-inline: .28rem; }
+  .masthead .telefon-menue { position: static; }
+  .masthead .telefon-menue > summary span { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+  .masthead .telefon-menue[open] nav, .click-app .masthead .telefon-menue[open] .scope-switch:has(#aml) {
+    top: 100%; inset-inline: max(.5rem, env(safe-area-inset-left)) max(.5rem, env(safe-area-inset-right)); width: auto;
+  }
+  .masthead .sprachplatz { min-height: 0; margin: 0; padding: 0; border: 0; }
+  .masthead .sprachwahl button { padding: .2rem; }
+  .masthead .sprachwahl svg { width: .84rem; }
+  .costs .masthead > nav { flex: none; margin: 0; }
+  .costs .masthead > nav a { padding-inline: .38rem; font-size: .89rem; }
+  .projekt-kurzinfo { padding: .64rem 0 .72rem; gap: .3rem; font-size: .875rem; line-height: 1.34; }
+  .projekt-kurzinfo p, .projekt-kurzinfo p + p { padding: 0; border: 0; }
+  body:not(.at-home) > .projekt-kurzinfo { margin-bottom: .45rem; }
+}
+@media screen and (max-width: 23rem) {
+  .masthead .markenname {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+  }
+  .masthead .brand { min-width: 44px; }
+}
+@media (forced-colors: active) {
+  .masthead .sprachwahl button[aria-pressed=true] { outline: 2px solid ButtonText; }
+  .masthead .telefon-menue > summary::before { background: none; border-block: 2px solid ButtonText; }
+}

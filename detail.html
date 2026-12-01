@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover" />
-    <meta name="theme-color" content="#ededed" />
+    <meta name="theme-color" content="#252525" />
     <title>Subsumtionsdarsteller · BGB</title>
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="relation.css" />
@@ -24,23 +24,21 @@
     <link rel="stylesheet" href="sprache.css" />
     <link rel="stylesheet" href="gesetzessprache.css" />
     <link rel="stylesheet" href="iphone.css" />
+    <link rel="stylesheet" href="rahmen.css" />
   </head>
   <body>
     <header class="masthead">
-      <a class="brand" href="#433"
-        ><span class="brand-mark" aria-hidden="true">§</span>
-        Subsumtionsdarsteller</a
-      >
+      <a class="brand" href="index.html#start" aria-label="Subsumtionsdarsteller"><span class="brand-mark" aria-hidden="true">§</span><span class="markenname" data-sprache-skip>Subsumtions<wbr>darsteller</span></a>
       <nav aria-label="Bereiche">
         <a href="index.html">Klickprüfung</a><a href="#bibliothek">Normbibliothek</a
         ><a href="#pruefung">Fallprüfung</a>
       </nav>
-      <button id="show-workflow" class="relation-launch" type="button" aria-haspopup="dialog">Entscheidungsbaum</button>
+      <button id="show-workflow" class="relation-launch" type="button" aria-haspopup="dialog" aria-label="Entscheidungsbaum"><span class="kopf-lang">Entscheidungsbaum</span><span class="kopf-kurz" data-de="Baum" data-en="Tree">Baum</span></button>
       <span class="status">Bürgerliches Gesetzbuch</span>
     </header>
     <aside class="projekt-kurzinfo" data-sprache-skip translate="no">
-      <p lang="de"><strong>Experiment zum deutschen Recht.</strong> <span>Für Normalfälle kann der Prüfbaum ein Ergebnis zeigen, wenn die entscheidenden Fakten bekannt sind.</span> Keine Rechtsberatung.</p>
-      <p lang="en-US"><strong>Experiment in German law.</strong> <span>For typical cases, the tree can show a result when the key facts are known.</span> Not legal advice.</p>
+      <p lang="de"><strong>Experiment zum deutschen Recht.</strong> <span>Sind die entscheidenden Fakten bekannt, kann der Prüfbaum den Normalfall lösen.</span> Keine Rechtsberatung.</p>
+      <p lang="en-US"><strong>Experiment in German law.</strong> <span>When the key facts are known, the tree can resolve a typical case.</span> Not legal advice.</p>
     </aside>
     <div class="workspace">
       <aside class="library" id="bibliothek">

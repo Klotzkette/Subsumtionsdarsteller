@@ -175,7 +175,7 @@ def scenario(page, url):
     new_case = page.locator("#new-case")
     reveal(new_case)
     new_case.click()
-    expect(first).to_have_value("unknown")
+    expect(first).to_have_value("")
     expect(result.locator(".click-result.unknown")).to_be_visible()
     check_width(page)
 

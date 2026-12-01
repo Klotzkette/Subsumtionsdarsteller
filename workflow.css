@@ -91,3 +91,40 @@
   .wf-decisions button[aria-pressed=true] { border: 3px double Highlight; }
   .wf-body > .wf-branches > .wf-item::before, .wf-body > .wf-branches > .wf-item::after { border-color: CanvasText; }
 }
+
+/* The name is the reading anchor. Lines connect related checks; filled ink marks an explicit choice. */
+.workflow-dialog {
+  color: #242424; background: #f5f5f5; border-color: #9c9c9c;
+  box-shadow: 0 16px 54px rgb(0 0 0 / 22%);
+}
+.wf-bar { background: linear-gradient(white, #f3f3f3); border-color: #c7c7c7; }
+.wf-title { margin: 1.2rem 1.2rem .65rem; font: 500 1.65rem/1.18 Georgia, serif; }
+.wf-node { border-radius: .35rem; border-color: #c7c7c7; }
+.wf-node > summary { align-items: center; min-height: 44px; }
+.wf-node > summary::before {
+  box-sizing: border-box; content: ""; width: .43rem; height: .43rem; margin-inline: .12rem .18rem;
+  border: solid currentColor; border-width: 1.5px 1.5px 0 0; transform: rotate(45deg);
+}
+.wf-node[open] > summary::before { content: ""; transform: rotate(135deg); }
+.wf-caption { flex: 1; align-items: center; gap: .15rem .65rem; }
+.wf-name { font: 620 1rem/1.4 var(--sans, sans-serif); }
+.wf-kind, .wf-available, .wf-status { font: 500 .85rem/1.4 var(--sans, sans-serif); }
+.wf-status { margin-inline-start: auto; padding: .08rem .4rem; border: 1px solid #aaa; border-radius: .25rem; }
+.wf-status[data-state=unknown] { border-style: dashed; }
+.wf-status[data-state=yes] { border-color: #343434; color: white; background: #343434; }
+.wf-status[data-state=no] { border: 1px solid #444; box-shadow: inset 0 0 0 1px #fff, inset 0 0 0 2px #a5a5a5; }
+.wf-selected-branch { border-inline-start: 3px solid #2c2c2c; }
+.wf-selected-branch > summary .wf-kind, .wf-available { color: #333; font-weight: 650; }
+.wf-node[open] > summary .wf-available { display: none; }
+.wf-note, .wf-preview { font-size: .94rem; line-height: 1.48; }
+.wf-jump .wf-caption::after { content: none; }
+.wf-followup { background: linear-gradient(110deg, #f0f0f0, #fff); border-inline-start: 3px solid #484848; }
+.wf-followup .wf-preview { margin-top: .35rem; }
+.wf-decisions { margin-block: .45rem .2rem; }
+.wf-decisions .wf-secondary { color: #333; border-color: transparent; background: transparent; text-decoration: underline; text-underline-offset: .2em; }
+.wf-secondary:focus-visible { background: white; }
+@media (max-width: 650px) {
+  .wf-title { margin: .85rem .65rem .5rem; font-size: 1.4rem; }
+  .wf-name { font-size: .97rem; }
+  .wf-status { margin-inline-start: 0; }
+}

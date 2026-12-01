@@ -1,53 +1,135 @@
-/* Each entry is a normal link so the first decision works with touch, keyboard and Back. */
+/* One entry page for the early bootstrap and the full statutory library. */
+#grundlagen-home {
+  padding: clamp(1.35rem, 3.8vw, 3.5rem) 0 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+#grundlagen-title {
+  max-inline-size: 19ch;
+  margin: 0 0 clamp(1.4rem, 2.8vw, 2.3rem);
+  color: #202020;
+  font: 400 clamp(2.4rem, 5.3vw, 4.65rem)/1.04 serif;
+  letter-spacing: -.042em;
+  text-wrap: balance;
+}
 .einstiegswege {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-  gap: .75rem;
-  margin-top: clamp(1.05rem, 3vw, 1.8rem);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.65rem, 1.5vw, 1.15rem);
 }
-.einstiegswege[hidden], .einstieg-zurueck[hidden] { display: none; }
 .einstiegsweg {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: .3rem;
-  padding: clamp(.95rem, 2vw, 1.4rem) 2.7rem clamp(.95rem, 2vw, 1.4rem) clamp(.9rem, 2vw, 1.35rem);
-  border: 1px solid #ababab;
-  border-radius: .3rem;
-  background: linear-gradient(170deg, #fff 50%, #f5f5f5);
-  box-shadow: inset 0 1px #fff, 0 1px 2px rgb(0 0 0 / 6%);
-  color: #242424;
+  display: grid;
+  align-content: end;
+  justify-items: start;
+  min-height: 12.1rem;
+  padding: clamp(1.3rem, 2.5vw, 2.1rem);
+  border: 1px solid #aaa;
+  border-radius: .65rem;
+  background: linear-gradient(147deg,#fff 15%,#f2f2f2);
+  box-shadow: inset 0 1px #fff, 0 1px 3px rgb(0 0 0 / 8%);
+  color: #222;
   text-decoration: none;
-  line-height: 1.4;
 }
-.einstiegsweg::after {
-  content: "";
-  position: absolute;
-  inset-inline-end: 1.2rem;
-  top: 50%;
-  width: .5rem;
-  height: .5rem;
-  border: solid currentColor;
-  border-width: 1.5px 1.5px 0 0;
-  transform: translateY(-50%) rotate(45deg);
+#start-guided {
+  border-color: #292929;
+  background: linear-gradient(145deg,#424242 0%,#282828 61%,#242424);
+  box-shadow: inset 0 1px rgb(255 255 255 / 22%), 0 1px 3px rgb(0 0 0 / 12%);
+  color: #fff;
 }
-.einstiegsweg strong { font-size: 1.07rem; font-weight: 650; }
-.einstiegsweg span { font-size: .94rem; color: #505050; }
-.einstiegsweg:hover { border-color: #565656; background: #f3f3f3; }
-.einstiegsweg:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
-.einstieg-zurueck { margin-top: 1rem; }
+.einstieg-signet {
+  display: grid;
+  place-items: center;
+  width: 2.65rem;
+  height: 2.65rem;
+  margin-bottom: 1.15rem;
+  border: 1px solid #bababa;
+  border-radius: .5rem;
+  color: #363636;
+}
+#start-guided .einstieg-signet { border-color: #848484; color: #fff; }
+.einstieg-signet i, .einstieg-signet i::before, .einstieg-signet i::after {
+  display: block;
+  position: relative;
+  box-sizing: border-box;
+}
+.einstieg-signet i::before, .einstieg-signet i::after { content: ""; position: absolute; }
+/* Root and two terminals on a branching line. */
+.einstieg-zweig {
+  width: 1.15rem;
+  height: .55rem;
+  margin-top: .2rem;
+  border: 1.5px solid currentColor;
+  border-bottom: 0;
+  border-radius: 2px 2px 0 0;
+}
+.einstieg-zweig::before {
+  left: 50%; bottom: 100%; width: 1.5px; height: .43rem;
+  transform: translateX(-50%); background: currentColor;
+}
+.einstieg-zweig::after {
+  left: calc(50% - .15rem); bottom: calc(100% + .34rem); width: .3rem; height: .3rem;
+  border-radius: 50%; background: currentColor;
+  box-shadow: -.52rem .88rem currentColor, .52rem .88rem currentColor;
+}
+/* Facing pages, with the center seam left visible. */
+.einstieg-buch { width: 1.42rem; height: 1.02rem; }
+.einstieg-buch::before, .einstieg-buch::after {
+  inset-block: .04rem; width: 50%; border: 1.5px solid currentColor;
+}
+.einstieg-buch::before { left: 0; border-radius: 2px 3px 1px 2px; transform: skewY(10deg); }
+.einstieg-buch::after { right: 0; border-radius: 3px 2px 2px 1px; transform: skewY(-10deg); }
+.einstiegsweg strong { font: 650 clamp(1.15rem, 1.9vw, 1.62rem)/1.22 var(--sans); letter-spacing: -.025em; }
+.einstieg-beschreibung { margin-top: .37rem; color: #454545; font-size: 1.02rem; line-height: 1.42; }
+#start-guided .einstieg-beschreibung { color: #ebebeb; }
+@media (hover: hover) {
+  .einstiegsweg:hover { border-color: #4a4a4a; box-shadow: 0 3px 9px rgb(0 0 0 / 10%); }
+  #start-guided:hover { background: linear-gradient(145deg,#353535,#191919); }
+  .einstiegsweg:hover strong { text-decoration: underline; text-underline-offset: .16em; }
+}
+.einstiegsweg:focus-visible { outline: 3px solid #303030; outline-offset: 3px; }
+
+#grundlagen-form {
+  padding: clamp(1rem, 2.6vw, 2rem);
+  border: 1px solid #bcbcbc;
+  border-radius: .65rem;
+  background: #fff;
+  box-shadow: inset 0 1px #fff, 0 1px 4px rgb(0 0 0 / 6%);
+}
+#grundlagen-form :is(.grundlagen-domain, .grundlagen-choose) { font-size: 1rem; }
+#grundlagen-form select { min-height: 48px; }
+#grundlagen-form .grundlagen-basis { font-size: 1rem; }
+.einstieg-zurueck { display: flex; flex-wrap: wrap; gap: .1rem 1.35rem; margin-top: .65rem; }
 .einstieg-zurueck a, .einstieg-mehr > summary {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: #454545;
-  font: 550 .92rem/1.35 var(--sans);
-  text-underline-offset: .2em;
+  display: inline-flex; align-items: center; min-height: 44px;
+  color: #414141; font: 550 1rem/1.35 var(--sans); text-underline-offset: .2em;
 }
-.einstieg-mehr { border-top: 1px solid var(--line); margin-top: 1rem; padding-top: .2rem; }
+.einstieg-mehr { margin-top: 1.15rem; padding-top: .35rem; border-top: 1px solid #c9c9c9; }
 .einstieg-mehr > summary { cursor: pointer; display: list-item; align-content: center; width: fit-content; }
-.einstieg-mehr > .grundlagen-more { margin: 0; border-top: 0; padding-block-start: 0; }
-@media print { .einstieg-zurueck, .einstieg-mehr { display: none; } }
-.einstieg-zurueck { display: flex; flex-wrap: wrap; column-gap: 1.4rem; }
+.einstieg-mehr > .grundlagen-more { margin: 0; padding-block-start: 0; border-top: 0; }
 .einstieg-ladestand { margin: 0; padding: 1rem; color: var(--ink); font: 500 1rem/1.5 var(--sans); }
+
+@media (max-width: 42rem) {
+  #grundlagen-home { padding-top: .3rem; }
+  #grundlagen-title { max-inline-size: 20ch; margin-bottom: 1rem; font-size: clamp(2.02rem, 7.8vw, 2.85rem); }
+  .einstiegswege { grid-template-columns: 1fr; gap: .58rem; }
+  .einstiegsweg {
+    grid-template-columns: 2.65rem minmax(0, 1fr);
+    gap: 0 .85rem;
+    align-content: center;
+    min-height: 6rem;
+    padding: .85rem 1rem;
+  }
+  .einstieg-signet { grid-row: span 2; align-self: center; margin: 0; }
+  .einstieg-beschreibung { margin-top: .2rem; }
+  .einstieg-mehr { margin-top: .8rem; }
+}
+@media (forced-colors: active) {
+  .einstiegsweg { border-color: LinkText; }
+  .einstiegsweg:focus-visible { outline-color: Highlight; }
+  .einstieg-zweig::after { forced-color-adjust: none; color: LinkText; }
+}
+@media print {
+  .einstieg-zurueck, .einstieg-mehr { display: none; }
+}

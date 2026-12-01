@@ -11,6 +11,8 @@ Die Startseite fragt **„Ist das rechtliche Problem bekannt?“** bzw. **„Wha
 
 ## Entscheidungsbaum und Sprache
 
+Im Modus **Schritt für Schritt** erscheint jeweils eine Frage, auch bei verschachtelten Voraussetzungen. Über **Frage wählen** können Sie zu einer anderen Stelle springen. **Alle Fragen** zeigt die Gesamtansicht. Eine unbeantwortete Frage und die bewusst gewählte Antwort **Unbekannt** bleiben unterscheidbar. Fallauswahl, Beteiligte und Kostenoptionen finden Sie unter **Werkzeuge zum Fall**.
+
 Unter **„Was folgt aus Ihren Angaben?“** erscheinen weitere Prüfungen, sobald die dafür hinterlegte Antwort, Fallvariante oder das Ergebnis vorliegt. Beispielsweise führt eine festgestellte Beschädigung von § 303 StGB zur gesonderten Schadensersatzprüfung nach § 823 Abs. 1 BGB. Dieselben Verzweigungen sind im Entscheidungsbaum und in der Relation erreichbar. **„Andere Norm anknüpfen“** öffnet die Auswahl aus allen eingebundenen Gesetzen. Der Rückweg führt zur Ausgangsprüfung mit ihren bisherigen Antworten. [Sachbeschädigung öffnen](https://klotzkette.github.io/Subsumtionsdarsteller/#StGB:303)
 
 **Entscheidungsbaum** öffnet die grafische Ansicht der aktuellen Prüfung. Zweige lassen sich zum Lesen aufklappen. Eine Antwort mit **Ja**, **Nein**, **Unbekannt** oder **Streitig** oder die ausdrückliche Auswahl einer Fallvariante übernimmt die Entscheidung in den Fall. Im Wegweiser führt ein Klick zum nächsten Ast. Der Baum ist auch aus der Relation, der BGB-Detailansicht und den Kostenrechnern erreichbar.
