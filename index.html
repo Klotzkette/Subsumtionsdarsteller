@@ -27,6 +27,11 @@
     <link rel="stylesheet" href="pruefweg.css" />
     <link rel="stylesheet" href="fallraum.css" />
     <link rel="stylesheet" href="nebenweg.css" />
+    <link rel="stylesheet" href="merkmalerklaerung.css" />
+    <link rel="stylesheet" href="normalfallkarte.css" />
+    <link rel="stylesheet" href="ergebnisgrund.css" />
+    <link rel="stylesheet" href="fallbeispiele.css" />
+    <link rel="stylesheet" href="beispieleinstieg.css" />
   </head>
   <body class="click-app at-home">
     <header class="masthead">
@@ -61,6 +66,7 @@
           </a>
         </div>
         <div id="grundlagen-form" hidden></div>
+        <a class="beispiele-einstieg" href="#beispiele" data-de="Einen gelösten Normalfall ansehen" data-en="Explore a worked example">Einen gelösten Normalfall ansehen</a>
         <div class="einstieg-zurueck" id="start-zurueck" hidden>
           <a href="#alle-normen">Gesetz und Paragraf direkt wählen</a>
           <a href="#start">Zur Startfrage</a>
@@ -166,6 +172,7 @@
         <div id="fee-register"></div>
         <div id="checks"></div>
         <div id="counter"></div>
+        <a class="beispiele-einstieg" id="beispiel-ansehen" hidden data-de="Passenden Beispielfall mit Lösung ansehen" data-en="See a worked example for this assessment">Passenden Beispielfall mit Lösung ansehen</a>
         <section id="folgepruefungen" class="folgepruefungen" aria-labelledby="folge-titel" hidden>
           <h2 id="folge-titel" tabindex="-1">Was folgt aus Ihren Angaben?</h2>
           <p>Diese Fragen prüfen Sie gesondert.</p>
@@ -181,6 +188,18 @@
         <div id="source"></div>
       </aside>
     </div>
+    <dialog id="fallbeispiel" aria-labelledby="beispiel-titel">
+      <header class="beispiel-dialogkopf">
+        <h2 id="beispiel-titel" tabindex="-1" data-de="Beispielfall" data-en="Worked example">Beispielfall</h2>
+        <div class="beispiel-aktionen"></div>
+        <button type="button" class="beispiel-schliessen" data-de="Schließen" data-en="Close">Schließen</button>
+      </header>
+      <div class="beispiel-leseflaeche"></div>
+      <nav class="beispiel-fuss">
+        <a data-beispiel-eigener-fall data-de="Mit eigenen Angaben prüfen" data-en="Assess my own facts">Mit eigenen Angaben prüfen</a>
+        <a href="#beispiele" data-de="Weitere Beispiele" data-en="More examples">Weitere Beispiele</a>
+      </nav>
+    </dialog>
     <script src="data/sprache-bedienung.js"></script>
     <script src="data/sprache-start.js"></script>
     <script src="sprache.js"></script>
@@ -267,6 +286,10 @@
     <script src="data/folgepruefungen.js"></script>
     <script src="folgepruefung.js"></script>
     <script src="folgeauswahl.js"></script>
+    <script src="data/fallbeispiele.js"></script>
+    <script src="fallbeispiele.js"></script>
+    <script src="beispieleinstieg.js"></script>
+    <script src="ergebnisgrund.js"></script>
     <script src="klick.js"></script>
     <script src="workflow-neben.js"></script>
     <script src="nebenweg.js"></script>

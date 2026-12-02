@@ -21,8 +21,7 @@
       (e.normIds || [e.normId || e.norm.match(/^(?:§+|Art\.)\s*(\d+[a-z]*)/)?.[1]]).includes(id));
     if (!treffer.length) return undefined;
     return "Zu dieser Vorschrift sind im Katalog „Schutzgesetz auswählen und Schadensersatz prüfen“ bereits Fallgruppen hinterlegt: " +
-      treffer.map((e) => e.norm + " – " + einordnung[e.status] +
-        (e.gericht && e.az ? " (" + e.gericht + ", " + e.az + ")" : "")).join("; ") +
+      treffer.map((e) => e.norm + " – " + einordnung[e.status]).join("; ") +
       ". Gleichen Sie Ihre eigene Bewertung damit ab.";
   }
   const checks = [

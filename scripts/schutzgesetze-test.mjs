@@ -38,10 +38,10 @@ assert.equal(references.checks[0].branches[1].normVerweis, undefined);
 assert.equal(new Set(picker.branches.map((b) => b.label)).size, catalogue.length, "Auswahleinträge müssen unterscheidbar sein");
 for (const [key, label] of [["anerkannt", "anerkannt"], ["verneint", "gerichtlich abgegrenzt"], ["offen", "ungeklärt"]]) {
   const count = catalogue.filter((entry) => entry.status === key).length;
-  assert.ok(picker.question.includes(count + " " + label));
+  assert.ok(picker.katalogInfo.includes(count + " " + label));
 }
 const decisions = catalogue.filter((entry) => entry.gericht && entry.az).length;
-assert.ok(picker.question.includes("Für " + decisions + " Fallgruppen"));
+assert.ok(picker.katalogInfo.includes("Für " + decisions + " Fallgruppen"));
 
 const status = (answers, rules = schema) => M.groupStatus(rules.checks, "p", answers);
 assert.equal(status({}), "unknown");
@@ -66,7 +66,15 @@ for (const entry of catalogue) {
   assert.equal(branch.id, entry.id);
   assert.equal(branch.group, entry.bereich);
   assert.ok(branch.label.includes(entry.norm));
-  assert.ok(branch.note.includes(entry.schutz) && branch.note.includes(entry.grenze));
+  const detailedScope = branch.sourceNote || branch.note;
+  assert.ok(detailedScope.includes(entry.schutz) && detailedScope.includes(entry.grenze));
+  if (entry.falltext) {
+    assert.ok(branch.note.includes(entry.falltext));
+    assert.ok(entry.falltextEn && app.SPRACHE_EN[branch.note]?.includes(entry.falltextEn));
+    assert.doesNotMatch(branch.note, /\b(?:BGH|OLG|BAG|Landgericht)\b/u);
+    if (entry.status === "anerkannt")
+      assert.ok(app.SPRACHE_EN[branch.checks[1].question]?.endsWith(entry.falltextEn));
+  }
   assert.equal(branch.source[1], entry.url);
   if (hasDecision) {
     for (const field of ["gericht", "datum", "az", "fundstelle"])
@@ -106,7 +114,7 @@ for (const entry of catalogue) {
     case "verneint": {
       const sameCase = { ...answers, [prefix + "0-choice"]: 0 };
       assert.equal(status(sameCase), "no", entry.id);
-      assert.ok(M.conclusionFor(schema, sameCase, "no").includes(entry.grenze));
+      assert.ok(M.conclusionFor(schema, sameCase, "no").includes(entry.falltext || entry.grenze));
       const distinctCase = { ...answers, [prefix + "0-choice"]: 1 };
       assert.equal(status(distinctCase), "unknown", "Abweichende Fallgruppe: " + entry.id);
       break;

@@ -1385,12 +1385,16 @@
           text: "Ansprüche des Vermieters wegen Veränderungen oder Verschlechterungen der Mietsache verjähren sechs Monate nach der Rückgabe, rechnerisch mit Ablauf des {ende}.",
           norm: "§ 548 Abs. 1, §§ 187 Abs. 1, 188 Abs. 2 BGB",
           vorbehalt:
-            "Bei einer Barkaution kommt § 215 BGB in Betracht. Nach BGH, 10.07.2024 – VIII ZR 184/23, scheitert die Aufrechnung wegen Beschädigung bei einer typischen Barkautionsabrede nicht allein daran, dass der Vermieter erst nach Verjährung Geldersatz gewählt hat. Hemmung und Neubeginn sind gesondert zu prüfen.",
+            "Bei einer typischen Barkautionsabrede kann der Vermieter unter den Voraussetzungen des § 215 BGB auch dann noch mit einem Anspruch wegen Beschädigung aufrechnen, wenn er erst nach Eintritt der Verjährung Geldersatz gewählt hat. Hemmung und Neubeginn sind gesondert zu prüfen.",
+          belege: ["BGH, 10.07.2024 – VIII ZR 184/23 (Aufrechnung bei Barkaution)"],
         },
         {
           titel: "Fälligkeit der Rückzahlung",
           text: "Bei der Barkaution tritt Fälligkeit mit Zugang der abschließenden Abrechnung ein. Ohne Abrechnung sind eine angemessene Prüfungsfrist und der noch bestehende Sicherungsbedarf zu beurteilen. Der Vermieter darf für eine erwartete Betriebskostennachforderung einen angemessenen Teil bis zum Ablauf der Abrechnungsfrist einbehalten.",
-          norm: "BGH, 24.07.2019 – VIII ZR 141/17, Rn. 20–26 (Barkaution), 18.01.2006 – VIII ZR 71/05, Rn. 9–12, 15 (Einbehalt); zur verpfändeten Sicherheit 20.07.2016 – VIII ZR 263/14, Leitsätze 1 und 2",
+          norm: "Sicherungsabrede über die Mietkaution",
+          belege: ["BGH, 24.07.2019 – VIII ZR 141/17, Rn. 20–26 (Barkaution)",
+            "BGH, 18.01.2006 – VIII ZR 71/05, Rn. 9–12, 15 (Einbehalt)",
+            "BGH, 20.07.2016 – VIII ZR 263/14, Leitsätze 1 und 2 (verpfändete Sicherheit)"],
         },
       ],
     },

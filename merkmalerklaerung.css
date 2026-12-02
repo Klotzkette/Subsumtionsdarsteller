@@ -1,0 +1,53 @@
+/* Keep the legal term, question and choices in one reading direction. */
+.merkmal-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .12rem .45rem;
+  line-height: 1.35;
+}
+.merkmal-art {
+  color: #555;
+  font: 480 .875rem/1.35 var(--sans, sans-serif);
+}
+.merkmal-art::after { content: "·"; padding-inline-start: .45rem; }
+.click-row .merkmal-regel {
+  display: flex;
+  align-items: baseline;
+  gap: .45rem;
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #434343;
+  font: 490 .9rem/1.4 var(--sans, sans-serif);
+}
+.merkmal-regel::before {
+  content: "";
+  width: .56rem;
+  height: .46rem;
+  flex: none;
+  border: solid #777;
+  border-width: 0 0 1px 1px;
+  transform: translateY(-.1rem);
+}
+.merkmal-beispiel {
+  border-inline-start: 2px solid #999;
+  padding-inline-start: .7rem;
+}
+.merkmal-beispiel b { display: block; margin-bottom: .14rem; }
+.merkmal-hilfe .merkmal-wirkung {
+  display: grid;
+  gap: 0;
+  margin: .55rem 0 .25rem;
+  color: #282828;
+  font: 450 .95rem/1.45 var(--sans, sans-serif);
+}
+.merkmal-wirkung div {
+  display: grid;
+  grid-template-columns: minmax(5rem, max-content) minmax(0, 1fr);
+  gap: .72rem;
+  padding: .36rem 0;
+  border-top: 1px solid #d6d6d6;
+}
+.merkmal-wirkung :is(dt,dd) { margin: 0; }
+.merkmal-wirkung dt { font-weight: 650; white-space: nowrap; }
+.merkmal-wirkung dd { overflow-wrap: break-word; }

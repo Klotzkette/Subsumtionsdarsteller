@@ -145,7 +145,7 @@
     [
       fact("Verpflichtete Bank", "Handelt es sich um ein nach § 2 GwG verpflichtetes Kreditinstitut?", "GwG:2"),
       fact("Bezug zum Vermögensgegenstand", "Bezieht sich die fragliche Geschäftsbeziehung, das Maklergeschäft oder die Transaktion auf einen bestimmbaren Vermögensgegenstand?", "GwG:43"),
-      fact("Tatsächliche Anhaltspunkte", "Deuten konkrete, im Gesamtbild bewertete Tatsachen darauf hin, dass dieser Gegenstand aus einer strafbaren Handlung stammt, die eine Vortat der Geldwäsche sein könnte? Nach dem OLG muss die Bank die Vortat weder rechtlich sicher einordnen noch den Sachverhalt ausermitteln.", "GwG:43", suspicious),
+      fact("Tatsächliche Anhaltspunkte", "Deuten konkrete, im Gesamtbild bewertete Tatsachen darauf hin, dass dieser Gegenstand aus einer strafbaren Handlung stammt, die eine Vortat der Geldwäsche sein könnte? Die Bank muss die Vortat dafür weder rechtlich sicher einordnen noch den Sachverhalt ausermitteln.", "GwG:43", suspicious),
     ], suspicious);
 
   window.NORMALFAELLE_FACHRECHT = [

@@ -6,12 +6,16 @@
     [
       "Welcher körperliche Gegenstand gehört zumindest auch einer anderen Person?",
       "Gehörte die Sache ganz oder teilweise jemand anderem als der Person, die gehandelt hat?",
-      "Did someone other than the person who acted own all or part of the item?"
+      "Did someone other than the person who acted own all or part of the item?",
+      "Lea hat sich ein Fahrrad von Ben geliehen. Ben ist Eigentümer geblieben. Für Lea ist das Fahrrad eine fremde Sache.",
+      "Lea borrowed a bicycle from Ben. Ben still owns it. From Lea’s perspective, the bicycle belongs to someone else."
     ],
     [
       "Welche nicht nur unerhebliche Beeinträchtigung der Substanz oder bestimmungsgemäßen Brauchbarkeit ist festgestellt?",
       "War die Sache mehr als nur geringfügig beschädigt oder in ihrer Nutzung für den vorgesehenen Zweck mehr als nur geringfügig eingeschränkt?",
-      "Was the item more than slightly damaged, or was its usefulness for its intended purpose more than slightly impaired?"
+      "Was the item more than slightly damaged, or was its usefulness for its intended purpose more than slightly impaired?",
+      "Nach einem Schlag ist die Felge so verbogen, dass sich das Rad nicht mehr drehen kann. Das Fahrrad lässt sich erst nach einer Reparatur wieder fahren.",
+      "A blow bent the rim so badly that the wheel can no longer turn. The bicycle needs a repair before it can be ridden again."
     ],
     [
       "Wodurch ist die bestimmungsgemäße Brauchbarkeit vollständig aufgehoben worden?",
@@ -56,12 +60,16 @@
     [
       "Wer hat wem den Kauf so bestimmt oder bestimmbar angeboten, dass ein einfaches Einverständnis genügt? Welche Parteien, welcher Kaufgegenstand und welcher Kaufpreis ergeben sich aus der Erklärung?",
       "Hat eine Seite der anderen einen Kauf angeboten, bei dem ein einfaches Ja genügte? Dafür muss erkennbar sein, wer was zu welchem Preis kaufen soll.",
-      "Did one side offer a deal the other could accept just by saying yes? The offer must make it possible to tell who is buying what and at what price."
+      "Did one side offer a deal the other could accept just by saying yes? The offer must make it possible to tell who is buying what and at what price.",
+      "„Ich verkaufe dir dieses Fahrrad für 200 Euro“, sagt Mira zu Tom. Er kann ihr Angebot mit einem einfachen Ja annehmen.",
+      "Mira tells Tom, “I’ll sell you this bicycle for 200 euros.” Tom can accept this offer simply by saying yes."
     ],
     [
       "Wer hat das Angebot rechtzeitig und inhaltlich übereinstimmend angenommen? Ist die Erklärung wirksam geworden oder war ihr Zugang entbehrlich?",
       "Hat die andere Seite rechtzeitig zu genau diesem Angebot Ja gesagt? Die Annahme muss zugegangen sein, außer wenn das Gesetz darauf verzichtet.",
-      "Did the other side accept this exact offer in time? The acceptance must have reached the person who made the offer unless the law dispenses with that requirement."
+      "Did the other side accept this exact offer in time? The acceptance must have reached the person who made the offer unless the law dispenses with that requirement.",
+      "Mira bietet Tom im Gespräch ihr Fahrrad für 200 Euro an. Tom antwortet sofort, dass er es für 200 Euro kauft. Er nimmt ihr Angebot unverändert an.",
+      "In a conversation, Mira offers to sell Tom her bicycle for 200 euros. Tom immediately agrees to buy it for 200 euros. He accepts her terms."
     ],
     [
       "Hat die Person selbst erklärt oder eine bereits festgelegte Erklärung durch einen Boten richtig übermitteln lassen?",
@@ -91,7 +99,9 @@
     [
       "Welche Zustimmung zu dieser Zahlung bestreitet der Zahler? Welche Freigabe oder Vertretung behauptet der Dienstleister? Bei bestrittener Autorisierung ist § 675w zu prüfen. Die technische Aufzeichnung allein belegt die Zustimmung nicht notwendigerweise.",
       "Wurde die Zahlung ohne Zustimmung des Zahlers ausgeführt? Prüfen Sie auch, ob jemand wirksam für ihn zugestimmt hat.",
-      "Was the payment made without the payer’s consent? Consider whether someone with authority consented on the payer’s behalf."
+      "Was the payment made without the payer’s consent? Consider whether someone with authority consented on the payer’s behalf.",
+      "Auf Leas Konto erscheint eine Zahlung, die sie nie freigegeben hat. Auch eine von ihr bevollmächtigte Person hat der Zahlung nicht zugestimmt.",
+      "A payment appears on Lea’s account. She never approved it, and nobody authorized to act on her behalf approved it either."
     ],
     [
       "Stand die bewegliche Sache im Zeitpunkt der Wegnahme mindestens im Miteigentum einer anderen Person?",
@@ -107,10 +117,93 @@
       "Soll das konkrete Geschäft im Inland betrieben oder die Dienstleistung hier erbracht werden?",
       "Soll dieses Geschäft in Deutschland betrieben oder diese Dienstleistung hier erbracht werden?",
       "Will this business be conducted or this service provided in Germany?"
+    ],
+    [
+      "War der Inhalt vor Vertragsschluss für eine Vielzahl von Verträgen festgelegt? Eine Mehrfachverwendungsabsicht kann auch bei einem Dritten vorliegen.",
+      "War die Regel schon vorher für viele Verträge formuliert? Auch ein Dritter kann sie für den wiederholten Gebrauch entworfen haben.",
+      "Was the term drafted in advance for use in multiple contracts? Someone other than the parties may have drafted it for repeated use."
+    ],
+    [
+      "Blieb der betreffende Regelungsinhalt vorgegeben, ohne dass der Verwender seinen Kern ernsthaft zur Disposition gestellt und dem Gegenüber reale Einflussnahme ermöglicht hat?",
+      "Blieb der Inhalt im Kern vorgegeben, ohne dass die andere Seite ihn bei echten Verhandlungen beeinflussen konnte?",
+      "Was the substance of the term fixed in advance without giving the other party a real opportunity to influence it in negotiations?"
+    ],
+    [
+      "Behält die Klausel für den Streitpunkt nach Abgleich mit wirksamen individuellen Vereinbarungen einen eigenen Anwendungsbereich?",
+      "Bleibt für die Klausel an diesem Punkt noch etwas zu regeln, wenn man berücksichtigt, was die Parteien im Einzelfall wirksam vereinbart haben?",
+      "After taking into account any effective individual agreement, is there still something for the standard term to govern on this issue?"
+    ],
+    [
+      "Welchen konkreten vermögenswerten Vorteil hat der Anspruchsgegner erhalten, etwa Eigentum, Besitz oder die Befreiung von einer Verbindlichkeit?",
+      "Hat die andere Seite etwas von wirtschaftlichem Wert erhalten, etwa Geld, den Besitz einer Sache oder die Befreiung von einer Schuld?",
+      "Did the other side receive something of economic value, such as money, possession of an item, or release from a debt?"
+    ],
+    [
+      "Wer hat das Vermögen des Empfängers bewusst und zweckgerichtet vermehrt? Wessen Leistung lag nach dem aus Empfängersicht erkennbaren Zweck vor?",
+      "Hat die Person, die jetzt etwas zurückverlangt, der anderen Seite den Vorteil bewusst für einen bestimmten Zweck verschafft? Maßgeblich ist, wie der Empfänger den Zweck verstehen durfte.",
+      "Did the person now seeking a return deliberately confer the benefit on the other side for a particular purpose? Consider how the recipient could reasonably understand that purpose."
+    ],
+    [
+      "Weshalb fehlte von Anfang an ein Rechtsgrund für das Behaltendürfen? Welche Vereinbarung, Verbindlichkeit oder gesetzliche Grundlage kam für den konkreten Leistungszweck in Betracht?",
+      "Gab es von Anfang an keinen rechtlichen Grund, aus dem der Empfänger das Geleistete für diesen Zweck behalten durfte, etwa einen Vertrag oder eine bestehende Schuld?",
+      "From the outset, was there no contract, debt, or other legal basis entitling the recipient to keep what was provided for this purpose?"
+    ],
+    [
+      "Aus welchem Erwerbsvorgang oder welcher Eigentumsvermutung ergibt sich das heutige Eigentum des Anspruchstellers an der konkreten Sache?",
+      "Gehört die konkrete Sache heute der Person, die sie herausverlangt? Berücksichtigen Sie auch eine anwendbare gesetzliche Eigentumsvermutung.",
+      "Does the person asking for the item own it now? Take any applicable statutory presumption of ownership into account."
+    ],
+    [
+      "Welche Tatsachen belegen unmittelbaren oder mittelbaren Besitz des Anspruchsgegners an derselben Sache?",
+      "Besitzt die andere Seite genau diese Sache selbst? Auch mittelbarer Besitz zählt, etwa wenn sie die Sache einem Mieter überlassen hat, der ihr den Besitz vermittelt.",
+      "Does the other side possess this very item, either directly or indirectly through someone holding it on its behalf?"
+    ],
+    [
+      "Welches vertragliche, vorvertragliche oder gesetzliche Schuldverhältnis bestand zwischen den Beteiligten?",
+      "Bestand zwischen den Beteiligten eine rechtliche Beziehung mit Pflichten, etwa aus einem Vertrag, aus Vertragsverhandlungen oder kraft Gesetzes?",
+      "Was there a legal relationship imposing duties between the parties, for example under a contract, in contract negotiations, or by operation of law?"
+    ],
+    [
+      "Welche Pflicht aus dem Schuldverhältnis bestand konkret, und wodurch wich das Verhalten des Schuldners davon ab?",
+      "Hat die verpflichtete Person anders gehandelt, als sie nach dieser rechtlichen Beziehung hätte handeln müssen?",
+      "Did the person who owed the duty act differently from what this legal relationship required?"
+    ],
+    [
+      "Welcher ersatzfähige Schaden entstand gerade durch die Pflichtverletzung? Wie unterscheidet sich die tatsächliche Lage von der Lage bei pflichtgemäßem Verhalten?",
+      "Hat gerade die Pflichtverletzung einen ersatzfähigen Schaden verursacht? Vergleichen Sie die tatsächliche Lage mit der Lage, die bei pflichtgemäßem Verhalten bestünde.",
+      "Did this breach cause a compensable loss? Compare the actual situation with what would have happened if the duty had been fulfilled."
+    ],
+    [
+      "Hat die Täuschung bei dieser Person eine Fehlvorstellung hervorgerufen oder aufrechterhalten?",
+      "Hat die getäuschte Person deshalb etwas Falsches für wahr gehalten oder weiter daran geglaubt?",
+      "Did the deception lead the person to believe something false or cause them to keep believing it?"
+    ],
+    [
+      "Sollte der Vorteil die unmittelbare Kehrseite des Vermögensschadens sein?",
+      "Sollte gerade das, was die andere Seite wirtschaftlich verlor, der handelnden Person oder einem Dritten zugutekommen?",
+      "Was the benefit that the person sought for themselves or someone else meant to come directly from the other side’s financial loss?"
+    ],
+    [
+      "Ist gegen einen wirksamen Verwaltungsakt ein grundsätzlich suspensiv wirkender Widerspruch oder eine Anfechtungsklage erhoben?",
+      "Wurde gegen einen wirksamen Verwaltungsakt Widerspruch eingelegt oder Anfechtungsklage erhoben? Es muss ein Rechtsbehelf sein, der grundsätzlich aufschiebende Wirkung hat.",
+      "Was an administrative objection or an action to set aside an effective administrative act filed? The type of challenge must generally suspend the act’s enforceability."
+    ],
+    [
+      "Welche Tätigkeit und welche Nummer des § 2 Abs. 1 machen die Person oder Organisation im konkreten Fall zum Verpflichteten?",
+      "Übt die Person oder Organisation im konkreten Fall eine Tätigkeit aus, für die § 2 Abs. 1 GwG sie zur verpflichteten Person oder Stelle macht?",
+      "In this case, does the person or organization perform an activity that makes it an obliged entity under section 2(1) of the German Money Laundering Act?"
+    ],
+    [
+      "Welche Tatsachen zeigen, dass diese Offenlegung nach § 11 Abs. 6 Satz 3 unterblieben ist?",
+      "Hat der Vertragspartner die vorgeschriebene Angabe dazu unterlassen, ob er für einen wirtschaftlich Berechtigten handelt?",
+      "Did the contracting party fail to disclose, as required, whether it was acting for a beneficial owner?"
     ]
   ];
   globalThis.Alltagsfragen = new Map(questions.map(([original, de]) => [original, de]));
+  const examples = questions.filter(([, , , example]) => example);
+  globalThis.MerkmalBeispiele = new Map(examples.map(([original, , , example]) => [original, example]));
   Object.assign(globalThis.SPRACHE_EN ||= {},
+    Object.fromEntries(examples.map(([, , , de, en]) => [de, en])),
     Object.fromEntries(questions.map(([, de, en]) => [de, en])), {
       "Noch unbeantwortet": "Not answered yet",
       "Frage wählen": "Choose a question",
@@ -133,6 +226,30 @@
       "Wer trägt die Beweislast, wenn die Tatsache ungeklärt bleibt?": "Who bears the burden of proof if this fact remains unresolved?",
       "Was wird für diesen Fall angenommen?": "What is assumed for this case?",
       "Trifft das auf Ihren Fall zu?": "Does this apply in your case?",
+      "Fallannahme": "Case assumption",
+      "Prüfpunkt": "Assessment step",
+      "Beispiel": "Example",
+      "Die gewählte Variante bestimmt die weiteren Fragen oder das Ergebnis dieses Zweigs.": "The option you choose determines the next questions or the result of this branch.",
+      "Die Beteiligten schildern diesen Punkt unterschiedlich.": "The parties give different accounts of this point.",
+      "Dieser Punkt muss für den gewählten Prüfweg vorliegen.": "This assessment requires this element.",
+      "Dieser Punkt ist erfüllt. Weitere Voraussetzungen werden gesondert geprüft.": "This element is met. Other requirements are assessed separately.",
+      "Dem gewählten Prüfweg fehlt eine Voraussetzung.": "A requirement for this assessment is missing.",
+      "Alle Teile dieser Gruppe müssen vorliegen.": "Every part of this group is required.",
+      "Dieser Teil der Gruppe ist erfüllt.": "This part of the group is met.",
+      "Der Gruppe fehlt ein notwendiger Teil.": "A required part of this group is missing.",
+      "Für diese Gruppe reicht eine der Alternativen.": "Any one of the alternatives is enough for this group.",
+      "Diese Alternative genügt für den gemeinsamen Prüfpunkt.": "This alternative satisfies the group.",
+      "Eine andere Alternative kann den gemeinsamen Prüfpunkt noch erfüllen.": "The group can still be met through another alternative.",
+      "Hier entscheiden Sie, ob diese Fallvariante zu Ihrem Fall passt.": "Your answer determines whether this version of the case fits the facts.",
+      "Prüfen Sie die weiteren Fragen dieser Variante.": "Continue with the remaining questions for this version of the case.",
+      "Diese Fallvariante passt nicht. Wählen Sie gegebenenfalls eine andere.": "This version of the case does not fit. Consider another version.",
+      "Dieser Punkt gehört zur ausgewählten Variante.": "This element is required for the selected branch.",
+      "Dieser Punkt der ausgewählten Variante ist erfüllt.": "This element of the selected branch is met.",
+      "Der ausgewählten Variante fehlt eine Voraussetzung.": "A requirement for the selected branch is missing.",
+      "Hier prüfen Sie eine Voraussetzung des Einwands.": "This is a requirement for the defense.",
+      "Dieser Punkt spricht für den geprüften Einwand.": "This element of the defense is met.",
+      "Dem geprüften Einwand fehlt diese Voraussetzung.": "The defense is missing this requirement.",
+      "Dieser Punkt bleibt offen.": "This element remains unresolved.",
       "Diese Angaben stehen fest": "Confirm these facts",
       "Beide Seiten bestätigen, dass Käufer und Verkäufer selbst einen wirksamen Kaufvertrag geschlossen haben.": "Both sides agree that the buyer and seller personally entered into a valid sales contract.",
       "„Streitig“ als Antwort anbieten": "Include “Disputed” as an answer",

@@ -31,6 +31,7 @@
     "Anschließend prüfen": "Assess next", "Andere Norm anknüpfen": "Link another provision",
     "Fallvariante wählen": "Choose the case variant", "Passende Folgefrage": "Related follow-up",
     "Noch unbeantwortet": "Not answered yet",
+    "Normalfälle mit Lösung": "Worked examples",
     "Zur nächsten offenen Stelle": "Go to the next open question",
     "Hier fehlt eine Angabe": "Answer needed here",
     "Noch zu klären": "Needs clarification",
@@ -66,6 +67,15 @@
   }
   function caseGraph(c) {
     const a = c.state.answers;
+    function sourceControl(item) {
+      const html = c.sourceHtml?.(item);
+      if (!html) return undefined;
+      return () => {
+        const host = el("div", "wf-source");
+        host.innerHTML = html;
+        return host;
+      };
+    }
     function attachFollowups(node) {
       const links = (c.followups || []).filter(link => link.key === node.key);
       if (!links.length) return node;
@@ -90,6 +100,7 @@
         label: node.label, key, state,
         note: plain || (node.question !== node.label ? node.question : ""),
         legalQuestion: plain ? node.question : "",
+        controls: sourceControl(node),
         kind: node.premise ? "Voraussetzung der Fallvariante" : "Prüfmerkmal",
       };
       if (node.branches) {
@@ -104,7 +115,7 @@
           const prefix = key + ".b" + value + ".";
           const branch = {
             key: prefix, label: b.label, kind: selected ? "Ausgewählter Zweig" : "Fallvariante",
-            note: b.note, expanded: selected, selected: active && selected,
+            note: b.note, expanded: selected, selected: active && selected, controls: sourceControl(b),
             actions: active ? [{ label: "Zweig auswählen", active: selected, run: () => c.choose(key, value) }] : [],
             children: () => b.outcome
               ? [{ kind: "Festes Zweigergebnis", label: (b.outcome === "no" ? b.negativeConclusion : b.conclusion) || labels[b.outcome], state: b.outcome }]
@@ -249,13 +260,25 @@
 
   function startGraph(home) {
     const start = document.getElementById("start-auswahl");
-    const source = el => (window.Sprache?.original(el) ?? el.textContent).trim();
+    const source = el => (el.dataset.de ?? window.Sprache?.original(el) ?? el.textContent).trim();
+    const gallery = document.getElementById("beispiel-katalog");
+    if (gallery) return {
+      title: source(gallery.querySelector("h1")),
+      nodes: [...gallery.querySelectorAll(".beispielkarte")].map(link => ({
+        label: source(link.querySelector("strong")), kind: source(link.querySelector(".beispielnorm")),
+        note: source(link.querySelector(".beispielfrage")), direct: true,
+        actions: [{ label: "Beispielfall", close: true, run: () => link.click() }],
+      })),
+    };
     if (start && !start.hidden) return {
       title: source(document.getElementById("grundlagen-title")),
       nodes: [...start.querySelectorAll("a[href]")].map(link => ({
         label: source(link.querySelector("strong")), note: source(link.querySelector(".einstieg-beschreibung")),
         direct: true, actions: [{ label: "Diesen Weg wählen", run: () => link.click() }],
-      })),
+      })).concat({
+        label: "Normalfälle mit Lösung", direct: true,
+        actions: [{ label: "Diesen Weg wählen", run: () => { location.hash = "#beispiele"; } }],
+      }),
     };
     const G = window.GrundlagenWahl;
     if (!G?.domains[home.domain]) return guideGraph(home);

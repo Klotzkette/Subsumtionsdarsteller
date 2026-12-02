@@ -234,7 +234,7 @@
     host.append(slot);
     setupHeaderMenu(host);
   }
-  const hosts = ".masthead,.rd-actions,.wf-actions";
+  const hosts = ".masthead,.rd-actions,.wf-actions,.beispiel-aktionen";
   function mountIn(node) {
     if (node.nodeType !== Node.ELEMENT_NODE || node.matches(excluded)) return;
     if (node.matches(hosts)) mount(node);
