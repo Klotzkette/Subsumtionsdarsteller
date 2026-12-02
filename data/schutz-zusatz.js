@@ -18,6 +18,8 @@
     url,
     fundstelle,
     status = "anerkannt",
+    falltext,
+    falltextEn,
   ) {
     catalogue.push({
       norm,
@@ -32,6 +34,8 @@
       url,
       fundstelle,
       status,
+      falltext,
+      falltextEn,
     });
   }
   add(
@@ -59,6 +63,9 @@
     "V ZR 277/10",
     rii("KORE306202011"),
     "Rn. 10–13",
+    "anerkannt",
+    "Geschützt ist der Nachbar, wenn Bauweise oder Unterhaltung einer Anlage Niederschlagswasser auf sein Grundstück leiten. Zwischen dem konkreten Zustand der Anlage und dem Wassereintritt muss ein ursächlicher Zusammenhang bestehen.",
+    "A neighbor is protected if the construction or maintenance of a structure directs rainwater onto the neighbor’s land. The condition of the structure must have caused the water intrusion.",
   );
   add(
     "Art. 6 Abs. 1 BayBO",
@@ -85,6 +92,9 @@
     "III ZR 199/25",
     rii("KORE300962026"),
     "Leitsatz 1, Rn. 13–23, 44",
+    "anerkannt",
+    "Ein vorhersehbar nachteiliger Wasserzufluss aus einem Straßendurchlass kann das Nachbareigentum beeinträchtigen. Zu prüfen sind der natürliche Wasserablauf, Zurechnung, zumutbare Schutzmaßnahmen und Verschulden. Im historischen Fall galt auch früheres Wasserrecht.",
+    "Foreseeable harmful water flow through a road culvert can affect neighboring property. Check natural drainage, attribution, reasonable safeguards, and fault. Earlier water law also applied in the historical case.",
   );
   add(
     "§ 22 Sätze 3 und 4 i. V. m. § 23 KUG",
@@ -98,6 +108,9 @@
     "28 O 124/24",
     "https://nrwe.justiz.nrw.de/lgs/koeln/lg_koeln/j2024/28_O_124_24_Urteil_20240724.html",
     "Rn. 30–34, 40–44",
+    "anerkannt",
+    "Bis zehn Jahre nach dem Tod üben die gesetzlich bestimmten Angehörigen das Einwilligungsrecht aus. Bei dem im belegten Fall veröffentlichten zeitgeschichtlichen Bild überwog das Informationsinteresse. Der Ausgang des verzeichneten Rechtsmittels ist hier offen.",
+    "For ten years after death, the relatives designated by statute exercise the right to consent. In the case cited, public interest in the published image of contemporary history prevailed. The outcome of the listed appeal is unknown here.",
   );
   add(
     "§ 27 Abs. 1 BJagdG i. V. m. einer hinreichend bestimmten Anordnung",
@@ -150,6 +163,9 @@
     "24 U 156/05",
     "https://nrwe.justiz.nrw.de/olgs/koeln/j2006/24_U_156_05urteil20060425.html",
     "Rn. 24–31, 35 ff.",
+    "anerkannt",
+    "Nach dem damals geltenden Landeswasserrecht war auch der Pächter des tieferen Grundstücks vor künstlich nachteiliger Abflussveränderung geschützt. Ablagerungen und ihre Ursache sowie die Ausnahme für eine geänderte wirtschaftliche Nutzung sind zu prüfen.",
+    "Under the state water law then in force, the tenant of lower-lying land was also protected against artificially altered drainage that caused harm. Check deposits, their cause, and the exception for a change in economic use.",
   );
   add(
     "§ 12 Abs. 1 Satz 2 BauO LSA",
@@ -163,6 +179,9 @@
     "12 U 75/23",
     "https://www.ra-kotz.de/gebaeudeabriss-auf-nachbargrundstueck-nachbaranspruch-auf-sicherungsmassnahmen.htm",
     "Leitsätze 1–3, Rn. 38–47",
+    "anerkannt",
+    "Erforderlich ist eine konkrete Gefahr für die Standsicherheit des Nachbargebäudes oder die Tragfähigkeit des Baugrunds durch das Vorhaben. Nach der für 2013 maßgeblichen Fassung war auch der Abriss des Nachbargebäudes erfasst.",
+    "The project must create a specific threat to the stability of the neighboring building or the load-bearing capacity of its soil. The 2013 version also covered demolition of a neighboring building.",
   );
   add(
     "§ 305 Abs. 1 Nr. 1 InsO (Befugnis zur Schuldnerberatung)",
@@ -177,6 +196,8 @@
     "https://gerichtsentscheidungen.brandenburg.de/gerichtsentscheidung/15653",
     "Gründe II B 2, insbesondere der Absatz zur persönlichen Haftung des Vereinsvorstands und zur Reichweite von § 305 Abs. 1 Nr. 1 InsO",
     "anerkannt",
+    "Für die Schuldnerberatung ohne erforderliche Befugnis wurde Schutz zugunsten Ratsuchender anerkannt. Für Fehler der im Fall befugten Beratungsstelle trug die Vorschrift den Ersatzanspruch nicht. In Betracht kam die Haftung aus dem Beratungsverhältnis.",
+    "Protection for people seeking advice was recognized for unauthorized debt counseling. The provision did not support recovery for mistakes by a counselor who was authorized to provide the service. Liability under the advisory relationship remained possible.",
   );
   add(
     "Art. 1 § 1 Abs. 1 Satz 2 Nr. 2 RBerG a. F. (Versicherungsberatung)",
@@ -190,5 +211,8 @@
     "8 U 110/03",
     "https://www.judicialis.de/Oberlandesgericht-N%C3%BCrnberg_8-U-110-03_Urteil_02.02.2004.html",
     "Entscheidungsgründe II 1–3",
+    "anerkannt",
+    "Nach dem früheren Rechtsberatungsgesetz war die Versicherungsnehmerin vor Vermögensschäden durch die unbefugte Beratung zur Änderung ihrer Lebensversicherung geschützt. Die Änderung der fremden Police war im Fall keine erlaubte Nebenleistung. Es gilt die Fassung zur Zeit der Beratung.",
+    "Under the former Legal Advice Act, the policyholder was protected against financial loss from unauthorized advice on changing a life insurance policy. Changing another insurer’s existing policy was not a permitted ancillary service in this case. Apply the version in force when the advice was given.",
   );
 })();

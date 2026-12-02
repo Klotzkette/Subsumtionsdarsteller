@@ -31,8 +31,8 @@
                 "Ist ein tatsächliches Erklärungsbewusstsein erforderlich, oder kann der zurechenbare Erklärungsschein genügen?",
               branches: [
                 {
-                  label: "Potenzielles Erklärungsbewusstsein · BGH",
-                  note: "Der BGH berücksichtigt die Eigenverantwortung des Handelnden und das schutzwürdige Verständnis des Empfängers.",
+                  label: "Erklärung bei erkennbarer und vermeidbarer Außenwirkung",
+                  note: "Nach diesem Maßstab zählt, ob die Person den Eindruck einer Erklärung erkennen und vermeiden konnte und der Empfänger ihr Verhalten tatsächlich als Erklärung verstand.",
                   source: [
                     "BGH, 7. Juni 1984 · IX ZR 66/83",
                     "https://ruessmann.jura.uni-saarland.de/bvr2006/Entscheidungen/IX_ZR_66_83.htm",
@@ -79,7 +79,7 @@
                 "Nach welchem Maßstab beurteilen Sie die innere Haltung zur Tatzeit?",
               branches: [
                 {
-                  label: "Billigungstheorie · Rechtsprechung",
+                  label: "Möglichen Erfolg erkannt und in Kauf genommen",
                   note: "Maßgeblich ist eine Gesamtwürdigung der Umstände zur Tatzeit.",
                   source: [
                     "BGH, 1. März 2018 · 4 StR 399/17",

@@ -72,6 +72,8 @@
   },
   {
     "id": "sp-stvo-hindernisse",
+    "falltext": "Eine gefährliche Verschmutzung auf einer öffentlichen Straße kann das Fahrzeug eines anderen beschädigen. Zu klären ist, wer für das Hindernis verantwortlich war und ob es den Schaden verursachte.",
+    "falltextEn": "Hazardous material on a public road can damage another person’s vehicle. Determine who was responsible for the obstruction and whether it caused the damage.",
     "norm": "§ 32 Abs. 1 StVO",
     "law": "StVO",
     "bereich": "Straßen- und Schienenverkehr",
@@ -86,6 +88,8 @@
   },
   {
     "id": "sp-stvo-anhaengerlicht",
+    "falltext": "Die vorgeschriebenen Rückstrahler machen einen Anhänger für andere im Dunkeln erkennbar. Ihr Fehlen muss zum Auffahrunfall beigetragen haben. Das Datum des veröffentlichten Nachweises ist widersprüchlich.",
+    "falltextEn": "Required reflectors help others see a trailer in the dark. Their absence must have contributed to the rear-end collision. The published source contains inconsistent dates.",
     "norm": "§§ 17 Abs. 1, 23 StVO i. V. m. § 53 Abs. 4 Satz 2 StVZO a. F.",
     "law": "StVO",
     "bereich": "Straßen- und Schienenverkehr",
@@ -100,6 +104,8 @@
   },
   {
     "id": "sp-prodsg-sichere-produkte",
+    "falltext": "Für die Verletzung beim Reinigen der Kleistermaschine galt das damals vorrangige Gerätesicherheitsgesetz. § 6 ProdSG a. F. trug den Anspruch für diese Maschine nicht.",
+    "falltextEn": "The Equipment Safety Act then in force took precedence for the injury suffered while cleaning the paste machine. Former section 6 ProdSG did not support the claim for this machine.",
     "norm": "§ 6 Abs. 1 i. V. m. § 4 Abs. 2 ProdSG a. F.",
     "law": "ProdSG",
     "bereich": "Gesundheit und Produktsicherheit",
@@ -114,6 +120,8 @@
   },
   {
     "id": "sp-gsg-technisches-arbeitsmittel",
+    "falltext": "Bei serienweise importierten Maschinen gehörten eine Erstprüfung und Stichproben auf technische Sicherheit zu den Pflichten des Importeurs. Im Fall von 2001 gehörte das Reinigen der scharfkantigen Maschine zur vorgesehenen Verwendung.",
+    "falltextEn": "Importers of mass-produced machines had to conduct initial and sample checks for technical safety. In the 2001 case, cleaning the sharp-edged machine was part of its intended use.",
     "norm": "§ 3 Abs. 1 Satz 2 GSG a. F. (technische Arbeitsmittel)",
     "law": "GSG",
     "bereich": "Produktsicherheit",
@@ -212,6 +220,8 @@
   },
   {
     "id": "sp-mstv-vermarktung",
+    "falltext": "Die Vermarktung fremder Mediathekinhalte auf einer Plattform konnte auch bei kostenfreier Nutzung eine Zustimmung erfordern. Der belegte Fall betraf die Unterlassung, die Höhe eines Schadens blieb ungeprüft.",
+    "falltextEn": "Marketing programs from another provider’s media library on a platform could require consent even if users paid nothing. The case addressed an injunction. It did not determine damages.",
     "norm": "§ 80 Abs. 1 Nr. 3 MStV",
     "law": "MStV",
     "bereich": "Medien und Plattformen",
@@ -254,6 +264,8 @@
   },
   {
     "id": "sp-stvo-gurt-mitinsasse",
+    "falltext": "Die Gurtpflicht kann Mitfahrende davor schützen, beim Zusammenstoß durch eine unangeschnallte Person verletzt zu werden. Im entschiedenen Fall überwog bei der Verursachung des Unfalls der Beitrag der anderen Seite.",
+    "falltextEn": "Seat belt requirements can protect passengers from being injured by an unrestrained occupant in a crash. In the case considered, the other side bore the predominant responsibility for causing the accident.",
     "norm": "§ 21a Abs. 1 Satz 1 StVO",
     "law": "StVO",
     "bereich": "Straßen- und Schienenverkehr",
@@ -268,6 +280,8 @@
   },
   {
     "id": "sp-bdsg-datenuebermittlung-kredit",
+    "falltext": "Nach der damaligen Regelung durfte die weitgehend unbestrittene Forderung gemeldet werden. Eine Haftung gegenüber der betroffenen Person aus einem Schutzgesetz blieb offen.",
+    "falltextEn": "Under the former rules, the largely undisputed debt could be reported. Liability to the data subject for breach of a protective statute remained unresolved.",
     "norm": "§ 28 Abs. 1 Nr. 2 BDSG a. F. (Forderungsdaten)",
     "law": "BDSG",
     "bereich": "Datenschutz und Auskunfteien",
@@ -282,6 +296,8 @@
   },
   {
     "id": "sp-bdsg-meldung-titel",
+    "falltext": "Die titulierte Forderung durfte nach damaligem Recht an die SCHUFA gemeldet werden. Ob die betreffende Vorschrift ein Schutzgesetz war, blieb offen.",
+    "falltextEn": "The debt established by an enforceable title could be reported to SCHUFA under the law then in force. Whether the provision was a protective statute remained unresolved.",
     "norm": "§§ 4 Abs. 1, 28a Abs. 1 Satz 1 Nr. 1 BDSG a. F. (titulierte Forderung)",
     "law": "BDSG",
     "bereich": "Datenschutz und Auskunfteien",
@@ -296,6 +312,8 @@
   },
   {
     "id": "sp-bdsg-bewertungsportal",
+    "falltext": "Bei der Datenübermittlung durch ein Bewertungsportal waren die Rechte der Ärztin und die Kommunikationsfreiheit abzuwägen. Die Bevorzugung zahlender Ärzte durch Werbung war für die Unterlassung und die Anwaltskosten erheblich.",
+    "falltextEn": "When a review site shared data, the physician’s rights had to be weighed against freedom of communication. Advertising that favored paying doctors mattered to the injunction and legal fees.",
     "norm": "§§ 4 Abs. 1, 29 Abs. 2 BDSG a. F. (Arztbewertungsportal)",
     "law": "BDSG",
     "bereich": "Datenschutz und Plattformen",
@@ -310,6 +328,8 @@
   },
   {
     "id": "sp-dsgvo-auskunftei-interessen",
+    "falltext": "Beim Widerruf einer Auskunfteimeldung sind die Interessen an der Übermittlung und die Rechte der betroffenen Person abzuwägen. Für Geldersatz ist Art. 82 DSGVO eigenständig zu prüfen.",
+    "falltextEn": "A request to withdraw a credit report requires weighing the interests in sharing the data against the data subject’s rights. Assess monetary compensation separately under Article 82 GDPR.",
     "norm": "Art. 6 Abs. 1 Buchst. f DSGVO (Auskunfteimeldung)",
     "law": "DSGVO",
     "bereich": "Datenschutz und Auskunfteien",
@@ -324,6 +344,8 @@
   },
   {
     "id": "sp-dsgvo-scoring",
+    "falltext": "Bestimmt ein Bonitätswert die Entscheidung eines Dritten maßgeblich, kommt das Verbot automatisierter Entscheidungen in Betracht. Unterlassung und Schadensersatz nach Art. 82 DSGVO sind getrennt zu prüfen.",
+    "falltextEn": "If a credit score largely determines a third party’s decision, the prohibition on automated decisions may apply. Assess an injunction separately from damages under Article 82 GDPR.",
     "norm": "Art. 22 Abs. 1 DSGVO (automatisierte Entscheidung)",
     "law": "DSGVO",
     "bereich": "Datenschutz und Auskunfteien",
@@ -338,6 +360,8 @@
   },
   {
     "id": "sp-stgb-unfallflucht",
+    "falltext": "Geschützt ist die Möglichkeit von Unfallbeteiligten und Geschädigten, ihre Ansprüche festzustellen und durchzusetzen. Zu prüfen sind zusätzliche Nachteile durch die erschwerte Feststellung. Die Erstreckung auf freiwillige Helfende blieb offen.",
+    "falltextEn": "The duties protect the ability of accident participants and injured parties to establish and enforce their claims. Check the additional loss caused by making the facts harder to establish. Protection of volunteer helpers remained unresolved.",
     "norm": "§ 142 StGB",
     "law": "StGB",
     "bereich": "Straßen- und Schienenverkehr",
@@ -352,6 +376,8 @@
   },
   {
     "id": "sp-stgb-gefahr-gehradweg",
+    "falltext": "Ein gefährlicher Eingriff in den Verkehr auf einem öffentlichen Geh- und Radweg kann einzelne Nutzende körperlich schädigen. Im Fall war die Radfahrerin konkret gefährdet und verletzt worden.",
+    "falltextEn": "Dangerous interference with traffic on a public walking and cycling path can injure individual users. In this case, the cyclist faced specific danger and suffered an injury.",
     "norm": "§ 315b StGB (Hindernis im öffentlichen Verkehrsraum)",
     "law": "StGB",
     "bereich": "Straßen- und Schienenverkehr",
@@ -366,6 +392,8 @@
   },
   {
     "id": "sp-stgb-verkehrsgefaehrdung-mitfahrer",
+    "falltext": "Geschützt war der Beifahrer, der bei einer Trunkenheitsfahrt gefährdet und verletzt wurde. Für eine Ausnahme von der Restschuldbefreiung muss zusätzlich eine vorsätzliche Schädigung festgestellt werden.",
+    "falltextEn": "The rule protected the passenger endangered and injured during a drunk-driving incident. An exception to discharge in insolvency requires a separate finding of intentional injury.",
     "norm": "§ 315c Abs. 1 Nr. 1 Buchst. a, Abs. 3 Nr. 1 StGB",
     "law": "StGB",
     "bereich": "Straßen- und Schienenverkehr",

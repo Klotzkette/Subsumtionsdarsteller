@@ -158,7 +158,7 @@
     return (
       directHomes.has(location.hash) ||
       Object.hasOwn(guideScreens, location.hash) ||
-      ["#fallauswahl", "#relation", "#migration", "#pflege"].includes(
+      ["#fallauswahl", "#relation", "#migration", "#pflege", "#beispiele"].includes(
         location.hash,
       ) ||
       wizardRoute() !== null
@@ -322,6 +322,15 @@
     }
     const wizard = wizardRoute();
     document.body.classList.toggle("im-wegweiser", !!wizard);
+    if (location.hash === "#beispiele") {
+      homeRules = null;
+      document.title = "Normalfälle mit Lösung · Subsumtionsdarsteller";
+      window.BeispielEinstieg.catalog($("semantic-home"), item => {
+        const variant = models(item.law, item.id).findIndex(path => path.title === item.title);
+        return variant < 0 ? null : address([frame(item.law, item.id, variant)]) + "?beispiel=1";
+      });
+      return true;
+    }
     if (wizard) {
       // Every answer is a link; the fragment carries the whole path.
       homeRules = null;
@@ -706,6 +715,7 @@
   function load() {
     const firstLoad = !loadedOnce;
     loadedOnce = true;
+    if (window.BeispielEinstieg?.leave()) focusRule = true;
     if (window.Relationsdialog?.isOpen()) window.Relationsdialog.close();
     if (
       document.documentElement.dataset.offline &&
@@ -772,12 +782,13 @@
     initGuide();
     updateCaseModules();
     showCareGrade();
+    const exampleOpen = window.BeispielEinstieg?.show(current, schema, exampleHref(), options.beispiel === "1");
     // A newly opened check or sub-check starts at its title; on a phone the check
     // comes before the selection column, so the title has to be scrolled into view.
     // The first load of a page keeps the browser's own focus and scroll position.
     if (
-      focusRule ||
-      (!firstLoad && (!previous.length || route.length > previous.length))
+      !exampleOpen && (focusRule ||
+      (!firstLoad && (!previous.length || route.length > previous.length)))
     ) {
       focusRule = false;
       $("subject").querySelector("h1")?.focus({ preventScroll: true });
@@ -839,7 +850,7 @@
   const answerLabels = { ...statusLabels, yes: "Ja", no: "Nein" };
   function controls(node, key) {
     const value = Object.hasOwn(state.answers, key) ? M.nodeStatus(node, key, state.answers) : "";
-    const groupLabel = ' aria-describedby="frage-' + key + '"';
+    const groupLabel = ' aria-describedby="frage-' + key + ' regel-' + key + '"';
     if (data.view === "menus") {
       return (
         '<select aria-label="' +
@@ -1035,7 +1046,8 @@
       const filterOptions = Object.entries(schutzStatus).map(([v, name]) =>
         '<option value="' + v + '"' + (filter === v ? " selected" : "") + ">" + esc(name) + "</option>");
       picker = '<label class="schutz-filter">Einordnung eingrenzen<select data-schutz-filter="' + key +
-        '"><option value="">Alle Einordnungen</option>' + filterOptions.join("") + "</select></label>" + picker;
+        '"><option value="">Alle Einordnungen</option>' + filterOptions.join("") + "</select></label>" + picker +
+        '<details class="katalog-umfang"><summary>Was deckt der Katalog ab?</summary><p>' + esc(node.katalogInfo) + '</p></details>';
     }
     const branch = selected?.branch;
     const einordnung = branch?.schutzstatus
@@ -1043,7 +1055,7 @@
     const note = branch?.note
       ? '<p class="decision-note">' + esc(branch.note) + "</p>"
       : "";
-    const source = branchSource(branch?.source);
+    const source = branchSource(branch?.source, branch?.sourceNote);
     renderedGroups.set(key, node);
     return (
       (single
@@ -1054,13 +1066,14 @@
       "</p>" +
       caseCitation(node) +
       picker +
+      '<p class="merkmal-regel" data-regel="variante"><span>Die gewählte Variante bestimmt die weiteren Fragen oder das Ergebnis dieses Zweigs.</span></p>' +
       fristHinweis(node, key) +
       linksFor(node, key, origin) +
       einordnung +
       note +
       source +
       (single ? "" : (branch?.checks || [])
-        .map((child, i) => row(child, selected.prefix + i, origin))
+        .map((child, i) => row(child, selected.prefix + i, origin, false, {variant: true}))
         .join("")) +
       (single ? "</section>" : "</details>")
     );
@@ -1097,7 +1110,48 @@
       .join(" ");
     return links ? '<div class="step-links">' + links + "</div>" : "";
   }
-  function row(node, key, origin = current.law, single = false) {
+  // These explanations describe the immediate step. In particular, completing
+  // one alternative or defeating one objection never decides the entire case here.
+  const merkmalRules = {
+    erforderlich: [
+      "Dieser Punkt muss für den gewählten Prüfweg vorliegen.",
+      "Dieser Punkt ist erfüllt. Weitere Voraussetzungen werden gesondert geprüft.",
+      "Dem gewählten Prüfweg fehlt eine Voraussetzung.",
+    ],
+    gruppe: [
+      "Alle Teile dieser Gruppe müssen vorliegen.",
+      "Dieser Teil der Gruppe ist erfüllt.",
+      "Der Gruppe fehlt ein notwendiger Teil.",
+    ],
+    alternative: [
+      "Für diese Gruppe reicht eine der Alternativen.",
+      "Diese Alternative genügt für den gemeinsamen Prüfpunkt.",
+      "Eine andere Alternative kann den gemeinsamen Prüfpunkt noch erfüllen.",
+    ],
+    praemisse: [
+      "Hier entscheiden Sie, ob diese Fallvariante zu Ihrem Fall passt.",
+      "Prüfen Sie die weiteren Fragen dieser Variante.",
+      "Diese Fallvariante passt nicht. Wählen Sie gegebenenfalls eine andere.",
+    ],
+    zweig: [
+      "Dieser Punkt gehört zur ausgewählten Variante.",
+      "Dieser Punkt der ausgewählten Variante ist erfüllt.",
+      "Der ausgewählten Variante fehlt eine Voraussetzung.",
+    ],
+    einwand: [
+      "Hier prüfen Sie eine Voraussetzung des Einwands.",
+      "Dieser Punkt spricht für den geprüften Einwand.",
+      "Dem geprüften Einwand fehlt diese Voraussetzung.",
+    ],
+  };
+  function merkmalRole(node, key, parent) {
+    if (parent?.node?.any) return "alternative";
+    if (parent?.node?.all) return "gruppe";
+    if (node.premise) return "praemisse";
+    if (parent?.variant) return "zweig";
+    return key.startsWith("d") ? "einwand" : "erforderlich";
+  }
+  function row(node, key, origin = current.law, single = false, parent) {
     if (node.branches) return decision(node, key, origin, single);
     const list = node.any || node.all;
     const links = linksFor(node, key, origin);
@@ -1132,10 +1186,19 @@
       ...(hint ? [hint.text] : []),
     ];
     if (voice && !explanation.length && original) explanation.push(original);
-    const help = explanation.length
-      ? '<details class="help"><summary>Was bedeutet das genau?</summary>' +
-        explanation.map((text) => "<p>" + esc(text) + "</p>").join("") +
-        (voice
+    const role = merkmalRole(node, key, parent);
+    const [rule, yes, no] = merkmalRules[role];
+    const effects = [["Ja", yes], ["Nein", no], ["Unbekannt", "Dieser Punkt bleibt offen."]];
+    if (data.showDisputed || data.view === "menus" || state.answers[key] === "disputed")
+      effects.push(["Streitig", "Die Beteiligten schildern diesen Punkt unterschiedlich."]);
+    const meaning = list ? "" : '<dl class="merkmal-wirkung">' +
+      effects.map(([vote, effect]) => '<div><dt>' + vote + '</dt><dd>' + esc(effect) + '</dd></div>').join("") + '</dl>';
+    const example = window.MerkmalBeispiele?.get(original);
+    const help = explanation.length || meaning
+      ? '<details class="help merkmal-hilfe"><summary>Was bedeutet das genau?</summary>' +
+        (example ? '<p class="merkmal-beispiel"><b>Beispiel</b> <span>' + esc(example) + '</span></p>' : '') +
+        explanation.map((text) => "<p>" + esc(text) + "</p>").join("") + meaning +
+        (voice && explanation.length
           ? '<button type="button" data-speak>Erklärung vorlesen</button>'
           : "") +
         "</details>"
@@ -1154,16 +1217,18 @@
         caseCitation(node) +
         help +
         links +
-        list.map((c, i) => row(c, key + "." + i, origin)).join("") +
+        list.map((c, i) => row(c, key + "." + i, origin, false, {node})).join("") +
         "</details>"
       );
     return (
       '<section class="click-row' + (askAboutLabel && !plainQuestion ? " frage-zum-begriff" : "") + '" id="merkmal-' +
       key +
       '"><div class="click-label">' +
-      "<strong>" + esc(node.label) + "</strong>" + question +
+      '<div class="merkmal-name"><span class="merkmal-art">' + (role === "praemisse" ? "Fallannahme" : schema.statutory ? "Prüfpunkt" : "Merkmal") +
+      "</span><strong>" + esc(node.label) + "</strong></div>" + question +
       "</div>" +
       controls(node, key) +
+      '<p class="merkmal-regel" data-regel="' + role + '" id="regel-' + key + '"><span>' + esc(rule) + '</span></p>' +
       fristHinweis(node, key) +
       caseCitation(node) +
       help +
@@ -1189,43 +1254,69 @@
       })
       .join("");
   }
+  // Each fact bundle is bound to the named elements of a particular normal case.
+  // Choosing one confirms only its stated facts; every other input remains independent.
+  const factBundles = {
+    "BGB:433": {
+      label: "Beide Seiten bestätigen, dass Käufer und Verkäufer selbst einen wirksamen Kaufvertrag geschlossen haben.",
+      fields: {p0: "Angebot", p1: "Annahme", "p2.0": "Eigene Erklärung", "p3.0": "Eigene Erklärung"},
+    },
+    "BGB:307": {
+      title: "Gesamtprüfung · Unwirksamkeit einer einbezogenen Klausel",
+      label: "Verbraucherkauf mit gestellten und wirksam einbezogenen AGB",
+      fields: {p0: "Vertragstyp und Vertragsparteien", p1: "Gestellte Vertragsbedingung", p2: "Einbeziehung"},
+    },
+    "BGB:675u": {
+      title: "Erstattung einer nicht autorisierten Zahlung",
+      label: "Anwendbares Zahlungsdiensterecht und Belastung durch die in Anspruch genommene Bank sind unstreitig",
+      fields: {p0: "Anwendbares Zahlungsdiensterecht", p1: "Zahlungsvorgang und Anspruchsgegner"},
+    },
+    "BGB:985": {
+      title: "Herausgabe des Besitzes",
+      label: "Die Sache gehört heute der Person, die sie zurückverlangt. Die andere Person besitzt diese Sache.",
+      en: "The person asking for the item owns it now. The other person has possession of that same item.",
+      fields: {p0: "Gegenwärtiges Eigentum", p1: "Gegenwärtiger Besitz"},
+    },
+    "BGB:812": {
+      title: "Leistung ohne Rechtsgrund · Abs. 1 S. 1 Alt. 1",
+      label: "Die zahlende Person hat selbst Geld überwiesen, um eine bestimmte Rechnung zu begleichen. Der Betrag wurde der anderen Person gutgeschrieben.",
+      en: "The payer transferred money to pay a specific bill. The recipient’s account was credited with the amount.",
+      fields: {p0: "Etwas erlangt", p1: "Durch Leistung"},
+    },
+    "StGB:303": {
+      title: "Sachbeschädigung · Abs. 1",
+      label: "Die Sache gehört einer anderen Person. Ihre Substanz wurde mehr als nur unerheblich beschädigt.",
+      en: "The item belongs to someone else. It sustained physical damage that was more than trivial.",
+      fields: {p0: "Fremde Sache", "p1.0": "Beschädigung"},
+    },
+  };
   function shortcut() {
-    if (current.law !== "BGB") return null;
-    const first = schema.checks[0]?.label;
-    if (current.id === "433" && first === "Angebot")
-      return {
-        label:
-          "Beide Seiten bestätigen, dass Käufer und Verkäufer selbst einen wirksamen Kaufvertrag geschlossen haben.",
-        keys: ["p0", "p1", "p2.0", "p3.0"],
-      };
-    if (current.id === "307" && schema.title.startsWith("Gesamtprüfung"))
-      return {
-        label: "Verbraucherkauf mit gestellten und wirksam einbezogenen AGB",
-        keys: ["p0", "p1", "p2"],
-      };
-    if (
-      current.id === "675u" &&
-      schema.title === "Erstattung einer nicht autorisierten Zahlung"
-    )
-      return {
-        label:
-          "Anwendbares Zahlungsdiensterecht und Belastung durch die in Anspruch genommene Bank sind unstreitig",
-        keys: ["p0", "p1"],
-      };
-    return null;
+    const bundle = factBundles[current.law + ":" + current.id];
+    if (!bundle || schema.statutory || (bundle.title && bundle.title !== schema.title)) return null;
+    const pages = new Map(guidedQuestions().map(page => [page.key, page.node]));
+    const keys = Object.keys(bundle.fields);
+    if (!keys.every(key => pages.get(key)?.label === bundle.fields[key])) return null;
+    const facts = state.relation?.facts || {};
+    const groups = new Set(keys.map(key => key.split(".")[0]));
+    const recorded = new Set([...Object.keys(state.answers), ...Object.keys(facts)]);
+    const conflict = [...recorded].some(key => {
+      if (!groups.has(key.split(".")[0])) return false;
+      const vote = state.answers[key];
+      const row = facts[key] || {};
+      if (!Object.hasOwn(bundle.fields, key))
+        return vote === "yes" || vote === "disputed" || row.allegation === "yes" || row.proof === "yes";
+      return vote === "no" || vote === "disputed" || row.allegation === "no" || row.allegation === "insufficient" ||
+        row.reply === "deny" || row.reply === "counter" || row.proof === "no" || row.proof === "unresolved";
+    });
+    const pending = keys.filter(key => state.answers[key] !== "yes" || facts[key]?.allegation === "unknown");
+    return {...bundle, pending, available: !conflict && pending.length > 0};
   }
   function shortcutHtml() {
     const choice = shortcut();
     if (!choice) return "";
-    const branches = choice.keys.map((k) => k.split(".")[0]);
-    const used = Object.entries(state.answers).some(
-      ([k, v]) => branches.includes(k.split(".")[0]) && v !== "unknown",
-    );
-    return used
-      ? ""
-      : '<button type="button" class="secondary" id="shortcut"><span>Diese Angaben stehen fest</span> · <span>' +
-          esc(choice.label) +
-          "</span></button>";
+    const caption = choice.en ? pathWords(choice.label, choice.en) : "<span>" + esc(choice.label) + "</span>";
+    return '<button type="button" class="secondary" id="shortcut"' + (choice.available ? "" : " hidden") +
+      '><span>Diese Angaben stehen fest</span> · ' + caption + '</button>';
   }
   function companion() {
     if (scope !== "criminal" || !["StGB", "StPO"].includes(current.law))
@@ -1291,10 +1382,12 @@
   function sourceHref(url) {
     return typeof url === "string" && /^https:\/\/[^/?#@\s]+(?:[/?#][^\s]*)?$/u.test(url);
   }
-  function branchSource(source) {
+  function branchSource(source, sourceNote) {
     if (!source || typeof source[0] !== "string" || !source[0].trim() || !sourceHref(source[1])) return "";
-    return '<p class="decision-note"><a href="' + esc(source[1]) + '" target="_blank" rel="noreferrer">' +
-      esc(source[0]) + "</a></p>";
+    return '<details class="fallquelle norm-beleg"><summary>Quelle und Einordnung</summary>' +
+      (sourceNote ? "<p>" + esc(sourceNote) + "</p>" : "") +
+      '<p class="decision-note"><a href="' + esc(source[1]) + '" target="_blank" rel="noreferrer">' +
+      esc(source[0]) + "</a></p></details>";
   }
   function caseCitation(node) {
     const r = node.rechtsprechung;
@@ -1303,35 +1396,110 @@
     const iso = /^\d{4}-\d{2}-\d{2}$/.test(r.datum) ? r.datum : r.datum.split(".").reverse().join("-");
     if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return "";
     const court = {BGH: "Bundesgerichtshof (BGH)", BAG: "Bundesarbeitsgericht (BAG)", BVerwG: "Bundesverwaltungsgericht (BVerwG)"}[r.gericht] || r.gericht;
-    const label = r.herkunft === "richterrecht" ? "Wie das Gericht dieses Merkmal erklärt" : "Was das Gericht zu dieser Frage sagt";
+    const label = r.herkunft === "richterrecht" ? "Herleitung des Merkmals" : "Quelle zum Merkmal";
     return '<details class="norm-beleg"><summary>' + label + '</summary>' +
       (r.aussage ? '<p class="norm-massstab">' + esc(r.aussage) + '</p>' : '') +
       '<a href="' + esc(r.url) + '" target="_blank" rel="noreferrer"><span>' + esc(court) +
       '</span> · <time datetime="' + iso + '">' + iso.split("-").reverse().join(".") + '</time> · <span data-sprache-skip>' +
       esc(r.az) + '</span></a><p class="norm-fundstelle"><span>Stelle in der Entscheidung</span> · <span>' + esc(r.fundstelle) + '</span></p></details>';
   }
-  function overviewNode(node, key, step) {
-    let sub = "";
-    if (node.branches) {
-      const selected = M.chosenBranch(node, key, state.answers);
-      if (selected) {
-        const { branch, prefix } = selected;
-        const source = branch.source;
-        sub = "<p>" + esc(branch.label) + "</p>" +
-          branchSource(source) +
-          (branch.checks ? '<ul>' + branch.checks.map((n, i) => overviewNode(n, prefix + i)).join("") + '</ul>' : "");
-      } else {
-        sub = '<small>' + (node.branches.length > 8 ? node.branches.length + " Fallgruppen zur Auswahl" :
-          node.branches.map((b) => esc(b.label)).join(" · ")) + '</small>';
-      }
-    } else if (node.any || node.all) {
-      sub = '<small>' + (node.any ? "Eine Alternative genügt" : "Alle Voraussetzungen erforderlich") +
-        '</small><ul>' + (node.any || node.all).map((n, i) => overviewNode(n, key + "." + i)).join("") + '</ul>';
+  function overviewStatus(node, key, optional) {
+    const status = M.nodeStatus(node, key, state.answers);
+    const answered = state.answers[key] === "unknown" || state.answers[key + "-choice"] === -1;
+    const label = {
+      yes: ["Erfüllt", "Met"], no: node.premise ? ["Variante passt nicht", "Case assumption not met"] : ["Verneint", "Not met"],
+      disputed: ["Streitig", "Disputed"],
+      unknown: answered ? ["Unbekannt", "Unknown"] : optional ? ["Hier entbehrlich", "Not needed here"] : ["Offen", "Open"],
+    }[status];
+    const display = status === "unknown" && optional && !answered ? "optional" : status;
+    return '<span class="nf-status" data-status="' + display + '">' + pathWords(...label) + '</span>';
+  }
+  function overviewBranches(node, key, active, view) {
+    const branches = node.branches;
+    const chosen = active ? M.chosenBranch(node, key, state.answers)?.branch : null;
+    const chosenIndex = branches.indexOf(chosen);
+    function branchBody(branch, index) {
+      const currentBranch = active && branch === chosen;
+      const value = branch.id ?? index;
+      const prefix = key + ".b" + value + ".";
+      const outcomeText = branch.outcome === "no" ? branch.negativeConclusion : branch.conclusion;
+      const fixedOutcome = {
+        yes: ["Für diese Variante ist der Prüfpunkt erfüllt.", "This option satisfies the element."],
+        no: ["Für diese Variante ist der Prüfpunkt verneint.", "This option does not satisfy the element."],
+        unknown: ["Das Ergebnis dieser Variante ist offen.", "The outcome of this option is unresolved."],
+        disputed: ["Das Ergebnis dieser Variante ist streitig.", "The outcome of this option is disputed."],
+      }[branch.outcome];
+      const body = branch.checks?.length
+        ? '<ul>' + branch.checks.map((n, i) => overviewNode(n, prefix + i, currentBranch, view)).join("") + '</ul>'
+        : '<p class="nf-zweigergebnis">' + (outcomeText ? esc(outcomeText) :
+          (fixedOutcome ? pathWords(...fixedOutcome) : "")) + '</p>';
+      const note = branch.note && branch.note !== outcomeText
+        ? '<details class="nf-zweghilfe"><summary>' + pathWords("Zur Einordnung dieser Variante", "About this option") +
+          '</summary><p>' + esc(branch.note) + '</p></details>' : "";
+      return (currentBranch ? "" : '<p class="nf-vorschau">' + pathWords("Vorschau", "Preview") + '</p>') +
+        body + note + branchSource(branch.source, branch.sourceNote) +
+        (active && !currentBranch ? '<button type="button" class="nf-anwenden" data-pfad-frage="' + esc(key) +
+          '" data-pfad-variante="' + esc(value) + '">' + pathWords("Diese Variante im Fall prüfen", "Use this option in my case") + '</button>' : "");
     }
-    const label = step === undefined ? '<span>' + esc(node.label) + '</span>' :
-      '<button type="button" data-pruefpunkt="' + step + '" aria-label="Prüfpunkt ' +
-      (step + 1) + ' öffnen · ' + esc(node.label) + '">' + esc(node.label) + '</button>';
-    return '<li>' + label + caseCitation(node) + sub + '</li>';
+    if (branches.length <= 4) return '<div class="nf-zweige">' + branches.map((branch, index) => {
+      const id = key + ".b" + (branch.id ?? index);
+      const selected = index === chosenIndex;
+      const previous = view.folds.get(id);
+      const open = previous?.selected === selected ? previous.open : selected;
+      return '<details data-nf-zweig="' + esc(id) + '" data-selected="' + selected + '"' + (open ? " open" : "") +
+        '><summary><span>' + esc(branch.label) + '</span>' +
+        (selected ? '<small>' + pathWords("Im Fall gewählt", "Selected in this case") + '</small>' : "") +
+        '</summary>' + branchBody(branch, index) + '</details>';
+    }).join("") + '</div>';
+    // Large legal catalogs keep a single preview open. Exploring one never changes a case answer.
+    const previous = view.previews.get(key);
+    const preview = previous?.chosen === chosenIndex ? previous.index : chosenIndex;
+    return '<div class="nf-katalog">' +
+      (chosen && preview !== chosenIndex ? '<p>' + pathWords("Im Fall gewählt", "Selected in this case") + ' · <strong>' +
+        esc(chosen.label) + '</strong></p>' : "") +
+      '<label><span>' + pathWords("Variante ansehen", "Explore an option") +
+      '</span><select data-nf-vorschau="' + esc(key) + '" data-nf-auswahl="' + chosenIndex + '">' +
+      '<option value="-1">Bitte auswählen</option>' +
+      branches.map((b, i) => '<option value="' + i + '"' + (i === preview ? ' selected' : '') + '>' +
+        esc(b.label) + '</option>').join("") + '</select></label>' +
+      (branches[preview] ? branchBody(branches[preview], preview) : "") + '</div>';
+  }
+  function overviewNode(node, key, active, view, step, optional = false) {
+    const children = node.all || node.any;
+    const rule = node.branches ? "branch" : node.any ? "any" : node.all ? "all" : "leaf";
+    const lawQuestion = (node.question || "").trim();
+    const question = window.Alltagsfragen?.get(lawQuestion) || lawQuestion;
+    const buttonKey = children ? view.pages.find(page => page.key.startsWith(key + "."))?.key : key;
+    const jump = active && buttonKey;
+    const aria = step === undefined ? "" : ' aria-label="Prüfpunkt ' + (step + 1) + ' öffnen · ' + esc(node.label) + '"';
+    let body = "";
+    if (children) {
+      const groupStatus = M.nodeStatus(node, key, state.answers);
+      const decided = node.any ? groupStatus === "yes" : groupStatus === "no";
+      body = '<p class="nf-regel">' + (node.any ? pathWords("Eine der Alternativen genügt", "Any one alternative is sufficient") :
+        pathWords("Alle Voraussetzungen müssen vorliegen", "All requirements must be met")) +
+        '</p><ul>' + children.map((n, i) => overviewNode(n, key + "." + i, active, view, undefined, optional || decided)).join("") + '</ul>';
+    } else if (node.branches) {
+      body = '<p class="nf-regel">' + pathWords("Welche Variante passt zum Fall?", "Which option fits this case?") +
+        '</p>' + overviewBranches(node, key, active, view);
+    } else if (question && question !== node.label) {
+      body = '<p class="nf-frage">' + esc(question) + '</p>';
+    }
+    return '<li data-nf-key="' + esc(key) + '" data-nf-regel="' + rule + '">' +
+      (node.premise ? '<p class="nf-praemisse">' + pathWords("Annahme für diesen Normalfall", "Assumption for this typical case") + '</p>' : "") +
+      '<div class="nf-kopf">' + (jump ? '<button type="button" data-pfad-frage="' + esc(buttonKey) + '"' + aria + '>' +
+        esc(node.label) + '</button>' : '<strong>' + esc(node.label) + '</strong>') +
+      (active ? overviewStatus(node, key, optional) : "") + '</div>' + body + caseCitation(node) + '</li>';
+  }
+  function overviewDefenses(view) {
+    if (!canCounter()) return "";
+    const description = {none: ["Kein Einwand erhoben", "No defense raised"], yes: ["Einwand erhoben", "Defense raised"]}[state.counter] || ["Offen", "Open"];
+    const list = state.counter === "yes" ? defenses().filter(d => state.defenses.includes(d.id)) : [];
+    return '<section class="nf-einwaende"><div class="nf-kopf"><button type="button" data-pfad-frage="counter-mode">' +
+      pathWords("Was spricht gegen den Anspruch?", "What could defeat the claim?") +
+      '</button><span class="nf-status">' + pathWords(...description) + '</span></div>' +
+      (list.length ? '<ul class="normalfall-liste">' + list.map(d => '<li><strong>' + esc(d.title) + '</strong><ul>' +
+        d.checks.map((n, i) => overviewNode(n, "d" + d.id + "-" + i, true, view)).join("") + '</ul></li>').join("") + '</ul>' : "") + '</section>';
   }
   function schutzLinks() {
     if (schema.schutzzweck) return "";
@@ -1354,17 +1522,52 @@
     if (!fold?.open) return;
     const target = fold.querySelector(".normalfall-inhalt");
     const previous = target.querySelector(".normalfall-wortlaut")?.open;
-    const checks = schema.checks.map((node, i) => overviewNode(node, "p" + i, i));
-    target.innerHTML = '<details class="normalfall-wortlaut"' + (previous ? ' open' : '') +
+    const view = {
+      pages: guidedQuestions(),
+      folds: new Map([...target.querySelectorAll("details[data-nf-zweig]")].map(el =>
+        [el.dataset.nfZweig, {open: el.open, selected: el.dataset.selected === "true"}])),
+      previews: new Map([...target.querySelectorAll("select[data-nf-vorschau]")].map(el =>
+        [el.dataset.nfVorschau, {index: Number(el.value), chosen: Number(el.dataset.nfAuswahl)}])),
+    };
+    const checks = schema.checks.map((node, i) => overviewNode(node, "p" + i, true, view, i));
+    const [status, message, detail] = result();
+    const example = exampleHref();
+    // A settled branch can leave the law itself open. In that case there is no
+    // hypothetical affirmative result to show for the case as selected.
+    const expected = status === "unknown" && nextQuestion() && schema.conclusion;
+    const allRequired = checks.length > 1
+      ? '<p class="nf-regel">' + pathWords("Diese Hauptpunkte werden zusammen geprüft.", "These main requirements are assessed together.") + '</p>' : "";
+    target.innerHTML = '<div class="normalfall-obersatz"><h3>' + pathWords("Prüffrage", "Question to resolve") + '</h3><p>' + esc(schema.obersatz) +
+      '</p>' + (example ? '<a class="nf-beispiel" href="' + esc(example) + '">' +
+        pathWords("Gelöstes Beispiel ansehen", "View a worked example") + '</a>' : "") +
+      '</div><details class="normalfall-wortlaut"' + (previous ? ' open' : '') +
       '><summary>Gesetzeswortlaut · ' + esc(schema.sourceLabel || lawName) + '</summary>' +
       window.Gesetzessprache.render(current.law, current.id, schema.sourceText || norm.text, {
         excerpt: Boolean(schema.sourceText && schema.sourceText !== norm.text),
-      }) + '</details><h3>' +
-      (schema.statutory ? 'Prüffragen zum Wortlaut' : 'Merkmale und Fallvarianten') +
-      '</h3><ol class="normalfall-liste">' + checks.join("") + '</ol>' + schutzLinks();
+      }) + '</details><h3>' + (schema.statutory ? 'Prüffragen zum Wortlaut' : 'Merkmale und Fallvarianten') +
+      '</h3>' + allRequired + '<ol class="normalfall-liste">' + checks.join("") + '</ol>' + overviewDefenses(view) +
+      '<section class="normalfall-ergebnis" data-status="' + status + '"><h3>' + pathWords("Ergebnis für Ihren Fall", "Result for your case") +
+      '</h3><strong>' + esc(message) + '</strong><p>' + esc(detail) + '</p>' +
+      (expected ? '<details class="nf-rechtsfolge"><summary>' +
+        (canCounter() ? pathWords("Was folgt bei erfüllten Voraussetzungen ohne durchgreifenden Einwand?", "What follows if the requirements are met and no defense succeeds?") :
+          pathWords("Was folgt, wenn die Voraussetzungen erfüllt sind?", "What follows if the requirements are met?")) +
+        '</summary><p>' + esc(expected) + '</p></details>' : "") + '</section>' + schutzLinks();
+    target.onchange = event => {
+      const key = event.target.dataset.nfVorschau;
+      if (!key) return;
+      fillOverview();
+      [...target.querySelectorAll("select[data-nf-vorschau]")].find(el => el.dataset.nfVorschau === key)?.focus({preventScroll:true});
+    };
   }
   const phoneLayout = () => matchMedia("(max-width: 710px), (pointer: coarse) and (max-width: 1024px) and (max-height: 520px)").matches;
   const phoneHeaderBottom = () => phoneLayout() ? document.querySelector(".masthead").getBoundingClientRect().bottom : 0;
+  function exampleHref() {
+    if (!window.Fallbeispiele?.list().some(item => item.law === current.law &&
+      item.id === current.id && item.title === schema.title)) return "";
+    const query = new URLSearchParams(location.hash.split("?")[1]);
+    query.set("beispiel", "1");
+    return address(route) + "?" + query;
+  }
   function body() {
     const path =
       route.length > 1
@@ -1434,7 +1637,7 @@
       if (!node.branches) return;
       const chosen = M.chosenBranch(node, key, state.answers);
       if (chosen?.branch.checks) {
-        const parent = {label: chosen.branch.label};
+        const parent = {label: chosen.branch.label, variant: true};
         chosen.branch.checks.forEach((child, i) => add(child, chosen.prefix + i, major, [...trail, parent], origin));
       }
     }
@@ -1691,7 +1894,6 @@
     $("counter").onchange = updateAncestors;
   }
   function renderChecks() {
-    fillOverview();
     captureTreePositions();
     renderedGroups.clear();
     const menus = data.view === "menus";
@@ -1731,7 +1933,7 @@
       renderCounter();
     } else if (page) {
       const header = stepHeading(pages, index);
-      const question = page.node ? questionTrail(page) + row(page.node, page.key, page.origin, true) : "";
+      const question = page.node ? questionTrail(page) + row(page.node, page.key, page.origin, true, page.trail?.at(-1)) : "";
       const main = page.key.startsWith("p");
       const settings = '<div class="answer-view">' + toggle + disputeOption + '</div>';
       const extra = index === 0 ? shortcutHtml() : "";
@@ -2062,7 +2264,10 @@
     }).join("");
   }
   function outcome() {
+    fillOverview();
     const [tone, title, detail] = result();
+    const previousReason = $("outcome").querySelector("#ergebnisgrund");
+    const keepReasonOpen = previousReason?.open && previousReason.dataset.case === address(route);
     // Phones show the status column at the end of the page; the strip keeps the result in view.
     const strip = $("result-strip");
     if (strip) {
@@ -2088,11 +2293,28 @@
       (pending && detail === "Für das Ergebnis ist noch mindestens eine Frage offen."
         ? "" : "<p>" + esc(detail) + "</p>") +
       "</div>" +
+      (window.Ergebnisgrund ? '<details id="ergebnisgrund"><summary>Wie ergibt sich das Ergebnis?</summary></details>' : "") +
       (choices.length
         ? '<details class="click-card"><summary>Gewählte Prüfzweige</summary><ul>' +
           choices.map((choice) => "<li>" + choice + "</li>").join("") +
           "</ul></details>"
         : "");
+    const reason = $("outcome").querySelector("#ergebnisgrund");
+    if (reason) {
+      reason.dataset.case = address(route);
+      function showReason() {
+        if (!reason.open || reason.querySelector("ul")) return;
+        const list = document.createElement("ul");
+        const proof = window.Ergebnisgrund.explain(schema, state, tone, canCounter() ? defenses() : null);
+        window.Ergebnisgrund.render(list, proof);
+        reason.append(list);
+      }
+      reason.addEventListener("toggle", showReason);
+      if (keepReasonOpen) {
+        reason.open = true;
+        showReason();
+      }
+    }
     const followups = followupsFor(route, schema, state, tone);
     renderFollowups(followups);
     $("strip-folgen").hidden = !followups.length;
@@ -2274,7 +2496,7 @@
       outcome();
       const pages = guidedQuestions();
       compactPath(pages, data.view === "menus" ? el.dataset.answer : pages[pageIndex(pages)]?.key);
-      if ($("shortcut") && !shortcutHtml()) $("shortcut").remove();
+      if ($("shortcut")) $("shortcut").hidden = !shortcut()?.available;
       if (
         data.view !== "menus" &&
         el.value !== "unknown" &&
@@ -2348,15 +2570,6 @@
       $("folgepruefungen").scrollIntoView({block: "start"});
     } else if (el.dataset.offeneFrage) {
       focusQuestion(el.dataset.offeneFrage);
-    } else if (el.dataset.pruefpunkt !== undefined) {
-      const index = Number(el.dataset.pruefpunkt);
-      if (data.view !== "menus") selectStep(index);
-      const target = $("merkmal-p" + index);
-      if (target) {
-        if (target.matches("details")) target.open = true;
-        target.tabIndex = -1;
-        target.focus();
-      }
     } else if (el.dataset.caseView) {
       const settings = feeStateFor(feeRecord());
       const mode = el.dataset.caseView;
@@ -2390,8 +2603,8 @@
       load();
     } else if (el.id === "shortcut") {
       const choice = shortcut();
-      if (choice && shortcutHtml()) {
-        choice.keys.forEach((k) => (state.answers[k] = "yes"));
+      if (choice?.available) {
+        choice.pending.forEach(key => writeAnswer(key, "yes"));
         if (data.view !== "menus") {
           const missing = schema.checks.findIndex(
             (n, i) => M.nodeStatus(n, "p" + i, state.answers) === "unknown",
@@ -2438,7 +2651,7 @@
         $("wegweiser-relation").click();
         return;
       }
-      if (directHomes.has(location.hash)) {
+      if (directHomes.has(location.hash) || location.hash === "#beispiele") {
         const chosen = homeRules?.selection();
         if (chosen) {
           pendingRelation = true;
@@ -2667,6 +2880,7 @@
           label: path.title, current: v === current.v, go: () => go(linkedPath(route.slice(0, -1), { ...current, v })),
         })),
         defenses: canCounter() ? defenses() : null,
+        sourceHtml(item) { return caseCitation(item) + branchSource(item.source, item.sourceNote); },
         references(node, key, origin) {
           const refs = [...new Set([node.ref, ...(node.refs || [])].filter(Boolean))];
           return refs.flatMap((raw) => {

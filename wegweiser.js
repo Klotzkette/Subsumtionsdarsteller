@@ -126,7 +126,7 @@
       .filter((line) => !line.wenn || flags[line.wenn])
       .map((line) => {
         if (!line.plus && !line.monatsende)
-          return { titel: line.titel, text: line.text, norm: line.norm, vorbehalt: line.vorbehalt || "" };
+          return { ...line, vorbehalt: line.vorbehalt || "" };
         if (!start) return null;
         // "Ablauf des n-ten Kalendermonats nach dem Ereignis" endet am letzten Tag dieses Monats.
         // "folgetag": Die Frist beginnt mit dem Tag nach dem Stichtag und endet am Tag vor dem
@@ -157,6 +157,7 @@
               : "."),
           norm: line.norm,
           quelle: line.quelle,
+          belege: line.belege,
           vorbehalt:
             (line.vorbehalt || "") +
             (line.werktag
@@ -538,12 +539,18 @@
             row.append(el("strong", "", line.titel), el("p", "", line.text));
             if (line.stand) row.append(el("p", "wegweiser-stand", line.stand));
             row.append(el("p", "wegweiser-quelle", line.norm));
-            if (line.quelle) {
-              const source = el("a", "wegweiser-quelle", line.quelle[0]);
-              source.href = line.quelle[1];
-              source.target = "_blank";
-              source.rel = "noreferrer";
-              row.append(source);
+            if (line.quelle || line.belege?.length) {
+              const details = el("details", "frist-quellen");
+              details.append(el("summary", "", "Quellen zur Fristenhilfe"));
+              if (line.quelle) {
+                const source = el("a", "wegweiser-quelle", line.quelle[0]);
+                source.href = line.quelle[1];
+                source.target = "_blank";
+                source.rel = "noreferrer";
+                details.append(source);
+              }
+              for (const reference of line.belege || []) details.append(el("p", "wegweiser-quelle", reference));
+              row.append(details);
             }
             if (line.vorbehalt) row.append(el("p", "wegweiser-vorbehalt", line.vorbehalt.trim()));
             output.append(row);

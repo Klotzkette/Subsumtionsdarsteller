@@ -1,0 +1,43 @@
+.beispiele-einstieg {
+  display: inline-flex; align-items: center; min-height: 44px; margin-block: .35rem;
+  color: #333; font: 600 .95rem/1.4 var(--sans); text-underline-offset: .22em;
+}
+.beispiele-einstieg[hidden] { display: none; }
+.beispiele-seite { margin: 0 auto; max-width: 68rem; }
+.beispiele-seite .to-home { display: inline-flex; align-items: center; min-height: 44px; }
+.beispiele-seite h1 { margin: .5rem 0; font: 500 clamp(2rem,4vw,3.8rem)/1.07 Georgia,serif; }
+.beispiele-einfuehrung { max-width: 62ch; margin: .7rem 0 1.4rem; line-height: 1.5; }
+.beispielkatalog-liste { margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap: .75rem; list-style: none; }
+.beispielkarte {
+  display: grid; align-content: start; gap: .4rem; padding: 1rem 1.15rem; height: 100%; box-sizing: border-box;
+  background: linear-gradient(145deg,#fff,#f8f8f8); border: 1px solid #bbb; border-radius: .45rem;
+  color: #222; text-decoration: none; font-family: var(--sans);
+}
+.beispielkarte:hover, .beispielkarte:focus-visible { border-color: #222; background: #fff; }
+.beispielkarte strong { font-size: 1.13rem; }
+.beispielnorm { font-size: .85rem; font-weight: 600; color: #555; }
+.beispielfrage { line-height: 1.4; }
+#fallbeispiel {
+  box-sizing: border-box; margin: auto; width: min(45rem,calc(100vw - 1rem)); max-width: 100%; max-height: 92dvh;
+  overflow-y: auto; overscroll-behavior: contain; padding: 0;
+  border: 1px solid #999; border-radius: .65rem; background: #fff; color: #222; box-shadow: 0 16px 54px #0003;
+}
+#fallbeispiel::backdrop { background: rgb(0 0 0 / 42%); }
+.beispiel-dialogkopf {
+  position: sticky; inset-block-start: 0; z-index: 1; background: linear-gradient(#fff,#f2f2f2);
+  display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .7rem; border-block-end: 1px solid #bbb;
+  padding: .35rem 1rem;
+}
+.beispiel-dialogkopf h2 { flex: 1; margin: 0; font: 650 1.08rem/1.35 var(--sans); }
+.beispiel-dialogkopf button { min-height: 44px; }
+.beispiel-schliessen { background: #fff; color: #222; border: 1px solid #aaa; border-radius: .3rem; padding: .3rem .6rem; font: inherit; }
+.beispiel-leseflaeche { padding: clamp(.85rem,3vw,1.5rem); }
+#fallbeispiel .fallbeispiel > summary { display: none; }
+#fallbeispiel .beispiel-inhalt { margin: 0; padding: 0; border: 0; }
+.beispiel-fuss { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1rem; padding: .65rem 1rem; border-top: 1px solid #ccc; }
+.beispiel-fuss a { display: inline-flex; align-items: center; min-height: 44px; color: #262626; text-underline-offset: .2em; }
+.beispiel-fuss a:first-child { padding: .4rem .8rem; border-radius: .3rem; background: #2a2a2a; color: white; text-decoration: none; }
+@media (max-width: 710px) {
+  #fallbeispiel { max-height: 97dvh; }
+  .beispiel-dialogkopf { padding-inline: .5rem; gap: .25rem .4rem; }
+}

@@ -17,7 +17,10 @@ function inspect(node) {
   if (node.question) seen.add(node.question);
   for (const field of ["checks", "branches", "all", "any"]) (node[field] || []).forEach(inspect);
 }
-for (const [law, id] of [["BGB", "433"], ["BGB", "439"], ["BGB", "675u"], ["StGB", "242"], ["KWG", "32"], ["BGB", "823"], ["StGB", "303"]]) {
+for (const [law, id] of [
+  ["BGB", "433"], ["BGB", "439"], ["BGB", "675u"], ["StGB", "242"], ["KWG", "32"], ["BGB", "823"], ["StGB", "303"],
+  ["BGB", "305"], ["BGB", "307"], ["BGB", "812"], ["BGB", "985"], ["BGB", "280"], ["StGB", "263"], ["VwGO", "80"], ["GwG", "43"],
+]) {
   const index = ctx.KlickModell.defaultIndex(law, id);
   inspect(ctx.KlickModell.paths(law, id)[index]);
 }
@@ -25,5 +28,9 @@ for (const [original, question] of ctx.Alltagsfragen) {
   assert.ok(seen.has(original), "Juristische Ausgangsfrage erneut prüfen: " + original);
   assert.notEqual(question, original);
   assert.ok(ctx.SPRACHE_EN[question]?.includes("?"), "Englische Lesefrage fehlt: " + question);
+}
+for (const [original, example] of ctx.MerkmalBeispiele) {
+  assert.ok(ctx.Alltagsfragen.has(original), "Beispiel ohne zugehörige Frage");
+  assert.ok(ctx.SPRACHE_EN[example], "Englisches Beispiel fehlt: " + example);
 }
 console.log(ctx.Alltagsfragen.size + " verständliche Fragen am jeweiligen Fachpfad geprüft.");

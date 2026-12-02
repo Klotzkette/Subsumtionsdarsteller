@@ -1,0 +1,66 @@
+/* The open overview follows the same nested groups and branch choices as the live form. */
+#normalfall-uebersicht .normalfall-inhalt { --nf-line: #b6b6b6; padding: .25rem 0 .7rem; }
+.normalfall-inhalt h3 { margin: 1.1rem 0 .35rem; font: 680 1.05rem/1.35 var(--sans); }
+.normalfall-obersatz p, .normalfall-ergebnis p { margin: .25rem 0; line-height: 1.5; }
+#normalfall-uebersicht .normalfall-wortlaut { margin: .45rem 0 .8rem; }
+.normalfall-inhalt .normalfall-liste, .normalfall-inhalt .normalfall-liste ul {
+  margin: 0; padding: 0; list-style: none;
+}
+.normalfall-inhalt .normalfall-liste li {
+  position: relative; margin-inline-start: .45rem; padding: .25rem 0 .5rem 1rem;
+  border-inline-start: 1px solid var(--nf-line); overflow-wrap: break-word;
+}
+.normalfall-inhalt .normalfall-liste li::before {
+  content: ""; position: absolute; inset: 1.55rem auto auto 0;
+  width: .75rem; border-block-start: 1px solid var(--nf-line);
+}
+.normalfall-inhalt .normalfall-liste li:last-child { border-inline-start-color: transparent; }
+.normalfall-inhalt .normalfall-liste li:last-child::before {
+  inset-block-start: 0; inset-inline-start: -1px; height: 1.55rem;
+  border-width: 0 0 1px 1px; border-style: solid; border-color: var(--nf-line);
+}
+.normalfall-inhalt .nf-kopf {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .75rem; min-width: 0;
+}
+.normalfall-inhalt .nf-kopf > button, .normalfall-inhalt .nf-anwenden {
+  display: inline-block; max-width: 100%; min-height: 44px; margin: 0; padding: .4rem 0;
+  border: 0; background: transparent; box-shadow: none; color: #242424; text-align: start;
+  font: 640 1rem/1.35 var(--sans); text-decoration: underline; text-underline-offset: .2em;
+}
+.normalfall-inhalt .nf-kopf strong { padding-block: .4rem; }
+.normalfall-inhalt .nf-status {
+  min-width: 0; color: #555; font: 560 .88rem/1.35 var(--sans);
+}
+.normalfall-inhalt .nf-status[data-status=yes] { color: #222; }
+.normalfall-inhalt .nf-kopf [data-status]::before { content: ""; display: inline-block; width: .5em; height: .5em; margin-inline-end: .33rem; border: 1px dashed currentColor; border-radius: 50%; }
+.normalfall-inhalt .nf-kopf [data-status=yes]::before { border-style: solid; background: currentColor; }
+.normalfall-inhalt .nf-kopf [data-status=no]::before { border-style: solid; border-radius: 0; }
+.normalfall-inhalt .nf-kopf [data-status=optional]::before { height: 0; border: 0; border-top: 1px solid; border-radius: 0; vertical-align: middle; }
+.normalfall-inhalt .nf-kopf [data-status=disputed]::before { border-style: double; border-width: 3px; }
+.normalfall-inhalt .nf-zweige, .normalfall-inhalt .nf-katalog {
+  margin: .45rem 0 .7rem; padding: .1rem .7rem; border-inline-start: 2px solid #939393;
+}
+.normalfall-inhalt .nf-katalog select { width: 100%; min-width: 0; min-height: 44px; }
+.normalfall-inhalt .nf-zweige > details { margin: 0; padding: 0; background: transparent; box-shadow: none; border: 0; border-top: 1px solid #d5d5d5; }
+.normalfall-inhalt .nf-zweige > details > summary { min-height: 44px; padding-block: .55rem; font: 620 .98rem/1.4 var(--sans); cursor: pointer; }
+.normalfall-inhalt .nf-zweige > details > summary small { display: inline; margin-inline-start: .55rem; font-weight: 450; }
+.normalfall-inhalt .nf-einwaende, .normalfall-inhalt .normalfall-ergebnis {
+  margin-top: .8rem; padding: .65rem .85rem; border-inline-start: 3px solid #777; background: #f5f5f5;
+}
+.normalfall-inhalt .normalfall-ergebnis h3 { margin: 0 0 .4rem; }
+.normalfall-inhalt .nf-einwaende { border-color: #ababab; }
+.normalfall-inhalt .nf-beispiel { display: inline-flex; align-items: center; min-height: 44px; font-weight: 620; }
+@media (max-width: 36rem) {
+  .normalfall-inhalt .normalfall-liste li { margin-inline-start: .15rem; padding-inline-start: .65rem; }
+  .normalfall-inhalt .normalfall-liste li::before { width: .45rem; }
+  .normalfall-inhalt .nf-zweige, .normalfall-inhalt .nf-katalog { padding-inline: .5rem 0; }
+}
+#subject .normalfall-inhalt .nf-frage, #subject .normalfall-inhalt .nf-zweigergebnis {
+  margin: .05rem 0 .45rem; font: 400 1rem/1.45 var(--sans);
+}
+#subject .normalfall-inhalt :is(.nf-regel, .nf-praemisse, .nf-vorschau) {
+  margin: .15rem 0 .35rem; font: 620 .875rem/1.45 var(--sans);
+}
+#subject .normalfall-ergebnis p { margin: .25rem 0; font: 400 1rem/1.45 var(--sans); }
+.normalfall-inhalt :is(.nf-zweghilfe, .nf-rechtsfolge) { padding: .2rem 0; margin: .4rem 0 0; border: 0; background: transparent; }
+.normalfall-inhalt :is(.nf-zweghilfe, .nf-rechtsfolge) > summary { min-height: 44px; align-content: center; cursor: pointer; font: 600 .94rem/1.4 var(--sans); }

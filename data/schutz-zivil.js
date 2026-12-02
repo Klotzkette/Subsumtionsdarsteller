@@ -2,6 +2,8 @@
 (window.SCHUTZNORMEN ||= []).push(
   {
     "id": "bgb-besitz",
+    "falltext": "Geschützt ist, wer eine Sache tatsächlich besitzt. Im belegten Fall griff jemand durch eine eigenmächtige Weizenernte in den Besitz eines anderen ein.",
+    "falltextEn": "The rule protects the person actually in possession. In the case cited, harvesting wheat without permission interfered with another person’s possession.",
     "norm": "§ 858 Abs. 1 BGB",
     "law": "BGB",
     "bereich": "Besitz, Bau und Grundstücke",
@@ -16,6 +18,8 @@
   },
   {
     "id": "bgb-gefahranlage",
+    "falltext": "Der Nachbar ist gegen eine Anlage geschützt, von der eine unzulässige Einwirkung mit Sicherheit zu erwarten ist. Ob die Einwirkung zulässig ist, richtet sich auch nach Nachbarrecht. Im belegten Fall bestand für den von einem Bauwerk abprallenden Schnee keine Haftung.",
+    "falltextEn": "A neighbor is protected against a structure certain to cause unlawful interference. Neighboring-property law also determines whether the interference is permissible. In the case cited, there was no liability for snow deflected by a structure.",
     "norm": "§ 907 Abs. 1 BGB",
     "law": "BGB",
     "bereich": "Besitz, Bau und Grundstücke",
@@ -30,6 +34,8 @@
   },
   {
     "id": "bgb-stuetzverlust",
+    "falltext": "Wird ein Grundstück so vertieft, dass der Boden des Nachbargrundstücks die erforderliche Stütze verliert, ist dessen Eigentümer geschützt. Zu prüfen sind die durch die Arbeiten verursachten Schäden.",
+    "falltextEn": "The neighboring owner is protected if excavation deprives that property’s soil of necessary support. Assess the damage caused by the work.",
     "norm": "§ 909 BGB",
     "law": "BGB",
     "bereich": "Besitz, Bau und Grundstücke",
@@ -44,6 +50,8 @@
   },
   {
     "id": "bgb-verbraucherbausicherheit",
+    "falltext": "Die Sicherheit schützt den Verbraucher beim Bauträgervertrag vor dem Verlust seiner Absicherung für die rechtzeitige Herstellung ohne wesentliche Mängel. Im Fall konnte die Erwerberin die verlorene Sicherheit erneut verlangen.",
+    "falltextEn": "The security protects a consumer under a property development contract against losing protection for timely completion without substantial defects. In the case cited, the buyer could demand replacement security.",
     "norm": "§ 650m Abs. 2 i. V. m. § 650u BGB",
     "law": "BGB",
     "bereich": "Besitz, Bau und Grundstücke",
@@ -58,6 +66,8 @@
   },
   {
     "id": "mabv-bauraten",
+    "falltext": "Ein Auftraggeber ist vor ungesicherten oder überhöhten Vorleistungen an einen Bauträger geschützt. Für eine persönliche Haftung eines Geschäftsführers sind dessen eigener Verstoß, Verschulden und der dadurch verursachte Schaden zu prüfen.",
+    "falltextEn": "The client is protected against unsecured or excessive advance payments to a developer. Personal liability of a managing director requires that director’s own breach, fault, and resulting loss.",
     "norm": "§ 3 MaBV",
     "law": "MaBV",
     "bereich": "Besitz, Bau und Grundstücke",
@@ -72,6 +82,8 @@
   },
   {
     "id": "mabv-sicherheit",
+    "falltext": "Eine Bürgschaft im Sicherungsmodell muss bei Vorleistung das Risiko abdecken, dass der Auftraggeber das Eigentum nicht erhält. Zu prüfen sind die konkrete Sicherheit, der Verstoß, das Verschulden und der Schaden.",
+    "falltextEn": "Where advance payment is made under the security arrangement, the guarantee must cover the risk that the client fails to acquire title. Check the actual security, breach, fault, and loss.",
     "norm": "§ 7 MaBV",
     "law": "MaBV",
     "bereich": "Besitz, Bau und Grundstücke",
@@ -100,6 +112,8 @@
   },
   {
     "id": "tzbfg-teilzeitentgelt",
+    "falltext": "Teilzeitbeschäftigte sind vor sachlich ungerechtfertigter Schlechterstellung beim Entgelt geschützt. Im Fall galt für Überstundenzuschläge eine ungerechtfertigte Vollzeitschwelle. Deliktischer Ersatz setzt auch Verschulden voraus.",
+    "falltextEn": "Part-time workers are protected against unjustified disadvantage in pay. The case involved an unjustified full-time threshold for overtime premiums. Tort damages also require fault.",
     "norm": "§ 4 Abs. 1 TzBfG",
     "law": "TzBfG",
     "bereich": "Arbeitsrecht",
@@ -184,6 +198,8 @@
   },
   {
     "id": "stberg-unbefugte-hilfe",
+    "falltext": "Steuerpflichtige können vor Vermögensschäden durch unbefugte geschäftsmäßige Hilfe in Steuersachen geschützt sein. Entscheidend ist, ob der Schaden gerade mit der fehlenden Beratungsbefugnis zusammenhängt.",
+    "falltextEn": "Taxpayers can be protected against financial harm from unauthorized professional tax assistance. Determine whether the particular loss resulted from the lack of authority to advise.",
     "norm": "§ 5 StBerG",
     "law": "StBerG",
     "bereich": "Berufs- und Wettbewerbsrecht",
@@ -212,6 +228,8 @@
   },
   {
     "id": "brao-versicherer",
+    "falltext": "Die Pflicht des Anwalts zur Auskehrung von Fremdgeld vermittelte hier dem Rechtsschutzversicherer seines Mandanten keinen eigenen Schutz. Die Wertung im Verhältnis zum Mandanten blieb offen.",
+    "falltextEn": "The lawyer’s duty to release funds held for others did not give the client’s legal expenses insurer individual protection in this case. The position as between the lawyer and client remained open.",
     "norm": "§ 43a Abs. 5 Satz 2 BRAO a. F.",
     "law": "BRAO",
     "bereich": "Berufs- und Wettbewerbsrecht",
@@ -226,6 +244,8 @@
   },
   {
     "id": "boraversicherer",
+    "falltext": "Der Rechtsschutzversicherer des Mandanten gehörte im Fall verspäteter Auskehrung von Fremdgeld nicht zu den durch die geprüfte Berufsregel geschützten Personen.",
+    "falltextEn": "The client’s legal expenses insurer was not among those protected by the professional rule examined in a case concerning delayed release of funds.",
     "norm": "§ 4 Abs. 2 BORA · Rechtsschutzversicherer",
     "law": "BORA",
     "bereich": "Berufs- und Wettbewerbsrecht",
@@ -254,6 +274,8 @@
   },
   {
     "id": "apbetro-beratung",
+    "falltext": "Das Beratungsangebot einer Versandapotheke wurde wettbewerbsrechtlich beurteilt. Ob § 20 Abs. 1 ApBetrO auch einen Ersatzanspruch eines einzelnen Apothekenkunden trägt, blieb offen. Welche Beratung fehlte und welchen Schaden das verursachte, ist eigenständig zu prüfen.",
+    "falltextEn": "The mail-order pharmacy’s advice service was assessed under unfair competition law. Whether section 20(1) ApBetrO also supports an individual customer’s damages claim remained open. The missing advice and the harm it caused must be assessed separately.",
     "norm": "§ 20 Abs. 1 ApBetrO",
     "law": "ApBetrO",
     "bereich": "Gesundheit und Beratung",
@@ -296,6 +318,8 @@
   },
   {
     "id": "vzog-unterlassen",
+    "falltext": "Die Regel schützt den Zuordnungsberechtigten davor, dass seine Rückübertragungsposition vereitelt oder entwertet wird. Im konkreten Fall war noch zu klären, ob die Maßnahme erlaubt war.",
+    "falltextEn": "The rule protects the person entitled to allocation against frustration or impairment of the right to retransfer. Whether the measure was authorized still needed to be established in the case.",
     "norm": "§ 12 Abs. 1 VZOG",
     "law": "VZOG",
     "bereich": "Vermögenszuordnung und Altfälle",
@@ -310,6 +334,8 @@
   },
   {
     "id": "medaillenvo-automaten",
+    "falltext": "Die frühere deutsche Verordnung schützte das Vermögen von Automatenaufstellern vor Verlusten durch die zweckwidrige Verwendung münzähnlicher Marken.",
+    "falltextEn": "The former German regulation protected coin machine operators against losses from improper use of coin-like tokens.",
     "norm": "§ 3 Satz 1 Medaillenverordnung von 1974",
     "law": "MedaillenVO",
     "bereich": "Vermögenszuordnung und Altfälle",

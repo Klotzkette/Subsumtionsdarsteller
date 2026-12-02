@@ -11,6 +11,10 @@ Die Startseite fragt **„Ist das rechtliche Problem bekannt?“** bzw. **„Wha
 
 ## Entscheidungsbaum und Sprache
 
+Unter **„Einen gelösten Normalfall ansehen“** lassen sich acht Beispiele auf Deutsch und Englisch durchspielen. Beim Fahrradkauf über 120 Euro gehört Leas Preisangebot zum Merkmal „Angebot“ und Toms Zustimmung zur „Annahme“. Bietet Tom stattdessen nur 100 Euro und lehnt Lea ab, kommt kein Kaufvertrag über 120 Euro zustande. Jeder Beispielfall zeigt eine solche Abwandlung. Die Schaltfläche **„Mit eigenen Angaben prüfen“** öffnet die zugehörige Prüfung mit dem Stand des eigenen Falls. [Beispiele öffnen](https://klotzkette.github.io/Subsumtionsdarsteller/#beispiele)
+
+Stehen in einem eigenen Fall mehrere Tatsachen fest, können Sie die zusammen angezeigten Angaben bei Kaufpreis, Herausgabe, Bereicherung, AGB-Kontrolle, Zahlungserstattung und Sachbeschädigung mit einem Klick bestätigen. So können bei der Herausgabe Eigentum und Besitz schon geklärt sein, während das Recht zum Besitz noch zu prüfen ist. Bei widersprechenden Angaben bleibt die Einzelprüfung maßgeblich.
+
 Der grafische Prüfweg ist direkt bei den Fragen sichtbar. Ein Pfeil führt zu der nächsten Angabe, von der das Ergebnis noch abhängt. Bei der Sachbeschädigung genügt für die Tathandlung beispielsweise schon die Beschädigung der Sache. Ist sie bejaht, kann die Frage nach der alternativen Zerstörung offenbleiben. Der Pfeil führt zum nächsten entscheidenden Punkt. [Sachbeschädigung prüfen](https://klotzkette.github.io/Subsumtionsdarsteller/#StGB:303)
 
 Im Modus **Schritt für Schritt** erscheint jeweils eine Frage, auch bei verschachtelten Voraussetzungen. Über **Frage wählen** können Sie zu einer anderen Stelle springen. **Alle Fragen** zeigt die Gesamtansicht. Eine unbeantwortete Frage und die bewusst gewählte Antwort **Unbekannt** bleiben unterscheidbar. Fallauswahl, Beteiligte und Kostenoptionen finden Sie unter **Werkzeuge zum Fall**.
@@ -40,7 +44,7 @@ Der Frage-Antwort-Einstieg ist rein regelbasiert und geschlossen: Es gibt keine 
 
 Wo eine Frist den Fall prägt, fragt die Ergebnisseite nach einem Datum und rechnet nach §§ 187 Abs. 1, 188 Abs. 2 und 3 BGB: Verjährung und Beweislastumkehr beim Kauf, Ersatzansprüche des Vermieters nach § 548 BGB, Zustimmungs- und Klagefrist bei der Mieterhöhung, Abrechnungsfrist für Betriebskosten, Höchstfristen für den Insolvenzantrag, Anfechtungsfristen, Widerrufsfrist, Klagefrist nach § 4 KSchG und Fristen der Beschlussanfechtung nach § 45 WEG. Die Angabe ist freiwillig. Jede Zeile nennt die Norm und sagt, was die Rechnung nicht berücksichtigt, etwa Hemmung und Neubeginn.
 
-**Normalfälle aufblättern** führt von der Anspruchsgrundlage, Strafnorm oder öffentlich-rechtlichen Frage direkt in den Prüfbaum. **Normalfall auf einen Blick** zeigt den Wortlaut und die Prüfstruktur. Ein Klick auf ein Merkmal öffnet die zugehörige Frage. Bei erschlossenen Rechtsprechungsmerkmalen stehen Gericht, Datum, Aktenzeichen und Fundstelle am Merkmal. [Normalfälle öffnen](https://klotzkette.github.io/Subsumtionsdarsteller/#normalfaelle)
+**Normalfälle aufblättern** führt von der Anspruchsgrundlage, Strafnorm oder öffentlich-rechtlichen Frage direkt in den Prüfbaum. **Normalfall auf einen Blick** zeigt die Prüffrage, die Merkmale und die Rechtsfolge des gewählten Pfads. Die Verbindungen machen sichtbar, welche Voraussetzungen gemeinsam vorliegen müssen und wo eine Alternative genügt. Über ein Merkmal gelangen Sie zur passenden Eingabe. Unter **„Wie ergibt sich das Ergebnis?“** lässt sich nachlesen, welche eigenen Antworten das Ergebnis tragen oder welche Angabe fehlt. Bei erschlossenen Rechtsprechungsmerkmalen sind Gericht, Datum, Aktenzeichen und Fundstelle aufklappbar. [Normalfälle öffnen](https://klotzkette.github.io/Subsumtionsdarsteller/#normalfaelle)
 
 | Normalfall | Welche Entscheidung steht an? |
 | --- | --- |

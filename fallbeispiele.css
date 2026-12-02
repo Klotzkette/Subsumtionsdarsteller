@@ -1,0 +1,56 @@
+.fallbeispiel {
+  min-width: 0;
+  color: #242424;
+}
+.fallbeispiel > summary, .beispiel-loesung > summary {
+  min-height: 44px; align-content: center;
+  font: 600 .95rem/1.4 var(--sans, sans-serif); cursor: pointer;
+}
+.beispiel-inhalt {
+  max-inline-size: 46rem; margin-block: .2rem .85rem;
+  padding: clamp(.85rem, 3vw, 1.4rem); border: 1px solid #c5c5c5;
+  border-radius: .6rem; background: #fff;
+  overflow-wrap: break-word; hyphens: auto;
+}
+.beispiel-inhalt h3 { margin: .25rem 0 .65rem; font: 500 1.45rem/1.14 Georgia, serif; }
+.beispiel-inhalt p { margin: .35rem 0 .7rem; font: 400 1rem/1.46 var(--sans, sans-serif); }
+.beispiel-inhalt .beispiel-basis { margin: 0; color: #494949; font-size: .88rem; font-weight: 600; }
+.beispiel-inhalt h4 { margin: .8rem 0 .3rem; font: 650 1rem/1.4 var(--sans, sans-serif); }
+.beispiel-loesung { margin-block-start: .55rem; padding: 0; border: 0; border-block-start: 1px solid #ccc; }
+.beispiel-fassungen {
+  display: flex; flex-wrap: wrap; gap: .35rem; min-inline-size: 0;
+  margin: .15rem 0 .65rem; border: 0; padding: 0;
+}
+.beispiel-fassungen label {
+  display: inline-flex; gap: .35rem; align-items: center; min-height: 44px; padding: .2rem .65rem;
+  border: 1px solid #aaa; border-radius: .3rem; cursor: pointer;
+  font: 600 .94rem/1.25 var(--sans, sans-serif);
+}
+.beispiel-fassungen label:has(input:checked) { background: #2b2b2b; color: white; }
+.beispiel-fassungen input { appearance: auto; width: 1rem; height: 1rem; margin: 0; accent-color: #444; }
+.beispiel-fassungen label:focus-within { outline: 2px solid #333; outline-offset: 2px; }
+.beispiel-loesung:has(input[value="normal"]:checked) > .beispiel-anders,
+.beispiel-loesung:has(input[value="anders"]:checked) > .beispiel-normal { display: none; }
+.beispiel-fakten, .beispiel-wechsel { margin: 0; padding: 0; list-style: none; }
+.beispiel-fakten li {
+  position: relative; display: grid; gap: .15rem; padding: .35rem 0 .7rem 1.3rem;
+  font: 400 1rem/1.4 var(--sans, sans-serif);
+}
+.beispiel-fakten li::before {
+  content: ""; position: absolute; width: .56rem; height: .56rem; border: 1px solid #525252;
+  border-radius: 50%; left: .1rem; top: .69rem; background: #fff;
+}
+.beispiel-fakten li:not(:last-child)::after {
+  content: ""; position: absolute; top: 1.29rem; bottom: -.69rem; left: .38rem;
+  border-inline-start: 1px solid #9a9a9a;
+}
+.beispiel-wechsel li { color: #404040; line-height: 1.4; }
+.beispiel-ergebnis {
+  display: flex; align-items: flex-start; gap: .65rem; padding: .75rem; margin-block-start: .6rem;
+  background: #f4f4f4; border-inline-start: 3px solid #343434;
+}
+.beispiel-ergebnis h4, .beispiel-ergebnis p { margin: 0; }
+.beispiel-ergebnis > div { min-inline-size: 0; }
+.beispiel-ergebnis p { margin-block-start: .15rem; }
+.beispiel-symbol { flex: none; font-weight: 700; }
+.beispiel-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

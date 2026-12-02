@@ -34,18 +34,40 @@
     return otherLaw ? undefined : law + ":" + lead[1];
   }
 
+  // The shortened fact pattern has its own translation, while the decision and
+  // its procedural history stay in the language of the source.
+  const english = window.SPRACHE_EN ||= {};
+  const personQuestion = "Gehört die geschädigte Person in ihrer Rolle zu dem hier geschützten Personenkreis?";
+  const personQuestionEn = "Is the injured person among those protected in the role they had here?";
+  function registerScope(entry) {
+    if (!entry.falltext || !entry.falltextEn) return;
+    english[entry.falltext] = entry.falltextEn;
+    english[personQuestion + " " + entry.falltext] = personQuestionEn + " " + entry.falltextEn;
+    english["Eine eigenständige Anspruchs- oder Haftungsregel ist zu prüfen. " + entry.falltext] =
+      "Assess the separate basis for a claim or liability. " + entry.falltextEn;
+    english["Die Schutzgesetzfrage bleibt in dieser Fallgruppe offen. " + entry.falltext] =
+      "Whether this rule gives an individual a damages claim remains open in this situation. " + entry.falltextEn;
+    english["Für diese Fallgruppe lässt sich der geltend gemachte Ersatzanspruch aus § 823 Abs. 2 BGB nicht auf " +
+      entry.norm.split(" · ")[0] + " stützen. " + entry.falltext] =
+      "In this situation, " + entry.norm.split(" · ")[0] +
+      " does not support the damages claim under section 823(2) BGB. " + entry.falltextEn;
+  }
+
   function branchFor(entry) {
+    registerScope(entry);
     const citation = (hasDecision(entry)
       ? [entry.gericht, /^\d{4}-\d\d-\d\d$/.test(entry.datum) ? entry.datum.split("-").reverse().join(".") : entry.datum, entry.az, entry.fundstelle]
       : ["Gesetzestext", entry.fundstelle]).filter(Boolean).join(" · ");
+    const fullNote = entry.schutz + " " + entry.grenze;
     const branch = {
       id: entry.id,
       group: entry.bereich,
       schutzstatus: entry.status,
       gesetz: entry.law,
       normVerweis: currentReference(entry),
-      label: labels.get(entry.norm) > 1 ? entry.norm + " · " + (entry.fallgruppe || entry.schutz) : entry.norm,
-      note: entry.schutz + " " + entry.grenze,
+      label: labels.get(entry.norm) > 1 ? entry.norm + " · " + (entry.fallgruppe || entry.falltext || entry.schutz) : entry.norm,
+      note: entry.falltext || fullNote,
+      sourceNote: entry.falltext ? fullNote : undefined,
       source: [citation, entry.url],
     };
     // "… a. F." already ends the sentence; a second full stop would follow otherwise.
@@ -63,11 +85,11 @@
             },
             {
               label: "Geschützte Person",
-              question: "Gehört die geschädigte Person in der konkreten Rolle zum geschützten Personenkreis? Zur Fallgruppe: " + entry.schutz,
+              question: personQuestion + " " + (entry.falltext || entry.schutz),
             },
             {
               label: "Geschütztes Interesse und Gefahr",
-              question: "Schützt die Vorschrift gerade das betroffene Interesse gegen die Gefahr, die sich hier verwirklicht hat? Hinweis zur Fallgruppe: " + entry.grenze,
+              question: "Schützt die Vorschrift gerade das betroffene Interesse gegen die Gefahr, die sich hier verwirklicht hat?" + (entry.falltext ? "" : " " + entry.grenze),
             },
             {
               label: "Objektiver Normverstoß",
@@ -100,13 +122,13 @@
         return {
           ...branch,
           checks: [{
-            label: "Gerichtlich abgegrenzter Fall",
-            question: "Entsprechen Anspruchsteller, betroffenes Interesse und geltend gemachter Schaden der vom Gericht verneinten Fallgruppe?",
+            label: "Schutzbereich dieser Fallgruppe",
+            question: "Passen die betroffene Person, ihr Interesse und der geltend gemachte Schaden zu dieser Fallgruppe?",
             branches: [
               {
                 label: "Ja, die Fallgruppe trifft zu",
                 outcome: "no",
-                negativeConclusion: "Für diese Fallgruppe lässt sich der geltend gemachte Ersatzanspruch aus § 823 Abs. 2 BGB nicht auf " + entry.norm.split(" · ")[0] + " stützen. " + entry.grenze,
+                negativeConclusion: "Für diese Fallgruppe lässt sich der geltend gemachte Ersatzanspruch aus § 823 Abs. 2 BGB nicht auf " + entry.norm.split(" · ")[0] + " stützen. " + (entry.falltext || entry.grenze),
               },
               {
                 label: "Nein, der Fall liegt anders",
@@ -143,8 +165,8 @@
     checks: [{
       label: "Schutzgesetz und Fallgruppe",
       kind: "Schutzgesetz wählen",
-      question: "Welche Vorschrift soll den geltend gemachten Schaden verhindern? " +
-        "Von " + entries.length + " Fallgruppen sind " + totals.anerkannt + " anerkannt, " +
+      question: "Welche Vorschrift soll die betroffene Person vor diesem Schaden schützen?",
+      katalogInfo: "Von " + entries.length + " Fallgruppen sind " + totals.anerkannt + " anerkannt, " +
         totals.verneint + " gerichtlich abgegrenzt und " + totals.offen + " ungeklärt. " +
         totals.eigenstaendig + " betreffen eigenständige Anspruchs- oder Haftungsregeln. " +
         "Für " + decisions + " Fallgruppen ist eine Gerichtsentscheidung hinterlegt.",
