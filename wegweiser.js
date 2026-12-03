@@ -376,6 +376,9 @@
       heading.textContent = question.frage;
       if (question.hilfe && node.id !== data.start) extra.push(el("p", "wegweiser-hilfe", question.hilfe));
       if (node.id === data.start && !embedded) {
+        const intake = bilingual("a", "situations-einstieg", "Meinen Fall anhand einer Alltagssituation prüfen", "Check my case by choosing a real-life situation");
+        intake.href = "#intake";
+        extra.push(intake);
         list.classList.add("wegweiser-themen");
         const groups = new Map();
         for (const topic of topics) {

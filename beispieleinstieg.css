@@ -7,6 +7,9 @@
 .beispiele-seite .to-home { display: inline-flex; align-items: center; min-height: 44px; }
 .beispiele-seite h1 { margin: .5rem 0; font: 500 clamp(2rem,4vw,3.8rem)/1.07 Georgia,serif; }
 .beispiele-einfuehrung { max-width: 62ch; margin: .7rem 0 1.4rem; line-height: 1.5; }
+.beispiel-filter-label { display: block; font-weight: 650; }
+.beispiel-filter { display: block; margin: .4rem 0 1.35rem; max-width: 100%; min-height: 44px; font-size: 1rem; }
+.beispielkatalog-liste li[hidden] { display: none; }
 .beispielkatalog-liste { margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap: .75rem; list-style: none; }
 .beispielkarte {
   display: grid; align-content: start; gap: .4rem; padding: 1rem 1.15rem; height: 100%; box-sizing: border-box;
@@ -41,3 +44,8 @@
   #fallbeispiel { max-height: 97dvh; }
   .beispiel-dialogkopf { padding-inline: .5rem; gap: .25rem .4rem; }
 }
+.situations-einstieg {
+  display: flex; align-items: center; gap: .65rem; width: fit-content; max-width: 100%; min-height: 44px;
+  margin-block: .6rem .1rem; color: #242424; font-weight: 650; text-underline-offset: .22em;
+}
+.situations-einstieg::before { content: "→" / ""; flex: none; }

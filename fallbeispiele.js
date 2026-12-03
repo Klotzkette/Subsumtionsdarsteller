@@ -14,7 +14,7 @@
   const words = ([de, en]) =>
     '<span data-de="' + escape(de) + '" data-en="' + escape(en) + '">' + escape(de) + '</span>';
   const list = () => examples.map(item => ({
-    law: item.law, id: item.id, title: item.title,
+    law: item.law, id: item.id, title: item.title, area: item.intake.area,
     labelDe: item.label[0], labelEn: item.label[1],
     questionDe: item.question[0], questionEn: item.question[1],
   }));

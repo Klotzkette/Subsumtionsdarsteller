@@ -4,6 +4,7 @@
   "use strict";
   if (typeof document === "undefined" || !document.createElement) return;
   Object.assign(globalThis.SPRACHE_EN ||= {}, {
+    "Meinen Fall anhand einer Alltagssituation prüfen": "Check my case by choosing a real-life situation",
     "Entscheidungsbaum": "Decision tree", "Prüfergebnis": "Assessment result",
     "Alle erforderlich": "All required", "Eine Alternative genügt": "Any one is sufficient",
     "Voraussetzung der Fallvariante": "Case assumption", "Fallweiche": "Branch point",
@@ -249,6 +250,10 @@
       } }] }];
     }
     const nodes = [];
+    if (node.type === "frage" && node.id === window.WEGWEISER.start) nodes.push({
+      label: "Meinen Fall anhand einer Alltagssituation prüfen", direct: true,
+      actions: [{label: "Diesen Weg wählen", run: () => { location.hash = "#intake"; }}],
+    });
     if (trail.length) nodes.push({
       label: "Antwortweg", children: () => trail.map(step => ({
         label: step.label, direct: true, actions: [{ label: "Diesen Schritt öffnen", run: () => nav(step.tokens) }],
@@ -259,12 +264,13 @@
   }
 
   function startGraph(home) {
+    if (window.AlltagsIntake?.parse(location.hash)) return window.AlltagsIntake.graph();
     const start = document.getElementById("start-auswahl");
     const source = el => (el.dataset.de ?? window.Sprache?.original(el) ?? el.textContent).trim();
     const gallery = document.getElementById("beispiel-katalog");
     if (gallery) return {
       title: source(gallery.querySelector("h1")),
-      nodes: [...gallery.querySelectorAll(".beispielkarte")].map(link => ({
+      nodes: [...gallery.querySelectorAll("li:not([hidden]) .beispielkarte")].map(link => ({
         label: source(link.querySelector("strong")), kind: source(link.querySelector(".beispielnorm")),
         note: source(link.querySelector(".beispielfrage")), direct: true,
         actions: [{ label: "Beispielfall", close: true, run: () => link.click() }],
@@ -276,6 +282,9 @@
         label: source(link.querySelector("strong")), note: source(link.querySelector(".einstieg-beschreibung")),
         direct: true, actions: [{ label: "Diesen Weg wählen", run: () => link.click() }],
       })).concat({
+        label: "Meinen Fall anhand einer Alltagssituation prüfen", direct: true,
+        actions: [{ label: "Diesen Weg wählen", run: () => { location.hash = "#intake"; } }],
+      }, {
         label: "Normalfälle mit Lösung", direct: true,
         actions: [{ label: "Diesen Weg wählen", run: () => { location.hash = "#beispiele"; } }],
       }),
