@@ -1,0 +1,161 @@
+/* An ordinary situation is chosen with a link. Facts about it use native radio
+   groups so touch, keyboard and screen-reader users get the same three options. */
+.intake-seite {
+  color: #222;
+  font-family: var(--sans);
+}
+.intake-seite a { color: #272727; text-underline-offset: .2em; }
+.intake-seite .intake-zurueck, .intake-seite .intake-beispiel {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  line-height: 1.4;
+}
+.intake-zurueck::before {
+  content: "";
+  width: .47em;
+  height: .47em;
+  flex: none;
+  margin-inline: .15em .55em;
+  border: solid currentColor;
+  border-width: 0 0 1.5px 1.5px;
+  transform: rotate(45deg);
+}
+.intake-seite h1 {
+  max-width: 30ch;
+  margin: .55rem 0;
+  font-size: clamp(1.7rem, 3.5vw, 2.85rem);
+  font-weight: 580;
+  line-height: 1.13;
+  overflow-wrap: anywhere;
+}
+.intake-hinweis { max-width: 64ch; margin: .5rem 0 1.3rem; line-height: 1.55; }
+.intake-auswahl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: .45rem .8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.intake-auswahl li { display: flex; min-width: 0; }
+.intake-auswahl .intake-weg {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: .8rem;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 50px;
+  padding: .7rem .9rem;
+  border: 1px solid #bdbdbd;
+  border-radius: .25rem;
+  background: linear-gradient(165deg, #fff, #f3f3f3);
+  box-shadow: inset 0 1px #fff;
+  font-size: 1rem;
+  font-weight: 570;
+  line-height: 1.35;
+  text-decoration: none;
+}
+.intake-weg::after, .intake-weiter::after {
+  content: "";
+  flex: none;
+  width: .45rem;
+  height: .45rem;
+  border: solid currentColor;
+  border-width: 1.5px 1.5px 0 0;
+  transform: rotate(45deg);
+}
+.intake-auswahl .intake-weg:hover { border-color: #555; background: #f0f0f0; }
+.intake-alternativen, .intake-aktionen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .2rem 1.25rem;
+  margin-top: 1.25rem;
+}
+.intake-alternativen a { display: inline-flex; align-items: center; min-height: 44px; line-height: 1.45; }
+.intake-fragen { max-width: 45rem; }
+.intake-frage { min-width: 0; margin: 0 0 1.15rem; padding: 0; border: 0; }
+.intake-frage legend { width: 100%; padding: 0; font-size: 1.04rem; font-weight: 650; line-height: 1.45; }
+.intake-antworten { display: flex; align-items: stretch; flex-wrap: wrap; gap: .4rem; margin-top: .55rem; }
+.intake-antworten label { position: relative; cursor: pointer; }
+.intake-antworten input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+}
+.intake-antworten label > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .43em;
+  box-sizing: border-box;
+  min-width: 4.8rem;
+  min-height: 44px;
+  padding: .5rem .75rem;
+  border: 1px solid #a6a6a6;
+  border-radius: .25rem;
+  background: #fafafa;
+  color: #222;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.intake-antworten label > span::before {
+  content: "";
+  flex: none;
+  width: .65em;
+  height: .65em;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+.intake-antworten input:checked + span { background: #303030; border-color: #222; color: white; }
+.intake-antworten input:checked + span::before { background: currentColor; box-shadow: inset 0 0 0 2px #303030; }
+.intake-antworten input:focus-visible + span { outline: 2px solid currentColor; outline-offset: 3px; }
+.intake-aktionen { gap: .45rem .65rem; }
+.intake-aktionen button {
+  display: inline-flex;
+  gap: .8rem;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 46px;
+  padding: .55rem .95rem;
+  border: 1px solid #777;
+  border-radius: .25rem;
+  background: #fff;
+  color: #222;
+  font: 600 1rem/1.35 var(--sans);
+  text-align: center;
+  cursor: pointer;
+}
+.intake-aktionen .intake-weiter { background: linear-gradient(#393939, #292929); color: #fff; border-color: #292929; }
+.intake-aktionen .intake-weiter:hover { background: #111; }
+.intake-bisher, .intake-konflikt, .intake-fehler, .intake-grundlage { margin: .4rem 0; font-size: .92rem; line-height: 1.45; }
+.intake-konflikt, .intake-fehler:not(:empty) { padding-inline-start: .65rem; border-inline-start: 3px solid #333; font-weight: 650; }
+.intake-fehler:empty { display: none; }
+.intake-grundlage { margin-top: 1.5rem; border-top: 1px solid #ccc; padding-top: .75rem; }
+@media (max-width: 600px) {
+  .intake-seite { padding: .75rem clamp(.8rem, 3vw, 1.3rem) 1.2rem; }
+  .intake-antworten { gap: .28rem; }
+  .intake-antworten label > span { min-width: 3.7rem; padding-inline: .56rem; }
+}
+@media (forced-colors: active) {
+  .intake-antworten input:checked + span { border: 2px solid Highlight; }
+  .intake-antworten input:checked + span::before { background: Highlight; forced-color-adjust: none; }
+  .intake-antworten input:focus-visible + span { outline-color: Highlight; }
+}
+.intake-rueckwege { display: flex; flex-wrap: wrap; column-gap: 1.15rem; }
+.intake-anderer-weg {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: .5rem .85rem;
+  border-inline-start: 3px solid #555;
+  background: #f3f3f3;
+  line-height: 1.45;
+}

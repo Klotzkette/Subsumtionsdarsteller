@@ -15,7 +15,7 @@
     }
     return node;
   };
-  let origin, lastExample, openOwnCase = false;
+  let origin, lastExample, galleryArea = "", openOwnCase = false;
   document.addEventListener("click", event => {
     const link = event.target.closest("a[href]");
     if (link?.hash && new URLSearchParams(link.hash.split("?")[1]).get("beispiel") === "1")
@@ -41,6 +41,23 @@
       "Wählen Sie einen Fall. Die Lösung zeigt zu jedem Merkmal die passende Tatsache. In der Abwandlung sehen Sie, wie eine andere Angabe das Ergebnis verändert.",
       "Choose a case to see which facts meet each legal requirement and how changing a fact affects the outcome.");
     const list = element("ul", "beispielkatalog-liste");
+    const filterLabel = element("label", "beispiel-filter-label", "Beispiele nach Lebensbereich", "Examples by area of life");
+    filterLabel.htmlFor = "beispiel-bereich";
+    const filter = element("select", "beispiel-filter");
+    filter.id = filterLabel.htmlFor;
+    const option = (value, label) => {
+      const item = element("option", "", ...label);
+      item.value = value;
+      filter.append(item);
+    };
+    option("", ["Alle Lebensbereiche", "All areas of life"]);
+    for (const [area, label] of Object.entries(window.AlltagsIntake.areas)) option(area, label);
+    if (!lastExample || origin?.from !== "#beispiele") galleryArea = "";
+    filter.value = galleryArea;
+    filter.onchange = () => {
+      galleryArea = filter.value;
+      for (const row of list.children) row.hidden = !!galleryArea && row.dataset.area !== galleryArea;
+    };
     let previous;
     for (const item of window.Fallbeispiele.list()) {
       const href = hrefFor(item);
@@ -52,11 +69,13 @@
       link.append(citation, element("strong", "", item.labelDe, item.labelEn),
         element("span", "beispielfrage", item.questionDe, item.questionEn));
       const li = element("li");
+      li.dataset.area = item.area;
+      li.hidden = !!galleryArea && item.area !== galleryArea;
       li.append(link);
       list.append(li);
       if (href === lastExample) previous = link;
     }
-    section.append(back, title, desc, list);
+    section.append(back, title, desc, filterLabel, filter, list);
     host.replaceChildren(section);
     if (previous && origin?.from === "#beispiele") previous.focus();
     else { title.focus({preventScroll: true}); window.scrollTo(0, 0); }

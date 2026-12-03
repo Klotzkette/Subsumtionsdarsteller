@@ -154,6 +154,7 @@
     loadedOnce = false;
   // The guided question-and-answer entry keeps its path in the fragment.
   const wizardRoute = () => window.Wegweiser?.parse(location.hash) ?? null;
+  const intakeRoute = () => window.AlltagsIntake?.parse(location.hash) ?? null;
   function neutralStart() {
     return (
       directHomes.has(location.hash) ||
@@ -161,7 +162,7 @@
       ["#fallauswahl", "#relation", "#migration", "#pflege", "#beispiele"].includes(
         location.hash,
       ) ||
-      wizardRoute() !== null
+      wizardRoute() !== null || intakeRoute() !== null
     );
   }
   function selectRule(item) {
@@ -322,6 +323,13 @@
     }
     const wizard = wizardRoute();
     document.body.classList.toggle("im-wegweiser", !!wizard);
+    const intake = intakeRoute();
+    if (intake) {
+      homeRules = null;
+      document.title = "Alltagssituation auswählen · Subsumtionsdarsteller";
+      window.AlltagsIntake.mount($("semantic-home"), intake);
+      return true;
+    }
     if (location.hash === "#beispiele") {
       homeRules = null;
       document.title = "Normalfälle mit Lösung · Subsumtionsdarsteller";
@@ -652,11 +660,13 @@
     selectCatalog(current.law, group(norm), norm.id);
     if (goal < 0) $("library-picker").open = true;
   }
-  function record(path) {
+  function record(path, create = true) {
     const key = JSON.stringify(
       path.map((r) => [r.law, r.id, models(r.law, r.id)[r.v].title, r.from]),
     );
-    return (data.vault[slot(M.scope(path[0].law)) + key] ||= {
+    const id = slot(M.scope(path[0].law)) + key;
+    if (!create) return data.vault[id];
+    return (data.vault[id] ||= {
       answers: {},
       counter: "",
       defenses: [],
@@ -2212,18 +2222,18 @@
   }
   // Follow only unresolved model groups and the selected case variant. A fixed
   // open outcome (e.g. unsettled law) has no question the user could answer.
-  function openIn(nodes, prefix, respectPremises) {
-    const status = (node, i) => M.nodeStatus(node, prefix + i, state.answers);
+  function openIn(nodes, prefix, respectPremises, answers = state.answers) {
+    const status = (node, i) => M.nodeStatus(node, prefix + i, answers);
     const premiseFirst = respectPremises && nodes.some((node, i) => node.premise && status(node, i) !== "yes");
     for (const [i, node] of nodes.entries()) {
       if ((premiseFirst && !node.premise) || status(node, i) !== "unknown") continue;
       const key = prefix + i;
       let next;
       if (node.branches) {
-        const selected = M.chosenBranch(node, key, state.answers);
+        const selected = M.chosenBranch(node, key, answers);
         if (!selected) return key;
-        if (selected.branch.checks) next = openIn(selected.branch.checks, selected.prefix, true);
-      } else if (node.all || node.any) next = openIn(node.all || node.any, key + ".", false);
+        if (selected.branch.checks) next = openIn(selected.branch.checks, selected.prefix, true, answers);
+      } else if (node.all || node.any) next = openIn(node.all || node.any, key + ".", false, answers);
       else return key;
       if (next) return next;
     }
@@ -2646,12 +2656,16 @@
   });
   function openRelation(trigger) {
     if (neutralStart()) {
+      if (intakeRoute()?.example && document.querySelector("[data-intake-relation]")) {
+        document.querySelector("[data-intake-relation]").click();
+        return;
+      }
       // On the wizard's result page the relation of the selected check is meant.
       if (wizardRoute() !== null && $("wegweiser-relation")) {
         $("wegweiser-relation").click();
         return;
       }
-      if (directHomes.has(location.hash) || location.hash === "#beispiele") {
+      if (directHomes.has(location.hash) || location.hash === "#beispiele" || intakeRoute()) {
         const chosen = homeRules?.selection();
         if (chosen) {
           pendingRelation = true;
@@ -2838,12 +2852,58 @@
     });
   }
   // The diagram edits the same case record as the stepper, menus and relation.
-  function writeAnswer(key, value) {
-    if (value === "") delete state.answers[key];
-    else state.answers[key] = value;
-    if (state.relation?.facts?.[key]) delete state.relation.facts[key].allegation;
+  function writeAnswer(key, value, target = state) {
+    if (value === "") delete target.answers[key];
+    else target.answers[key] = value;
+    if (target.relation?.facts?.[key]) delete target.relation.facts[key].allegation;
+  }
+  function intakeTarget(example) {
+    if (!window.NORMALFALL_BEISPIELE?.includes(example) || !example.intake) return null;
+    const variants = models(example.law, example.id);
+    const v = variants.findIndex(path => path.title === example.title);
+    if (v < 0) return null;
+    const model = variants[v];
+    // Submitting a fact may never select a branch or establish an entire group.
+    for (const {key} of example.intake.questions) {
+      if (!/^p\d+(?:\.\d+)*$/.test(key)) return null;
+      const [top, ...rest] = key.slice(1).split(".");
+      let node = model.checks[top];
+      for (const index of rest) node = (node?.any || node?.all)?.[index];
+      if (!node || node.branches || node.any || node.all ||
+          !example.facts.some(f => f.key === key && f.label === node.label)) return null;
+    }
+    return {path: [frame(example.law, example.id, v)], model};
   }
   window.KlickWorkflow = {
+    intakeExisting(example) {
+      const target = intakeTarget(example);
+      if (!target) return {};
+      const saved = record(target.path, false)?.answers || {};
+      return Object.fromEntries(example.intake.questions.filter(q => Object.hasOwn(saved, q.key))
+        .map(q => [q.key, saved[q.key]]));
+    },
+    startIntake(example, answers, {relation = false} = {}) {
+      const target = intakeTarget(example);
+      if (!target || !answers || typeof answers !== "object") return false;
+      const fields = Object.entries(answers);
+      if (fields.some(([key, value]) => !example.intake.questions.some(q => q.key === key) ||
+        !["yes", "no", "unknown"].includes(value))) return false;
+      const saved = record(target.path);
+      for (const [key, value] of fields) writeAnswer(key, value, saved);
+      const {checks} = target.model;
+      const verdict = M.groupStatus(checks, "p", saved.answers);
+      const next = verdict === "unknown" ? openIn(checks, "p", true, saved.answers) : undefined;
+      const decided = checks.findIndex((node, i) => M.nodeStatus(node, "p" + i, saved.answers) === "no");
+      saved.step = next ? Number(/^p(\d+)/.exec(next)[1]) : decided >= 0 ? decided : checks.length;
+      saved.stepKey = next || "";
+      saved.previousQuestion = "";
+      data.view = "steps";
+      store();
+      focusRule = true;
+      pendingRelation = relation;
+      go(target.path);
+      return true;
+    },
     home() {
       if (!neutralStart()) return null;
       return {

@@ -6,6 +6,10 @@
   window.NORMALFALL_BEISPIELE = [
     {
       law: "BGB", id: "433", title: "Kaufpreiszahlung · Abs. 2", basis: "§ 433 Abs. 2 BGB",
+      intake: {area: "zivil", situation: ["Ich habe etwas verkauft und warte auf mein Geld.", "I sold something and am waiting to be paid."], questions: [
+        {key: "p0", text: ["Gab es ein Angebot, bei dem schon feststand oder bestimmbar war, wer was zu welchem Preis kaufen sollte?", "Was there an offer from which the buyer, seller, item, and price could all be determined?"]},
+        {key: "p1", text: ["Wurde das Angebot rechtzeitig und ohne Änderung angenommen, und ist die Annahme wirksam geworden?", "Was the offer accepted on time and without changes, and did that acceptance take effect?"]},
+      ]},
       label: ["Ein Fahrrad für 120 Euro", "A bicycle for €120"],
       question: ["Kann Lea den Kaufpreis verlangen?", "Can Lea demand the purchase price?"],
       story: ["Lea bietet Tom ihr Fahrrad für 120 Euro an. Tom sagt sofort zu. Beide sind erwachsen und sprechen persönlich miteinander. Lea übergibt das Fahrrad. Die 120 Euro sind heute fällig und noch offen. Tom erhebt keine Einwände.",
@@ -21,6 +25,10 @@
     },
     {
       law: "BGB", id: "985", title: "Herausgabe des Besitzes", basis: "§§ 985, 986 BGB",
+      intake: {area: "zivil", situation: ["Jemand behält eine Sache, die ich zurückhaben möchte.", "Someone is keeping an item I want back."], questions: [
+        {key: "p0", text: ["Gehört die Sache heute Ihnen?", "Do you own the item now?"]},
+        {key: "p1", text: ["Hat die andere Person die Sache selbst oder besitzt sie jemand auf Zeit für sie, etwa als Mieter, Entleiher oder Verwahrer?", "Does the other person possess the item directly, or does someone hold it temporarily for them, such as a renter, borrower, or custodian?"]},
+      ]},
       label: ["Die ausgeliehene Kamera", "The borrowed camera"],
       question: ["Muss Ben die Kamera zurückgeben?", "Must Ben return the camera?"],
       story: ["Nora hat eine Kamera vom Eigentümer gekauft und übereignet bekommen. Sie leiht sie Ben bis Sonntag. Am Montag hat Ben die Kamera noch. Eine Verlängerung oder ein anderes Recht zum Behalten gibt es nicht.",
@@ -35,6 +43,10 @@
     },
     {
       law: "BGB", id: "812", title: "Leistung ohne Rechtsgrund · Abs. 1 S. 1 Alt. 1", basis: "§ 812 Abs. 1 Satz 1 Alt. 1 BGB",
+      intake: {area: "zahlung", situation: ["Ich habe eine Rechnung zweimal bezahlt.", "I paid the same bill twice."], questions: [
+        {key: "p0", text: ["Hat der Empfänger durch die zweite Zahlung tatsächlich Geld oder einen anderen geldwerten Vorteil erhalten?", "Did the recipient actually receive money or another financial benefit from the second payment?"]},
+        {key: "p2", text: ["Fehlte für die zweite Zahlung von Anfang an ein rechtlicher Grund, etwa weil die einzige Schuld schon bezahlt war?", "Was there no legal basis for the second payment from the outset, for example because the only debt had already been paid?"]},
+      ]},
       label: ["Die Rechnung zweimal bezahlt", "The invoice paid twice"],
       question: ["Kann Mila die zweite Zahlung zurückverlangen?", "Can Mila recover the second payment?"],
       story: ["Mila überweist für eine Reparatur 80 Euro an den Betrieb. Obwohl die Rechnung damit bezahlt ist, überweist sie versehentlich noch einmal 80 Euro mit derselben Rechnungsnummer. Der Betrieb hat beide Gutschriften noch. Weitere Schulden oder Einwände gibt es nicht.",
@@ -49,6 +61,9 @@
     },
     {
       law: "BGB", id: "307", title: "Gesamtprüfung · Unwirksamkeit einer einbezogenen Klausel", basis: "§ 309 Nr. 3, §§ 305–307 BGB",
+      intake: {area: "zivil", situation: ["Im Kleingedruckten steht eine Klausel, die mir schadet.", "There is a term in the fine print that works against me."], questions: [
+        {key: "p2", text: ["Sind die Bedingungen mit der beanstandeten Klausel Bestandteil Ihres Vertrags geworden?", "Did the terms containing the disputed clause become part of your contract?"]},
+      ]},
       label: ["Ein Laden verbietet jede Aufrechnung", "A store bans all setoffs"],
       question: ["Gilt das Aufrechnungsverbot im Formular?", "Does the standard-form ban on setoff apply?"],
       story: ["Eva kauft in einem Möbelgeschäft einen Schreibtisch für ihre Wohnung. Vor der Unterschrift weist der Verkäufer auf die für alle Verkäufe vorgedruckten Bedingungen hin und händigt sie Eva aus. Eva liest sie und stimmt zu. Unter „Zahlung“ steht gut sichtbar „Jede Aufrechnung ist ausgeschlossen“. Es gibt keine Sonderabrede. Eva hat selbst eine fällige Geldforderung gegen den Laden, die dieser anerkennt.",
@@ -67,6 +82,9 @@
     },
     {
       law: "BGB", id: "675u", title: "Erstattung einer nicht autorisierten Zahlung", basis: "§ 675u BGB",
+      intake: {area: "zahlung", situation: ["Auf meinem Konto steht eine Zahlung, die ich nicht freigegeben habe.", "There is a payment on my account that I did not approve."], questions: [
+        {key: "p2", text: ["Fehlt jede Zustimmung zu genau dieser Zahlung, auch durch einen Bevollmächtigten oder durch eine spätere Genehmigung?", "Was this specific payment made without any consent, including approval by an authorized representative or consent given afterward?"]},
+      ]},
       label: ["90 Euro ohne Freigabe abgebucht", "A €90 debit without authorization"],
       question: ["Muss die Bank das Zahlungskonto berichtigen?", "Must the bank restore the account balance?"],
       story: ["Miras deutsche Bank belastet ihr privates Zahlungskonto mit einer Überweisung von 90 Euro auf ein anderes deutsches Konto. Mira meldet das noch am selben Tag. Die Bank bestätigt, dass weder Mira noch ein Bevollmächtigter diese Zahlung freigegeben hat. Einen Betrugsverdacht oder Gegenanspruch macht die Bank nicht geltend.",
@@ -81,6 +99,9 @@
     },
     {
       law: "StGB", id: "303", title: "Sachbeschädigung · Abs. 1", basis: "§ 303 Abs. 1 StGB",
+      intake: {area: "strafrecht", situation: ["Jemand hat meine Sache beschädigt.", "Someone damaged my property."], questions: [
+        {key: "p0", text: ["Gehörte der körperliche Gegenstand bei der Beschädigung zumindest teilweise einer anderen Person als der handelnden Person?", "At the time of the damage, did the physical item belong at least partly to someone other than the person who acted?"]},
+      ]},
       label: ["Der bleibende Kratzer im Tisch", "A lasting scratch in a table"],
       question: ["Erfüllt der Kratzer den Tatbestand der Sachbeschädigung?", "Does scratching the table meet the elements of property damage?"],
       story: ["Alex weiß, dass der Holztisch allein Jo gehört. Ohne Erlaubnis ritzt Alex absichtlich eine tiefe Linie hinein. Das Holz muss fachgerecht abgeschliffen werden, damit die Linie verschwindet. Ein Rechtfertigungsgrund ist nicht ersichtlich.",
@@ -96,6 +117,10 @@
     },
     {
       law: "KWG", id: "35", title: "Erlöschen wegen Nichtgebrauchs", basis: "§ 35 Abs. 1 Satz 1 KWG",
+      intake: {area: "aufsicht", situation: ["Wir haben eine Erlaubnis für Bankgeschäfte, aber noch nicht angefangen.", "We have a banking license but have not started operating."], questions: [
+        {key: "p0", text: ["Wurde die Erlaubnis für dieses konkrete Geschäft tatsächlich erteilt?", "Was a license actually granted for this specific activity?"]},
+        {key: "p1", text: ["Ist seit der Erteilung dieser Erlaubnis bereits ein volles Jahr vergangen?", "Has a full year passed since that license was granted?"]},
+      ]},
       label: ["Die ungenutzte Bankerlaubnis", "The unused banking license"],
       question: ["Besteht die Erlaubnis 14 Monate nach der Erteilung noch?", "Is the license still in effect 14 months after it was granted?"],
       story: ["Ein Unternehmen erhielt vor 14 Monaten wirksam eine Erlaubnis für ein bestimmtes Bankgeschäft. Das Vorhaben blieb in der Planung. Das Unternehmen hat bis heute kein Geschäft der erlaubten Art aufgenommen.", "A company was validly granted a license for a specific banking activity 14 months ago. The project never left the planning stage. The company has yet to conduct any business covered by the license."],
@@ -109,6 +134,9 @@
     },
     {
       law: "GwG", id: "43", title: "Verdachtsmeldung an die FIU prüfen", basis: "§ 43 Abs. 1 Nr. 1 GwG",
+      intake: {area: "geldwaesche", situation: ["Bei einer Transaktion ist uns etwas Verdächtiges aufgefallen.", "We noticed something suspicious about a transaction."], questions: [
+        {key: "p0", text: ["Gehören Sie in dieser Tätigkeit zu den nach § 2 GwG verpflichteten Personen oder Unternehmen, etwa als Kreditinstitut?", "In this capacity, are you a person or business covered by section 2 of Germany’s Money Laundering Act, such as a credit institution?"]},
+      ]},
       label: ["Eine Gutschrift mit konkretem Betrugshinweis", "A credit linked to a specific fraud report"],
       question: ["Muss die Bank den Sachverhalt melden?", "Must the bank report these facts?"],
       story: ["Eine deutsche Bank führt ein Kundenkonto, auf dem 700 Euro eingehen. Die Polizei teilt ihr mit, dass die geschädigte Person genau diese Überweisung nach einer Täuschung veranlasst hat. Betrag, Empfängerkonto und Buchungsreferenz stimmen überein.", "A German bank services a customer account that receives €700. Police tell the bank that a victim was deceived into making this particular transfer. The amount, receiving account, and transaction reference all match."],
